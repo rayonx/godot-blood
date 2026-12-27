@@ -28,7 +28,7 @@ jobs:
             editor: win64.exe
             editor_sha: 731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953
             template: windows_release_x86_64.exe
-    name: Demo on ${{ matrix.os }}
+    name: Desktop checks on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
@@ -38,6 +38,8 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y bubblewrap
       - name: Install Blood 0.0.23 and Godot 4.7.2
         shell: bash
         run: |
@@ -79,7 +81,9 @@ jobs:
           echo "GODOT=$RUNNER_TEMP/$editor" >> "$GITHUB_ENV"
       - name: Run native and exported tests
         if: runner.os != 'Windows'
-        run: python demo/run.py --export
+        run: |
+          python demo/run.py --export
+          python -B conformance/desktop.py
       - name: Run native and exported tests with the x64 SDK
         if: runner.os == 'Windows'
         shell: cmd
@@ -87,4 +91,5 @@ jobs:
           for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VS_ROOT=%%i"
           call "%VS_ROOT%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
           set PYTHONUTF8=1
-          python demo/run.py --export
+          python demo/run.py --export || exit /b 1
+          python -B conformance/desktop.py

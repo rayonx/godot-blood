@@ -218,7 +218,18 @@ and the Windows SDK installed. Set `GODOT` to the Godot console executable if
 Install the matching Godot export templates and add `--export` to test the
 release build. This runs the exported game outside the source tree and checks
 that a native scene node receives callbacks and a Blood method returns Unicode
-text. These demo checks do not run the Linux sandboxed conformance suites.
+text. The conformance suites run separately.
+
+Run `python -B conformance/desktop.py` to check all 29,256 cases. On Linux,
+this runs both existing scripts against the checked-in results. On Apple
+Silicon and Windows x64, it runs GDScript and Blood against the same cases
+in separate Godot processes. The runner reports differences from Linux and
+fails if Blood disagrees with native GDScript. It checks the process ID
+against Godot in the Blood process.
+
+The desktop runner requires Bubblewrap on Linux, `sandbox-exec` on macOS,
+or AppContainer and the x64 developer prompt with `clang-cl` on Windows.
+Regenerate the reference tables only on Linux.
 
 <details>
 <summary>All build, benchmark, and conformance commands</summary>
