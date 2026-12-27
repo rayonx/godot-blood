@@ -1,0 +1,42 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct VSlider { priv pointer: u64 }
+
+impl godot.EngineObject for VSlider {
+    fn class_slot() -> u32 { 867 }
+    fn class_name() -> str { "VSlider" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> VSlider { godot.VSlider { pointer: address } }
+}
+
+impl godot.Handle for VSlider {
+    fn object_address(this: VSlider) -> u64 { this.pointer }
+}
+
+impl IsControl for VSlider {}
+impl IsNode for VSlider {}
+
+pub fn VSlider.as_slider(this: godot.VSlider) -> godot.Slider { godot.Slider.from_address(this.pointer) }
+
+pub fn VSlider.as_range(this: godot.VSlider) -> godot.Range { godot.Range.from_address(this.pointer) }
+
+pub fn VSlider.as_control(this: godot.VSlider) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn VSlider.as_canvas_item(this: godot.VSlider) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn VSlider.as_node(this: godot.VSlider) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn VSlider.as_object(this: godot.VSlider) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn VSlider.is_null(this: godot.VSlider) -> bool { this.pointer == 0 }
+
+pub fn VSlider.cast<T: ?Discard + godot.EngineObject>(this: godot.VSlider) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn VSlider.new() -> godot.VSlider needs { godot.Engine } {
+    godot.VSlider.from_address(godot.Classes.create("VSlider"))
+}
+
+pub fn VSlider.free(this: godot.VSlider) needs { godot.Engine } {
+    this.as_object().free()
+}

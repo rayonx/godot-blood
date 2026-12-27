@@ -1,0 +1,48 @@
+namespace godot
+
+pub linear struct PlaceholderCubemap { priv parent: godot.PlaceholderTextureLayered }
+
+impl godot.EngineObject for PlaceholderCubemap {
+    fn class_slot() -> u32 { 612 }
+    fn class_name() -> str { "PlaceholderCubemap" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> PlaceholderCubemap { godot.PlaceholderCubemap { parent: godot.PlaceholderTextureLayered { parent: godot.TextureLayered { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } } }
+}
+
+impl godot.Handle for PlaceholderCubemap {
+    fn object_address(this: PlaceholderCubemap) -> u64 { this.parent.parent.parent.parent.parent.pointer }
+}
+
+impl IsTextureLayered for PlaceholderCubemap {}
+impl IsTexture for PlaceholderCubemap {}
+impl IsResource for PlaceholderCubemap {}
+
+pub fn PlaceholderCubemap.as_placeholder_texture_layered(this: godot.PlaceholderCubemap) -> view godot.PlaceholderTextureLayered { this.parent }
+
+pub fn PlaceholderCubemap.as_texture_layered(this: godot.PlaceholderCubemap) -> view godot.TextureLayered { this.parent.parent }
+
+pub fn PlaceholderCubemap.as_texture(this: godot.PlaceholderCubemap) -> view godot.Texture { this.parent.parent.parent }
+
+pub fn PlaceholderCubemap.as_resource(this: godot.PlaceholderCubemap) -> view godot.Resource { this.parent.parent.parent.parent }
+
+pub fn PlaceholderCubemap.as_ref_counted(this: godot.PlaceholderCubemap) -> view godot.RefCounted { this.parent.parent.parent.parent.parent }
+
+pub fn PlaceholderCubemap.as_object(this: godot.PlaceholderCubemap) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.parent.pointer) }
+
+pub fn PlaceholderCubemap.is_null(this: godot.PlaceholderCubemap) -> bool { this.parent.parent.parent.parent.parent.pointer == 0 }
+
+pub fn PlaceholderCubemap.cast<T: ?Discard + godot.EngineObject>(this: godot.PlaceholderCubemap) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn PlaceholderCubemap.new() -> godot.PlaceholderCubemap needs { godot.Engine } {
+    godot.PlaceholderCubemap.from_address(godot.Classes.create("PlaceholderCubemap"))
+}
+
+pub fn PlaceholderCubemap.retain(this: godot.PlaceholderCubemap) -> godot.PlaceholderCubemap needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.parent.pointer)
+    godot.PlaceholderCubemap.from_address(this.parent.parent.parent.parent.parent.pointer)
+}
+
+pub fn PlaceholderCubemap.release(move this: godot.PlaceholderCubemap) needs { godot.Engine } {
+    let PlaceholderCubemap { parent } = move this
+    parent.release()
+}

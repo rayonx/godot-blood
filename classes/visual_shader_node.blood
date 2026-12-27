@@ -1,0 +1,141 @@
+namespace godot
+
+pub linear struct VisualShaderNode { priv parent: godot.Resource }
+
+impl godot.EngineObject for VisualShaderNode {
+    fn class_slot() -> u32 { 884 }
+    fn class_name() -> str { "VisualShaderNode" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> VisualShaderNode { godot.VisualShaderNode { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for VisualShaderNode {
+    fn object_address(this: VisualShaderNode) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsVisualShaderNode {}
+
+impl IsVisualShaderNode for godot.Null {}
+
+impl IsVisualShaderNode for VisualShaderNode {}
+impl IsResource for VisualShaderNode {}
+
+pub fn VisualShaderNode.as_resource(this: godot.VisualShaderNode) -> view godot.Resource { this.parent }
+
+pub fn VisualShaderNode.as_ref_counted(this: godot.VisualShaderNode) -> view godot.RefCounted { this.parent.parent }
+
+pub fn VisualShaderNode.as_object(this: godot.VisualShaderNode) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn VisualShaderNode.is_null(this: godot.VisualShaderNode) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn VisualShaderNode.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNode) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn VisualShaderNode.retain(this: godot.VisualShaderNode) -> godot.VisualShaderNode needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.VisualShaderNode.from_address(this.parent.parent.pointer)
+}
+
+pub fn VisualShaderNode.release(move this: godot.VisualShaderNode) needs { godot.Engine } {
+    let VisualShaderNode { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct VisualShaderNode.PortType { pub value: i64 }
+
+pub const VisualShaderNode.PORT_TYPE_SCALAR: godot.VisualShaderNode.PortType = godot.VisualShaderNode.PortType { value: 0 }
+pub const VisualShaderNode.PORT_TYPE_SCALAR_INT: godot.VisualShaderNode.PortType = godot.VisualShaderNode.PortType { value: 1 }
+pub const VisualShaderNode.PORT_TYPE_SCALAR_UINT: godot.VisualShaderNode.PortType = godot.VisualShaderNode.PortType { value: 2 }
+pub const VisualShaderNode.PORT_TYPE_VECTOR_2D: godot.VisualShaderNode.PortType = godot.VisualShaderNode.PortType { value: 3 }
+pub const VisualShaderNode.PORT_TYPE_VECTOR_3D: godot.VisualShaderNode.PortType = godot.VisualShaderNode.PortType { value: 4 }
+pub const VisualShaderNode.PORT_TYPE_VECTOR_4D: godot.VisualShaderNode.PortType = godot.VisualShaderNode.PortType { value: 5 }
+pub const VisualShaderNode.PORT_TYPE_BOOLEAN: godot.VisualShaderNode.PortType = godot.VisualShaderNode.PortType { value: 6 }
+pub const VisualShaderNode.PORT_TYPE_TRANSFORM: godot.VisualShaderNode.PortType = godot.VisualShaderNode.PortType { value: 7 }
+pub const VisualShaderNode.PORT_TYPE_SAMPLER: godot.VisualShaderNode.PortType = godot.VisualShaderNode.PortType { value: 8 }
+pub const VisualShaderNode.PORT_TYPE_MAX: godot.VisualShaderNode.PortType = godot.VisualShaderNode.PortType { value: 9 }
+
+pub fn VisualShaderNode.get_default_input_port(this: godot.VisualShaderNode, r#type: godot.VisualShaderNode.PortType) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#type.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14652, "VisualShaderNode", "get_default_input_port", 1894493699, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn VisualShaderNode.set_output_port_for_preview(this: godot.VisualShaderNode, port: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [port.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14653, "VisualShaderNode", "set_output_port_for_preview", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShaderNode.get_output_port_for_preview(this: godot.VisualShaderNode) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14654, "VisualShaderNode", "get_output_port_for_preview", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn VisualShaderNode.set_input_port_default_value<B: ?Discard + godot.Argument>(this: godot.VisualShaderNode, port: i64, value: B, prev_value: Option<view godot.Variant> = .None) needs { godot.Engine } {
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let prev_value_words: [u64; 3] = if prev_value is .Some(given) { given.raw_words() } else { [0, 0, 0] }
+    let engine_args: [u64; 7] = [port.to_u64(), value_held.word(0), value_held.word(1), value_held.word(2), prev_value_words[0], prev_value_words[1], prev_value_words[2]]
+    let engine_offsets: [u32; 3] = [0, 1, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14655, "VisualShaderNode", "set_input_port_default_value", 150923387, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShaderNode.get_input_port_default_value(this: godot.VisualShaderNode, port: i64) -> godot.Variant needs { godot.Engine } {
+    let engine_args: [u64; 1] = [port.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(14656, "VisualShaderNode", "get_input_port_default_value", 4227898402, this.parent.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn VisualShaderNode.remove_input_port_default_value(this: godot.VisualShaderNode, port: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [port.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14657, "VisualShaderNode", "remove_input_port_default_value", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShaderNode.clear_default_input_values(this: godot.VisualShaderNode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14658, "VisualShaderNode", "clear_default_input_values", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShaderNode.set_default_input_values(this: godot.VisualShaderNode, values: godot.Array) needs { godot.Engine } {
+    let values_words = values.raw_words()
+    let engine_args: [u64; 1] = [values_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14659, "VisualShaderNode", "set_default_input_values", 381264803, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShaderNode.get_default_input_values(this: godot.VisualShaderNode) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14660, "VisualShaderNode", "get_default_input_values", 3995934104, this.parent.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn VisualShaderNode.set_frame(this: godot.VisualShaderNode, frame: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [frame.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14661, "VisualShaderNode", "set_frame", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShaderNode.get_frame(this: godot.VisualShaderNode) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14662, "VisualShaderNode", "get_frame", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

@@ -1,0 +1,44 @@
+namespace godot
+
+pub linear struct WeakRef { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for WeakRef {
+    fn class_slot() -> u32 { 997 }
+    fn class_name() -> str { "WeakRef" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> WeakRef { godot.WeakRef { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for WeakRef {
+    fn object_address(this: WeakRef) -> u64 { this.parent.pointer }
+}
+
+pub fn WeakRef.as_ref_counted(this: godot.WeakRef) -> view godot.RefCounted { this.parent }
+
+pub fn WeakRef.as_object(this: godot.WeakRef) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn WeakRef.is_null(this: godot.WeakRef) -> bool { this.parent.pointer == 0 }
+
+pub fn WeakRef.cast<T: ?Discard + godot.EngineObject>(this: godot.WeakRef) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn WeakRef.new() -> godot.WeakRef needs { godot.Engine } {
+    godot.WeakRef.from_address(godot.Classes.create("WeakRef"))
+}
+
+pub fn WeakRef.retain(this: godot.WeakRef) -> godot.WeakRef needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.WeakRef.from_address(this.parent.pointer)
+}
+
+pub fn WeakRef.release(move this: godot.WeakRef) needs { godot.Engine } {
+    let WeakRef { parent } = move this
+    parent.release()
+}
+
+pub fn WeakRef.get_ref(this: godot.WeakRef) -> godot.Variant needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(14932, "WeakRef", "get_ref", 1214101251, this.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}

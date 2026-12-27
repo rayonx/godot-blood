@@ -1,0 +1,31 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct RenderSceneDataRD { priv pointer: u64 }
+
+impl godot.EngineObject for RenderSceneDataRD {
+    fn class_slot() -> u32 { 679 }
+    fn class_name() -> str { "RenderSceneDataRD" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> RenderSceneDataRD { godot.RenderSceneDataRD { pointer: address } }
+}
+
+impl godot.Handle for RenderSceneDataRD {
+    fn object_address(this: RenderSceneDataRD) -> u64 { this.pointer }
+}
+
+pub fn RenderSceneDataRD.as_render_scene_data(this: godot.RenderSceneDataRD) -> godot.RenderSceneData { godot.RenderSceneData.from_address(this.pointer) }
+
+pub fn RenderSceneDataRD.as_object(this: godot.RenderSceneDataRD) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn RenderSceneDataRD.is_null(this: godot.RenderSceneDataRD) -> bool { this.pointer == 0 }
+
+pub fn RenderSceneDataRD.cast<T: ?Discard + godot.EngineObject>(this: godot.RenderSceneDataRD) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn RenderSceneDataRD.new() -> godot.RenderSceneDataRD needs { godot.Engine } {
+    godot.RenderSceneDataRD.from_address(godot.Classes.create("RenderSceneDataRD"))
+}
+
+pub fn RenderSceneDataRD.free(this: godot.RenderSceneDataRD) needs { godot.Engine } {
+    this.as_object().free()
+}

@@ -1,0 +1,108 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct ProgressBar { priv pointer: u64 }
+
+impl godot.EngineObject for ProgressBar {
+    fn class_slot() -> u32 { 633 }
+    fn class_name() -> str { "ProgressBar" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> ProgressBar { godot.ProgressBar { pointer: address } }
+}
+
+impl godot.Handle for ProgressBar {
+    fn object_address(this: ProgressBar) -> u64 { this.pointer }
+}
+
+impl IsControl for ProgressBar {}
+impl IsNode for ProgressBar {}
+
+pub fn ProgressBar.as_range(this: godot.ProgressBar) -> godot.Range { godot.Range.from_address(this.pointer) }
+
+pub fn ProgressBar.as_control(this: godot.ProgressBar) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn ProgressBar.as_canvas_item(this: godot.ProgressBar) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn ProgressBar.as_node(this: godot.ProgressBar) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn ProgressBar.as_object(this: godot.ProgressBar) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn ProgressBar.is_null(this: godot.ProgressBar) -> bool { this.pointer == 0 }
+
+pub fn ProgressBar.cast<T: ?Discard + godot.EngineObject>(this: godot.ProgressBar) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ProgressBar.new() -> godot.ProgressBar needs { godot.Engine } {
+    godot.ProgressBar.from_address(godot.Classes.create("ProgressBar"))
+}
+
+pub fn ProgressBar.free(this: godot.ProgressBar) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct ProgressBar.FillMode { pub value: i64 }
+
+pub const ProgressBar.FILL_BEGIN_TO_END: godot.ProgressBar.FillMode = godot.ProgressBar.FillMode { value: 0 }
+pub const ProgressBar.FILL_END_TO_BEGIN: godot.ProgressBar.FillMode = godot.ProgressBar.FillMode { value: 1 }
+pub const ProgressBar.FILL_TOP_TO_BOTTOM: godot.ProgressBar.FillMode = godot.ProgressBar.FillMode { value: 2 }
+pub const ProgressBar.FILL_BOTTOM_TO_TOP: godot.ProgressBar.FillMode = godot.ProgressBar.FillMode { value: 3 }
+
+pub fn ProgressBar.set_fill_mode(this: godot.ProgressBar, mode: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9905, "ProgressBar", "set_fill_mode", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ProgressBar.get_fill_mode(this: godot.ProgressBar) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9906, "ProgressBar", "get_fill_mode", 2455072627, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn ProgressBar.set_show_percentage(this: godot.ProgressBar, visible: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if visible { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9907, "ProgressBar", "set_show_percentage", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ProgressBar.is_percentage_shown(this: godot.ProgressBar) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9908, "ProgressBar", "is_percentage_shown", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ProgressBar.set_indeterminate(this: godot.ProgressBar, indeterminate: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if indeterminate { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9909, "ProgressBar", "set_indeterminate", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ProgressBar.is_indeterminate(this: godot.ProgressBar) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9910, "ProgressBar", "is_indeterminate", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ProgressBar.set_editor_preview_indeterminate(this: godot.ProgressBar, preview_indeterminate: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if preview_indeterminate { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9911, "ProgressBar", "set_editor_preview_indeterminate", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ProgressBar.is_editor_preview_indeterminate_enabled(this: godot.ProgressBar) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9912, "ProgressBar", "is_editor_preview_indeterminate_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

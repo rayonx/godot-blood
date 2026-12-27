@@ -1,0 +1,113 @@
+namespace godot
+
+pub linear struct DrawableTexture2D { priv parent: godot.Texture2D }
+
+impl godot.EngineObject for DrawableTexture2D {
+    fn class_slot() -> u32 { 209 }
+    fn class_name() -> str { "DrawableTexture2D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> DrawableTexture2D { godot.DrawableTexture2D { parent: godot.Texture2D { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for DrawableTexture2D {
+    fn object_address(this: DrawableTexture2D) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsTexture2D for DrawableTexture2D {}
+impl IsTexture for DrawableTexture2D {}
+impl IsResource for DrawableTexture2D {}
+
+pub fn DrawableTexture2D.as_texture2d(this: godot.DrawableTexture2D) -> view godot.Texture2D { this.parent }
+
+pub fn DrawableTexture2D.as_texture(this: godot.DrawableTexture2D) -> view godot.Texture { this.parent.parent }
+
+pub fn DrawableTexture2D.as_resource(this: godot.DrawableTexture2D) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn DrawableTexture2D.as_ref_counted(this: godot.DrawableTexture2D) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn DrawableTexture2D.as_object(this: godot.DrawableTexture2D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn DrawableTexture2D.is_null(this: godot.DrawableTexture2D) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn DrawableTexture2D.cast<T: ?Discard + godot.EngineObject>(this: godot.DrawableTexture2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn DrawableTexture2D.new() -> godot.DrawableTexture2D needs { godot.Engine } {
+    godot.DrawableTexture2D.from_address(godot.Classes.create("DrawableTexture2D"))
+}
+
+pub fn DrawableTexture2D.retain(this: godot.DrawableTexture2D) -> godot.DrawableTexture2D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.DrawableTexture2D.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn DrawableTexture2D.release(move this: godot.DrawableTexture2D) needs { godot.Engine } {
+    let DrawableTexture2D { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct DrawableTexture2D.DrawableFormat { pub value: i64 }
+
+pub const DrawableTexture2D.DRAWABLE_FORMAT_RGBA8: godot.DrawableTexture2D.DrawableFormat = godot.DrawableTexture2D.DrawableFormat { value: 0 }
+pub const DrawableTexture2D.DRAWABLE_FORMAT_RGBA8_SRGB: godot.DrawableTexture2D.DrawableFormat = godot.DrawableTexture2D.DrawableFormat { value: 1 }
+pub const DrawableTexture2D.DRAWABLE_FORMAT_RGBAH: godot.DrawableTexture2D.DrawableFormat = godot.DrawableTexture2D.DrawableFormat { value: 2 }
+pub const DrawableTexture2D.DRAWABLE_FORMAT_RGBAF: godot.DrawableTexture2D.DrawableFormat = godot.DrawableTexture2D.DrawableFormat { value: 3 }
+
+pub fn DrawableTexture2D.set_format(this: godot.DrawableTexture2D, format: godot.DrawableTexture2D.DrawableFormat) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [format.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3484, "DrawableTexture2D", "set_format", 2875673594, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn DrawableTexture2D.set_use_mipmaps(this: godot.DrawableTexture2D, mipmaps: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if mipmaps { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3485, "DrawableTexture2D", "set_use_mipmaps", 2586408642, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn DrawableTexture2D.get_use_mipmaps(this: godot.DrawableTexture2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3486, "DrawableTexture2D", "get_use_mipmaps", 36873697, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn DrawableTexture2D.setup(this: godot.DrawableTexture2D, width: i64, height: i64, format: godot.DrawableTexture2D.DrawableFormat, color: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, use_mipmaps: bool = false) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 6] = [width.to_u64(), height.to_u64(), format.value.to_u64(), color_words[0], color_words[1], if use_mipmaps { 1 } else { 0 }]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 5]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3487, "DrawableTexture2D", "setup", 674365339, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn DrawableTexture2D.blit_rect<B: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.DrawableTexture2D, rect: godot.Rect2i, source: B, modulate: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, mipmap: i64 = 0, material: Option<view godot.Material> = .None) needs { godot.Engine } {
+    let rect_words = rect.raw_words()
+    let modulate_words = modulate.raw_words()
+    let material_address: u64 = if material is .Some(given) { given.object_address() } else { 0 }
+    let engine_args: [u64; 7] = [rect_words[0], rect_words[1], source.object_address(), modulate_words[0], modulate_words[1], mipmap.to_u64(), material_address]
+    let engine_offsets: [u32; 5] = [0, 2, 3, 5, 6]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3488, "DrawableTexture2D", "blit_rect", 319217173, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn DrawableTexture2D.blit_rect_multi(this: godot.DrawableTexture2D, rect: godot.Rect2i, sources: godot.Array, extra_targets: godot.Array, modulate: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, mipmap: i64 = 0, material: Option<view godot.Material> = .None) needs { godot.Engine } {
+    let rect_words = rect.raw_words()
+    let sources_words = sources.raw_words()
+    let extra_targets_words = extra_targets.raw_words()
+    let modulate_words = modulate.raw_words()
+    let material_address: u64 = if material is .Some(given) { given.object_address() } else { 0 }
+    let engine_args: [u64; 8] = [rect_words[0], rect_words[1], sources_words[0], extra_targets_words[0], modulate_words[0], modulate_words[1], mipmap.to_u64(), material_address]
+    let engine_offsets: [u32; 6] = [0, 2, 3, 4, 6, 7]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3489, "DrawableTexture2D", "blit_rect_multi", 3074783066, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn DrawableTexture2D.generate_mipmaps(this: godot.DrawableTexture2D) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3490, "DrawableTexture2D", "generate_mipmaps", 3218959716, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

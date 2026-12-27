@@ -1,0 +1,45 @@
+namespace godot
+
+pub linear struct JointLimitation3D { priv parent: godot.Resource }
+
+impl godot.EngineObject for JointLimitation3D {
+    fn class_slot() -> u32 { 400 }
+    fn class_name() -> str { "JointLimitation3D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> JointLimitation3D { godot.JointLimitation3D { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for JointLimitation3D {
+    fn object_address(this: JointLimitation3D) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsJointLimitation3D {}
+
+impl IsJointLimitation3D for godot.Null {}
+
+impl IsJointLimitation3D for JointLimitation3D {}
+impl IsResource for JointLimitation3D {}
+
+pub fn JointLimitation3D.as_resource(this: godot.JointLimitation3D) -> view godot.Resource { this.parent }
+
+pub fn JointLimitation3D.as_ref_counted(this: godot.JointLimitation3D) -> view godot.RefCounted { this.parent.parent }
+
+pub fn JointLimitation3D.as_object(this: godot.JointLimitation3D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn JointLimitation3D.is_null(this: godot.JointLimitation3D) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn JointLimitation3D.cast<T: ?Discard + godot.EngineObject>(this: godot.JointLimitation3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn JointLimitation3D.new() -> godot.JointLimitation3D needs { godot.Engine } {
+    godot.JointLimitation3D.from_address(godot.Classes.create("JointLimitation3D"))
+}
+
+pub fn JointLimitation3D.retain(this: godot.JointLimitation3D) -> godot.JointLimitation3D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.JointLimitation3D.from_address(this.parent.parent.pointer)
+}
+
+pub fn JointLimitation3D.release(move this: godot.JointLimitation3D) needs { godot.Engine } {
+    let JointLimitation3D { parent } = move this
+    parent.release()
+}

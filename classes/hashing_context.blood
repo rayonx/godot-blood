@@ -1,0 +1,68 @@
+namespace godot
+
+pub linear struct HashingContext { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for HashingContext {
+    fn class_slot() -> u32 { 352 }
+    fn class_name() -> str { "HashingContext" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> HashingContext { godot.HashingContext { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for HashingContext {
+    fn object_address(this: HashingContext) -> u64 { this.parent.pointer }
+}
+
+pub fn HashingContext.as_ref_counted(this: godot.HashingContext) -> view godot.RefCounted { this.parent }
+
+pub fn HashingContext.as_object(this: godot.HashingContext) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn HashingContext.is_null(this: godot.HashingContext) -> bool { this.parent.pointer == 0 }
+
+pub fn HashingContext.cast<T: ?Discard + godot.EngineObject>(this: godot.HashingContext) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn HashingContext.new() -> godot.HashingContext needs { godot.Engine } {
+    godot.HashingContext.from_address(godot.Classes.create("HashingContext"))
+}
+
+pub fn HashingContext.retain(this: godot.HashingContext) -> godot.HashingContext needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.HashingContext.from_address(this.parent.pointer)
+}
+
+pub fn HashingContext.release(move this: godot.HashingContext) needs { godot.Engine } {
+    let HashingContext { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct HashingContext.HashType { pub value: i64 }
+
+pub const HashingContext.HASH_MD5: godot.HashingContext.HashType = godot.HashingContext.HashType { value: 0 }
+pub const HashingContext.HASH_SHA1: godot.HashingContext.HashType = godot.HashingContext.HashType { value: 1 }
+pub const HashingContext.HASH_SHA256: godot.HashingContext.HashType = godot.HashingContext.HashType { value: 2 }
+
+pub fn HashingContext.start(this: godot.HashingContext, r#type: godot.HashingContext.HashType) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#type.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5552, "HashingContext", "start", 3940338335, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn HashingContext.update(this: godot.HashingContext, chunk: godot.PackedByteArray) -> godot.Error needs { godot.Engine } {
+    let chunk_words = chunk.raw_words()
+    let engine_args: [u64; 2] = [chunk_words[0], chunk_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5553, "HashingContext", "update", 680677267, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn HashingContext.finish(this: godot.HashingContext) -> godot.PackedByteArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(5554, "HashingContext", "finish", 2115431945, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    godot.PackedByteArray.from_raw_words(engine_ret)
+}

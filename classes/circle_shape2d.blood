@@ -1,0 +1,58 @@
+namespace godot
+
+pub linear struct CircleShape2D { priv parent: godot.Shape2D }
+
+impl godot.EngineObject for CircleShape2D {
+    fn class_slot() -> u32 { 157 }
+    fn class_name() -> str { "CircleShape2D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> CircleShape2D { godot.CircleShape2D { parent: godot.Shape2D { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for CircleShape2D {
+    fn object_address(this: CircleShape2D) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsShape2D for CircleShape2D {}
+impl IsResource for CircleShape2D {}
+
+pub fn CircleShape2D.as_shape2d(this: godot.CircleShape2D) -> view godot.Shape2D { this.parent }
+
+pub fn CircleShape2D.as_resource(this: godot.CircleShape2D) -> view godot.Resource { this.parent.parent }
+
+pub fn CircleShape2D.as_ref_counted(this: godot.CircleShape2D) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn CircleShape2D.as_object(this: godot.CircleShape2D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn CircleShape2D.is_null(this: godot.CircleShape2D) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn CircleShape2D.cast<T: ?Discard + godot.EngineObject>(this: godot.CircleShape2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn CircleShape2D.new() -> godot.CircleShape2D needs { godot.Engine } {
+    godot.CircleShape2D.from_address(godot.Classes.create("CircleShape2D"))
+}
+
+pub fn CircleShape2D.retain(this: godot.CircleShape2D) -> godot.CircleShape2D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.CircleShape2D.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn CircleShape2D.release(move this: godot.CircleShape2D) needs { godot.Engine } {
+    let CircleShape2D { parent } = move this
+    parent.release()
+}
+
+pub fn CircleShape2D.set_radius(this: godot.CircleShape2D, radius: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [radius.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2347, "CircleShape2D", "set_radius", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CircleShape2D.get_radius(this: godot.CircleShape2D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2348, "CircleShape2D", "get_radius", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}

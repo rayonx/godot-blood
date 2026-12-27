@@ -1,0 +1,57 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct RenderData { priv pointer: u64 }
+
+impl godot.EngineObject for RenderData {
+    fn class_slot() -> u32 { 670 }
+    fn class_name() -> str { "RenderData" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> RenderData { godot.RenderData { pointer: address } }
+}
+
+impl godot.Handle for RenderData {
+    fn object_address(this: RenderData) -> u64 { this.pointer }
+}
+
+pub fn RenderData.as_object(this: godot.RenderData) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn RenderData.is_null(this: godot.RenderData) -> bool { this.pointer == 0 }
+
+pub fn RenderData.cast<T: ?Discard + godot.EngineObject>(this: godot.RenderData) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn RenderData.free(this: godot.RenderData) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn RenderData.get_render_scene_buffers(this: godot.RenderData) -> godot.RenderSceneBuffers needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10384, "RenderData", "get_render_scene_buffers", 2793216201, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.RenderSceneBuffers.from_address(engine_ret[0])
+}
+
+pub fn RenderData.get_render_scene_data(this: godot.RenderData) -> godot.RenderSceneData needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10385, "RenderData", "get_render_scene_data", 1288715698, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.RenderSceneData.from_address(engine_ret[0])
+}
+
+pub fn RenderData.get_environment(this: godot.RenderData) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10386, "RenderData", "get_environment", 2944877500, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn RenderData.get_camera_attributes(this: godot.RenderData) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10387, "RenderData", "get_camera_attributes", 2944877500, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}

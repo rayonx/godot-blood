@@ -1,0 +1,59 @@
+namespace godot
+
+pub linear struct InputEventGesture { priv parent: godot.InputEventWithModifiers }
+
+impl godot.EngineObject for InputEventGesture {
+    fn class_slot() -> u32 { 370 }
+    fn class_name() -> str { "InputEventGesture" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> InputEventGesture { godot.InputEventGesture { parent: godot.InputEventWithModifiers { parent: godot.InputEventFromWindow { parent: godot.InputEvent { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } } }
+}
+
+impl godot.Handle for InputEventGesture {
+    fn object_address(this: InputEventGesture) -> u64 { this.parent.parent.parent.parent.parent.pointer }
+}
+
+impl IsInputEvent for InputEventGesture {}
+impl IsResource for InputEventGesture {}
+
+pub fn InputEventGesture.as_input_event_with_modifiers(this: godot.InputEventGesture) -> view godot.InputEventWithModifiers { this.parent }
+
+pub fn InputEventGesture.as_input_event_from_window(this: godot.InputEventGesture) -> view godot.InputEventFromWindow { this.parent.parent }
+
+pub fn InputEventGesture.as_input_event(this: godot.InputEventGesture) -> view godot.InputEvent { this.parent.parent.parent }
+
+pub fn InputEventGesture.as_resource(this: godot.InputEventGesture) -> view godot.Resource { this.parent.parent.parent.parent }
+
+pub fn InputEventGesture.as_ref_counted(this: godot.InputEventGesture) -> view godot.RefCounted { this.parent.parent.parent.parent.parent }
+
+pub fn InputEventGesture.as_object(this: godot.InputEventGesture) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.parent.pointer) }
+
+pub fn InputEventGesture.is_null(this: godot.InputEventGesture) -> bool { this.parent.parent.parent.parent.parent.pointer == 0 }
+
+pub fn InputEventGesture.cast<T: ?Discard + godot.EngineObject>(this: godot.InputEventGesture) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn InputEventGesture.retain(this: godot.InputEventGesture) -> godot.InputEventGesture needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.parent.pointer)
+    godot.InputEventGesture.from_address(this.parent.parent.parent.parent.parent.pointer)
+}
+
+pub fn InputEventGesture.release(move this: godot.InputEventGesture) needs { godot.Engine } {
+    let InputEventGesture { parent } = move this
+    parent.release()
+}
+
+pub fn InputEventGesture.set_position(this: godot.InputEventGesture, position: godot.Vector2) needs { godot.Engine } {
+    let position_words = position.raw_words()
+    let engine_args: [u64; 1] = [position_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5826, "InputEventGesture", "set_position", 743155724, this.parent.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn InputEventGesture.get_position(this: godot.InputEventGesture) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5827, "InputEventGesture", "get_position", 3341600327, this.parent.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}

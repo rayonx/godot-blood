@@ -1,0 +1,112 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct EditorFileSystem { priv pointer: u64 }
+
+impl godot.EngineObject for EditorFileSystem {
+    fn class_slot() -> u32 { 233 }
+    fn class_name() -> str { "EditorFileSystem" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> EditorFileSystem { godot.EditorFileSystem { pointer: address } }
+}
+
+impl godot.Handle for EditorFileSystem {
+    fn object_address(this: EditorFileSystem) -> u64 { this.pointer }
+}
+
+impl IsNode for EditorFileSystem {}
+
+pub fn EditorFileSystem.as_node(this: godot.EditorFileSystem) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn EditorFileSystem.as_object(this: godot.EditorFileSystem) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn EditorFileSystem.is_null(this: godot.EditorFileSystem) -> bool { this.pointer == 0 }
+
+pub fn EditorFileSystem.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorFileSystem) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorFileSystem.free(this: godot.EditorFileSystem) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn EditorFileSystem.get_filesystem(this: godot.EditorFileSystem) -> godot.EditorFileSystemDirectory needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3666, "EditorFileSystem", "get_filesystem", 842323275, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.EditorFileSystemDirectory.from_address(engine_ret[0])
+}
+
+pub fn EditorFileSystem.is_scanning(this: godot.EditorFileSystem) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3667, "EditorFileSystem", "is_scanning", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn EditorFileSystem.is_importing(this: godot.EditorFileSystem) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3668, "EditorFileSystem", "is_importing", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn EditorFileSystem.get_scanning_progress(this: godot.EditorFileSystem) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3669, "EditorFileSystem", "get_scanning_progress", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn EditorFileSystem.scan(this: godot.EditorFileSystem) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3670, "EditorFileSystem", "scan", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorFileSystem.scan_sources(this: godot.EditorFileSystem) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3671, "EditorFileSystem", "scan_sources", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorFileSystem.update_file<A: ?Discard + godot.Text>(this: godot.EditorFileSystem, path: A) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3672, "EditorFileSystem", "update_file", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorFileSystem.get_filesystem_path<A: ?Discard + godot.Text>(this: godot.EditorFileSystem, path: A) -> godot.EditorFileSystemDirectory needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3673, "EditorFileSystem", "get_filesystem_path", 3188521125, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.EditorFileSystemDirectory.from_address(engine_ret[0])
+}
+
+pub fn EditorFileSystem.get_file_type<A: ?Discard + godot.Text>(this: godot.EditorFileSystem, path: A) -> godot.GString needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3674, "EditorFileSystem", "get_file_type", 3135753539, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn EditorFileSystem.reimport_files(this: godot.EditorFileSystem, files: godot.PackedStringArray) needs { godot.Engine } {
+    let files_words = files.raw_words()
+    let engine_args: [u64; 2] = [files_words[0], files_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3675, "EditorFileSystem", "reimport_files", 4015028928, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

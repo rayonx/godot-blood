@@ -1,0 +1,48 @@
+namespace godot
+
+pub linear struct EditorScenePostImport { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for EditorScenePostImport {
+    fn class_slot() -> u32 { 255 }
+    fn class_name() -> str { "EditorScenePostImport" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> EditorScenePostImport { godot.EditorScenePostImport { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for EditorScenePostImport {
+    fn object_address(this: EditorScenePostImport) -> u64 { this.parent.pointer }
+}
+
+pub fn EditorScenePostImport.as_ref_counted(this: godot.EditorScenePostImport) -> view godot.RefCounted { this.parent }
+
+pub fn EditorScenePostImport.as_object(this: godot.EditorScenePostImport) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn EditorScenePostImport.is_null(this: godot.EditorScenePostImport) -> bool { this.parent.pointer == 0 }
+
+pub fn EditorScenePostImport.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorScenePostImport) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorScenePostImport.new() -> godot.EditorScenePostImport needs { godot.Engine } {
+    godot.EditorScenePostImport.from_address(godot.Classes.create("EditorScenePostImport"))
+}
+
+pub fn EditorScenePostImport.retain(this: godot.EditorScenePostImport) -> godot.EditorScenePostImport needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.EditorScenePostImport.from_address(this.parent.pointer)
+}
+
+pub fn EditorScenePostImport.release(move this: godot.EditorScenePostImport) needs { godot.Engine } {
+    let EditorScenePostImport { parent } = move this
+    parent.release()
+}
+
+pub fn EditorScenePostImport.get_source_file(this: godot.EditorScenePostImport) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3902, "EditorScenePostImport", "get_source_file", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn EditorScenePostImport.on_post_import<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Node) -> godot.Object) needs { godot.Engine } {
+    class.bind_virtual("_post_import", 134930648, 24, 0) { instance, call => call.write(body(mut instance, call.read_object<godot.Node>(0))) }
+}

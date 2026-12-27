@@ -1,0 +1,139 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct TextureRect { priv pointer: u64 }
+
+impl godot.EngineObject for TextureRect {
+    fn class_slot() -> u32 { 831 }
+    fn class_name() -> str { "TextureRect" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> TextureRect { godot.TextureRect { pointer: address } }
+}
+
+impl godot.Handle for TextureRect {
+    fn object_address(this: TextureRect) -> u64 { this.pointer }
+}
+
+pub trait IsTextureRect {}
+
+impl IsTextureRect for godot.Null {}
+
+impl IsTextureRect for TextureRect {}
+impl IsControl for TextureRect {}
+impl IsNode for TextureRect {}
+
+pub fn TextureRect.as_control(this: godot.TextureRect) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn TextureRect.as_canvas_item(this: godot.TextureRect) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn TextureRect.as_node(this: godot.TextureRect) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn TextureRect.as_object(this: godot.TextureRect) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn TextureRect.is_null(this: godot.TextureRect) -> bool { this.pointer == 0 }
+
+pub fn TextureRect.cast<T: ?Discard + godot.EngineObject>(this: godot.TextureRect) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn TextureRect.new() -> godot.TextureRect needs { godot.Engine } {
+    godot.TextureRect.from_address(godot.Classes.create("TextureRect"))
+}
+
+pub fn TextureRect.free(this: godot.TextureRect) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct TextureRect.ExpandMode { pub value: i64 }
+
+pub const TextureRect.EXPAND_KEEP_SIZE: godot.TextureRect.ExpandMode = godot.TextureRect.ExpandMode { value: 0 }
+pub const TextureRect.EXPAND_IGNORE_SIZE: godot.TextureRect.ExpandMode = godot.TextureRect.ExpandMode { value: 1 }
+pub const TextureRect.EXPAND_FIT_WIDTH: godot.TextureRect.ExpandMode = godot.TextureRect.ExpandMode { value: 2 }
+pub const TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL: godot.TextureRect.ExpandMode = godot.TextureRect.ExpandMode { value: 3 }
+pub const TextureRect.EXPAND_FIT_HEIGHT: godot.TextureRect.ExpandMode = godot.TextureRect.ExpandMode { value: 4 }
+pub const TextureRect.EXPAND_FIT_HEIGHT_PROPORTIONAL: godot.TextureRect.ExpandMode = godot.TextureRect.ExpandMode { value: 5 }
+
+@derive(Copy, Eq)
+pub struct TextureRect.StretchMode { pub value: i64 }
+
+pub const TextureRect.STRETCH_SCALE: godot.TextureRect.StretchMode = godot.TextureRect.StretchMode { value: 0 }
+pub const TextureRect.STRETCH_TILE: godot.TextureRect.StretchMode = godot.TextureRect.StretchMode { value: 1 }
+pub const TextureRect.STRETCH_KEEP: godot.TextureRect.StretchMode = godot.TextureRect.StretchMode { value: 2 }
+pub const TextureRect.STRETCH_KEEP_CENTERED: godot.TextureRect.StretchMode = godot.TextureRect.StretchMode { value: 3 }
+pub const TextureRect.STRETCH_KEEP_ASPECT: godot.TextureRect.StretchMode = godot.TextureRect.StretchMode { value: 4 }
+pub const TextureRect.STRETCH_KEEP_ASPECT_CENTERED: godot.TextureRect.StretchMode = godot.TextureRect.StretchMode { value: 5 }
+pub const TextureRect.STRETCH_KEEP_ASPECT_COVERED: godot.TextureRect.StretchMode = godot.TextureRect.StretchMode { value: 6 }
+
+pub fn TextureRect.set_texture<A: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.TextureRect, texture: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [texture.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13466, "TextureRect", "set_texture", 4051416890, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextureRect.get_texture(this: godot.TextureRect) -> godot.Texture2D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13467, "TextureRect", "get_texture", 3635182373, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Texture2D.from_address(engine_ret[0])
+}
+
+pub fn TextureRect.set_expand_mode(this: godot.TextureRect, expand_mode: godot.TextureRect.ExpandMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [expand_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13468, "TextureRect", "set_expand_mode", 1870766882, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextureRect.get_expand_mode(this: godot.TextureRect) -> godot.TextureRect.ExpandMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13469, "TextureRect", "get_expand_mode", 3863824733, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextureRect.ExpandMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn TextureRect.set_flip_h(this: godot.TextureRect, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13470, "TextureRect", "set_flip_h", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextureRect.is_flipped_h(this: godot.TextureRect) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13471, "TextureRect", "is_flipped_h", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextureRect.set_flip_v(this: godot.TextureRect, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13472, "TextureRect", "set_flip_v", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextureRect.is_flipped_v(this: godot.TextureRect) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13473, "TextureRect", "is_flipped_v", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextureRect.set_stretch_mode(this: godot.TextureRect, stretch_mode: godot.TextureRect.StretchMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [stretch_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13474, "TextureRect", "set_stretch_mode", 58788729, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextureRect.get_stretch_mode(this: godot.TextureRect) -> godot.TextureRect.StretchMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13475, "TextureRect", "get_stretch_mode", 346396079, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextureRect.StretchMode { value: engine_ret[0].to_i64() }
+}

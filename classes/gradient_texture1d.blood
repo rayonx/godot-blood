@@ -1,0 +1,83 @@
+namespace godot
+
+pub linear struct GradientTexture1D { priv parent: godot.Texture2D }
+
+impl godot.EngineObject for GradientTexture1D {
+    fn class_slot() -> u32 { 333 }
+    fn class_name() -> str { "GradientTexture1D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> GradientTexture1D { godot.GradientTexture1D { parent: godot.Texture2D { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for GradientTexture1D {
+    fn object_address(this: GradientTexture1D) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsTexture2D for GradientTexture1D {}
+impl IsTexture for GradientTexture1D {}
+impl IsResource for GradientTexture1D {}
+
+pub fn GradientTexture1D.as_texture2d(this: godot.GradientTexture1D) -> view godot.Texture2D { this.parent }
+
+pub fn GradientTexture1D.as_texture(this: godot.GradientTexture1D) -> view godot.Texture { this.parent.parent }
+
+pub fn GradientTexture1D.as_resource(this: godot.GradientTexture1D) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn GradientTexture1D.as_ref_counted(this: godot.GradientTexture1D) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn GradientTexture1D.as_object(this: godot.GradientTexture1D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn GradientTexture1D.is_null(this: godot.GradientTexture1D) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn GradientTexture1D.cast<T: ?Discard + godot.EngineObject>(this: godot.GradientTexture1D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn GradientTexture1D.new() -> godot.GradientTexture1D needs { godot.Engine } {
+    godot.GradientTexture1D.from_address(godot.Classes.create("GradientTexture1D"))
+}
+
+pub fn GradientTexture1D.retain(this: godot.GradientTexture1D) -> godot.GradientTexture1D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.GradientTexture1D.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn GradientTexture1D.release(move this: godot.GradientTexture1D) needs { godot.Engine } {
+    let GradientTexture1D { parent } = move this
+    parent.release()
+}
+
+pub fn GradientTexture1D.set_gradient<A: ?Discard + godot.Handle + godot.IsGradient>(this: godot.GradientTexture1D, gradient: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [gradient.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5273, "GradientTexture1D", "set_gradient", 2756054477, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GradientTexture1D.get_gradient(this: godot.GradientTexture1D) -> godot.Gradient needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5274, "GradientTexture1D", "get_gradient", 132272999, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Gradient.from_address(engine_ret[0])
+}
+
+pub fn GradientTexture1D.set_width(this: godot.GradientTexture1D, width: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [width.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5275, "GradientTexture1D", "set_width", 1286410249, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GradientTexture1D.set_use_hdr(this: godot.GradientTexture1D, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5276, "GradientTexture1D", "set_use_hdr", 2586408642, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GradientTexture1D.is_using_hdr(this: godot.GradientTexture1D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5277, "GradientTexture1D", "is_using_hdr", 36873697, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

@@ -1,0 +1,67 @@
+namespace godot
+
+pub linear struct BlitMaterial { priv parent: godot.Material }
+
+impl godot.EngineObject for BlitMaterial {
+    fn class_slot() -> u32 { 108 }
+    fn class_name() -> str { "BlitMaterial" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> BlitMaterial { godot.BlitMaterial { parent: godot.Material { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for BlitMaterial {
+    fn object_address(this: BlitMaterial) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsMaterial for BlitMaterial {}
+impl IsResource for BlitMaterial {}
+
+pub fn BlitMaterial.as_material(this: godot.BlitMaterial) -> view godot.Material { this.parent }
+
+pub fn BlitMaterial.as_resource(this: godot.BlitMaterial) -> view godot.Resource { this.parent.parent }
+
+pub fn BlitMaterial.as_ref_counted(this: godot.BlitMaterial) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn BlitMaterial.as_object(this: godot.BlitMaterial) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn BlitMaterial.is_null(this: godot.BlitMaterial) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn BlitMaterial.cast<T: ?Discard + godot.EngineObject>(this: godot.BlitMaterial) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn BlitMaterial.new() -> godot.BlitMaterial needs { godot.Engine } {
+    godot.BlitMaterial.from_address(godot.Classes.create("BlitMaterial"))
+}
+
+pub fn BlitMaterial.retain(this: godot.BlitMaterial) -> godot.BlitMaterial needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.BlitMaterial.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn BlitMaterial.release(move this: godot.BlitMaterial) needs { godot.Engine } {
+    let BlitMaterial { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct BlitMaterial.BlendMode { pub value: i64 }
+
+pub const BlitMaterial.BLEND_MODE_MIX: godot.BlitMaterial.BlendMode = godot.BlitMaterial.BlendMode { value: 0 }
+pub const BlitMaterial.BLEND_MODE_ADD: godot.BlitMaterial.BlendMode = godot.BlitMaterial.BlendMode { value: 1 }
+pub const BlitMaterial.BLEND_MODE_SUB: godot.BlitMaterial.BlendMode = godot.BlitMaterial.BlendMode { value: 2 }
+pub const BlitMaterial.BLEND_MODE_MUL: godot.BlitMaterial.BlendMode = godot.BlitMaterial.BlendMode { value: 3 }
+pub const BlitMaterial.BLEND_MODE_DISABLED: godot.BlitMaterial.BlendMode = godot.BlitMaterial.BlendMode { value: 4 }
+
+pub fn BlitMaterial.set_blend_mode(this: godot.BlitMaterial, blend_mode: godot.BlitMaterial.BlendMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [blend_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1460, "BlitMaterial", "set_blend_mode", 80206916, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BlitMaterial.get_blend_mode(this: godot.BlitMaterial) -> godot.BlitMaterial.BlendMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1461, "BlitMaterial", "get_blend_mode", 4234246416, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.BlitMaterial.BlendMode { value: engine_ret[0].to_i64() }
+}

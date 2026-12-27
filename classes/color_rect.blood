@@ -1,0 +1,54 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct ColorRect { priv pointer: u64 }
+
+impl godot.EngineObject for ColorRect {
+    fn class_slot() -> u32 { 170 }
+    fn class_name() -> str { "ColorRect" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> ColorRect { godot.ColorRect { pointer: address } }
+}
+
+impl godot.Handle for ColorRect {
+    fn object_address(this: ColorRect) -> u64 { this.pointer }
+}
+
+impl IsControl for ColorRect {}
+impl IsNode for ColorRect {}
+
+pub fn ColorRect.as_control(this: godot.ColorRect) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn ColorRect.as_canvas_item(this: godot.ColorRect) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn ColorRect.as_node(this: godot.ColorRect) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn ColorRect.as_object(this: godot.ColorRect) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn ColorRect.is_null(this: godot.ColorRect) -> bool { this.pointer == 0 }
+
+pub fn ColorRect.cast<T: ?Discard + godot.EngineObject>(this: godot.ColorRect) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ColorRect.new() -> godot.ColorRect needs { godot.Engine } {
+    godot.ColorRect.from_address(godot.Classes.create("ColorRect"))
+}
+
+pub fn ColorRect.free(this: godot.ColorRect) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn ColorRect.set_color(this: godot.ColorRect, color: godot.Color) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 2] = [color_words[0], color_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2675, "ColorRect", "set_color", 2920490490, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ColorRect.get_color(this: godot.ColorRect) -> godot.Color needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(2676, "ColorRect", "get_color", 3444240500, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    godot.Color.from_raw_words(engine_ret)
+}

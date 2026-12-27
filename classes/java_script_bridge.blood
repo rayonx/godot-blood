@@ -1,0 +1,110 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct JavaScriptBridge { priv pointer: u64 }
+
+impl godot.EngineObject for JavaScriptBridge {
+    fn class_slot() -> u32 { 396 }
+    fn class_name() -> str { "JavaScriptBridge" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> JavaScriptBridge { godot.JavaScriptBridge { pointer: address } }
+}
+
+impl godot.Handle for JavaScriptBridge {
+    fn object_address(this: JavaScriptBridge) -> u64 { this.pointer }
+}
+
+pub fn JavaScriptBridge.as_object(this: godot.JavaScriptBridge) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn JavaScriptBridge.is_null(this: godot.JavaScriptBridge) -> bool { this.pointer == 0 }
+
+pub fn JavaScriptBridge.cast<T: ?Discard + godot.EngineObject>(this: godot.JavaScriptBridge) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn JavaScriptBridge.singleton() -> godot.JavaScriptBridge needs { godot.Engine } {
+    godot.JavaScriptBridge.from_address(godot.Classes.singleton(396, "JavaScriptBridge"))
+}
+
+pub fn JavaScriptBridge.eval<A: ?Discard + godot.Text>(this: godot.JavaScriptBridge, code: A, use_global_execution_context: bool = false) -> godot.Variant needs { godot.Engine } {
+    let code_held = godot.Passed.text(4, code)
+    defer godot.Passed.drop(move code_held)
+    let engine_args: [u64; 2] = [code_held.word(0), if use_global_execution_context { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(6096, "JavaScriptBridge", "eval", 218087648, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn JavaScriptBridge.get_interface<A: ?Discard + godot.Text>(this: godot.JavaScriptBridge, interface: A) -> godot.JavaScriptObject needs { godot.Engine } {
+    let interface_held = godot.Passed.text(4, interface)
+    defer godot.Passed.drop(move interface_held)
+    let engine_args: [u64; 1] = [interface_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6097, "JavaScriptBridge", "get_interface", 1355533281, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.JavaScriptObject.from_address(engine_ret[0])
+}
+
+pub fn JavaScriptBridge.create_callback(this: godot.JavaScriptBridge, callable: godot.Callable) -> godot.JavaScriptObject needs { godot.Engine } {
+    let callable_words = callable.raw_words()
+    let engine_args: [u64; 2] = [callable_words[0], callable_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6098, "JavaScriptBridge", "create_callback", 422818440, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.JavaScriptObject.from_address(engine_ret[0])
+}
+
+pub fn JavaScriptBridge.is_js_buffer<A: ?Discard + godot.Handle + godot.IsJavaScriptObject>(this: godot.JavaScriptBridge, javascript_object: A) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [javascript_object.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6099, "JavaScriptBridge", "is_js_buffer", 821968997, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn JavaScriptBridge.js_buffer_to_packed_byte_array<A: ?Discard + godot.Handle + godot.IsJavaScriptObject>(this: godot.JavaScriptBridge, javascript_buffer: A) -> godot.PackedByteArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [javascript_buffer.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(6100, "JavaScriptBridge", "js_buffer_to_packed_byte_array", 64409880, this.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    godot.PackedByteArray.from_raw_words(engine_ret)
+}
+
+pub fn JavaScriptBridge.create_object<A: ?Discard + godot.Argument>(this: godot.JavaScriptBridge, object: A, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    let fixed_args: Vec<godot.Arg> = [godot.arg(object)]
+    godot.call_variadic(6101, "JavaScriptBridge", "create_object", 3093893586, this.pointer, fixed_args, extra_args)
+}
+
+pub fn JavaScriptBridge.download_buffer<B: ?Discard + godot.Text>(this: godot.JavaScriptBridge, buffer: godot.PackedByteArray, name: B, mime: str = "application/octet-stream") needs { godot.Engine } {
+    let buffer_words = buffer.raw_words()
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let mime_held = godot.Passed.text(4, mime)
+    defer godot.Passed.drop(move mime_held)
+    let engine_args: [u64; 4] = [buffer_words[0], buffer_words[1], name_held.word(0), mime_held.word(0)]
+    let engine_offsets: [u32; 3] = [0, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6102, "JavaScriptBridge", "download_buffer", 3352272093, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn JavaScriptBridge.pwa_needs_update(this: godot.JavaScriptBridge) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6103, "JavaScriptBridge", "pwa_needs_update", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn JavaScriptBridge.pwa_update(this: godot.JavaScriptBridge) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6104, "JavaScriptBridge", "pwa_update", 166280745, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn JavaScriptBridge.force_fs_sync(this: godot.JavaScriptBridge) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6105, "JavaScriptBridge", "force_fs_sync", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

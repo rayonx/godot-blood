@@ -1,0 +1,76 @@
+namespace godot
+
+pub linear struct ButtonGroup { priv parent: godot.Resource }
+
+impl godot.EngineObject for ButtonGroup {
+    fn class_slot() -> u32 { 119 }
+    fn class_name() -> str { "ButtonGroup" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ButtonGroup { godot.ButtonGroup { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for ButtonGroup {
+    fn object_address(this: ButtonGroup) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsButtonGroup {}
+
+impl IsButtonGroup for godot.Null {}
+
+impl IsButtonGroup for ButtonGroup {}
+impl IsResource for ButtonGroup {}
+
+pub fn ButtonGroup.as_resource(this: godot.ButtonGroup) -> view godot.Resource { this.parent }
+
+pub fn ButtonGroup.as_ref_counted(this: godot.ButtonGroup) -> view godot.RefCounted { this.parent.parent }
+
+pub fn ButtonGroup.as_object(this: godot.ButtonGroup) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn ButtonGroup.is_null(this: godot.ButtonGroup) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn ButtonGroup.cast<T: ?Discard + godot.EngineObject>(this: godot.ButtonGroup) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ButtonGroup.new() -> godot.ButtonGroup needs { godot.Engine } {
+    godot.ButtonGroup.from_address(godot.Classes.create("ButtonGroup"))
+}
+
+pub fn ButtonGroup.retain(this: godot.ButtonGroup) -> godot.ButtonGroup needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.ButtonGroup.from_address(this.parent.parent.pointer)
+}
+
+pub fn ButtonGroup.release(move this: godot.ButtonGroup) needs { godot.Engine } {
+    let ButtonGroup { parent } = move this
+    parent.release()
+}
+
+pub fn ButtonGroup.get_pressed_button(this: godot.ButtonGroup) -> godot.BaseButton needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1584, "ButtonGroup", "get_pressed_button", 3886434893, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.BaseButton.from_address(engine_ret[0])
+}
+
+pub fn ButtonGroup.get_buttons(this: godot.ButtonGroup) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1585, "ButtonGroup", "get_buttons", 2915620761, this.parent.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn ButtonGroup.set_allow_unpress(this: godot.ButtonGroup, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1586, "ButtonGroup", "set_allow_unpress", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ButtonGroup.is_allow_unpress(this: godot.ButtonGroup) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1587, "ButtonGroup", "is_allow_unpress", 2240911060, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

@@ -1,0 +1,39 @@
+namespace godot
+
+pub linear struct VisualShaderNodeOutput { priv parent: godot.VisualShaderNode }
+
+impl godot.EngineObject for VisualShaderNodeOutput {
+    fn class_slot() -> u32 { 926 }
+    fn class_name() -> str { "VisualShaderNodeOutput" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> VisualShaderNodeOutput { godot.VisualShaderNodeOutput { parent: godot.VisualShaderNode { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for VisualShaderNodeOutput {
+    fn object_address(this: VisualShaderNodeOutput) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsVisualShaderNode for VisualShaderNodeOutput {}
+impl IsResource for VisualShaderNodeOutput {}
+
+pub fn VisualShaderNodeOutput.as_visual_shader_node(this: godot.VisualShaderNodeOutput) -> view godot.VisualShaderNode { this.parent }
+
+pub fn VisualShaderNodeOutput.as_resource(this: godot.VisualShaderNodeOutput) -> view godot.Resource { this.parent.parent }
+
+pub fn VisualShaderNodeOutput.as_ref_counted(this: godot.VisualShaderNodeOutput) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn VisualShaderNodeOutput.as_object(this: godot.VisualShaderNodeOutput) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn VisualShaderNodeOutput.is_null(this: godot.VisualShaderNodeOutput) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn VisualShaderNodeOutput.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeOutput) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn VisualShaderNodeOutput.retain(this: godot.VisualShaderNodeOutput) -> godot.VisualShaderNodeOutput needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.VisualShaderNodeOutput.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn VisualShaderNodeOutput.release(move this: godot.VisualShaderNodeOutput) needs { godot.Engine } {
+    let VisualShaderNodeOutput { parent } = move this
+    parent.release()
+}

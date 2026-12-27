@@ -1,0 +1,70 @@
+namespace godot
+
+pub linear struct VisualShaderNodeStep { priv parent: godot.VisualShaderNode }
+
+impl godot.EngineObject for VisualShaderNodeStep {
+    fn class_slot() -> u32 { 952 }
+    fn class_name() -> str { "VisualShaderNodeStep" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> VisualShaderNodeStep { godot.VisualShaderNodeStep { parent: godot.VisualShaderNode { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for VisualShaderNodeStep {
+    fn object_address(this: VisualShaderNodeStep) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsVisualShaderNode for VisualShaderNodeStep {}
+impl IsResource for VisualShaderNodeStep {}
+
+pub fn VisualShaderNodeStep.as_visual_shader_node(this: godot.VisualShaderNodeStep) -> view godot.VisualShaderNode { this.parent }
+
+pub fn VisualShaderNodeStep.as_resource(this: godot.VisualShaderNodeStep) -> view godot.Resource { this.parent.parent }
+
+pub fn VisualShaderNodeStep.as_ref_counted(this: godot.VisualShaderNodeStep) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn VisualShaderNodeStep.as_object(this: godot.VisualShaderNodeStep) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn VisualShaderNodeStep.is_null(this: godot.VisualShaderNodeStep) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn VisualShaderNodeStep.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeStep) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn VisualShaderNodeStep.new() -> godot.VisualShaderNodeStep needs { godot.Engine } {
+    godot.VisualShaderNodeStep.from_address(godot.Classes.create("VisualShaderNodeStep"))
+}
+
+pub fn VisualShaderNodeStep.retain(this: godot.VisualShaderNodeStep) -> godot.VisualShaderNodeStep needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.VisualShaderNodeStep.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn VisualShaderNodeStep.release(move this: godot.VisualShaderNodeStep) needs { godot.Engine } {
+    let VisualShaderNodeStep { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct VisualShaderNodeStep.OpType { pub value: i64 }
+
+pub const VisualShaderNodeStep.OP_TYPE_SCALAR: godot.VisualShaderNodeStep.OpType = godot.VisualShaderNodeStep.OpType { value: 0 }
+pub const VisualShaderNodeStep.OP_TYPE_VECTOR_2D: godot.VisualShaderNodeStep.OpType = godot.VisualShaderNodeStep.OpType { value: 1 }
+pub const VisualShaderNodeStep.OP_TYPE_VECTOR_2D_SCALAR: godot.VisualShaderNodeStep.OpType = godot.VisualShaderNodeStep.OpType { value: 2 }
+pub const VisualShaderNodeStep.OP_TYPE_VECTOR_3D: godot.VisualShaderNodeStep.OpType = godot.VisualShaderNodeStep.OpType { value: 3 }
+pub const VisualShaderNodeStep.OP_TYPE_VECTOR_3D_SCALAR: godot.VisualShaderNodeStep.OpType = godot.VisualShaderNodeStep.OpType { value: 4 }
+pub const VisualShaderNodeStep.OP_TYPE_VECTOR_4D: godot.VisualShaderNodeStep.OpType = godot.VisualShaderNodeStep.OpType { value: 5 }
+pub const VisualShaderNodeStep.OP_TYPE_VECTOR_4D_SCALAR: godot.VisualShaderNodeStep.OpType = godot.VisualShaderNodeStep.OpType { value: 6 }
+pub const VisualShaderNodeStep.OP_TYPE_MAX: godot.VisualShaderNodeStep.OpType = godot.VisualShaderNodeStep.OpType { value: 7 }
+
+pub fn VisualShaderNodeStep.set_op_type(this: godot.VisualShaderNodeStep, op_type: godot.VisualShaderNodeStep.OpType) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [op_type.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14825, "VisualShaderNodeStep", "set_op_type", 715172489, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShaderNodeStep.get_op_type(this: godot.VisualShaderNodeStep) -> godot.VisualShaderNodeStep.OpType needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14826, "VisualShaderNodeStep", "get_op_type", 3274022781, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.VisualShaderNodeStep.OpType { value: engine_ret[0].to_i64() }
+}

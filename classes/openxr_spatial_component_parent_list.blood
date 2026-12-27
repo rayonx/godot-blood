@@ -1,0 +1,46 @@
+namespace godot
+
+pub linear struct OpenXRSpatialComponentParentList { priv parent: godot.OpenXRSpatialComponentData }
+
+impl godot.EngineObject for OpenXRSpatialComponentParentList {
+    fn class_slot() -> u32 { 542 }
+    fn class_name() -> str { "OpenXRSpatialComponentParentList" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> OpenXRSpatialComponentParentList { godot.OpenXRSpatialComponentParentList { parent: godot.OpenXRSpatialComponentData { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for OpenXRSpatialComponentParentList {
+    fn object_address(this: OpenXRSpatialComponentParentList) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn OpenXRSpatialComponentParentList.as_openxr_spatial_component_data(this: godot.OpenXRSpatialComponentParentList) -> view godot.OpenXRSpatialComponentData { this.parent }
+
+pub fn OpenXRSpatialComponentParentList.as_ref_counted(this: godot.OpenXRSpatialComponentParentList) -> view godot.RefCounted { this.parent.parent }
+
+pub fn OpenXRSpatialComponentParentList.as_object(this: godot.OpenXRSpatialComponentParentList) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn OpenXRSpatialComponentParentList.is_null(this: godot.OpenXRSpatialComponentParentList) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn OpenXRSpatialComponentParentList.cast<T: ?Discard + godot.EngineObject>(this: godot.OpenXRSpatialComponentParentList) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn OpenXRSpatialComponentParentList.new() -> godot.OpenXRSpatialComponentParentList needs { godot.Engine } {
+    godot.OpenXRSpatialComponentParentList.from_address(godot.Classes.create("OpenXRSpatialComponentParentList"))
+}
+
+pub fn OpenXRSpatialComponentParentList.retain(this: godot.OpenXRSpatialComponentParentList) -> godot.OpenXRSpatialComponentParentList needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.OpenXRSpatialComponentParentList.from_address(this.parent.parent.pointer)
+}
+
+pub fn OpenXRSpatialComponentParentList.release(move this: godot.OpenXRSpatialComponentParentList) needs { godot.Engine } {
+    let OpenXRSpatialComponentParentList { parent } = move this
+    parent.release()
+}
+
+pub fn OpenXRSpatialComponentParentList.get_parent(this: godot.OpenXRSpatialComponentParentList, index: i64) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8643, "OpenXRSpatialComponentParentList", "get_parent", 495598643, this.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}

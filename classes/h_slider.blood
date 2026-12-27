@@ -1,0 +1,42 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct HSlider { priv pointer: u64 }
+
+impl godot.EngineObject for HSlider {
+    fn class_slot() -> u32 { 348 }
+    fn class_name() -> str { "HSlider" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> HSlider { godot.HSlider { pointer: address } }
+}
+
+impl godot.Handle for HSlider {
+    fn object_address(this: HSlider) -> u64 { this.pointer }
+}
+
+impl IsControl for HSlider {}
+impl IsNode for HSlider {}
+
+pub fn HSlider.as_slider(this: godot.HSlider) -> godot.Slider { godot.Slider.from_address(this.pointer) }
+
+pub fn HSlider.as_range(this: godot.HSlider) -> godot.Range { godot.Range.from_address(this.pointer) }
+
+pub fn HSlider.as_control(this: godot.HSlider) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn HSlider.as_canvas_item(this: godot.HSlider) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn HSlider.as_node(this: godot.HSlider) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn HSlider.as_object(this: godot.HSlider) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn HSlider.is_null(this: godot.HSlider) -> bool { this.pointer == 0 }
+
+pub fn HSlider.cast<T: ?Discard + godot.EngineObject>(this: godot.HSlider) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn HSlider.new() -> godot.HSlider needs { godot.Engine } {
+    godot.HSlider.from_address(godot.Classes.create("HSlider"))
+}
+
+pub fn HSlider.free(this: godot.HSlider) needs { godot.Engine } {
+    this.as_object().free()
+}

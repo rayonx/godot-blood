@@ -1,0 +1,63 @@
+namespace godot
+
+pub linear struct SocketServer { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for SocketServer {
+    fn class_slot() -> u32 { 763 }
+    fn class_name() -> str { "SocketServer" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> SocketServer { godot.SocketServer { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for SocketServer {
+    fn object_address(this: SocketServer) -> u64 { this.parent.pointer }
+}
+
+pub fn SocketServer.as_ref_counted(this: godot.SocketServer) -> view godot.RefCounted { this.parent }
+
+pub fn SocketServer.as_object(this: godot.SocketServer) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn SocketServer.is_null(this: godot.SocketServer) -> bool { this.parent.pointer == 0 }
+
+pub fn SocketServer.cast<T: ?Discard + godot.EngineObject>(this: godot.SocketServer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn SocketServer.retain(this: godot.SocketServer) -> godot.SocketServer needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.SocketServer.from_address(this.parent.pointer)
+}
+
+pub fn SocketServer.release(move this: godot.SocketServer) needs { godot.Engine } {
+    let SocketServer { parent } = move this
+    parent.release()
+}
+
+pub fn SocketServer.is_connection_available(this: godot.SocketServer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12063, "SocketServer", "is_connection_available", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn SocketServer.is_listening(this: godot.SocketServer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12064, "SocketServer", "is_listening", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn SocketServer.stop(this: godot.SocketServer) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12065, "SocketServer", "stop", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SocketServer.take_socket_connection(this: godot.SocketServer) -> godot.StreamPeerSocket needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12066, "SocketServer", "take_socket_connection", 1883962599, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.StreamPeerSocket.from_address(engine_ret[0])
+}

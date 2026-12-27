@@ -1,0 +1,77 @@
+namespace godot
+
+pub linear struct World2D { priv parent: godot.Resource }
+
+impl godot.EngineObject for World2D {
+    fn class_slot() -> u32 { 1008 }
+    fn class_name() -> str { "World2D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> World2D { godot.World2D { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for World2D {
+    fn object_address(this: World2D) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsWorld2D {}
+
+impl IsWorld2D for godot.Null {}
+
+impl IsWorld2D for World2D {}
+impl IsResource for World2D {}
+
+pub fn World2D.as_resource(this: godot.World2D) -> view godot.Resource { this.parent }
+
+pub fn World2D.as_ref_counted(this: godot.World2D) -> view godot.RefCounted { this.parent.parent }
+
+pub fn World2D.as_object(this: godot.World2D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn World2D.is_null(this: godot.World2D) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn World2D.cast<T: ?Discard + godot.EngineObject>(this: godot.World2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn World2D.new() -> godot.World2D needs { godot.Engine } {
+    godot.World2D.from_address(godot.Classes.create("World2D"))
+}
+
+pub fn World2D.retain(this: godot.World2D) -> godot.World2D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.World2D.from_address(this.parent.parent.pointer)
+}
+
+pub fn World2D.release(move this: godot.World2D) needs { godot.Engine } {
+    let World2D { parent } = move this
+    parent.release()
+}
+
+pub fn World2D.get_canvas(this: godot.World2D) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15172, "World2D", "get_canvas", 2944877500, this.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn World2D.get_navigation_map(this: godot.World2D) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15173, "World2D", "get_navigation_map", 2944877500, this.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn World2D.get_space(this: godot.World2D) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15174, "World2D", "get_space", 2944877500, this.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn World2D.get_direct_space_state(this: godot.World2D) -> godot.PhysicsDirectSpaceState2D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15175, "World2D", "get_direct_space_state", 2506717822, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.PhysicsDirectSpaceState2D.from_address(engine_ret[0])
+}

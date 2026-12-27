@@ -1,0 +1,58 @@
+namespace godot
+
+pub linear struct AnimationNodeSync { priv parent: godot.AnimationNode }
+
+impl godot.EngineObject for AnimationNodeSync {
+    fn class_slot() -> u32 { 31 }
+    fn class_name() -> str { "AnimationNodeSync" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AnimationNodeSync { godot.AnimationNodeSync { parent: godot.AnimationNode { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for AnimationNodeSync {
+    fn object_address(this: AnimationNodeSync) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsAnimationNode for AnimationNodeSync {}
+impl IsResource for AnimationNodeSync {}
+
+pub fn AnimationNodeSync.as_animation_node(this: godot.AnimationNodeSync) -> view godot.AnimationNode { this.parent }
+
+pub fn AnimationNodeSync.as_resource(this: godot.AnimationNodeSync) -> view godot.Resource { this.parent.parent }
+
+pub fn AnimationNodeSync.as_ref_counted(this: godot.AnimationNodeSync) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn AnimationNodeSync.as_object(this: godot.AnimationNodeSync) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn AnimationNodeSync.is_null(this: godot.AnimationNodeSync) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn AnimationNodeSync.cast<T: ?Discard + godot.EngineObject>(this: godot.AnimationNodeSync) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AnimationNodeSync.new() -> godot.AnimationNodeSync needs { godot.Engine } {
+    godot.AnimationNodeSync.from_address(godot.Classes.create("AnimationNodeSync"))
+}
+
+pub fn AnimationNodeSync.retain(this: godot.AnimationNodeSync) -> godot.AnimationNodeSync needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.AnimationNodeSync.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn AnimationNodeSync.release(move this: godot.AnimationNodeSync) needs { godot.Engine } {
+    let AnimationNodeSync { parent } = move this
+    parent.release()
+}
+
+pub fn AnimationNodeSync.set_use_sync(this: godot.AnimationNodeSync, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(571, "AnimationNodeSync", "set_use_sync", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AnimationNodeSync.is_using_sync(this: godot.AnimationNodeSync) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(572, "AnimationNodeSync", "is_using_sync", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

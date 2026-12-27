@@ -1,0 +1,51 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct RenderDataExtension { priv pointer: u64 }
+
+impl godot.EngineObject for RenderDataExtension {
+    fn class_slot() -> u32 { 671 }
+    fn class_name() -> str { "RenderDataExtension" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> RenderDataExtension { godot.RenderDataExtension { pointer: address } }
+}
+
+impl godot.Handle for RenderDataExtension {
+    fn object_address(this: RenderDataExtension) -> u64 { this.pointer }
+}
+
+pub fn RenderDataExtension.as_render_data(this: godot.RenderDataExtension) -> godot.RenderData { godot.RenderData.from_address(this.pointer) }
+
+pub fn RenderDataExtension.as_object(this: godot.RenderDataExtension) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn RenderDataExtension.is_null(this: godot.RenderDataExtension) -> bool { this.pointer == 0 }
+
+pub fn RenderDataExtension.cast<T: ?Discard + godot.EngineObject>(this: godot.RenderDataExtension) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn RenderDataExtension.new() -> godot.RenderDataExtension needs { godot.Engine } {
+    godot.RenderDataExtension.from_address(godot.Classes.create("RenderDataExtension"))
+}
+
+pub fn RenderDataExtension.free(this: godot.RenderDataExtension) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn RenderDataExtension.on_get_render_scene_buffers<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.RenderSceneBuffers) needs { godot.Engine } {
+    class.bind_virtual("_get_render_scene_buffers", 2793216201, 24, 1) { instance, call =>
+        let result = body(mut instance)
+        call.write_ref(result)
+        result.release()
+    }
+}
+
+pub fn RenderDataExtension.on_get_render_scene_data<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.RenderSceneData) needs { godot.Engine } {
+    class.bind_virtual("_get_render_scene_data", 1288715698, 24, 0) { instance, call => call.write_object(body(mut instance)) }
+}
+
+pub fn RenderDataExtension.on_get_environment<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.RID) needs { godot.Engine } {
+    class.bind_virtual("_get_environment", 2944877500, 23, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn RenderDataExtension.on_get_camera_attributes<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.RID) needs { godot.Engine } {
+    class.bind_virtual("_get_camera_attributes", 2944877500, 23, 0) { instance, call => call.write(body(mut instance)) }
+}

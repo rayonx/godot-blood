@@ -1,0 +1,98 @@
+namespace godot
+
+pub linear struct StreamPeerTLS { priv parent: godot.StreamPeer }
+
+impl godot.EngineObject for StreamPeerTLS {
+    fn class_slot() -> u32 { 792 }
+    fn class_name() -> str { "StreamPeerTLS" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> StreamPeerTLS { godot.StreamPeerTLS { parent: godot.StreamPeer { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for StreamPeerTLS {
+    fn object_address(this: StreamPeerTLS) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsStreamPeer for StreamPeerTLS {}
+
+pub fn StreamPeerTLS.as_stream_peer(this: godot.StreamPeerTLS) -> view godot.StreamPeer { this.parent }
+
+pub fn StreamPeerTLS.as_ref_counted(this: godot.StreamPeerTLS) -> view godot.RefCounted { this.parent.parent }
+
+pub fn StreamPeerTLS.as_object(this: godot.StreamPeerTLS) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn StreamPeerTLS.is_null(this: godot.StreamPeerTLS) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn StreamPeerTLS.cast<T: ?Discard + godot.EngineObject>(this: godot.StreamPeerTLS) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn StreamPeerTLS.new() -> godot.StreamPeerTLS needs { godot.Engine } {
+    godot.StreamPeerTLS.from_address(godot.Classes.create("StreamPeerTLS"))
+}
+
+pub fn StreamPeerTLS.retain(this: godot.StreamPeerTLS) -> godot.StreamPeerTLS needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.StreamPeerTLS.from_address(this.parent.parent.pointer)
+}
+
+pub fn StreamPeerTLS.release(move this: godot.StreamPeerTLS) needs { godot.Engine } {
+    let StreamPeerTLS { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct StreamPeerTLS.Status { pub value: i64 }
+
+pub const StreamPeerTLS.STATUS_DISCONNECTED: godot.StreamPeerTLS.Status = godot.StreamPeerTLS.Status { value: 0 }
+pub const StreamPeerTLS.STATUS_HANDSHAKING: godot.StreamPeerTLS.Status = godot.StreamPeerTLS.Status { value: 1 }
+pub const StreamPeerTLS.STATUS_CONNECTED: godot.StreamPeerTLS.Status = godot.StreamPeerTLS.Status { value: 2 }
+pub const StreamPeerTLS.STATUS_ERROR: godot.StreamPeerTLS.Status = godot.StreamPeerTLS.Status { value: 3 }
+pub const StreamPeerTLS.STATUS_ERROR_HOSTNAME_MISMATCH: godot.StreamPeerTLS.Status = godot.StreamPeerTLS.Status { value: 4 }
+
+pub fn StreamPeerTLS.poll(this: godot.StreamPeerTLS) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12460, "StreamPeerTLS", "poll", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn StreamPeerTLS.accept_stream<A: ?Discard + godot.Handle + godot.IsStreamPeer, B: ?Discard + godot.Handle + godot.IsTLSOptions>(this: godot.StreamPeerTLS, stream: A, server_options: B) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 2] = [stream.object_address(), server_options.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12461, "StreamPeerTLS", "accept_stream", 4292689651, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn StreamPeerTLS.connect_to_stream<A: ?Discard + godot.Handle + godot.IsStreamPeer, B: ?Discard + godot.Text>(this: godot.StreamPeerTLS, stream: A, common_name: B, client_options: Option<view godot.TLSOptions> = .None) -> godot.Error needs { godot.Engine } {
+    let common_name_held = godot.Passed.text(4, common_name)
+    defer godot.Passed.drop(move common_name_held)
+    let client_options_address: u64 = if client_options is .Some(given) { given.object_address() } else { 0 }
+    let engine_args: [u64; 3] = [stream.object_address(), common_name_held.word(0), client_options_address]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12462, "StreamPeerTLS", "connect_to_stream", 57169517, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn StreamPeerTLS.get_status(this: godot.StreamPeerTLS) -> godot.StreamPeerTLS.Status needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12463, "StreamPeerTLS", "get_status", 1128380576, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.StreamPeerTLS.Status { value: engine_ret[0].to_i64() }
+}
+
+pub fn StreamPeerTLS.get_stream(this: godot.StreamPeerTLS) -> godot.StreamPeer needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12464, "StreamPeerTLS", "get_stream", 2741655269, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.StreamPeer.from_address(engine_ret[0])
+}
+
+pub fn StreamPeerTLS.disconnect_from_stream(this: godot.StreamPeerTLS) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12465, "StreamPeerTLS", "disconnect_from_stream", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

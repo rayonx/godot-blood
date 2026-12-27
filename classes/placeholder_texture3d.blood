@@ -1,0 +1,62 @@
+namespace godot
+
+pub linear struct PlaceholderTexture3D { priv parent: godot.Texture3D }
+
+impl godot.EngineObject for PlaceholderTexture3D {
+    fn class_slot() -> u32 { 618 }
+    fn class_name() -> str { "PlaceholderTexture3D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> PlaceholderTexture3D { godot.PlaceholderTexture3D { parent: godot.Texture3D { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for PlaceholderTexture3D {
+    fn object_address(this: PlaceholderTexture3D) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsTexture3D for PlaceholderTexture3D {}
+impl IsTexture for PlaceholderTexture3D {}
+impl IsResource for PlaceholderTexture3D {}
+
+pub fn PlaceholderTexture3D.as_texture3d(this: godot.PlaceholderTexture3D) -> view godot.Texture3D { this.parent }
+
+pub fn PlaceholderTexture3D.as_texture(this: godot.PlaceholderTexture3D) -> view godot.Texture { this.parent.parent }
+
+pub fn PlaceholderTexture3D.as_resource(this: godot.PlaceholderTexture3D) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn PlaceholderTexture3D.as_ref_counted(this: godot.PlaceholderTexture3D) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn PlaceholderTexture3D.as_object(this: godot.PlaceholderTexture3D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn PlaceholderTexture3D.is_null(this: godot.PlaceholderTexture3D) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn PlaceholderTexture3D.cast<T: ?Discard + godot.EngineObject>(this: godot.PlaceholderTexture3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn PlaceholderTexture3D.new() -> godot.PlaceholderTexture3D needs { godot.Engine } {
+    godot.PlaceholderTexture3D.from_address(godot.Classes.create("PlaceholderTexture3D"))
+}
+
+pub fn PlaceholderTexture3D.retain(this: godot.PlaceholderTexture3D) -> godot.PlaceholderTexture3D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.PlaceholderTexture3D.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn PlaceholderTexture3D.release(move this: godot.PlaceholderTexture3D) needs { godot.Engine } {
+    let PlaceholderTexture3D { parent } = move this
+    parent.release()
+}
+
+pub fn PlaceholderTexture3D.set_size(this: godot.PlaceholderTexture3D, size: godot.Vector3i) needs { godot.Engine } {
+    let size_words = size.raw_words()
+    let engine_args: [u64; 2] = [size_words[0], size_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9675, "PlaceholderTexture3D", "set_size", 560364750, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PlaceholderTexture3D.get_size(this: godot.PlaceholderTexture3D) -> godot.Vector3i needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(9676, "PlaceholderTexture3D", "get_size", 2785653706, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 10, mut engine_ret)
+    godot.Vector3i.from_raw_words(engine_ret)
+}

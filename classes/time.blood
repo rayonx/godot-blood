@@ -1,0 +1,226 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct Time { priv pointer: u64 }
+
+impl godot.EngineObject for Time {
+    fn class_slot() -> u32 { 843 }
+    fn class_name() -> str { "Time" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> Time { godot.Time { pointer: address } }
+}
+
+impl godot.Handle for Time {
+    fn object_address(this: Time) -> u64 { this.pointer }
+}
+
+pub fn Time.as_object(this: godot.Time) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn Time.is_null(this: godot.Time) -> bool { this.pointer == 0 }
+
+pub fn Time.cast<T: ?Discard + godot.EngineObject>(this: godot.Time) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Time.singleton() -> godot.Time needs { godot.Engine } {
+    godot.Time.from_address(godot.Classes.singleton(843, "Time"))
+}
+
+@derive(Copy, Eq)
+pub struct Time.Month { pub value: i64 }
+
+pub const Time.MONTH_JANUARY: godot.Time.Month = godot.Time.Month { value: 1 }
+pub const Time.MONTH_FEBRUARY: godot.Time.Month = godot.Time.Month { value: 2 }
+pub const Time.MONTH_MARCH: godot.Time.Month = godot.Time.Month { value: 3 }
+pub const Time.MONTH_APRIL: godot.Time.Month = godot.Time.Month { value: 4 }
+pub const Time.MONTH_MAY: godot.Time.Month = godot.Time.Month { value: 5 }
+pub const Time.MONTH_JUNE: godot.Time.Month = godot.Time.Month { value: 6 }
+pub const Time.MONTH_JULY: godot.Time.Month = godot.Time.Month { value: 7 }
+pub const Time.MONTH_AUGUST: godot.Time.Month = godot.Time.Month { value: 8 }
+pub const Time.MONTH_SEPTEMBER: godot.Time.Month = godot.Time.Month { value: 9 }
+pub const Time.MONTH_OCTOBER: godot.Time.Month = godot.Time.Month { value: 10 }
+pub const Time.MONTH_NOVEMBER: godot.Time.Month = godot.Time.Month { value: 11 }
+pub const Time.MONTH_DECEMBER: godot.Time.Month = godot.Time.Month { value: 12 }
+
+@derive(Copy, Eq)
+pub struct Time.Weekday { pub value: i64 }
+
+pub const Time.WEEKDAY_SUNDAY: godot.Time.Weekday = godot.Time.Weekday { value: 0 }
+pub const Time.WEEKDAY_MONDAY: godot.Time.Weekday = godot.Time.Weekday { value: 1 }
+pub const Time.WEEKDAY_TUESDAY: godot.Time.Weekday = godot.Time.Weekday { value: 2 }
+pub const Time.WEEKDAY_WEDNESDAY: godot.Time.Weekday = godot.Time.Weekday { value: 3 }
+pub const Time.WEEKDAY_THURSDAY: godot.Time.Weekday = godot.Time.Weekday { value: 4 }
+pub const Time.WEEKDAY_FRIDAY: godot.Time.Weekday = godot.Time.Weekday { value: 5 }
+pub const Time.WEEKDAY_SATURDAY: godot.Time.Weekday = godot.Time.Weekday { value: 6 }
+
+pub fn Time.get_datetime_dict_from_unix_time(this: godot.Time, unix_time_val: i64) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [unix_time_val.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13892, "Time", "get_datetime_dict_from_unix_time", 3485342025, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn Time.get_date_dict_from_unix_time(this: godot.Time, unix_time_val: i64) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [unix_time_val.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13893, "Time", "get_date_dict_from_unix_time", 3485342025, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn Time.get_time_dict_from_unix_time(this: godot.Time, unix_time_val: i64) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [unix_time_val.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13894, "Time", "get_time_dict_from_unix_time", 3485342025, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn Time.get_datetime_string_from_unix_time(this: godot.Time, unix_time_val: i64, use_space: bool = false) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 2] = [unix_time_val.to_u64(), if use_space { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13895, "Time", "get_datetime_string_from_unix_time", 2311239925, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Time.get_date_string_from_unix_time(this: godot.Time, unix_time_val: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [unix_time_val.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13896, "Time", "get_date_string_from_unix_time", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Time.get_time_string_from_unix_time(this: godot.Time, unix_time_val: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [unix_time_val.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13897, "Time", "get_time_string_from_unix_time", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Time.get_datetime_dict_from_datetime_string<A: ?Discard + godot.Text>(this: godot.Time, datetime: A, weekday: bool) -> godot.Dictionary needs { godot.Engine } {
+    let datetime_held = godot.Passed.text(4, datetime)
+    defer godot.Passed.drop(move datetime_held)
+    let engine_args: [u64; 2] = [datetime_held.word(0), if weekday { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13898, "Time", "get_datetime_dict_from_datetime_string", 3253569256, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn Time.get_datetime_string_from_datetime_dict(this: godot.Time, datetime: godot.Dictionary, use_space: bool) -> godot.GString needs { godot.Engine } {
+    let datetime_words = datetime.raw_words()
+    let engine_args: [u64; 2] = [datetime_words[0], if use_space { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13899, "Time", "get_datetime_string_from_datetime_dict", 1898123706, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Time.get_unix_time_from_datetime_dict(this: godot.Time, datetime: godot.Dictionary) -> i64 needs { godot.Engine } {
+    let datetime_words = datetime.raw_words()
+    let engine_args: [u64; 1] = [datetime_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13900, "Time", "get_unix_time_from_datetime_dict", 3021115443, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Time.get_unix_time_from_datetime_string<A: ?Discard + godot.Text>(this: godot.Time, datetime: A) -> i64 needs { godot.Engine } {
+    let datetime_held = godot.Passed.text(4, datetime)
+    defer godot.Passed.drop(move datetime_held)
+    let engine_args: [u64; 1] = [datetime_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13901, "Time", "get_unix_time_from_datetime_string", 1321353865, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Time.get_offset_string_from_offset_minutes(this: godot.Time, offset_minutes: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [offset_minutes.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13902, "Time", "get_offset_string_from_offset_minutes", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Time.get_datetime_dict_from_system(this: godot.Time, utc: bool = false) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if utc { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13903, "Time", "get_datetime_dict_from_system", 205769976, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn Time.get_date_dict_from_system(this: godot.Time, utc: bool = false) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if utc { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13904, "Time", "get_date_dict_from_system", 205769976, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn Time.get_time_dict_from_system(this: godot.Time, utc: bool = false) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if utc { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13905, "Time", "get_time_dict_from_system", 205769976, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn Time.get_datetime_string_from_system(this: godot.Time, utc: bool = false, use_space: bool = false) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 2] = [if utc { 1 } else { 0 }, if use_space { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13906, "Time", "get_datetime_string_from_system", 1136425492, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Time.get_date_string_from_system(this: godot.Time, utc: bool = false) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if utc { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13907, "Time", "get_date_string_from_system", 1162154673, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Time.get_time_string_from_system(this: godot.Time, utc: bool = false) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if utc { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13908, "Time", "get_time_string_from_system", 1162154673, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Time.get_time_zone_from_system(this: godot.Time) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13909, "Time", "get_time_zone_from_system", 3102165223, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn Time.get_unix_time_from_system(this: godot.Time) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13910, "Time", "get_unix_time_from_system", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Time.get_ticks_msec(this: godot.Time) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13911, "Time", "get_ticks_msec", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Time.get_ticks_usec(this: godot.Time) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13912, "Time", "get_ticks_usec", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

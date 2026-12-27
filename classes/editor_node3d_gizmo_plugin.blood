@@ -1,0 +1,231 @@
+namespace godot
+
+pub linear struct EditorNode3DGizmoPlugin { priv parent: godot.Resource }
+
+impl godot.EngineObject for EditorNode3DGizmoPlugin {
+    fn class_slot() -> u32 { 241 }
+    fn class_name() -> str { "EditorNode3DGizmoPlugin" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> EditorNode3DGizmoPlugin { godot.EditorNode3DGizmoPlugin { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for EditorNode3DGizmoPlugin {
+    fn object_address(this: EditorNode3DGizmoPlugin) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsEditorNode3DGizmoPlugin {}
+
+impl IsEditorNode3DGizmoPlugin for godot.Null {}
+
+impl IsEditorNode3DGizmoPlugin for EditorNode3DGizmoPlugin {}
+impl IsResource for EditorNode3DGizmoPlugin {}
+
+pub fn EditorNode3DGizmoPlugin.as_resource(this: godot.EditorNode3DGizmoPlugin) -> view godot.Resource { this.parent }
+
+pub fn EditorNode3DGizmoPlugin.as_ref_counted(this: godot.EditorNode3DGizmoPlugin) -> view godot.RefCounted { this.parent.parent }
+
+pub fn EditorNode3DGizmoPlugin.as_object(this: godot.EditorNode3DGizmoPlugin) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn EditorNode3DGizmoPlugin.is_null(this: godot.EditorNode3DGizmoPlugin) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn EditorNode3DGizmoPlugin.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorNode3DGizmoPlugin) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorNode3DGizmoPlugin.new() -> godot.EditorNode3DGizmoPlugin needs { godot.Engine } {
+    godot.EditorNode3DGizmoPlugin.from_address(godot.Classes.create("EditorNode3DGizmoPlugin"))
+}
+
+pub fn EditorNode3DGizmoPlugin.retain(this: godot.EditorNode3DGizmoPlugin) -> godot.EditorNode3DGizmoPlugin needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.EditorNode3DGizmoPlugin.from_address(this.parent.parent.pointer)
+}
+
+pub fn EditorNode3DGizmoPlugin.release(move this: godot.EditorNode3DGizmoPlugin) needs { godot.Engine } {
+    let EditorNode3DGizmoPlugin { parent } = move this
+    parent.release()
+}
+
+pub fn EditorNode3DGizmoPlugin.create_material<A: ?Discard + godot.Text>(this: godot.EditorNode3DGizmoPlugin, name: A, color: godot.Color, billboard: bool = false, on_top: bool = false, use_vertex_color: bool = false) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let color_words = color.raw_words()
+    let engine_args: [u64; 6] = [name_held.word(0), color_words[0], color_words[1], if billboard { 1 } else { 0 }, if on_top { 1 } else { 0 }, if use_vertex_color { 1 } else { 0 }]
+    let engine_offsets: [u32; 5] = [0, 1, 3, 4, 5]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3786, "EditorNode3DGizmoPlugin", "create_material", 3486012546, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorNode3DGizmoPlugin.create_icon_material<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.EditorNode3DGizmoPlugin, name: A, texture: B, on_top: bool = false, color: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let color_words = color.raw_words()
+    let engine_args: [u64; 5] = [name_held.word(0), texture.object_address(), if on_top { 1 } else { 0 }, color_words[0], color_words[1]]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3787, "EditorNode3DGizmoPlugin", "create_icon_material", 3804976916, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorNode3DGizmoPlugin.create_handle_material<A: ?Discard + godot.Text>(this: godot.EditorNode3DGizmoPlugin, name: A, billboard: bool = false, texture: Option<view godot.Texture2D> = .None) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let texture_address: u64 = if texture is .Some(given) { given.object_address() } else { 0 }
+    let engine_args: [u64; 3] = [name_held.word(0), if billboard { 1 } else { 0 }, texture_address]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3788, "EditorNode3DGizmoPlugin", "create_handle_material", 2486475223, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorNode3DGizmoPlugin.add_material<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsStandardMaterial3D>(this: godot.EditorNode3DGizmoPlugin, name: A, material: B) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [name_held.word(0), material.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3789, "EditorNode3DGizmoPlugin", "add_material", 1374068695, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorNode3DGizmoPlugin.get_material<A: ?Discard + godot.Text>(this: godot.EditorNode3DGizmoPlugin, name: A, gizmo: Option<view godot.EditorNode3DGizmo> = .None) -> godot.StandardMaterial3D needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let gizmo_address: u64 = if gizmo is .Some(given) { given.object_address() } else { 0 }
+    let engine_args: [u64; 2] = [name_held.word(0), gizmo_address]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3790, "EditorNode3DGizmoPlugin", "get_material", 974464017, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.StandardMaterial3D.from_address(engine_ret[0])
+}
+
+pub fn EditorNode3DGizmoPlugin.on_has_gizmo<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Node3D) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_has_gizmo", 1905827158, 1, 0) { instance, call => call.write(body(mut instance, call.read_object<godot.Node3D>(0))) }
+}
+
+pub fn EditorNode3DGizmoPlugin.on_create_gizmo<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Node3D) -> godot.EditorNode3DGizmo) needs { godot.Engine } {
+    class.bind_virtual("_create_gizmo", 1418965287, 24, 1) { instance, call =>
+        let result = body(mut instance, call.read_object<godot.Node3D>(0))
+        call.write_ref(result)
+        result.release()
+    }
+}
+
+pub fn EditorNode3DGizmoPlugin.on_get_gizmo_name<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_gizmo_name", 201670096, 4, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorNode3DGizmoPlugin.on_get_priority<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_priority", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorNode3DGizmoPlugin.on_can_be_hidden<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_can_be_hidden", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorNode3DGizmoPlugin.on_is_selectable_when_hidden<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_is_selectable_when_hidden", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorNode3DGizmoPlugin.on_can_commit_handle_on_click<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_can_commit_handle_on_click", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorNode3DGizmoPlugin.on_redraw<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorNode3DGizmo) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_redraw", 173330131, 40, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorNode3DGizmo>(0)
+        defer arg0.release()
+        body(mut instance, arg0)
+    }
+}
+
+pub fn EditorNode3DGizmoPlugin.on_get_handle_name<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorNode3DGizmo, i64, bool) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_handle_name", 3888674840, 4, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorNode3DGizmo>(0)
+        defer arg0.release()
+        call.write(body(mut instance, arg0, call.read<i64>(1), call.read<bool>(2)))
+    }
+}
+
+pub fn EditorNode3DGizmoPlugin.on_is_handle_highlighted<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorNode3DGizmo, i64, bool) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_is_handle_highlighted", 2665780718, 1, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorNode3DGizmo>(0)
+        defer arg0.release()
+        call.write(body(mut instance, arg0, call.read<i64>(1), call.read<bool>(2)))
+    }
+}
+
+pub fn EditorNode3DGizmoPlugin.on_get_handle_value<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorNode3DGizmo, i64, bool) -> godot.Variant) needs { godot.Engine } {
+    class.bind_virtual("_get_handle_value", 2887724832, 39, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorNode3DGizmo>(0)
+        defer arg0.release()
+        call.write(body(mut instance, arg0, call.read<i64>(1), call.read<bool>(2)))
+    }
+}
+
+pub fn EditorNode3DGizmoPlugin.on_begin_handle_action<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorNode3DGizmo, i64, bool) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_begin_handle_action", 3363704593, 40, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorNode3DGizmo>(0)
+        defer arg0.release()
+        body(mut instance, arg0, call.read<i64>(1), call.read<bool>(2))
+    }
+}
+
+pub fn EditorNode3DGizmoPlugin.on_set_handle<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorNode3DGizmo, i64, bool, godot.Camera3D, godot.Vector2) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_set_handle", 1249646868, 40, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorNode3DGizmo>(0)
+        defer arg0.release()
+        body(mut instance, arg0, call.read<i64>(1), call.read<bool>(2), call.read_object<godot.Camera3D>(3), call.read<godot.Vector2>(4))
+    }
+}
+
+pub fn EditorNode3DGizmoPlugin.on_commit_handle<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorNode3DGizmo, i64, bool, godot.Variant, bool) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_commit_handle", 1939863962, 40, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorNode3DGizmo>(0)
+        defer arg0.release()
+        let arg3 = call.read<godot.Variant>(3)
+        defer godot.VirtualCall.drop(move arg3)
+        body(mut instance, arg0, call.read<i64>(1), call.read<bool>(2), arg3, call.read<bool>(4))
+    }
+}
+
+pub fn EditorNode3DGizmoPlugin.on_subgizmos_intersect_ray<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorNode3DGizmo, godot.Camera3D, godot.Vector2) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_subgizmos_intersect_ray", 1781916302, 2, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorNode3DGizmo>(0)
+        defer arg0.release()
+        call.write(body(mut instance, arg0, call.read_object<godot.Camera3D>(1), call.read<godot.Vector2>(2)))
+    }
+}
+
+pub fn EditorNode3DGizmoPlugin.on_subgizmos_intersect_frustum<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorNode3DGizmo, godot.Camera3D, godot.Array) -> godot.PackedInt32Array) needs { godot.Engine } {
+    class.bind_virtual("_subgizmos_intersect_frustum", 3514748524, 30, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorNode3DGizmo>(0)
+        defer arg0.release()
+        let arg2 = call.read<godot.Array>(2)
+        defer godot.VirtualCall.drop(move arg2)
+        call.write(body(mut instance, arg0, call.read_object<godot.Camera3D>(1), arg2))
+    }
+}
+
+pub fn EditorNode3DGizmoPlugin.on_get_subgizmo_transform<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorNode3DGizmo, i64) -> godot.Transform3D) needs { godot.Engine } {
+    class.bind_virtual("_get_subgizmo_transform", 3700343508, 18, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorNode3DGizmo>(0)
+        defer arg0.release()
+        call.write(body(mut instance, arg0, call.read<i64>(1)))
+    }
+}
+
+pub fn EditorNode3DGizmoPlugin.on_set_subgizmo_transform<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorNode3DGizmo, i64, godot.Transform3D) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_set_subgizmo_transform", 2435388792, 40, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorNode3DGizmo>(0)
+        defer arg0.release()
+        body(mut instance, arg0, call.read<i64>(1), call.read<godot.Transform3D>(2))
+    }
+}
+
+pub fn EditorNode3DGizmoPlugin.on_commit_subgizmos<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorNode3DGizmo, godot.PackedInt32Array, godot.Array, bool) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_commit_subgizmos", 2282018236, 40, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorNode3DGizmo>(0)
+        defer arg0.release()
+        let arg1 = call.read<godot.PackedInt32Array>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        let arg2 = call.read<godot.Array>(2)
+        defer godot.VirtualCall.drop(move arg2)
+        body(mut instance, arg0, arg1, arg2, call.read<bool>(3))
+    }
+}

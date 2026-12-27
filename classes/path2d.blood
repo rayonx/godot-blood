@@ -1,0 +1,52 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct Path2D { priv pointer: u64 }
+
+impl godot.EngineObject for Path2D {
+    fn class_slot() -> u32 { 573 }
+    fn class_name() -> str { "Path2D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> Path2D { godot.Path2D { pointer: address } }
+}
+
+impl godot.Handle for Path2D {
+    fn object_address(this: Path2D) -> u64 { this.pointer }
+}
+
+impl IsNode for Path2D {}
+
+pub fn Path2D.as_node2d(this: godot.Path2D) -> godot.Node2D { godot.Node2D.from_address(this.pointer) }
+
+pub fn Path2D.as_canvas_item(this: godot.Path2D) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn Path2D.as_node(this: godot.Path2D) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn Path2D.as_object(this: godot.Path2D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn Path2D.is_null(this: godot.Path2D) -> bool { this.pointer == 0 }
+
+pub fn Path2D.cast<T: ?Discard + godot.EngineObject>(this: godot.Path2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Path2D.new() -> godot.Path2D needs { godot.Engine } {
+    godot.Path2D.from_address(godot.Classes.create("Path2D"))
+}
+
+pub fn Path2D.free(this: godot.Path2D) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn Path2D.set_curve<A: ?Discard + godot.Handle + godot.IsCurve2D>(this: godot.Path2D, curve: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [curve.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8950, "Path2D", "set_curve", 659985499, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Path2D.get_curve(this: godot.Path2D) -> godot.Curve2D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8951, "Path2D", "get_curve", 660369445, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Curve2D.from_address(engine_ret[0])
+}

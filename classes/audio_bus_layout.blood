@@ -1,0 +1,45 @@
+namespace godot
+
+pub linear struct AudioBusLayout { priv parent: godot.Resource }
+
+impl godot.EngineObject for AudioBusLayout {
+    fn class_slot() -> u32 { 45 }
+    fn class_name() -> str { "AudioBusLayout" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioBusLayout { godot.AudioBusLayout { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for AudioBusLayout {
+    fn object_address(this: AudioBusLayout) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsAudioBusLayout {}
+
+impl IsAudioBusLayout for godot.Null {}
+
+impl IsAudioBusLayout for AudioBusLayout {}
+impl IsResource for AudioBusLayout {}
+
+pub fn AudioBusLayout.as_resource(this: godot.AudioBusLayout) -> view godot.Resource { this.parent }
+
+pub fn AudioBusLayout.as_ref_counted(this: godot.AudioBusLayout) -> view godot.RefCounted { this.parent.parent }
+
+pub fn AudioBusLayout.as_object(this: godot.AudioBusLayout) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn AudioBusLayout.is_null(this: godot.AudioBusLayout) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn AudioBusLayout.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioBusLayout) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioBusLayout.new() -> godot.AudioBusLayout needs { godot.Engine } {
+    godot.AudioBusLayout.from_address(godot.Classes.create("AudioBusLayout"))
+}
+
+pub fn AudioBusLayout.retain(this: godot.AudioBusLayout) -> godot.AudioBusLayout needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.AudioBusLayout.from_address(this.parent.parent.pointer)
+}
+
+pub fn AudioBusLayout.release(move this: godot.AudioBusLayout) needs { godot.Engine } {
+    let AudioBusLayout { parent } = move this
+    parent.release()
+}

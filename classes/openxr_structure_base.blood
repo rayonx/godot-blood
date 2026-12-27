@@ -1,0 +1,69 @@
+namespace godot
+
+pub linear struct OpenXRStructureBase { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for OpenXRStructureBase {
+    fn class_slot() -> u32 { 553 }
+    fn class_name() -> str { "OpenXRStructureBase" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> OpenXRStructureBase { godot.OpenXRStructureBase { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for OpenXRStructureBase {
+    fn object_address(this: OpenXRStructureBase) -> u64 { this.parent.pointer }
+}
+
+pub trait IsOpenXRStructureBase {}
+
+impl IsOpenXRStructureBase for godot.Null {}
+
+impl IsOpenXRStructureBase for OpenXRStructureBase {}
+
+pub fn OpenXRStructureBase.as_ref_counted(this: godot.OpenXRStructureBase) -> view godot.RefCounted { this.parent }
+
+pub fn OpenXRStructureBase.as_object(this: godot.OpenXRStructureBase) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn OpenXRStructureBase.is_null(this: godot.OpenXRStructureBase) -> bool { this.parent.pointer == 0 }
+
+pub fn OpenXRStructureBase.cast<T: ?Discard + godot.EngineObject>(this: godot.OpenXRStructureBase) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn OpenXRStructureBase.new() -> godot.OpenXRStructureBase needs { godot.Engine } {
+    godot.OpenXRStructureBase.from_address(godot.Classes.create("OpenXRStructureBase"))
+}
+
+pub fn OpenXRStructureBase.retain(this: godot.OpenXRStructureBase) -> godot.OpenXRStructureBase needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.OpenXRStructureBase.from_address(this.parent.pointer)
+}
+
+pub fn OpenXRStructureBase.release(move this: godot.OpenXRStructureBase) needs { godot.Engine } {
+    let OpenXRStructureBase { parent } = move this
+    parent.release()
+}
+
+pub fn OpenXRStructureBase.get_structure_type(this: godot.OpenXRStructureBase) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8699, "OpenXRStructureBase", "get_structure_type", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn OpenXRStructureBase.set_next<A: ?Discard + godot.Handle + godot.IsOpenXRStructureBase>(this: godot.OpenXRStructureBase, entity: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [entity.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8700, "OpenXRStructureBase", "set_next", 334698771, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn OpenXRStructureBase.get_next(this: godot.OpenXRStructureBase) -> godot.OpenXRStructureBase needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8701, "OpenXRStructureBase", "get_next", 2798796760, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.OpenXRStructureBase.from_address(engine_ret[0])
+}
+
+pub fn OpenXRStructureBase.on_get_header<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_header", 3744713108, 2, 0) { instance, call => call.write(body(mut instance, call.read<i64>(0))) }
+}

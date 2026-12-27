@@ -1,0 +1,47 @@
+namespace godot
+
+pub linear struct SceneTreeTimer { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for SceneTreeTimer {
+    fn class_slot() -> u32 { 717 }
+    fn class_name() -> str { "SceneTreeTimer" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> SceneTreeTimer { godot.SceneTreeTimer { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for SceneTreeTimer {
+    fn object_address(this: SceneTreeTimer) -> u64 { this.parent.pointer }
+}
+
+pub fn SceneTreeTimer.as_ref_counted(this: godot.SceneTreeTimer) -> view godot.RefCounted { this.parent }
+
+pub fn SceneTreeTimer.as_object(this: godot.SceneTreeTimer) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn SceneTreeTimer.is_null(this: godot.SceneTreeTimer) -> bool { this.parent.pointer == 0 }
+
+pub fn SceneTreeTimer.cast<T: ?Discard + godot.EngineObject>(this: godot.SceneTreeTimer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn SceneTreeTimer.retain(this: godot.SceneTreeTimer) -> godot.SceneTreeTimer needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.SceneTreeTimer.from_address(this.parent.pointer)
+}
+
+pub fn SceneTreeTimer.release(move this: godot.SceneTreeTimer) needs { godot.Engine } {
+    let SceneTreeTimer { parent } = move this
+    parent.release()
+}
+
+pub fn SceneTreeTimer.set_time_left(this: godot.SceneTreeTimer, time: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [time.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11568, "SceneTreeTimer", "set_time_left", 373806689, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SceneTreeTimer.get_time_left(this: godot.SceneTreeTimer) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11569, "SceneTreeTimer", "get_time_left", 1740695150, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}

@@ -1,0 +1,48 @@
+namespace godot
+
+pub linear struct CompressedTexture2DArray { priv parent: godot.CompressedTextureLayered }
+
+impl godot.EngineObject for CompressedTexture2DArray {
+    fn class_slot() -> u32 { 176 }
+    fn class_name() -> str { "CompressedTexture2DArray" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> CompressedTexture2DArray { godot.CompressedTexture2DArray { parent: godot.CompressedTextureLayered { parent: godot.TextureLayered { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } } }
+}
+
+impl godot.Handle for CompressedTexture2DArray {
+    fn object_address(this: CompressedTexture2DArray) -> u64 { this.parent.parent.parent.parent.parent.pointer }
+}
+
+impl IsTextureLayered for CompressedTexture2DArray {}
+impl IsTexture for CompressedTexture2DArray {}
+impl IsResource for CompressedTexture2DArray {}
+
+pub fn CompressedTexture2DArray.as_compressed_texture_layered(this: godot.CompressedTexture2DArray) -> view godot.CompressedTextureLayered { this.parent }
+
+pub fn CompressedTexture2DArray.as_texture_layered(this: godot.CompressedTexture2DArray) -> view godot.TextureLayered { this.parent.parent }
+
+pub fn CompressedTexture2DArray.as_texture(this: godot.CompressedTexture2DArray) -> view godot.Texture { this.parent.parent.parent }
+
+pub fn CompressedTexture2DArray.as_resource(this: godot.CompressedTexture2DArray) -> view godot.Resource { this.parent.parent.parent.parent }
+
+pub fn CompressedTexture2DArray.as_ref_counted(this: godot.CompressedTexture2DArray) -> view godot.RefCounted { this.parent.parent.parent.parent.parent }
+
+pub fn CompressedTexture2DArray.as_object(this: godot.CompressedTexture2DArray) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.parent.pointer) }
+
+pub fn CompressedTexture2DArray.is_null(this: godot.CompressedTexture2DArray) -> bool { this.parent.parent.parent.parent.parent.pointer == 0 }
+
+pub fn CompressedTexture2DArray.cast<T: ?Discard + godot.EngineObject>(this: godot.CompressedTexture2DArray) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn CompressedTexture2DArray.new() -> godot.CompressedTexture2DArray needs { godot.Engine } {
+    godot.CompressedTexture2DArray.from_address(godot.Classes.create("CompressedTexture2DArray"))
+}
+
+pub fn CompressedTexture2DArray.retain(this: godot.CompressedTexture2DArray) -> godot.CompressedTexture2DArray needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.parent.pointer)
+    godot.CompressedTexture2DArray.from_address(this.parent.parent.parent.parent.parent.pointer)
+}
+
+pub fn CompressedTexture2DArray.release(move this: godot.CompressedTexture2DArray) needs { godot.Engine } {
+    let CompressedTexture2DArray { parent } = move this
+    parent.release()
+}

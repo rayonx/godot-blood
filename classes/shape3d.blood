@@ -1,0 +1,79 @@
+namespace godot
+
+pub linear struct Shape3D { priv parent: godot.Resource }
+
+impl godot.EngineObject for Shape3D {
+    fn class_slot() -> u32 { 739 }
+    fn class_name() -> str { "Shape3D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> Shape3D { godot.Shape3D { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for Shape3D {
+    fn object_address(this: Shape3D) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsShape3D {}
+
+impl IsShape3D for godot.Null {}
+
+impl IsShape3D for Shape3D {}
+impl IsResource for Shape3D {}
+
+pub fn Shape3D.as_resource(this: godot.Shape3D) -> view godot.Resource { this.parent }
+
+pub fn Shape3D.as_ref_counted(this: godot.Shape3D) -> view godot.RefCounted { this.parent.parent }
+
+pub fn Shape3D.as_object(this: godot.Shape3D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn Shape3D.is_null(this: godot.Shape3D) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn Shape3D.cast<T: ?Discard + godot.EngineObject>(this: godot.Shape3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Shape3D.retain(this: godot.Shape3D) -> godot.Shape3D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.Shape3D.from_address(this.parent.parent.pointer)
+}
+
+pub fn Shape3D.release(move this: godot.Shape3D) needs { godot.Engine } {
+    let Shape3D { parent } = move this
+    parent.release()
+}
+
+pub fn Shape3D.set_custom_solver_bias(this: godot.Shape3D, bias: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bias.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11692, "Shape3D", "set_custom_solver_bias", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Shape3D.get_custom_solver_bias(this: godot.Shape3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11693, "Shape3D", "get_custom_solver_bias", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Shape3D.set_margin(this: godot.Shape3D, margin: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [margin.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11694, "Shape3D", "set_margin", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Shape3D.get_margin(this: godot.Shape3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11695, "Shape3D", "get_margin", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Shape3D.get_debug_mesh(this: godot.Shape3D) -> godot.ArrayMesh needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11696, "Shape3D", "get_debug_mesh", 1605880883, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.ArrayMesh.from_address(engine_ret[0])
+}

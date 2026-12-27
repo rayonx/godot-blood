@@ -1,0 +1,179 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct SpinBox { priv pointer: u64 }
+
+impl godot.EngineObject for SpinBox {
+    fn class_slot() -> u32 { 768 }
+    fn class_name() -> str { "SpinBox" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> SpinBox { godot.SpinBox { pointer: address } }
+}
+
+impl godot.Handle for SpinBox {
+    fn object_address(this: SpinBox) -> u64 { this.pointer }
+}
+
+impl IsControl for SpinBox {}
+impl IsNode for SpinBox {}
+
+pub fn SpinBox.as_range(this: godot.SpinBox) -> godot.Range { godot.Range.from_address(this.pointer) }
+
+pub fn SpinBox.as_control(this: godot.SpinBox) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn SpinBox.as_canvas_item(this: godot.SpinBox) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn SpinBox.as_node(this: godot.SpinBox) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn SpinBox.as_object(this: godot.SpinBox) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn SpinBox.is_null(this: godot.SpinBox) -> bool { this.pointer == 0 }
+
+pub fn SpinBox.cast<T: ?Discard + godot.EngineObject>(this: godot.SpinBox) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn SpinBox.new() -> godot.SpinBox needs { godot.Engine } {
+    godot.SpinBox.from_address(godot.Classes.create("SpinBox"))
+}
+
+pub fn SpinBox.free(this: godot.SpinBox) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn SpinBox.set_horizontal_alignment(this: godot.SpinBox, alignment: godot.HorizontalAlignment) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [alignment.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12120, "SpinBox", "set_horizontal_alignment", 2312603777, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SpinBox.get_horizontal_alignment(this: godot.SpinBox) -> godot.HorizontalAlignment needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12121, "SpinBox", "get_horizontal_alignment", 341400642, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.HorizontalAlignment { value: engine_ret[0].to_i64() }
+}
+
+pub fn SpinBox.set_suffix<A: ?Discard + godot.Text>(this: godot.SpinBox, suffix: A) needs { godot.Engine } {
+    let suffix_held = godot.Passed.text(4, suffix)
+    defer godot.Passed.drop(move suffix_held)
+    let engine_args: [u64; 1] = [suffix_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12122, "SpinBox", "set_suffix", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SpinBox.get_suffix(this: godot.SpinBox) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12123, "SpinBox", "get_suffix", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn SpinBox.set_prefix<A: ?Discard + godot.Text>(this: godot.SpinBox, prefix: A) needs { godot.Engine } {
+    let prefix_held = godot.Passed.text(4, prefix)
+    defer godot.Passed.drop(move prefix_held)
+    let engine_args: [u64; 1] = [prefix_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12124, "SpinBox", "set_prefix", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SpinBox.get_prefix(this: godot.SpinBox) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12125, "SpinBox", "get_prefix", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn SpinBox.set_editable(this: godot.SpinBox, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12126, "SpinBox", "set_editable", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SpinBox.set_custom_arrow_step(this: godot.SpinBox, arrow_step: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [arrow_step.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12127, "SpinBox", "set_custom_arrow_step", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SpinBox.get_custom_arrow_step(this: godot.SpinBox) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12128, "SpinBox", "get_custom_arrow_step", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn SpinBox.set_custom_arrow_round(this: godot.SpinBox, round: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if round { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12129, "SpinBox", "set_custom_arrow_round", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SpinBox.is_custom_arrow_rounding(this: godot.SpinBox) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12130, "SpinBox", "is_custom_arrow_rounding", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn SpinBox.is_editable(this: godot.SpinBox) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12131, "SpinBox", "is_editable", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn SpinBox.set_update_on_text_changed(this: godot.SpinBox, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12132, "SpinBox", "set_update_on_text_changed", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SpinBox.get_update_on_text_changed(this: godot.SpinBox) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12133, "SpinBox", "get_update_on_text_changed", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn SpinBox.set_select_all_on_focus(this: godot.SpinBox, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12134, "SpinBox", "set_select_all_on_focus", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SpinBox.is_select_all_on_focus(this: godot.SpinBox) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12135, "SpinBox", "is_select_all_on_focus", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn SpinBox.apply(this: godot.SpinBox) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12136, "SpinBox", "apply", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SpinBox.get_line_edit(this: godot.SpinBox) -> godot.LineEdit needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12137, "SpinBox", "get_line_edit", 4071694264, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.LineEdit.from_address(engine_ret[0])
+}

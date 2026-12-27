@@ -1,0 +1,677 @@
+namespace godot
+
+pub const Vector4.ZERO: Vector4 = Vector4 { x: 0.0, y: 0.0, z: 0.0, w: 0.0 }
+pub const Vector4.ONE: Vector4 = Vector4 { x: 1.0, y: 1.0, z: 1.0, w: 1.0 }
+pub const Vector4.INF: Vector4 = Vector4 { x: std.f32.from_bits(0x7f800000), y: std.f32.from_bits(0x7f800000), z: std.f32.from_bits(0x7f800000), w: std.f32.from_bits(0x7f800000) }
+
+@derive(Copy, Eq)
+pub struct Vector4.Axis { pub value: i64 }
+
+pub const Vector4.AXIS_X: godot.Vector4.Axis = godot.Vector4.Axis { value: 0 }
+pub const Vector4.AXIS_Y: godot.Vector4.Axis = godot.Vector4.Axis { value: 1 }
+pub const Vector4.AXIS_Z: godot.Vector4.Axis = godot.Vector4.Axis { value: 2 }
+pub const Vector4.AXIS_W: godot.Vector4.Axis = godot.Vector4.Axis { value: 3 }
+
+pub fn Vector4.default() -> Vector4 needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.constructor(770, TYPE_VECTOR4, 0)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.from_vector4(from: Vector4) -> Vector4 needs { Engine } {
+    let from_packed: [u64; 2] = vector4_words(from)
+    let args: [u64; 2] = [from_packed[0], from_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.constructor(771, TYPE_VECTOR4, 1)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.from_vector4i(from: Vector4i) -> Vector4 needs { Engine } {
+    let from_packed: [u64; 2] = vector4i_words(from)
+    let args: [u64; 2] = [from_packed[0], from_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.constructor(772, TYPE_VECTOR4, 2)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.new(x: f64, y: f64, z: f64, w: f64) -> Vector4 needs { Engine } {
+    let args: [u64; 4] = [x.to_bits(), y.to_bits(), z.to_bits(), w.to_bits()]
+    let offsets: [u32; 4] = [0, 1, 2, 3]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.constructor(773, TYPE_VECTOR4, 3)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.x(value: Vector4) -> f64 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let ret: [u64; 1] = [0]
+    let function = Builtin.getter(774, TYPE_VECTOR4, "x")
+    Builtin.get(function, base, mut ret)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Vector4.set_x(mut value: Vector4, to: f64) needs { Engine } {
+    let args: [u64; 1] = [to.to_bits()]
+    let base: [u64; 2] = vector4_words(value)
+    let function = Builtin.setter(775, TYPE_VECTOR4, "x")
+    Builtin.set(function, mut base, args)
+    value = vector4_from_words(base)
+}
+
+pub fn Vector4.y(value: Vector4) -> f64 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let ret: [u64; 1] = [0]
+    let function = Builtin.getter(776, TYPE_VECTOR4, "y")
+    Builtin.get(function, base, mut ret)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Vector4.set_y(mut value: Vector4, to: f64) needs { Engine } {
+    let args: [u64; 1] = [to.to_bits()]
+    let base: [u64; 2] = vector4_words(value)
+    let function = Builtin.setter(777, TYPE_VECTOR4, "y")
+    Builtin.set(function, mut base, args)
+    value = vector4_from_words(base)
+}
+
+pub fn Vector4.z(value: Vector4) -> f64 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let ret: [u64; 1] = [0]
+    let function = Builtin.getter(778, TYPE_VECTOR4, "z")
+    Builtin.get(function, base, mut ret)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Vector4.set_z(mut value: Vector4, to: f64) needs { Engine } {
+    let args: [u64; 1] = [to.to_bits()]
+    let base: [u64; 2] = vector4_words(value)
+    let function = Builtin.setter(779, TYPE_VECTOR4, "z")
+    Builtin.set(function, mut base, args)
+    value = vector4_from_words(base)
+}
+
+pub fn Vector4.w(value: Vector4) -> f64 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let ret: [u64; 1] = [0]
+    let function = Builtin.getter(780, TYPE_VECTOR4, "w")
+    Builtin.get(function, base, mut ret)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Vector4.set_w(mut value: Vector4, to: f64) needs { Engine } {
+    let args: [u64; 1] = [to.to_bits()]
+    let base: [u64; 2] = vector4_words(value)
+    let function = Builtin.setter(781, TYPE_VECTOR4, "w")
+    Builtin.set(function, mut base, args)
+    value = vector4_from_words(base)
+}
+
+pub fn Vector4.get_index(value: Vector4, index: i64) -> f64 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let ret: [u64; 1] = [0]
+    let function = Builtin.index_getter(782, TYPE_VECTOR4)
+    Builtin.get_index(function, base, index, mut ret)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Vector4.set_index(mut value: Vector4, index: i64, to: f64) needs { Engine } {
+    let args: [u64; 1] = [to.to_bits()]
+    let base: [u64; 2] = vector4_words(value)
+    let function = Builtin.index_setter(783, TYPE_VECTOR4)
+    Builtin.set_index(function, mut base, index, args)
+    value = vector4_from_words(base)
+}
+
+pub fn Vector4.min_axis_index(value: Vector4) -> i64 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(784, TYPE_VECTOR4, "min_axis_index", 3173160232)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn Vector4.max_axis_index(value: Vector4) -> i64 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(785, TYPE_VECTOR4, "max_axis_index", 3173160232)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn Vector4.length(value: Vector4) -> f64 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(786, TYPE_VECTOR4, "length", 466405837)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Vector4.length_squared(value: Vector4) -> f64 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(787, TYPE_VECTOR4, "length_squared", 466405837)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Vector4.abs(value: Vector4) -> Vector4 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(788, TYPE_VECTOR4, "abs", 80860099)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.sign(value: Vector4) -> Vector4 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(789, TYPE_VECTOR4, "sign", 80860099)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.floor(value: Vector4) -> Vector4 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(790, TYPE_VECTOR4, "floor", 80860099)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.ceil(value: Vector4) -> Vector4 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(791, TYPE_VECTOR4, "ceil", 80860099)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.round(value: Vector4) -> Vector4 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(792, TYPE_VECTOR4, "round", 80860099)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.lerp(value: Vector4, to: Vector4, weight: f64) -> Vector4 needs { Engine } {
+    let to_packed: [u64; 2] = vector4_words(to)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 3] = [to_packed[0], to_packed[1], weight.to_bits()]
+    let offsets: [u32; 2] = [0, 2]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(793, TYPE_VECTOR4, "lerp", 2329757942)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.cubic_interpolate(value: Vector4, b: Vector4, pre_a: Vector4, post_b: Vector4, weight: f64) -> Vector4 needs { Engine } {
+    let b_packed: [u64; 2] = vector4_words(b)
+    let pre_a_packed: [u64; 2] = vector4_words(pre_a)
+    let post_b_packed: [u64; 2] = vector4_words(post_b)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 7] = [b_packed[0], b_packed[1], pre_a_packed[0], pre_a_packed[1], post_b_packed[0], post_b_packed[1], weight.to_bits()]
+    let offsets: [u32; 4] = [0, 2, 4, 6]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(794, TYPE_VECTOR4, "cubic_interpolate", 726768410)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.cubic_interpolate_in_time(value: Vector4, b: Vector4, pre_a: Vector4, post_b: Vector4, weight: f64, b_t: f64, pre_a_t: f64, post_b_t: f64) -> Vector4 needs { Engine } {
+    let b_packed: [u64; 2] = vector4_words(b)
+    let pre_a_packed: [u64; 2] = vector4_words(pre_a)
+    let post_b_packed: [u64; 2] = vector4_words(post_b)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 10] = [b_packed[0], b_packed[1], pre_a_packed[0], pre_a_packed[1], post_b_packed[0], post_b_packed[1], weight.to_bits(), b_t.to_bits(), pre_a_t.to_bits(), post_b_t.to_bits()]
+    let offsets: [u32; 7] = [0, 2, 4, 6, 7, 8, 9]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(795, TYPE_VECTOR4, "cubic_interpolate_in_time", 681631873)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.posmod(value: Vector4, mod: f64) -> Vector4 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [mod.to_bits()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(796, TYPE_VECTOR4, "posmod", 3129671720)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.posmodv(value: Vector4, modv: Vector4) -> Vector4 needs { Engine } {
+    let modv_packed: [u64; 2] = vector4_words(modv)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [modv_packed[0], modv_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(797, TYPE_VECTOR4, "posmodv", 2031281584)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.snapped(value: Vector4, step: Vector4) -> Vector4 needs { Engine } {
+    let step_packed: [u64; 2] = vector4_words(step)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [step_packed[0], step_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(798, TYPE_VECTOR4, "snapped", 2031281584)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.snappedf(value: Vector4, step: f64) -> Vector4 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [step.to_bits()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(799, TYPE_VECTOR4, "snappedf", 3129671720)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.clamp(value: Vector4, min: Vector4, max: Vector4) -> Vector4 needs { Engine } {
+    let min_packed: [u64; 2] = vector4_words(min)
+    let max_packed: [u64; 2] = vector4_words(max)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 4] = [min_packed[0], min_packed[1], max_packed[0], max_packed[1]]
+    let offsets: [u32; 2] = [0, 2]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(800, TYPE_VECTOR4, "clamp", 823915692)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.clampf(value: Vector4, min: f64, max: f64) -> Vector4 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [min.to_bits(), max.to_bits()]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(801, TYPE_VECTOR4, "clampf", 4072091586)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.normalized(value: Vector4) -> Vector4 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(802, TYPE_VECTOR4, "normalized", 80860099)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.is_normalized(value: Vector4) -> bool needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(803, TYPE_VECTOR4, "is_normalized", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn Vector4.direction_to(value: Vector4, to: Vector4) -> Vector4 needs { Engine } {
+    let to_packed: [u64; 2] = vector4_words(to)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [to_packed[0], to_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(804, TYPE_VECTOR4, "direction_to", 2031281584)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.distance_to(value: Vector4, to: Vector4) -> f64 needs { Engine } {
+    let to_packed: [u64; 2] = vector4_words(to)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [to_packed[0], to_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(805, TYPE_VECTOR4, "distance_to", 3770801042)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Vector4.distance_squared_to(value: Vector4, to: Vector4) -> f64 needs { Engine } {
+    let to_packed: [u64; 2] = vector4_words(to)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [to_packed[0], to_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(806, TYPE_VECTOR4, "distance_squared_to", 3770801042)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Vector4.dot(value: Vector4, with: Vector4) -> f64 needs { Engine } {
+    let with_packed: [u64; 2] = vector4_words(with)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [with_packed[0], with_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(807, TYPE_VECTOR4, "dot", 3770801042)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Vector4.inverse(value: Vector4) -> Vector4 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(808, TYPE_VECTOR4, "inverse", 80860099)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.is_equal_approx(value: Vector4, to: Vector4) -> bool needs { Engine } {
+    let to_packed: [u64; 2] = vector4_words(to)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [to_packed[0], to_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(809, TYPE_VECTOR4, "is_equal_approx", 88913544)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn Vector4.is_zero_approx(value: Vector4) -> bool needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(810, TYPE_VECTOR4, "is_zero_approx", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn Vector4.is_finite(value: Vector4) -> bool needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(811, TYPE_VECTOR4, "is_finite", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn Vector4.min(value: Vector4, with: Vector4) -> Vector4 needs { Engine } {
+    let with_packed: [u64; 2] = vector4_words(with)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [with_packed[0], with_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(812, TYPE_VECTOR4, "min", 2031281584)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.minf(value: Vector4, with: f64) -> Vector4 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [with.to_bits()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(813, TYPE_VECTOR4, "minf", 3129671720)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.max(value: Vector4, with: Vector4) -> Vector4 needs { Engine } {
+    let with_packed: [u64; 2] = vector4_words(with)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [with_packed[0], with_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(814, TYPE_VECTOR4, "max", 2031281584)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.maxf(value: Vector4, with: f64) -> Vector4 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [with.to_bits()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(815, TYPE_VECTOR4, "maxf", 3129671720)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.equal_variant<A: ?Discard + Argument>(value: Vector4, right: A) -> bool needs { Engine } {
+    evaluate(0, value, right).into<bool>()
+}
+
+pub fn Vector4.not_equal_variant<A: ?Discard + Argument>(value: Vector4, right: A) -> bool needs { Engine } {
+    evaluate(1, value, right).into<bool>()
+}
+
+pub fn Vector4.negate(value: Vector4) -> Vector4 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.operator(816, 10, TYPE_VECTOR4, TYPE_NIL)
+    Builtin.operator_call(function, base, [0], mut ret)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.positive(value: Vector4) -> Vector4 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.operator(817, 11, TYPE_VECTOR4, TYPE_NIL)
+    Builtin.operator_call(function, base, [0], mut ret)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.not(value: Vector4) -> bool needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(818, 23, TYPE_VECTOR4, TYPE_NIL)
+    Builtin.operator_call(function, base, [0], mut ret)
+    ret[0] != 0
+}
+
+pub fn Vector4.multiply_int(value: Vector4, right: i64) -> Vector4 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.operator(819, 8, TYPE_VECTOR4, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.divide_int(value: Vector4, right: i64) -> Vector4 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.operator(820, 9, TYPE_VECTOR4, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.multiply_float(value: Vector4, right: f64) -> Vector4 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.operator(821, 8, TYPE_VECTOR4, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.divide_float(value: Vector4, right: f64) -> Vector4 needs { Engine } {
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.operator(822, 9, TYPE_VECTOR4, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.equal(value: Vector4, right: Vector4) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = vector4_words(right)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(823, 0, TYPE_VECTOR4, TYPE_VECTOR4)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Vector4.not_equal(value: Vector4, right: Vector4) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = vector4_words(right)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(824, 1, TYPE_VECTOR4, TYPE_VECTOR4)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Vector4.less(value: Vector4, right: Vector4) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = vector4_words(right)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(825, 2, TYPE_VECTOR4, TYPE_VECTOR4)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Vector4.less_equal(value: Vector4, right: Vector4) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = vector4_words(right)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(826, 3, TYPE_VECTOR4, TYPE_VECTOR4)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Vector4.greater(value: Vector4, right: Vector4) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = vector4_words(right)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(827, 4, TYPE_VECTOR4, TYPE_VECTOR4)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Vector4.greater_equal(value: Vector4, right: Vector4) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = vector4_words(right)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(828, 5, TYPE_VECTOR4, TYPE_VECTOR4)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Vector4.add(value: Vector4, right: Vector4) -> Vector4 needs { Engine } {
+    let right_packed: [u64; 2] = vector4_words(right)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.operator(829, 6, TYPE_VECTOR4, TYPE_VECTOR4)
+    Builtin.operator_call(function, base, args, mut ret)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.subtract(value: Vector4, right: Vector4) -> Vector4 needs { Engine } {
+    let right_packed: [u64; 2] = vector4_words(right)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.operator(830, 7, TYPE_VECTOR4, TYPE_VECTOR4)
+    Builtin.operator_call(function, base, args, mut ret)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.multiply(value: Vector4, right: Vector4) -> Vector4 needs { Engine } {
+    let right_packed: [u64; 2] = vector4_words(right)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.operator(831, 8, TYPE_VECTOR4, TYPE_VECTOR4)
+    Builtin.operator_call(function, base, args, mut ret)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.divide(value: Vector4, right: Vector4) -> Vector4 needs { Engine } {
+    let right_packed: [u64; 2] = vector4_words(right)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.operator(832, 9, TYPE_VECTOR4, TYPE_VECTOR4)
+    Builtin.operator_call(function, base, args, mut ret)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.multiply_projection(value: Vector4, right: Projection) -> Vector4 needs { Engine } {
+    let right_packed: [u64; 8] = projection_words(right)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 8] = [right_packed[0], right_packed[1], right_packed[2], right_packed[3], right_packed[4], right_packed[5], right_packed[6], right_packed[7]]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.operator(833, 8, TYPE_VECTOR4, TYPE_PROJECTION)
+    Builtin.operator_call(function, base, args, mut ret)
+    vector4_from_words(ret)
+}
+
+pub fn Vector4.in_dictionary(value: Vector4, right: Dictionary) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = dictionary_words(right)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(834, 24, TYPE_VECTOR4, TYPE_DICTIONARY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Vector4.in_array(value: Vector4, right: Array) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = array_words(right)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(835, 24, TYPE_VECTOR4, TYPE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Vector4.in_packed_vector4_array(value: Vector4, right: PackedVector4Array) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedvector4array_words(right)
+    let base: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(836, 24, TYPE_VECTOR4, TYPE_PACKED_VECTOR4_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}

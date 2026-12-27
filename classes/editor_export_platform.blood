@@ -1,0 +1,328 @@
+namespace godot
+
+pub linear struct EditorExportPlatform { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for EditorExportPlatform {
+    fn class_slot() -> u32 { 218 }
+    fn class_name() -> str { "EditorExportPlatform" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> EditorExportPlatform { godot.EditorExportPlatform { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for EditorExportPlatform {
+    fn object_address(this: EditorExportPlatform) -> u64 { this.parent.pointer }
+}
+
+pub trait IsEditorExportPlatform {}
+
+impl IsEditorExportPlatform for godot.Null {}
+
+impl IsEditorExportPlatform for EditorExportPlatform {}
+
+pub fn EditorExportPlatform.as_ref_counted(this: godot.EditorExportPlatform) -> view godot.RefCounted { this.parent }
+
+pub fn EditorExportPlatform.as_object(this: godot.EditorExportPlatform) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn EditorExportPlatform.is_null(this: godot.EditorExportPlatform) -> bool { this.parent.pointer == 0 }
+
+pub fn EditorExportPlatform.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorExportPlatform) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorExportPlatform.retain(this: godot.EditorExportPlatform) -> godot.EditorExportPlatform needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.EditorExportPlatform.from_address(this.parent.pointer)
+}
+
+pub fn EditorExportPlatform.release(move this: godot.EditorExportPlatform) needs { godot.Engine } {
+    let EditorExportPlatform { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct EditorExportPlatform.ExportMessageType { pub value: i64 }
+
+pub const EditorExportPlatform.EXPORT_MESSAGE_NONE: godot.EditorExportPlatform.ExportMessageType = godot.EditorExportPlatform.ExportMessageType { value: 0 }
+pub const EditorExportPlatform.EXPORT_MESSAGE_INFO: godot.EditorExportPlatform.ExportMessageType = godot.EditorExportPlatform.ExportMessageType { value: 1 }
+pub const EditorExportPlatform.EXPORT_MESSAGE_WARNING: godot.EditorExportPlatform.ExportMessageType = godot.EditorExportPlatform.ExportMessageType { value: 2 }
+pub const EditorExportPlatform.EXPORT_MESSAGE_ERROR: godot.EditorExportPlatform.ExportMessageType = godot.EditorExportPlatform.ExportMessageType { value: 3 }
+
+@derive(Copy, Eq)
+pub struct EditorExportPlatform.DebugFlags { pub value: i64 }
+
+pub fn EditorExportPlatform.DebugFlags.with(this: godot.EditorExportPlatform.DebugFlags, other: godot.EditorExportPlatform.DebugFlags) -> godot.EditorExportPlatform.DebugFlags { godot.EditorExportPlatform.DebugFlags { value: this.value | other.value } }
+
+pub fn EditorExportPlatform.DebugFlags.has(this: godot.EditorExportPlatform.DebugFlags, other: godot.EditorExportPlatform.DebugFlags) -> bool { this.value & other.value == other.value }
+
+pub const EditorExportPlatform.DEBUG_FLAG_DUMB_CLIENT: godot.EditorExportPlatform.DebugFlags = godot.EditorExportPlatform.DebugFlags { value: 1 }
+pub const EditorExportPlatform.DEBUG_FLAG_REMOTE_DEBUG: godot.EditorExportPlatform.DebugFlags = godot.EditorExportPlatform.DebugFlags { value: 2 }
+pub const EditorExportPlatform.DEBUG_FLAG_REMOTE_DEBUG_LOCALHOST: godot.EditorExportPlatform.DebugFlags = godot.EditorExportPlatform.DebugFlags { value: 4 }
+pub const EditorExportPlatform.DEBUG_FLAG_VIEW_COLLISIONS: godot.EditorExportPlatform.DebugFlags = godot.EditorExportPlatform.DebugFlags { value: 8 }
+pub const EditorExportPlatform.DEBUG_FLAG_VIEW_NAVIGATION: godot.EditorExportPlatform.DebugFlags = godot.EditorExportPlatform.DebugFlags { value: 16 }
+
+pub fn EditorExportPlatform.get_os_name(this: godot.EditorExportPlatform) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3575, "EditorExportPlatform", "get_os_name", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn EditorExportPlatform.create_preset(this: godot.EditorExportPlatform) -> godot.EditorExportPreset needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3576, "EditorExportPlatform", "create_preset", 2572397818, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.EditorExportPreset.from_address(engine_ret[0])
+}
+
+pub fn EditorExportPlatform.find_export_template<A: ?Discard + godot.Text>(this: godot.EditorExportPlatform, template_file_name: A) -> godot.Dictionary needs { godot.Engine } {
+    let template_file_name_held = godot.Passed.text(4, template_file_name)
+    defer godot.Passed.drop(move template_file_name_held)
+    let engine_args: [u64; 1] = [template_file_name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3577, "EditorExportPlatform", "find_export_template", 2248993622, this.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn EditorExportPlatform.get_current_presets(this: godot.EditorExportPlatform) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3578, "EditorExportPlatform", "get_current_presets", 3995934104, this.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn EditorExportPlatform.save_pack<A: ?Discard + godot.Handle + godot.IsEditorExportPreset, C: ?Discard + godot.Text>(this: godot.EditorExportPlatform, preset: A, debug: bool, path: C, embed: bool = false) -> godot.Dictionary needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 4] = [preset.object_address(), if debug { 1 } else { 0 }, path_held.word(0), if embed { 1 } else { 0 }]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3579, "EditorExportPlatform", "save_pack", 3420080977, this.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn EditorExportPlatform.save_zip<A: ?Discard + godot.Handle + godot.IsEditorExportPreset, C: ?Discard + godot.Text>(this: godot.EditorExportPlatform, preset: A, debug: bool, path: C) -> godot.Dictionary needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 3] = [preset.object_address(), if debug { 1 } else { 0 }, path_held.word(0)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3580, "EditorExportPlatform", "save_zip", 1485052307, this.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn EditorExportPlatform.save_pack_patch<A: ?Discard + godot.Handle + godot.IsEditorExportPreset, C: ?Discard + godot.Text>(this: godot.EditorExportPlatform, preset: A, debug: bool, path: C) -> godot.Dictionary needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 3] = [preset.object_address(), if debug { 1 } else { 0 }, path_held.word(0)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3581, "EditorExportPlatform", "save_pack_patch", 1485052307, this.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn EditorExportPlatform.save_zip_patch<A: ?Discard + godot.Handle + godot.IsEditorExportPreset, C: ?Discard + godot.Text>(this: godot.EditorExportPlatform, preset: A, debug: bool, path: C) -> godot.Dictionary needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 3] = [preset.object_address(), if debug { 1 } else { 0 }, path_held.word(0)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3582, "EditorExportPlatform", "save_zip_patch", 1485052307, this.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn EditorExportPlatform.gen_export_flags(this: godot.EditorExportPlatform, flags: godot.EditorExportPlatform.DebugFlags) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [flags.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(3583, "EditorExportPlatform", "gen_export_flags", 2976483270, this.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn EditorExportPlatform.export_project_files<A: ?Discard + godot.Handle + godot.IsEditorExportPreset>(this: godot.EditorExportPlatform, preset: A, debug: bool, save_cb: godot.Callable, shared_cb: Option<view godot.Callable> = .None) -> godot.Error needs { godot.Engine } {
+    let save_cb_words = save_cb.raw_words()
+    let shared_cb_words: [u64; 2] = if shared_cb is .Some(given) { given.raw_words() } else { [0, 0] }
+    let engine_args: [u64; 6] = [preset.object_address(), if debug { 1 } else { 0 }, save_cb_words[0], save_cb_words[1], shared_cb_words[0], shared_cb_words[1]]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3584, "EditorExportPlatform", "export_project_files", 1063735070, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn EditorExportPlatform.export_project<A: ?Discard + godot.Handle + godot.IsEditorExportPreset, C: ?Discard + godot.Text>(this: godot.EditorExportPlatform, preset: A, debug: bool, path: C, flags: godot.EditorExportPlatform.DebugFlags = godot.EditorExportPlatform.DebugFlags { value: 0 }, notify: bool = true) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 5] = [preset.object_address(), if debug { 1 } else { 0 }, path_held.word(0), flags.value.to_u64(), if notify { 1 } else { 0 }]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3585, "EditorExportPlatform", "export_project", 1201906210, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn EditorExportPlatform.export_pack<A: ?Discard + godot.Handle + godot.IsEditorExportPreset, C: ?Discard + godot.Text>(this: godot.EditorExportPlatform, preset: A, debug: bool, path: C, flags: godot.EditorExportPlatform.DebugFlags = godot.EditorExportPlatform.DebugFlags { value: 0 }) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 4] = [preset.object_address(), if debug { 1 } else { 0 }, path_held.word(0), flags.value.to_u64()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3586, "EditorExportPlatform", "export_pack", 3879521245, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn EditorExportPlatform.export_zip<A: ?Discard + godot.Handle + godot.IsEditorExportPreset, C: ?Discard + godot.Text>(this: godot.EditorExportPlatform, preset: A, debug: bool, path: C, flags: godot.EditorExportPlatform.DebugFlags = godot.EditorExportPlatform.DebugFlags { value: 0 }) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 4] = [preset.object_address(), if debug { 1 } else { 0 }, path_held.word(0), flags.value.to_u64()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3587, "EditorExportPlatform", "export_zip", 3879521245, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn EditorExportPlatform.export_pack_patch<A: ?Discard + godot.Handle + godot.IsEditorExportPreset, C: ?Discard + godot.Text>(this: godot.EditorExportPlatform, preset: A, debug: bool, path: C, patches: Option<view godot.PackedStringArray> = .None, flags: godot.EditorExportPlatform.DebugFlags = godot.EditorExportPlatform.DebugFlags { value: 0 }) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let patches_words: [u64; 2] = if patches is .Some(given) { given.raw_words() } else { [0, 0] }
+    let engine_args: [u64; 6] = [preset.object_address(), if debug { 1 } else { 0 }, path_held.word(0), patches_words[0], patches_words[1], flags.value.to_u64()]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 5]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3588, "EditorExportPlatform", "export_pack_patch", 608021658, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn EditorExportPlatform.export_zip_patch<A: ?Discard + godot.Handle + godot.IsEditorExportPreset, C: ?Discard + godot.Text>(this: godot.EditorExportPlatform, preset: A, debug: bool, path: C, patches: Option<view godot.PackedStringArray> = .None, flags: godot.EditorExportPlatform.DebugFlags = godot.EditorExportPlatform.DebugFlags { value: 0 }) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let patches_words: [u64; 2] = if patches is .Some(given) { given.raw_words() } else { [0, 0] }
+    let engine_args: [u64; 6] = [preset.object_address(), if debug { 1 } else { 0 }, path_held.word(0), patches_words[0], patches_words[1], flags.value.to_u64()]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 5]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3589, "EditorExportPlatform", "export_zip_patch", 608021658, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn EditorExportPlatform.clear_messages(this: godot.EditorExportPlatform) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3590, "EditorExportPlatform", "clear_messages", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorExportPlatform.add_message<B: ?Discard + godot.Text, C: ?Discard + godot.Text>(this: godot.EditorExportPlatform, r#type: godot.EditorExportPlatform.ExportMessageType, category: B, message: C) needs { godot.Engine } {
+    let category_held = godot.Passed.text(4, category)
+    defer godot.Passed.drop(move category_held)
+    let message_held = godot.Passed.text(4, message)
+    defer godot.Passed.drop(move message_held)
+    let engine_args: [u64; 3] = [r#type.value.to_u64(), category_held.word(0), message_held.word(0)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3591, "EditorExportPlatform", "add_message", 782767225, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorExportPlatform.get_message_count(this: godot.EditorExportPlatform) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3592, "EditorExportPlatform", "get_message_count", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn EditorExportPlatform.get_message_type(this: godot.EditorExportPlatform, index: i64) -> godot.EditorExportPlatform.ExportMessageType needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3593, "EditorExportPlatform", "get_message_type", 2667287293, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.EditorExportPlatform.ExportMessageType { value: engine_ret[0].to_i64() }
+}
+
+pub fn EditorExportPlatform.get_message_category(this: godot.EditorExportPlatform, index: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3594, "EditorExportPlatform", "get_message_category", 844755477, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn EditorExportPlatform.get_message_text(this: godot.EditorExportPlatform, index: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3595, "EditorExportPlatform", "get_message_text", 844755477, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn EditorExportPlatform.get_worst_message_type(this: godot.EditorExportPlatform) -> godot.EditorExportPlatform.ExportMessageType needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3596, "EditorExportPlatform", "get_worst_message_type", 2580557466, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.EditorExportPlatform.ExportMessageType { value: engine_ret[0].to_i64() }
+}
+
+pub fn EditorExportPlatform.ssh_run_on_remote<A: ?Discard + godot.Text, B: ?Discard + godot.Text, D: ?Discard + godot.Text>(this: godot.EditorExportPlatform, host: A, port: B, ssh_arg: godot.PackedStringArray, cmd_args: D, output: Option<view godot.Array> = .None, port_fwd: i64 = -1) -> godot.Error needs { godot.Engine } {
+    let host_held = godot.Passed.text(4, host)
+    defer godot.Passed.drop(move host_held)
+    let port_held = godot.Passed.text(4, port)
+    defer godot.Passed.drop(move port_held)
+    let ssh_arg_words = ssh_arg.raw_words()
+    let cmd_args_held = godot.Passed.text(4, cmd_args)
+    defer godot.Passed.drop(move cmd_args_held)
+    let output_held = godot.Passed.empty(28)
+    defer godot.Passed.drop(move output_held)
+    let output_words: [u64; 1] = if output is .Some(given) { given.raw_words() } else { [output_held.word(0)] }
+    let engine_args: [u64; 7] = [host_held.word(0), port_held.word(0), ssh_arg_words[0], ssh_arg_words[1], cmd_args_held.word(0), output_words[0], port_fwd.to_u64()]
+    let engine_offsets: [u32; 6] = [0, 1, 2, 4, 5, 6]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3597, "EditorExportPlatform", "ssh_run_on_remote", 3163734797, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn EditorExportPlatform.ssh_run_on_remote_no_wait<A: ?Discard + godot.Text, B: ?Discard + godot.Text, D: ?Discard + godot.Text>(this: godot.EditorExportPlatform, host: A, port: B, ssh_args: godot.PackedStringArray, cmd_args: D, port_fwd: i64 = -1) -> i64 needs { godot.Engine } {
+    let host_held = godot.Passed.text(4, host)
+    defer godot.Passed.drop(move host_held)
+    let port_held = godot.Passed.text(4, port)
+    defer godot.Passed.drop(move port_held)
+    let ssh_args_words = ssh_args.raw_words()
+    let cmd_args_held = godot.Passed.text(4, cmd_args)
+    defer godot.Passed.drop(move cmd_args_held)
+    let engine_args: [u64; 6] = [host_held.word(0), port_held.word(0), ssh_args_words[0], ssh_args_words[1], cmd_args_held.word(0), port_fwd.to_u64()]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 4, 5]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3598, "EditorExportPlatform", "ssh_run_on_remote_no_wait", 3606362233, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn EditorExportPlatform.ssh_push_to_remote<A: ?Discard + godot.Text, B: ?Discard + godot.Text, D: ?Discard + godot.Text, E: ?Discard + godot.Text>(this: godot.EditorExportPlatform, host: A, port: B, scp_args: godot.PackedStringArray, src_file: D, dst_file: E) -> godot.Error needs { godot.Engine } {
+    let host_held = godot.Passed.text(4, host)
+    defer godot.Passed.drop(move host_held)
+    let port_held = godot.Passed.text(4, port)
+    defer godot.Passed.drop(move port_held)
+    let scp_args_words = scp_args.raw_words()
+    let src_file_held = godot.Passed.text(4, src_file)
+    defer godot.Passed.drop(move src_file_held)
+    let dst_file_held = godot.Passed.text(4, dst_file)
+    defer godot.Passed.drop(move dst_file_held)
+    let engine_args: [u64; 6] = [host_held.word(0), port_held.word(0), scp_args_words[0], scp_args_words[1], src_file_held.word(0), dst_file_held.word(0)]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 4, 5]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3599, "EditorExportPlatform", "ssh_push_to_remote", 218756989, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn EditorExportPlatform.get_internal_export_files<A: ?Discard + godot.Handle + godot.IsEditorExportPreset>(this: godot.EditorExportPlatform, preset: A, debug: bool) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 2] = [preset.object_address(), if debug { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3600, "EditorExportPlatform", "get_internal_export_files", 89550086, this.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn EditorExportPlatform.get_forced_export_files(preset: Option<view godot.EditorExportPreset> = .None) -> godot.PackedStringArray needs { godot.Engine } {
+    let preset_address: u64 = if preset is .Some(given) { given.object_address() } else { 0 }
+    let engine_args: [u64; 1] = [preset_address]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call_static(3601, "EditorExportPlatform", "get_forced_export_files", 1939331020, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}

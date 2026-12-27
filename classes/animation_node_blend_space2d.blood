@@ -1,0 +1,338 @@
+namespace godot
+
+pub linear struct AnimationNodeBlendSpace2D { priv parent: godot.AnimationRootNode }
+
+impl godot.EngineObject for AnimationNodeBlendSpace2D {
+    fn class_slot() -> u32 { 22 }
+    fn class_name() -> str { "AnimationNodeBlendSpace2D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AnimationNodeBlendSpace2D { godot.AnimationNodeBlendSpace2D { parent: godot.AnimationRootNode { parent: godot.AnimationNode { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for AnimationNodeBlendSpace2D {
+    fn object_address(this: AnimationNodeBlendSpace2D) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsAnimationRootNode for AnimationNodeBlendSpace2D {}
+impl IsAnimationNode for AnimationNodeBlendSpace2D {}
+impl IsResource for AnimationNodeBlendSpace2D {}
+
+pub fn AnimationNodeBlendSpace2D.as_animation_root_node(this: godot.AnimationNodeBlendSpace2D) -> view godot.AnimationRootNode { this.parent }
+
+pub fn AnimationNodeBlendSpace2D.as_animation_node(this: godot.AnimationNodeBlendSpace2D) -> view godot.AnimationNode { this.parent.parent }
+
+pub fn AnimationNodeBlendSpace2D.as_resource(this: godot.AnimationNodeBlendSpace2D) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn AnimationNodeBlendSpace2D.as_ref_counted(this: godot.AnimationNodeBlendSpace2D) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn AnimationNodeBlendSpace2D.as_object(this: godot.AnimationNodeBlendSpace2D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn AnimationNodeBlendSpace2D.is_null(this: godot.AnimationNodeBlendSpace2D) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn AnimationNodeBlendSpace2D.cast<T: ?Discard + godot.EngineObject>(this: godot.AnimationNodeBlendSpace2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AnimationNodeBlendSpace2D.new() -> godot.AnimationNodeBlendSpace2D needs { godot.Engine } {
+    godot.AnimationNodeBlendSpace2D.from_address(godot.Classes.create("AnimationNodeBlendSpace2D"))
+}
+
+pub fn AnimationNodeBlendSpace2D.retain(this: godot.AnimationNodeBlendSpace2D) -> godot.AnimationNodeBlendSpace2D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.AnimationNodeBlendSpace2D.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn AnimationNodeBlendSpace2D.release(move this: godot.AnimationNodeBlendSpace2D) needs { godot.Engine } {
+    let AnimationNodeBlendSpace2D { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct AnimationNodeBlendSpace2D.BlendMode { pub value: i64 }
+
+pub const AnimationNodeBlendSpace2D.BLEND_MODE_INTERPOLATED: godot.AnimationNodeBlendSpace2D.BlendMode = godot.AnimationNodeBlendSpace2D.BlendMode { value: 0 }
+pub const AnimationNodeBlendSpace2D.BLEND_MODE_DISCRETE: godot.AnimationNodeBlendSpace2D.BlendMode = godot.AnimationNodeBlendSpace2D.BlendMode { value: 1 }
+pub const AnimationNodeBlendSpace2D.BLEND_MODE_DISCRETE_CARRY: godot.AnimationNodeBlendSpace2D.BlendMode = godot.AnimationNodeBlendSpace2D.BlendMode { value: 2 }
+
+@derive(Copy, Eq)
+pub struct AnimationNodeBlendSpace2D.SyncMode { pub value: i64 }
+
+pub const AnimationNodeBlendSpace2D.SYNC_MODE_NONE: godot.AnimationNodeBlendSpace2D.SyncMode = godot.AnimationNodeBlendSpace2D.SyncMode { value: 0 }
+pub const AnimationNodeBlendSpace2D.SYNC_MODE_INDEPENDENT: godot.AnimationNodeBlendSpace2D.SyncMode = godot.AnimationNodeBlendSpace2D.SyncMode { value: 1 }
+pub const AnimationNodeBlendSpace2D.SYNC_MODE_CYCLIC_MUTABLE: godot.AnimationNodeBlendSpace2D.SyncMode = godot.AnimationNodeBlendSpace2D.SyncMode { value: 2 }
+pub const AnimationNodeBlendSpace2D.SYNC_MODE_CYCLIC_CONSTANT: godot.AnimationNodeBlendSpace2D.SyncMode = godot.AnimationNodeBlendSpace2D.SyncMode { value: 3 }
+
+pub fn AnimationNodeBlendSpace2D.add_blend_point<A: ?Discard + godot.Handle + godot.IsAnimationRootNode>(this: godot.AnimationNodeBlendSpace2D, node: A, pos: godot.Vector2, at_index: i64 = -1, name: str = "") needs { godot.Engine } {
+    let pos_words = pos.raw_words()
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 4] = [node.object_address(), pos_words[0], at_index.to_u64(), name_held.word(0)]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(444, "AnimationNodeBlendSpace2D", "add_blend_point", 768750458, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.set_blend_point_position(this: godot.AnimationNodeBlendSpace2D, point: i64, pos: godot.Vector2) needs { godot.Engine } {
+    let pos_words = pos.raw_words()
+    let engine_args: [u64; 2] = [point.to_u64(), pos_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(445, "AnimationNodeBlendSpace2D", "set_blend_point_position", 163021252, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.get_blend_point_position(this: godot.AnimationNodeBlendSpace2D, point: i64) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [point.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(446, "AnimationNodeBlendSpace2D", "get_blend_point_position", 2299179447, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.set_blend_point_node<B: ?Discard + godot.Handle + godot.IsAnimationRootNode>(this: godot.AnimationNodeBlendSpace2D, point: i64, node: B) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [point.to_u64(), node.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(447, "AnimationNodeBlendSpace2D", "set_blend_point_node", 4240341528, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.get_blend_point_node(this: godot.AnimationNodeBlendSpace2D, point: i64) -> godot.AnimationRootNode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [point.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(448, "AnimationNodeBlendSpace2D", "get_blend_point_node", 665599029, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.AnimationRootNode.from_address(engine_ret[0])
+}
+
+pub fn AnimationNodeBlendSpace2D.set_blend_point_name<B: ?Discard + godot.Text>(this: godot.AnimationNodeBlendSpace2D, point: i64, name: B) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [point.to_u64(), name_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(449, "AnimationNodeBlendSpace2D", "set_blend_point_name", 3780747571, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.get_blend_point_name(this: godot.AnimationNodeBlendSpace2D, point: i64) -> godot.StringName needs { godot.Engine } {
+    let engine_args: [u64; 1] = [point.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(450, "AnimationNodeBlendSpace2D", "get_blend_point_name", 659327637, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.find_blend_point_by_name<A: ?Discard + godot.Text>(this: godot.AnimationNodeBlendSpace2D, name: A) -> i64 needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(451, "AnimationNodeBlendSpace2D", "find_blend_point_by_name", 2458036349, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AnimationNodeBlendSpace2D.remove_blend_point(this: godot.AnimationNodeBlendSpace2D, point: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [point.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(452, "AnimationNodeBlendSpace2D", "remove_blend_point", 1286410249, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.get_blend_point_count(this: godot.AnimationNodeBlendSpace2D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(453, "AnimationNodeBlendSpace2D", "get_blend_point_count", 3905245786, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AnimationNodeBlendSpace2D.reorder_blend_point(this: godot.AnimationNodeBlendSpace2D, from_index: i64, to_index: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [from_index.to_u64(), to_index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(454, "AnimationNodeBlendSpace2D", "reorder_blend_point", 3937882851, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.add_triangle(this: godot.AnimationNodeBlendSpace2D, x: i64, y: i64, z: i64, at_index: i64 = -1) needs { godot.Engine } {
+    let engine_args: [u64; 4] = [x.to_u64(), y.to_u64(), z.to_u64(), at_index.to_u64()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(455, "AnimationNodeBlendSpace2D", "add_triangle", 753017335, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.get_triangle_point(this: godot.AnimationNodeBlendSpace2D, triangle: i64, point: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 2] = [triangle.to_u64(), point.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(456, "AnimationNodeBlendSpace2D", "get_triangle_point", 50157827, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AnimationNodeBlendSpace2D.remove_triangle(this: godot.AnimationNodeBlendSpace2D, triangle: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [triangle.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(457, "AnimationNodeBlendSpace2D", "remove_triangle", 1286410249, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.get_triangle_count(this: godot.AnimationNodeBlendSpace2D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(458, "AnimationNodeBlendSpace2D", "get_triangle_count", 3905245786, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AnimationNodeBlendSpace2D.set_min_space(this: godot.AnimationNodeBlendSpace2D, min_space: godot.Vector2) needs { godot.Engine } {
+    let min_space_words = min_space.raw_words()
+    let engine_args: [u64; 1] = [min_space_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(459, "AnimationNodeBlendSpace2D", "set_min_space", 743155724, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.get_min_space(this: godot.AnimationNodeBlendSpace2D) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(460, "AnimationNodeBlendSpace2D", "get_min_space", 3341600327, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.set_max_space(this: godot.AnimationNodeBlendSpace2D, max_space: godot.Vector2) needs { godot.Engine } {
+    let max_space_words = max_space.raw_words()
+    let engine_args: [u64; 1] = [max_space_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(461, "AnimationNodeBlendSpace2D", "set_max_space", 743155724, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.get_max_space(this: godot.AnimationNodeBlendSpace2D) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(462, "AnimationNodeBlendSpace2D", "get_max_space", 3341600327, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.set_snap(this: godot.AnimationNodeBlendSpace2D, snap: godot.Vector2) needs { godot.Engine } {
+    let snap_words = snap.raw_words()
+    let engine_args: [u64; 1] = [snap_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(463, "AnimationNodeBlendSpace2D", "set_snap", 743155724, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.get_snap(this: godot.AnimationNodeBlendSpace2D) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(464, "AnimationNodeBlendSpace2D", "get_snap", 3341600327, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.set_x_label<A: ?Discard + godot.Text>(this: godot.AnimationNodeBlendSpace2D, text: A) needs { godot.Engine } {
+    let text_held = godot.Passed.text(4, text)
+    defer godot.Passed.drop(move text_held)
+    let engine_args: [u64; 1] = [text_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(465, "AnimationNodeBlendSpace2D", "set_x_label", 83702148, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.get_x_label(this: godot.AnimationNodeBlendSpace2D) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(466, "AnimationNodeBlendSpace2D", "get_x_label", 201670096, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.set_y_label<A: ?Discard + godot.Text>(this: godot.AnimationNodeBlendSpace2D, text: A) needs { godot.Engine } {
+    let text_held = godot.Passed.text(4, text)
+    defer godot.Passed.drop(move text_held)
+    let engine_args: [u64; 1] = [text_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(467, "AnimationNodeBlendSpace2D", "set_y_label", 83702148, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.get_y_label(this: godot.AnimationNodeBlendSpace2D) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(468, "AnimationNodeBlendSpace2D", "get_y_label", 201670096, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.set_auto_triangles(this: godot.AnimationNodeBlendSpace2D, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(469, "AnimationNodeBlendSpace2D", "set_auto_triangles", 2586408642, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.get_auto_triangles(this: godot.AnimationNodeBlendSpace2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(470, "AnimationNodeBlendSpace2D", "get_auto_triangles", 36873697, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AnimationNodeBlendSpace2D.set_blend_mode(this: godot.AnimationNodeBlendSpace2D, mode: godot.AnimationNodeBlendSpace2D.BlendMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(471, "AnimationNodeBlendSpace2D", "set_blend_mode", 81193520, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.get_blend_mode(this: godot.AnimationNodeBlendSpace2D) -> godot.AnimationNodeBlendSpace2D.BlendMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(472, "AnimationNodeBlendSpace2D", "get_blend_mode", 1398433632, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.AnimationNodeBlendSpace2D.BlendMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn AnimationNodeBlendSpace2D.set_use_sync(this: godot.AnimationNodeBlendSpace2D, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(473, "AnimationNodeBlendSpace2D", "set_use_sync", 2586408642, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.is_using_sync(this: godot.AnimationNodeBlendSpace2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(474, "AnimationNodeBlendSpace2D", "is_using_sync", 36873697, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AnimationNodeBlendSpace2D.set_sync_mode(this: godot.AnimationNodeBlendSpace2D, sync_mode: godot.AnimationNodeBlendSpace2D.SyncMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [sync_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(475, "AnimationNodeBlendSpace2D", "set_sync_mode", 2615784488, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.get_sync_mode(this: godot.AnimationNodeBlendSpace2D) -> godot.AnimationNodeBlendSpace2D.SyncMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(476, "AnimationNodeBlendSpace2D", "get_sync_mode", 242032665, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.AnimationNodeBlendSpace2D.SyncMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn AnimationNodeBlendSpace2D.set_cyclic_length(this: godot.AnimationNodeBlendSpace2D, length: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [length.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(477, "AnimationNodeBlendSpace2D", "set_cyclic_length", 373806689, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AnimationNodeBlendSpace2D.get_cyclic_length(this: godot.AnimationNodeBlendSpace2D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(478, "AnimationNodeBlendSpace2D", "get_cyclic_length", 1740695150, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}

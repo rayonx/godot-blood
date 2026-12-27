@@ -1,0 +1,146 @@
+namespace godot
+
+pub linear struct XRPose { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for XRPose {
+    fn class_slot() -> u32 { 1029 }
+    fn class_name() -> str { "XRPose" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> XRPose { godot.XRPose { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for XRPose {
+    fn object_address(this: XRPose) -> u64 { this.parent.pointer }
+}
+
+pub fn XRPose.as_ref_counted(this: godot.XRPose) -> view godot.RefCounted { this.parent }
+
+pub fn XRPose.as_object(this: godot.XRPose) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn XRPose.is_null(this: godot.XRPose) -> bool { this.parent.pointer == 0 }
+
+pub fn XRPose.cast<T: ?Discard + godot.EngineObject>(this: godot.XRPose) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn XRPose.new() -> godot.XRPose needs { godot.Engine } {
+    godot.XRPose.from_address(godot.Classes.create("XRPose"))
+}
+
+pub fn XRPose.retain(this: godot.XRPose) -> godot.XRPose needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.XRPose.from_address(this.parent.pointer)
+}
+
+pub fn XRPose.release(move this: godot.XRPose) needs { godot.Engine } {
+    let XRPose { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct XRPose.TrackingConfidence { pub value: i64 }
+
+pub const XRPose.XR_TRACKING_CONFIDENCE_NONE: godot.XRPose.TrackingConfidence = godot.XRPose.TrackingConfidence { value: 0 }
+pub const XRPose.XR_TRACKING_CONFIDENCE_LOW: godot.XRPose.TrackingConfidence = godot.XRPose.TrackingConfidence { value: 1 }
+pub const XRPose.XR_TRACKING_CONFIDENCE_HIGH: godot.XRPose.TrackingConfidence = godot.XRPose.TrackingConfidence { value: 2 }
+
+pub fn XRPose.set_has_tracking_data(this: godot.XRPose, has_tracking_data: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if has_tracking_data { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15313, "XRPose", "set_has_tracking_data", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRPose.get_has_tracking_data(this: godot.XRPose) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15314, "XRPose", "get_has_tracking_data", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn XRPose.set_name<A: ?Discard + godot.Text>(this: godot.XRPose, name: A) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15315, "XRPose", "set_name", 3304788590, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRPose.get_name(this: godot.XRPose) -> godot.StringName needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15316, "XRPose", "get_name", 2002593661, this.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn XRPose.set_transform(this: godot.XRPose, transform: godot.Transform3D) needs { godot.Engine } {
+    let transform_words = transform.raw_words()
+    let engine_args: [u64; 6] = [transform_words[0], transform_words[1], transform_words[2], transform_words[3], transform_words[4], transform_words[5]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15317, "XRPose", "set_transform", 2952846383, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRPose.get_transform(this: godot.XRPose) -> godot.Transform3D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 6] = [0, 0, 0, 0, 0, 0]
+    godot.Classes.call(15318, "XRPose", "get_transform", 3229777777, this.parent.pointer, engine_args, engine_offsets, 18, mut engine_ret)
+    godot.Transform3D.from_raw_words(engine_ret)
+}
+
+pub fn XRPose.get_adjusted_transform(this: godot.XRPose) -> godot.Transform3D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 6] = [0, 0, 0, 0, 0, 0]
+    godot.Classes.call(15319, "XRPose", "get_adjusted_transform", 3229777777, this.parent.pointer, engine_args, engine_offsets, 18, mut engine_ret)
+    godot.Transform3D.from_raw_words(engine_ret)
+}
+
+pub fn XRPose.set_linear_velocity(this: godot.XRPose, velocity: godot.Vector3) needs { godot.Engine } {
+    let velocity_words = velocity.raw_words()
+    let engine_args: [u64; 2] = [velocity_words[0], velocity_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15320, "XRPose", "set_linear_velocity", 3460891852, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRPose.get_linear_velocity(this: godot.XRPose) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(15321, "XRPose", "get_linear_velocity", 3360562783, this.parent.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn XRPose.set_angular_velocity(this: godot.XRPose, velocity: godot.Vector3) needs { godot.Engine } {
+    let velocity_words = velocity.raw_words()
+    let engine_args: [u64; 2] = [velocity_words[0], velocity_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15322, "XRPose", "set_angular_velocity", 3460891852, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRPose.get_angular_velocity(this: godot.XRPose) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(15323, "XRPose", "get_angular_velocity", 3360562783, this.parent.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn XRPose.set_tracking_confidence(this: godot.XRPose, tracking_confidence: godot.XRPose.TrackingConfidence) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [tracking_confidence.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15324, "XRPose", "set_tracking_confidence", 4171656666, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRPose.get_tracking_confidence(this: godot.XRPose) -> godot.XRPose.TrackingConfidence needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15325, "XRPose", "get_tracking_confidence", 2064923680, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.XRPose.TrackingConfidence { value: engine_ret[0].to_i64() }
+}

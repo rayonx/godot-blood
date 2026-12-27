@@ -1,0 +1,204 @@
+namespace godot
+
+pub linear struct XRHandTracker { priv parent: godot.XRPositionalTracker }
+
+impl godot.EngineObject for XRHandTracker {
+    fn class_slot() -> u32 { 1024 }
+    fn class_name() -> str { "XRHandTracker" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> XRHandTracker { godot.XRHandTracker { parent: godot.XRPositionalTracker { parent: godot.XRTracker { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for XRHandTracker {
+    fn object_address(this: XRHandTracker) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsXRTracker for XRHandTracker {}
+
+pub fn XRHandTracker.as_xr_positional_tracker(this: godot.XRHandTracker) -> view godot.XRPositionalTracker { this.parent }
+
+pub fn XRHandTracker.as_xr_tracker(this: godot.XRHandTracker) -> view godot.XRTracker { this.parent.parent }
+
+pub fn XRHandTracker.as_ref_counted(this: godot.XRHandTracker) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn XRHandTracker.as_object(this: godot.XRHandTracker) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn XRHandTracker.is_null(this: godot.XRHandTracker) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn XRHandTracker.cast<T: ?Discard + godot.EngineObject>(this: godot.XRHandTracker) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn XRHandTracker.new() -> godot.XRHandTracker needs { godot.Engine } {
+    godot.XRHandTracker.from_address(godot.Classes.create("XRHandTracker"))
+}
+
+pub fn XRHandTracker.retain(this: godot.XRHandTracker) -> godot.XRHandTracker needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.XRHandTracker.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn XRHandTracker.release(move this: godot.XRHandTracker) needs { godot.Engine } {
+    let XRHandTracker { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct XRHandTracker.HandTrackingSource { pub value: i64 }
+
+pub const XRHandTracker.HAND_TRACKING_SOURCE_UNKNOWN: godot.XRHandTracker.HandTrackingSource = godot.XRHandTracker.HandTrackingSource { value: 0 }
+pub const XRHandTracker.HAND_TRACKING_SOURCE_UNOBSTRUCTED: godot.XRHandTracker.HandTrackingSource = godot.XRHandTracker.HandTrackingSource { value: 1 }
+pub const XRHandTracker.HAND_TRACKING_SOURCE_CONTROLLER: godot.XRHandTracker.HandTrackingSource = godot.XRHandTracker.HandTrackingSource { value: 2 }
+pub const XRHandTracker.HAND_TRACKING_SOURCE_NOT_TRACKED: godot.XRHandTracker.HandTrackingSource = godot.XRHandTracker.HandTrackingSource { value: 3 }
+pub const XRHandTracker.HAND_TRACKING_SOURCE_MAX: godot.XRHandTracker.HandTrackingSource = godot.XRHandTracker.HandTrackingSource { value: 4 }
+
+@derive(Copy, Eq)
+pub struct XRHandTracker.HandJoint { pub value: i64 }
+
+pub const XRHandTracker.HAND_JOINT_PALM: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 0 }
+pub const XRHandTracker.HAND_JOINT_WRIST: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 1 }
+pub const XRHandTracker.HAND_JOINT_THUMB_METACARPAL: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 2 }
+pub const XRHandTracker.HAND_JOINT_THUMB_PHALANX_PROXIMAL: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 3 }
+pub const XRHandTracker.HAND_JOINT_THUMB_PHALANX_DISTAL: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 4 }
+pub const XRHandTracker.HAND_JOINT_THUMB_TIP: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 5 }
+pub const XRHandTracker.HAND_JOINT_INDEX_FINGER_METACARPAL: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 6 }
+pub const XRHandTracker.HAND_JOINT_INDEX_FINGER_PHALANX_PROXIMAL: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 7 }
+pub const XRHandTracker.HAND_JOINT_INDEX_FINGER_PHALANX_INTERMEDIATE: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 8 }
+pub const XRHandTracker.HAND_JOINT_INDEX_FINGER_PHALANX_DISTAL: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 9 }
+pub const XRHandTracker.HAND_JOINT_INDEX_FINGER_TIP: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 10 }
+pub const XRHandTracker.HAND_JOINT_MIDDLE_FINGER_METACARPAL: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 11 }
+pub const XRHandTracker.HAND_JOINT_MIDDLE_FINGER_PHALANX_PROXIMAL: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 12 }
+pub const XRHandTracker.HAND_JOINT_MIDDLE_FINGER_PHALANX_INTERMEDIATE: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 13 }
+pub const XRHandTracker.HAND_JOINT_MIDDLE_FINGER_PHALANX_DISTAL: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 14 }
+pub const XRHandTracker.HAND_JOINT_MIDDLE_FINGER_TIP: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 15 }
+pub const XRHandTracker.HAND_JOINT_RING_FINGER_METACARPAL: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 16 }
+pub const XRHandTracker.HAND_JOINT_RING_FINGER_PHALANX_PROXIMAL: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 17 }
+pub const XRHandTracker.HAND_JOINT_RING_FINGER_PHALANX_INTERMEDIATE: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 18 }
+pub const XRHandTracker.HAND_JOINT_RING_FINGER_PHALANX_DISTAL: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 19 }
+pub const XRHandTracker.HAND_JOINT_RING_FINGER_TIP: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 20 }
+pub const XRHandTracker.HAND_JOINT_PINKY_FINGER_METACARPAL: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 21 }
+pub const XRHandTracker.HAND_JOINT_PINKY_FINGER_PHALANX_PROXIMAL: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 22 }
+pub const XRHandTracker.HAND_JOINT_PINKY_FINGER_PHALANX_INTERMEDIATE: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 23 }
+pub const XRHandTracker.HAND_JOINT_PINKY_FINGER_PHALANX_DISTAL: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 24 }
+pub const XRHandTracker.HAND_JOINT_PINKY_FINGER_TIP: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 25 }
+pub const XRHandTracker.HAND_JOINT_MAX: godot.XRHandTracker.HandJoint = godot.XRHandTracker.HandJoint { value: 26 }
+
+@derive(Copy, Eq)
+pub struct XRHandTracker.HandJointFlags { pub value: i64 }
+
+pub fn XRHandTracker.HandJointFlags.with(this: godot.XRHandTracker.HandJointFlags, other: godot.XRHandTracker.HandJointFlags) -> godot.XRHandTracker.HandJointFlags { godot.XRHandTracker.HandJointFlags { value: this.value | other.value } }
+
+pub fn XRHandTracker.HandJointFlags.has(this: godot.XRHandTracker.HandJointFlags, other: godot.XRHandTracker.HandJointFlags) -> bool { this.value & other.value == other.value }
+
+pub const XRHandTracker.HAND_JOINT_FLAG_ORIENTATION_VALID: godot.XRHandTracker.HandJointFlags = godot.XRHandTracker.HandJointFlags { value: 1 }
+pub const XRHandTracker.HAND_JOINT_FLAG_ORIENTATION_TRACKED: godot.XRHandTracker.HandJointFlags = godot.XRHandTracker.HandJointFlags { value: 2 }
+pub const XRHandTracker.HAND_JOINT_FLAG_POSITION_VALID: godot.XRHandTracker.HandJointFlags = godot.XRHandTracker.HandJointFlags { value: 4 }
+pub const XRHandTracker.HAND_JOINT_FLAG_POSITION_TRACKED: godot.XRHandTracker.HandJointFlags = godot.XRHandTracker.HandJointFlags { value: 8 }
+pub const XRHandTracker.HAND_JOINT_FLAG_LINEAR_VELOCITY_VALID: godot.XRHandTracker.HandJointFlags = godot.XRHandTracker.HandJointFlags { value: 16 }
+pub const XRHandTracker.HAND_JOINT_FLAG_ANGULAR_VELOCITY_VALID: godot.XRHandTracker.HandJointFlags = godot.XRHandTracker.HandJointFlags { value: 32 }
+
+pub fn XRHandTracker.set_has_tracking_data(this: godot.XRHandTracker, has_data: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if has_data { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15252, "XRHandTracker", "set_has_tracking_data", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRHandTracker.get_has_tracking_data(this: godot.XRHandTracker) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15253, "XRHandTracker", "get_has_tracking_data", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn XRHandTracker.set_hand_tracking_source(this: godot.XRHandTracker, source: godot.XRHandTracker.HandTrackingSource) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [source.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15254, "XRHandTracker", "set_hand_tracking_source", 2958308861, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRHandTracker.get_hand_tracking_source(this: godot.XRHandTracker) -> godot.XRHandTracker.HandTrackingSource needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15255, "XRHandTracker", "get_hand_tracking_source", 2475045250, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.XRHandTracker.HandTrackingSource { value: engine_ret[0].to_i64() }
+}
+
+pub fn XRHandTracker.set_hand_joint_flags(this: godot.XRHandTracker, joint: godot.XRHandTracker.HandJoint, flags: godot.XRHandTracker.HandJointFlags) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [joint.value.to_u64(), flags.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15256, "XRHandTracker", "set_hand_joint_flags", 3028437365, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRHandTracker.get_hand_joint_flags(this: godot.XRHandTracker, joint: godot.XRHandTracker.HandJoint) -> godot.XRHandTracker.HandJointFlags needs { godot.Engine } {
+    let engine_args: [u64; 1] = [joint.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15257, "XRHandTracker", "get_hand_joint_flags", 1730972401, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.XRHandTracker.HandJointFlags { value: engine_ret[0].to_i64() }
+}
+
+pub fn XRHandTracker.set_hand_joint_transform(this: godot.XRHandTracker, joint: godot.XRHandTracker.HandJoint, transform: godot.Transform3D) needs { godot.Engine } {
+    let transform_words = transform.raw_words()
+    let engine_args: [u64; 7] = [joint.value.to_u64(), transform_words[0], transform_words[1], transform_words[2], transform_words[3], transform_words[4], transform_words[5]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15258, "XRHandTracker", "set_hand_joint_transform", 2529959613, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRHandTracker.get_hand_joint_transform(this: godot.XRHandTracker, joint: godot.XRHandTracker.HandJoint) -> godot.Transform3D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [joint.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 6] = [0, 0, 0, 0, 0, 0]
+    godot.Classes.call(15259, "XRHandTracker", "get_hand_joint_transform", 1090840196, this.parent.parent.parent.pointer, engine_args, engine_offsets, 18, mut engine_ret)
+    godot.Transform3D.from_raw_words(engine_ret)
+}
+
+pub fn XRHandTracker.set_hand_joint_radius(this: godot.XRHandTracker, joint: godot.XRHandTracker.HandJoint, radius: f64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [joint.value.to_u64(), radius.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15260, "XRHandTracker", "set_hand_joint_radius", 2723659615, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRHandTracker.get_hand_joint_radius(this: godot.XRHandTracker, joint: godot.XRHandTracker.HandJoint) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [joint.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15261, "XRHandTracker", "get_hand_joint_radius", 3400025734, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn XRHandTracker.set_hand_joint_linear_velocity(this: godot.XRHandTracker, joint: godot.XRHandTracker.HandJoint, linear_velocity: godot.Vector3) needs { godot.Engine } {
+    let linear_velocity_words = linear_velocity.raw_words()
+    let engine_args: [u64; 3] = [joint.value.to_u64(), linear_velocity_words[0], linear_velocity_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15262, "XRHandTracker", "set_hand_joint_linear_velocity", 1978646737, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRHandTracker.get_hand_joint_linear_velocity(this: godot.XRHandTracker, joint: godot.XRHandTracker.HandJoint) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [joint.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(15263, "XRHandTracker", "get_hand_joint_linear_velocity", 547240792, this.parent.parent.parent.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn XRHandTracker.set_hand_joint_angular_velocity(this: godot.XRHandTracker, joint: godot.XRHandTracker.HandJoint, angular_velocity: godot.Vector3) needs { godot.Engine } {
+    let angular_velocity_words = angular_velocity.raw_words()
+    let engine_args: [u64; 3] = [joint.value.to_u64(), angular_velocity_words[0], angular_velocity_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15264, "XRHandTracker", "set_hand_joint_angular_velocity", 1978646737, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRHandTracker.get_hand_joint_angular_velocity(this: godot.XRHandTracker, joint: godot.XRHandTracker.HandJoint) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [joint.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(15265, "XRHandTracker", "get_hand_joint_angular_velocity", 547240792, this.parent.parent.parent.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}

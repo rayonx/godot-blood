@@ -1,0 +1,55 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct GridContainer { priv pointer: u64 }
+
+impl godot.EngineObject for GridContainer {
+    fn class_slot() -> u32 { 339 }
+    fn class_name() -> str { "GridContainer" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> GridContainer { godot.GridContainer { pointer: address } }
+}
+
+impl godot.Handle for GridContainer {
+    fn object_address(this: GridContainer) -> u64 { this.pointer }
+}
+
+impl IsControl for GridContainer {}
+impl IsNode for GridContainer {}
+
+pub fn GridContainer.as_container(this: godot.GridContainer) -> godot.Container { godot.Container.from_address(this.pointer) }
+
+pub fn GridContainer.as_control(this: godot.GridContainer) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn GridContainer.as_canvas_item(this: godot.GridContainer) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn GridContainer.as_node(this: godot.GridContainer) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn GridContainer.as_object(this: godot.GridContainer) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn GridContainer.is_null(this: godot.GridContainer) -> bool { this.pointer == 0 }
+
+pub fn GridContainer.cast<T: ?Discard + godot.EngineObject>(this: godot.GridContainer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn GridContainer.new() -> godot.GridContainer needs { godot.Engine } {
+    godot.GridContainer.from_address(godot.Classes.create("GridContainer"))
+}
+
+pub fn GridContainer.free(this: godot.GridContainer) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn GridContainer.set_columns(this: godot.GridContainer, columns: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [columns.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5434, "GridContainer", "set_columns", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridContainer.get_columns(this: godot.GridContainer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5435, "GridContainer", "get_columns", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

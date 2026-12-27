@@ -1,0 +1,67 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct MeshInstance2D { priv pointer: u64 }
+
+impl godot.EngineObject for MeshInstance2D {
+    fn class_slot() -> u32 { 432 }
+    fn class_name() -> str { "MeshInstance2D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> MeshInstance2D { godot.MeshInstance2D { pointer: address } }
+}
+
+impl godot.Handle for MeshInstance2D {
+    fn object_address(this: MeshInstance2D) -> u64 { this.pointer }
+}
+
+impl IsNode for MeshInstance2D {}
+
+pub fn MeshInstance2D.as_node2d(this: godot.MeshInstance2D) -> godot.Node2D { godot.Node2D.from_address(this.pointer) }
+
+pub fn MeshInstance2D.as_canvas_item(this: godot.MeshInstance2D) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn MeshInstance2D.as_node(this: godot.MeshInstance2D) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn MeshInstance2D.as_object(this: godot.MeshInstance2D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn MeshInstance2D.is_null(this: godot.MeshInstance2D) -> bool { this.pointer == 0 }
+
+pub fn MeshInstance2D.cast<T: ?Discard + godot.EngineObject>(this: godot.MeshInstance2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn MeshInstance2D.new() -> godot.MeshInstance2D needs { godot.Engine } {
+    godot.MeshInstance2D.from_address(godot.Classes.create("MeshInstance2D"))
+}
+
+pub fn MeshInstance2D.free(this: godot.MeshInstance2D) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn MeshInstance2D.set_mesh<A: ?Discard + godot.Handle + godot.IsMesh>(this: godot.MeshInstance2D, mesh: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mesh.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6781, "MeshInstance2D", "set_mesh", 194775623, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MeshInstance2D.get_mesh(this: godot.MeshInstance2D) -> godot.Mesh needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6782, "MeshInstance2D", "get_mesh", 1808005922, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Mesh.from_address(engine_ret[0])
+}
+
+pub fn MeshInstance2D.set_texture<A: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.MeshInstance2D, texture: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [texture.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6783, "MeshInstance2D", "set_texture", 4051416890, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MeshInstance2D.get_texture(this: godot.MeshInstance2D) -> godot.Texture2D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6784, "MeshInstance2D", "get_texture", 3635182373, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Texture2D.from_address(engine_ret[0])
+}

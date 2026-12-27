@@ -1,0 +1,45 @@
+namespace godot
+
+pub linear struct AudioEffectBandLimitFilter { priv parent: godot.AudioEffectFilter }
+
+impl godot.EngineObject for AudioEffectBandLimitFilter {
+    fn class_slot() -> u32 { 48 }
+    fn class_name() -> str { "AudioEffectBandLimitFilter" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioEffectBandLimitFilter { godot.AudioEffectBandLimitFilter { parent: godot.AudioEffectFilter { parent: godot.AudioEffect { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for AudioEffectBandLimitFilter {
+    fn object_address(this: AudioEffectBandLimitFilter) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsAudioEffect for AudioEffectBandLimitFilter {}
+impl IsResource for AudioEffectBandLimitFilter {}
+
+pub fn AudioEffectBandLimitFilter.as_audio_effect_filter(this: godot.AudioEffectBandLimitFilter) -> view godot.AudioEffectFilter { this.parent }
+
+pub fn AudioEffectBandLimitFilter.as_audio_effect(this: godot.AudioEffectBandLimitFilter) -> view godot.AudioEffect { this.parent.parent }
+
+pub fn AudioEffectBandLimitFilter.as_resource(this: godot.AudioEffectBandLimitFilter) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn AudioEffectBandLimitFilter.as_ref_counted(this: godot.AudioEffectBandLimitFilter) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn AudioEffectBandLimitFilter.as_object(this: godot.AudioEffectBandLimitFilter) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn AudioEffectBandLimitFilter.is_null(this: godot.AudioEffectBandLimitFilter) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn AudioEffectBandLimitFilter.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioEffectBandLimitFilter) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioEffectBandLimitFilter.new() -> godot.AudioEffectBandLimitFilter needs { godot.Engine } {
+    godot.AudioEffectBandLimitFilter.from_address(godot.Classes.create("AudioEffectBandLimitFilter"))
+}
+
+pub fn AudioEffectBandLimitFilter.retain(this: godot.AudioEffectBandLimitFilter) -> godot.AudioEffectBandLimitFilter needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.AudioEffectBandLimitFilter.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn AudioEffectBandLimitFilter.release(move this: godot.AudioEffectBandLimitFilter) needs { godot.Engine } {
+    let AudioEffectBandLimitFilter { parent } = move this
+    parent.release()
+}

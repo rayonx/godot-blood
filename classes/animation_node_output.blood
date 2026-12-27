@@ -1,0 +1,43 @@
+namespace godot
+
+pub linear struct AnimationNodeOutput { priv parent: godot.AnimationNode }
+
+impl godot.EngineObject for AnimationNodeOutput {
+    fn class_slot() -> u32 { 26 }
+    fn class_name() -> str { "AnimationNodeOutput" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AnimationNodeOutput { godot.AnimationNodeOutput { parent: godot.AnimationNode { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for AnimationNodeOutput {
+    fn object_address(this: AnimationNodeOutput) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsAnimationNode for AnimationNodeOutput {}
+impl IsResource for AnimationNodeOutput {}
+
+pub fn AnimationNodeOutput.as_animation_node(this: godot.AnimationNodeOutput) -> view godot.AnimationNode { this.parent }
+
+pub fn AnimationNodeOutput.as_resource(this: godot.AnimationNodeOutput) -> view godot.Resource { this.parent.parent }
+
+pub fn AnimationNodeOutput.as_ref_counted(this: godot.AnimationNodeOutput) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn AnimationNodeOutput.as_object(this: godot.AnimationNodeOutput) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn AnimationNodeOutput.is_null(this: godot.AnimationNodeOutput) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn AnimationNodeOutput.cast<T: ?Discard + godot.EngineObject>(this: godot.AnimationNodeOutput) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AnimationNodeOutput.new() -> godot.AnimationNodeOutput needs { godot.Engine } {
+    godot.AnimationNodeOutput.from_address(godot.Classes.create("AnimationNodeOutput"))
+}
+
+pub fn AnimationNodeOutput.retain(this: godot.AnimationNodeOutput) -> godot.AnimationNodeOutput needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.AnimationNodeOutput.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn AnimationNodeOutput.release(move this: godot.AnimationNodeOutput) needs { godot.Engine } {
+    let AnimationNodeOutput { parent } = move this
+    parent.release()
+}

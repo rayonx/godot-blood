@@ -1,0 +1,834 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct PopupMenu { priv pointer: u64 }
+
+impl godot.EngineObject for PopupMenu {
+    fn class_slot() -> u32 { 627 }
+    fn class_name() -> str { "PopupMenu" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> PopupMenu { godot.PopupMenu { pointer: address } }
+}
+
+impl godot.Handle for PopupMenu {
+    fn object_address(this: PopupMenu) -> u64 { this.pointer }
+}
+
+pub trait IsPopupMenu {}
+
+impl IsPopupMenu for godot.Null {}
+
+impl IsPopupMenu for PopupMenu {}
+impl IsWindow for PopupMenu {}
+impl IsNode for PopupMenu {}
+
+pub fn PopupMenu.as_popup(this: godot.PopupMenu) -> godot.Popup { godot.Popup.from_address(this.pointer) }
+
+pub fn PopupMenu.as_window(this: godot.PopupMenu) -> godot.Window { godot.Window.from_address(this.pointer) }
+
+pub fn PopupMenu.as_viewport(this: godot.PopupMenu) -> godot.Viewport { godot.Viewport.from_address(this.pointer) }
+
+pub fn PopupMenu.as_node(this: godot.PopupMenu) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn PopupMenu.as_object(this: godot.PopupMenu) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn PopupMenu.is_null(this: godot.PopupMenu) -> bool { this.pointer == 0 }
+
+pub fn PopupMenu.cast<T: ?Discard + godot.EngineObject>(this: godot.PopupMenu) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn PopupMenu.new() -> godot.PopupMenu needs { godot.Engine } {
+    godot.PopupMenu.from_address(godot.Classes.create("PopupMenu"))
+}
+
+pub fn PopupMenu.free(this: godot.PopupMenu) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn PopupMenu.activate_item_by_event<A: ?Discard + godot.Handle + godot.IsInputEvent>(this: godot.PopupMenu, event: A, for_global_only: bool = false) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 2] = [event.object_address(), if for_global_only { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9744, "PopupMenu", "activate_item_by_event", 3716412023, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PopupMenu.set_prefer_native_menu(this: godot.PopupMenu, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9745, "PopupMenu", "set_prefer_native_menu", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.is_prefer_native_menu(this: godot.PopupMenu) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9746, "PopupMenu", "is_prefer_native_menu", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PopupMenu.is_native_menu(this: godot.PopupMenu) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9747, "PopupMenu", "is_native_menu", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PopupMenu.add_item<A: ?Discard + godot.Text>(this: godot.PopupMenu, label: A, id: i64 = -1, accel: godot.Key = godot.KEY_NONE) needs { godot.Engine } {
+    let label_held = godot.Passed.text(4, label)
+    defer godot.Passed.drop(move label_held)
+    let engine_args: [u64; 3] = [label_held.word(0), id.to_u64(), accel.value.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9748, "PopupMenu", "add_item", 3674230041, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.add_icon_item<A: ?Discard + godot.Handle + godot.IsTexture2D, B: ?Discard + godot.Text>(this: godot.PopupMenu, texture: A, label: B, id: i64 = -1, accel: godot.Key = godot.KEY_NONE) needs { godot.Engine } {
+    let label_held = godot.Passed.text(4, label)
+    defer godot.Passed.drop(move label_held)
+    let engine_args: [u64; 4] = [texture.object_address(), label_held.word(0), id.to_u64(), accel.value.to_u64()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9749, "PopupMenu", "add_icon_item", 1086190128, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.add_check_item<A: ?Discard + godot.Text>(this: godot.PopupMenu, label: A, id: i64 = -1, accel: godot.Key = godot.KEY_NONE) needs { godot.Engine } {
+    let label_held = godot.Passed.text(4, label)
+    defer godot.Passed.drop(move label_held)
+    let engine_args: [u64; 3] = [label_held.word(0), id.to_u64(), accel.value.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9750, "PopupMenu", "add_check_item", 3674230041, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.add_icon_check_item<A: ?Discard + godot.Handle + godot.IsTexture2D, B: ?Discard + godot.Text>(this: godot.PopupMenu, texture: A, label: B, id: i64 = -1, accel: godot.Key = godot.KEY_NONE) needs { godot.Engine } {
+    let label_held = godot.Passed.text(4, label)
+    defer godot.Passed.drop(move label_held)
+    let engine_args: [u64; 4] = [texture.object_address(), label_held.word(0), id.to_u64(), accel.value.to_u64()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9751, "PopupMenu", "add_icon_check_item", 1086190128, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.add_radio_check_item<A: ?Discard + godot.Text>(this: godot.PopupMenu, label: A, id: i64 = -1, accel: godot.Key = godot.KEY_NONE) needs { godot.Engine } {
+    let label_held = godot.Passed.text(4, label)
+    defer godot.Passed.drop(move label_held)
+    let engine_args: [u64; 3] = [label_held.word(0), id.to_u64(), accel.value.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9752, "PopupMenu", "add_radio_check_item", 3674230041, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.add_icon_radio_check_item<A: ?Discard + godot.Handle + godot.IsTexture2D, B: ?Discard + godot.Text>(this: godot.PopupMenu, texture: A, label: B, id: i64 = -1, accel: godot.Key = godot.KEY_NONE) needs { godot.Engine } {
+    let label_held = godot.Passed.text(4, label)
+    defer godot.Passed.drop(move label_held)
+    let engine_args: [u64; 4] = [texture.object_address(), label_held.word(0), id.to_u64(), accel.value.to_u64()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9753, "PopupMenu", "add_icon_radio_check_item", 1086190128, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.add_multistate_item<A: ?Discard + godot.Text>(this: godot.PopupMenu, label: A, max_states: i64, default_state: i64 = 0, id: i64 = -1, accel: godot.Key = godot.KEY_NONE) needs { godot.Engine } {
+    let label_held = godot.Passed.text(4, label)
+    defer godot.Passed.drop(move label_held)
+    let engine_args: [u64; 5] = [label_held.word(0), max_states.to_u64(), default_state.to_u64(), id.to_u64(), accel.value.to_u64()]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9754, "PopupMenu", "add_multistate_item", 150780458, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.add_shortcut<A: ?Discard + godot.Handle + godot.IsShortcut>(this: godot.PopupMenu, shortcut: A, id: i64 = -1, global: bool = false, allow_echo: bool = false) needs { godot.Engine } {
+    let engine_args: [u64; 4] = [shortcut.object_address(), id.to_u64(), if global { 1 } else { 0 }, if allow_echo { 1 } else { 0 }]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9755, "PopupMenu", "add_shortcut", 3451850107, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.add_icon_shortcut<A: ?Discard + godot.Handle + godot.IsTexture2D, B: ?Discard + godot.Handle + godot.IsShortcut>(this: godot.PopupMenu, texture: A, shortcut: B, id: i64 = -1, global: bool = false, allow_echo: bool = false) needs { godot.Engine } {
+    let engine_args: [u64; 5] = [texture.object_address(), shortcut.object_address(), id.to_u64(), if global { 1 } else { 0 }, if allow_echo { 1 } else { 0 }]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9756, "PopupMenu", "add_icon_shortcut", 2997871092, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.add_check_shortcut<A: ?Discard + godot.Handle + godot.IsShortcut>(this: godot.PopupMenu, shortcut: A, id: i64 = -1, global: bool = false) needs { godot.Engine } {
+    let engine_args: [u64; 3] = [shortcut.object_address(), id.to_u64(), if global { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9757, "PopupMenu", "add_check_shortcut", 1642193386, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.add_icon_check_shortcut<A: ?Discard + godot.Handle + godot.IsTexture2D, B: ?Discard + godot.Handle + godot.IsShortcut>(this: godot.PopupMenu, texture: A, shortcut: B, id: i64 = -1, global: bool = false) needs { godot.Engine } {
+    let engine_args: [u64; 4] = [texture.object_address(), shortcut.object_address(), id.to_u64(), if global { 1 } else { 0 }]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9758, "PopupMenu", "add_icon_check_shortcut", 3856247530, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.add_radio_check_shortcut<A: ?Discard + godot.Handle + godot.IsShortcut>(this: godot.PopupMenu, shortcut: A, id: i64 = -1, global: bool = false) needs { godot.Engine } {
+    let engine_args: [u64; 3] = [shortcut.object_address(), id.to_u64(), if global { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9759, "PopupMenu", "add_radio_check_shortcut", 1642193386, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.add_icon_radio_check_shortcut<A: ?Discard + godot.Handle + godot.IsTexture2D, B: ?Discard + godot.Handle + godot.IsShortcut>(this: godot.PopupMenu, texture: A, shortcut: B, id: i64 = -1, global: bool = false) needs { godot.Engine } {
+    let engine_args: [u64; 4] = [texture.object_address(), shortcut.object_address(), id.to_u64(), if global { 1 } else { 0 }]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9760, "PopupMenu", "add_icon_radio_check_shortcut", 3856247530, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.add_submenu_item<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.PopupMenu, label: A, submenu: B, id: i64 = -1) needs { godot.Engine } {
+    let label_held = godot.Passed.text(4, label)
+    defer godot.Passed.drop(move label_held)
+    let submenu_held = godot.Passed.text(4, submenu)
+    defer godot.Passed.drop(move submenu_held)
+    let engine_args: [u64; 3] = [label_held.word(0), submenu_held.word(0), id.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9761, "PopupMenu", "add_submenu_item", 2979222410, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.add_submenu_node_item<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsPopupMenu>(this: godot.PopupMenu, label: A, submenu: B, id: i64 = -1) needs { godot.Engine } {
+    let label_held = godot.Passed.text(4, label)
+    defer godot.Passed.drop(move label_held)
+    let engine_args: [u64; 3] = [label_held.word(0), submenu.object_address(), id.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9762, "PopupMenu", "add_submenu_node_item", 1325455216, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_text<B: ?Discard + godot.Text>(this: godot.PopupMenu, index: i64, text: B) needs { godot.Engine } {
+    let text_held = godot.Passed.text(4, text)
+    defer godot.Passed.drop(move text_held)
+    let engine_args: [u64; 2] = [index.to_u64(), text_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9763, "PopupMenu", "set_item_text", 501894301, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_text_direction(this: godot.PopupMenu, index: i64, direction: godot.Control.TextDirection) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [index.to_u64(), direction.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9764, "PopupMenu", "set_item_text_direction", 1707680378, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_language<B: ?Discard + godot.Text>(this: godot.PopupMenu, index: i64, language: B) needs { godot.Engine } {
+    let language_held = godot.Passed.text(4, language)
+    defer godot.Passed.drop(move language_held)
+    let engine_args: [u64; 2] = [index.to_u64(), language_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9765, "PopupMenu", "set_item_language", 501894301, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_auto_translate_mode(this: godot.PopupMenu, index: i64, mode: godot.Node.AutoTranslateMode) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [index.to_u64(), mode.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9766, "PopupMenu", "set_item_auto_translate_mode", 287402019, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_icon<B: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.PopupMenu, index: i64, icon: B) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [index.to_u64(), icon.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9767, "PopupMenu", "set_item_icon", 666127730, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_icon_max_width(this: godot.PopupMenu, index: i64, width: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [index.to_u64(), width.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9768, "PopupMenu", "set_item_icon_max_width", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_icon_modulate(this: godot.PopupMenu, index: i64, modulate: godot.Color) needs { godot.Engine } {
+    let modulate_words = modulate.raw_words()
+    let engine_args: [u64; 3] = [index.to_u64(), modulate_words[0], modulate_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9769, "PopupMenu", "set_item_icon_modulate", 2878471219, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_checked(this: godot.PopupMenu, index: i64, checked: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [index.to_u64(), if checked { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9770, "PopupMenu", "set_item_checked", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_id(this: godot.PopupMenu, index: i64, id: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [index.to_u64(), id.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9771, "PopupMenu", "set_item_id", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_accelerator(this: godot.PopupMenu, index: i64, accel: godot.Key) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [index.to_u64(), accel.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9772, "PopupMenu", "set_item_accelerator", 2992817551, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_metadata<B: ?Discard + godot.Argument>(this: godot.PopupMenu, index: i64, metadata: B) needs { godot.Engine } {
+    let metadata_held = godot.Passed.variant(metadata)
+    defer godot.Passed.drop(move metadata_held)
+    let engine_args: [u64; 4] = [index.to_u64(), metadata_held.word(0), metadata_held.word(1), metadata_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9773, "PopupMenu", "set_item_metadata", 2152698145, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_disabled(this: godot.PopupMenu, index: i64, disabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [index.to_u64(), if disabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9774, "PopupMenu", "set_item_disabled", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_submenu<B: ?Discard + godot.Text>(this: godot.PopupMenu, index: i64, submenu: B) needs { godot.Engine } {
+    let submenu_held = godot.Passed.text(4, submenu)
+    defer godot.Passed.drop(move submenu_held)
+    let engine_args: [u64; 2] = [index.to_u64(), submenu_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9775, "PopupMenu", "set_item_submenu", 501894301, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_submenu_node<B: ?Discard + godot.Handle + godot.IsPopupMenu>(this: godot.PopupMenu, index: i64, submenu: B) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [index.to_u64(), submenu.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9776, "PopupMenu", "set_item_submenu_node", 1068370740, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_as_separator(this: godot.PopupMenu, index: i64, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [index.to_u64(), if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9777, "PopupMenu", "set_item_as_separator", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_as_checkable(this: godot.PopupMenu, index: i64, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [index.to_u64(), if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9778, "PopupMenu", "set_item_as_checkable", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_as_radio_checkable(this: godot.PopupMenu, index: i64, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [index.to_u64(), if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9779, "PopupMenu", "set_item_as_radio_checkable", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_tooltip<B: ?Discard + godot.Text>(this: godot.PopupMenu, index: i64, tooltip: B) needs { godot.Engine } {
+    let tooltip_held = godot.Passed.text(4, tooltip)
+    defer godot.Passed.drop(move tooltip_held)
+    let engine_args: [u64; 2] = [index.to_u64(), tooltip_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9780, "PopupMenu", "set_item_tooltip", 501894301, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_shortcut<B: ?Discard + godot.Handle + godot.IsShortcut>(this: godot.PopupMenu, index: i64, shortcut: B, global: bool = false) needs { godot.Engine } {
+    let engine_args: [u64; 3] = [index.to_u64(), shortcut.object_address(), if global { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9781, "PopupMenu", "set_item_shortcut", 825127832, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_indent(this: godot.PopupMenu, index: i64, indent: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [index.to_u64(), indent.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9782, "PopupMenu", "set_item_indent", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_multistate(this: godot.PopupMenu, index: i64, state: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [index.to_u64(), state.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9783, "PopupMenu", "set_item_multistate", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_multistate_max(this: godot.PopupMenu, index: i64, max_states: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [index.to_u64(), max_states.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9784, "PopupMenu", "set_item_multistate_max", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_shortcut_disabled(this: godot.PopupMenu, index: i64, disabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [index.to_u64(), if disabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9785, "PopupMenu", "set_item_shortcut_disabled", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_item_index(this: godot.PopupMenu, index: i64, target_index: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [index.to_u64(), target_index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9786, "PopupMenu", "set_item_index", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.toggle_item_checked(this: godot.PopupMenu, index: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9787, "PopupMenu", "toggle_item_checked", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.toggle_item_multistate(this: godot.PopupMenu, index: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9788, "PopupMenu", "toggle_item_multistate", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.get_item_text(this: godot.PopupMenu, index: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9789, "PopupMenu", "get_item_text", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn PopupMenu.get_item_text_direction(this: godot.PopupMenu, index: i64) -> godot.Control.TextDirection needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9790, "PopupMenu", "get_item_text_direction", 4235602388, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Control.TextDirection { value: engine_ret[0].to_i64() }
+}
+
+pub fn PopupMenu.get_item_language(this: godot.PopupMenu, index: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9791, "PopupMenu", "get_item_language", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn PopupMenu.get_item_auto_translate_mode(this: godot.PopupMenu, index: i64) -> godot.Node.AutoTranslateMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9792, "PopupMenu", "get_item_auto_translate_mode", 906302372, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Node.AutoTranslateMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn PopupMenu.get_item_icon(this: godot.PopupMenu, index: i64) -> godot.Texture2D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9793, "PopupMenu", "get_item_icon", 3536238170, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Texture2D.from_address(engine_ret[0])
+}
+
+pub fn PopupMenu.get_item_icon_max_width(this: godot.PopupMenu, index: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9794, "PopupMenu", "get_item_icon_max_width", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PopupMenu.get_item_icon_modulate(this: godot.PopupMenu, index: i64) -> godot.Color needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(9795, "PopupMenu", "get_item_icon_modulate", 3457211756, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    godot.Color.from_raw_words(engine_ret)
+}
+
+pub fn PopupMenu.is_item_checked(this: godot.PopupMenu, index: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9796, "PopupMenu", "is_item_checked", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PopupMenu.get_item_id(this: godot.PopupMenu, index: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9797, "PopupMenu", "get_item_id", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PopupMenu.get_item_index(this: godot.PopupMenu, id: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9798, "PopupMenu", "get_item_index", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PopupMenu.get_item_accelerator(this: godot.PopupMenu, index: i64) -> godot.Key needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9799, "PopupMenu", "get_item_accelerator", 253789942, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Key { value: engine_ret[0].to_i64() }
+}
+
+pub fn PopupMenu.get_item_metadata(this: godot.PopupMenu, index: i64) -> godot.Variant needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(9800, "PopupMenu", "get_item_metadata", 4227898402, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn PopupMenu.is_item_disabled(this: godot.PopupMenu, index: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9801, "PopupMenu", "is_item_disabled", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PopupMenu.get_item_submenu(this: godot.PopupMenu, index: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9802, "PopupMenu", "get_item_submenu", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn PopupMenu.get_item_submenu_node(this: godot.PopupMenu, index: i64) -> godot.PopupMenu needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9803, "PopupMenu", "get_item_submenu_node", 2100501353, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.PopupMenu.from_address(engine_ret[0])
+}
+
+pub fn PopupMenu.is_item_separator(this: godot.PopupMenu, index: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9804, "PopupMenu", "is_item_separator", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PopupMenu.is_item_checkable(this: godot.PopupMenu, index: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9805, "PopupMenu", "is_item_checkable", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PopupMenu.is_item_radio_checkable(this: godot.PopupMenu, index: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9806, "PopupMenu", "is_item_radio_checkable", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PopupMenu.is_item_shortcut_disabled(this: godot.PopupMenu, index: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9807, "PopupMenu", "is_item_shortcut_disabled", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PopupMenu.get_item_tooltip(this: godot.PopupMenu, index: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9808, "PopupMenu", "get_item_tooltip", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn PopupMenu.get_item_shortcut(this: godot.PopupMenu, index: i64) -> godot.Shortcut needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9809, "PopupMenu", "get_item_shortcut", 1449483325, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Shortcut.from_address(engine_ret[0])
+}
+
+pub fn PopupMenu.get_item_indent(this: godot.PopupMenu, index: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9810, "PopupMenu", "get_item_indent", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PopupMenu.get_item_multistate_max(this: godot.PopupMenu, index: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9811, "PopupMenu", "get_item_multistate_max", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PopupMenu.get_item_multistate(this: godot.PopupMenu, index: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9812, "PopupMenu", "get_item_multistate", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PopupMenu.set_focused_item(this: godot.PopupMenu, index: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9813, "PopupMenu", "set_focused_item", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.get_focused_item(this: godot.PopupMenu) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9814, "PopupMenu", "get_focused_item", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PopupMenu.set_item_count(this: godot.PopupMenu, count: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [count.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9815, "PopupMenu", "set_item_count", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.get_item_count(this: godot.PopupMenu) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9816, "PopupMenu", "get_item_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PopupMenu.scroll_to_item(this: godot.PopupMenu, index: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9817, "PopupMenu", "scroll_to_item", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.remove_item(this: godot.PopupMenu, index: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9818, "PopupMenu", "remove_item", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.add_separator(this: godot.PopupMenu, label: str = "", id: i64 = -1) needs { godot.Engine } {
+    let label_held = godot.Passed.text(4, label)
+    defer godot.Passed.drop(move label_held)
+    let engine_args: [u64; 2] = [label_held.word(0), id.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9819, "PopupMenu", "add_separator", 2266703459, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.clear(this: godot.PopupMenu, free_submenus: bool = false) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if free_submenus { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9820, "PopupMenu", "clear", 107499316, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.set_hide_on_item_selection(this: godot.PopupMenu, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9821, "PopupMenu", "set_hide_on_item_selection", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.is_hide_on_item_selection(this: godot.PopupMenu) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9822, "PopupMenu", "is_hide_on_item_selection", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PopupMenu.set_hide_on_checkable_item_selection(this: godot.PopupMenu, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9823, "PopupMenu", "set_hide_on_checkable_item_selection", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.is_hide_on_checkable_item_selection(this: godot.PopupMenu) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9824, "PopupMenu", "is_hide_on_checkable_item_selection", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PopupMenu.set_hide_on_state_item_selection(this: godot.PopupMenu, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9825, "PopupMenu", "set_hide_on_state_item_selection", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.is_hide_on_state_item_selection(this: godot.PopupMenu) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9826, "PopupMenu", "is_hide_on_state_item_selection", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PopupMenu.set_submenu_popup_delay(this: godot.PopupMenu, seconds: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [seconds.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9827, "PopupMenu", "set_submenu_popup_delay", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.get_submenu_popup_delay(this: godot.PopupMenu) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9828, "PopupMenu", "get_submenu_popup_delay", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn PopupMenu.set_allow_search(this: godot.PopupMenu, allow: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if allow { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9829, "PopupMenu", "set_allow_search", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.get_allow_search(this: godot.PopupMenu) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9830, "PopupMenu", "get_allow_search", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PopupMenu.is_system_menu(this: godot.PopupMenu) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9831, "PopupMenu", "is_system_menu", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PopupMenu.set_system_menu(this: godot.PopupMenu, system_menu_id: godot.NativeMenu.SystemMenus) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [system_menu_id.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9832, "PopupMenu", "set_system_menu", 600639674, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.get_system_menu(this: godot.PopupMenu) -> godot.NativeMenu.SystemMenus needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9833, "PopupMenu", "get_system_menu", 1222557358, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.NativeMenu.SystemMenus { value: engine_ret[0].to_i64() }
+}
+
+pub fn PopupMenu.set_search_bar_enabled(this: godot.PopupMenu, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9834, "PopupMenu", "set_search_bar_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.is_search_bar_enabled(this: godot.PopupMenu) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9835, "PopupMenu", "is_search_bar_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PopupMenu.set_search_bar_min_item_count(this: godot.PopupMenu, count: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [count.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9836, "PopupMenu", "set_search_bar_min_item_count", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.get_search_bar_min_item_count(this: godot.PopupMenu) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9837, "PopupMenu", "get_search_bar_min_item_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PopupMenu.set_search_bar_fuzzy_search_enabled(this: godot.PopupMenu, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9838, "PopupMenu", "set_search_bar_fuzzy_search_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.is_search_bar_fuzzy_search_enabled(this: godot.PopupMenu) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9839, "PopupMenu", "is_search_bar_fuzzy_search_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PopupMenu.set_search_bar_fuzzy_search_max_misses(this: godot.PopupMenu, max_misses: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [max_misses.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9840, "PopupMenu", "set_search_bar_fuzzy_search_max_misses", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.get_search_bar_fuzzy_search_max_misses(this: godot.PopupMenu) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9841, "PopupMenu", "get_search_bar_fuzzy_search_max_misses", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PopupMenu.set_shrink_height(this: godot.PopupMenu, shrink: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if shrink { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9842, "PopupMenu", "set_shrink_height", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.get_shrink_height(this: godot.PopupMenu) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9843, "PopupMenu", "get_shrink_height", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PopupMenu.set_shrink_width(this: godot.PopupMenu, shrink: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if shrink { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9844, "PopupMenu", "set_shrink_width", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PopupMenu.get_shrink_width(this: godot.PopupMenu) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9845, "PopupMenu", "get_shrink_width", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

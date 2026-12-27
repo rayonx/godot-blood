@@ -1,0 +1,121 @@
+namespace godot
+
+pub linear struct ZIPPacker { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for ZIPPacker {
+    fn class_slot() -> u32 { 1034 }
+    fn class_name() -> str { "ZIPPacker" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ZIPPacker { godot.ZIPPacker { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for ZIPPacker {
+    fn object_address(this: ZIPPacker) -> u64 { this.parent.pointer }
+}
+
+pub fn ZIPPacker.as_ref_counted(this: godot.ZIPPacker) -> view godot.RefCounted { this.parent }
+
+pub fn ZIPPacker.as_object(this: godot.ZIPPacker) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn ZIPPacker.is_null(this: godot.ZIPPacker) -> bool { this.parent.pointer == 0 }
+
+pub fn ZIPPacker.cast<T: ?Discard + godot.EngineObject>(this: godot.ZIPPacker) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ZIPPacker.new() -> godot.ZIPPacker needs { godot.Engine } {
+    godot.ZIPPacker.from_address(godot.Classes.create("ZIPPacker"))
+}
+
+pub fn ZIPPacker.retain(this: godot.ZIPPacker) -> godot.ZIPPacker needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.ZIPPacker.from_address(this.parent.pointer)
+}
+
+pub fn ZIPPacker.release(move this: godot.ZIPPacker) needs { godot.Engine } {
+    let ZIPPacker { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct ZIPPacker.ZipAppend { pub value: i64 }
+
+pub const ZIPPacker.APPEND_CREATE: godot.ZIPPacker.ZipAppend = godot.ZIPPacker.ZipAppend { value: 0 }
+pub const ZIPPacker.APPEND_CREATEAFTER: godot.ZIPPacker.ZipAppend = godot.ZIPPacker.ZipAppend { value: 1 }
+pub const ZIPPacker.APPEND_ADDINZIP: godot.ZIPPacker.ZipAppend = godot.ZIPPacker.ZipAppend { value: 2 }
+
+@derive(Copy, Eq)
+pub struct ZIPPacker.CompressionLevel { pub value: i64 }
+
+pub const ZIPPacker.COMPRESSION_DEFAULT: godot.ZIPPacker.CompressionLevel = godot.ZIPPacker.CompressionLevel { value: -1 }
+pub const ZIPPacker.COMPRESSION_NONE: godot.ZIPPacker.CompressionLevel = godot.ZIPPacker.CompressionLevel { value: 0 }
+pub const ZIPPacker.COMPRESSION_FAST: godot.ZIPPacker.CompressionLevel = godot.ZIPPacker.CompressionLevel { value: 1 }
+pub const ZIPPacker.COMPRESSION_BEST: godot.ZIPPacker.CompressionLevel = godot.ZIPPacker.CompressionLevel { value: 9 }
+
+pub fn ZIPPacker.open<A: ?Discard + godot.Text>(this: godot.ZIPPacker, path: A, append: godot.ZIPPacker.ZipAppend = godot.ZIPPacker.APPEND_CREATE) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 2] = [path_held.word(0), append.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15371, "ZIPPacker", "open", 1936816515, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn ZIPPacker.set_compression_level(this: godot.ZIPPacker, compression_level: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [compression_level.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15372, "ZIPPacker", "set_compression_level", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ZIPPacker.get_compression_level(this: godot.ZIPPacker) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15373, "ZIPPacker", "get_compression_level", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn ZIPPacker.add_directory<A: ?Discard + godot.Text>(this: godot.ZIPPacker, path: A, permissions: godot.FileAccess.UnixPermissionFlags = godot.FileAccess.UnixPermissionFlags { value: 493 }, modified_time: i64 = 0) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 3] = [path_held.word(0), permissions.value.to_u64(), modified_time.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15374, "ZIPPacker", "add_directory", 934773537, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn ZIPPacker.start_file<A: ?Discard + godot.Text>(this: godot.ZIPPacker, path: A, permissions: godot.FileAccess.UnixPermissionFlags = godot.FileAccess.UnixPermissionFlags { value: 420 }, modified_time: i64 = 0) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 3] = [path_held.word(0), permissions.value.to_u64(), modified_time.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15375, "ZIPPacker", "start_file", 4260848715, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn ZIPPacker.write_file(this: godot.ZIPPacker, data: godot.PackedByteArray) -> godot.Error needs { godot.Engine } {
+    let data_words = data.raw_words()
+    let engine_args: [u64; 2] = [data_words[0], data_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15376, "ZIPPacker", "write_file", 680677267, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn ZIPPacker.close_file(this: godot.ZIPPacker) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15377, "ZIPPacker", "close_file", 166280745, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn ZIPPacker.close(this: godot.ZIPPacker) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15378, "ZIPPacker", "close", 166280745, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}

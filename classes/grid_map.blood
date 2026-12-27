@@ -1,0 +1,485 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct GridMap { priv pointer: u64 }
+
+impl godot.EngineObject for GridMap {
+    fn class_slot() -> u32 { 340 }
+    fn class_name() -> str { "GridMap" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> GridMap { godot.GridMap { pointer: address } }
+}
+
+impl godot.Handle for GridMap {
+    fn object_address(this: GridMap) -> u64 { this.pointer }
+}
+
+impl IsNode for GridMap {}
+
+pub fn GridMap.as_node3d(this: godot.GridMap) -> godot.Node3D { godot.Node3D.from_address(this.pointer) }
+
+pub fn GridMap.as_node(this: godot.GridMap) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn GridMap.as_object(this: godot.GridMap) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn GridMap.is_null(this: godot.GridMap) -> bool { this.pointer == 0 }
+
+pub fn GridMap.cast<T: ?Discard + godot.EngineObject>(this: godot.GridMap) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn GridMap.new() -> godot.GridMap needs { godot.Engine } {
+    godot.GridMap.from_address(godot.Classes.create("GridMap"))
+}
+
+pub fn GridMap.free(this: godot.GridMap) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct GridMap.DebugVisibilityMode { pub value: i64 }
+
+pub const GridMap.DEBUG_VISIBILITY_MODE_DEFAULT: godot.GridMap.DebugVisibilityMode = godot.GridMap.DebugVisibilityMode { value: 0 }
+pub const GridMap.DEBUG_VISIBILITY_MODE_FORCE_SHOW: godot.GridMap.DebugVisibilityMode = godot.GridMap.DebugVisibilityMode { value: 1 }
+pub const GridMap.DEBUG_VISIBILITY_MODE_FORCE_HIDE: godot.GridMap.DebugVisibilityMode = godot.GridMap.DebugVisibilityMode { value: 2 }
+
+pub const GridMap.INVALID_CELL_ITEM: i64 = -1
+
+pub fn GridMap.set_collision_layer(this: godot.GridMap, r#layer: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#layer.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5436, "GridMap", "set_collision_layer", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridMap.get_collision_layer(this: godot.GridMap) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5437, "GridMap", "get_collision_layer", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn GridMap.set_collision_mask(this: godot.GridMap, mask: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mask.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5438, "GridMap", "set_collision_mask", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridMap.get_collision_mask(this: godot.GridMap) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5439, "GridMap", "get_collision_mask", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn GridMap.set_collision_mask_value(this: godot.GridMap, layer_number: i64, value: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [layer_number.to_u64(), if value { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5440, "GridMap", "set_collision_mask_value", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridMap.get_collision_mask_value(this: godot.GridMap, layer_number: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [layer_number.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5441, "GridMap", "get_collision_mask_value", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GridMap.set_collision_layer_value(this: godot.GridMap, layer_number: i64, value: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [layer_number.to_u64(), if value { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5442, "GridMap", "set_collision_layer_value", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridMap.get_collision_layer_value(this: godot.GridMap, layer_number: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [layer_number.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5443, "GridMap", "get_collision_layer_value", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GridMap.set_collision_priority(this: godot.GridMap, priority: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [priority.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5444, "GridMap", "set_collision_priority", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridMap.get_collision_priority(this: godot.GridMap) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5445, "GridMap", "get_collision_priority", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn GridMap.set_collision_visibility_mode(this: godot.GridMap, visibility_mode: godot.GridMap.DebugVisibilityMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [visibility_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5446, "GridMap", "set_collision_visibility_mode", 4160694578, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridMap.get_collision_visibility_mode(this: godot.GridMap) -> godot.GridMap.DebugVisibilityMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5447, "GridMap", "get_collision_visibility_mode", 3729798365, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.GridMap.DebugVisibilityMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn GridMap.set_physics_material<A: ?Discard + godot.Handle + godot.IsPhysicsMaterial>(this: godot.GridMap, material: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [material.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5448, "GridMap", "set_physics_material", 1784508650, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridMap.get_physics_material(this: godot.GridMap) -> godot.PhysicsMaterial needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5449, "GridMap", "get_physics_material", 2521850424, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.PhysicsMaterial.from_address(engine_ret[0])
+}
+
+pub fn GridMap.set_bake_navigation(this: godot.GridMap, bake_navigation: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if bake_navigation { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5450, "GridMap", "set_bake_navigation", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridMap.is_baking_navigation(this: godot.GridMap) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5451, "GridMap", "is_baking_navigation", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GridMap.set_navigation_map(this: godot.GridMap, navigation_map: godot.RID) needs { godot.Engine } {
+    let navigation_map_words = navigation_map.raw_words()
+    let engine_args: [u64; 1] = [navigation_map_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5452, "GridMap", "set_navigation_map", 2722037293, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridMap.get_navigation_map(this: godot.GridMap) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5453, "GridMap", "get_navigation_map", 2944877500, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn GridMap.set_mesh_library<A: ?Discard + godot.Handle + godot.IsMeshLibrary>(this: godot.GridMap, mesh_library: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mesh_library.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5454, "GridMap", "set_mesh_library", 1488083439, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridMap.get_mesh_library(this: godot.GridMap) -> godot.MeshLibrary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5455, "GridMap", "get_mesh_library", 3350993772, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.MeshLibrary.from_address(engine_ret[0])
+}
+
+pub fn GridMap.set_cell_size(this: godot.GridMap, size: godot.Vector3) needs { godot.Engine } {
+    let size_words = size.raw_words()
+    let engine_args: [u64; 2] = [size_words[0], size_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5456, "GridMap", "set_cell_size", 3460891852, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridMap.get_cell_size(this: godot.GridMap) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(5457, "GridMap", "get_cell_size", 3360562783, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn GridMap.set_cell_scale(this: godot.GridMap, scale: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [scale.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5458, "GridMap", "set_cell_scale", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridMap.get_cell_scale(this: godot.GridMap) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5459, "GridMap", "get_cell_scale", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn GridMap.set_octant_size(this: godot.GridMap, size: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [size.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5460, "GridMap", "set_octant_size", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridMap.get_octant_size(this: godot.GridMap) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5461, "GridMap", "get_octant_size", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn GridMap.set_cell_item(this: godot.GridMap, position: godot.Vector3i, item: i64, orientation: i64 = 0) needs { godot.Engine } {
+    let position_words = position.raw_words()
+    let engine_args: [u64; 4] = [position_words[0], position_words[1], item.to_u64(), orientation.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5462, "GridMap", "set_cell_item", 3449088946, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridMap.get_cell_item(this: godot.GridMap, position: godot.Vector3i) -> i64 needs { godot.Engine } {
+    let position_words = position.raw_words()
+    let engine_args: [u64; 2] = [position_words[0], position_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5463, "GridMap", "get_cell_item", 3724960147, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn GridMap.get_cell_item_orientation(this: godot.GridMap, position: godot.Vector3i) -> i64 needs { godot.Engine } {
+    let position_words = position.raw_words()
+    let engine_args: [u64; 2] = [position_words[0], position_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5464, "GridMap", "get_cell_item_orientation", 3724960147, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn GridMap.get_cell_item_basis(this: godot.GridMap, position: godot.Vector3i) -> godot.Basis needs { godot.Engine } {
+    let position_words = position.raw_words()
+    let engine_args: [u64; 2] = [position_words[0], position_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 5] = [0, 0, 0, 0, 0]
+    godot.Classes.call(5465, "GridMap", "get_cell_item_basis", 3493604918, this.pointer, engine_args, engine_offsets, 17, mut engine_ret)
+    godot.Basis.from_raw_words(engine_ret)
+}
+
+pub fn GridMap.get_basis_with_orthogonal_index(this: godot.GridMap, index: i64) -> godot.Basis needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 5] = [0, 0, 0, 0, 0]
+    godot.Classes.call(5466, "GridMap", "get_basis_with_orthogonal_index", 2816196998, this.pointer, engine_args, engine_offsets, 17, mut engine_ret)
+    godot.Basis.from_raw_words(engine_ret)
+}
+
+pub fn GridMap.get_orthogonal_index_from_basis(this: godot.GridMap, basis: godot.Basis) -> i64 needs { godot.Engine } {
+    let basis_words = basis.raw_words()
+    let engine_args: [u64; 5] = [basis_words[0], basis_words[1], basis_words[2], basis_words[3], basis_words[4]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5467, "GridMap", "get_orthogonal_index_from_basis", 4210359952, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn GridMap.local_to_map(this: godot.GridMap, local_position: godot.Vector3) -> godot.Vector3i needs { godot.Engine } {
+    let local_position_words = local_position.raw_words()
+    let engine_args: [u64; 2] = [local_position_words[0], local_position_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(5468, "GridMap", "local_to_map", 1257687843, this.pointer, engine_args, engine_offsets, 10, mut engine_ret)
+    godot.Vector3i.from_raw_words(engine_ret)
+}
+
+pub fn GridMap.map_to_local(this: godot.GridMap, map_position: godot.Vector3i) -> godot.Vector3 needs { godot.Engine } {
+    let map_position_words = map_position.raw_words()
+    let engine_args: [u64; 2] = [map_position_words[0], map_position_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(5469, "GridMap", "map_to_local", 1088329196, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn GridMap.resource_changed<A: ?Discard + godot.Handle + godot.IsResource>(this: godot.GridMap, resource: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [resource.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5470, "GridMap", "resource_changed", 968641751, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridMap.set_center_x(this: godot.GridMap, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5471, "GridMap", "set_center_x", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridMap.get_center_x(this: godot.GridMap) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5472, "GridMap", "get_center_x", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GridMap.set_center_y(this: godot.GridMap, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5473, "GridMap", "set_center_y", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridMap.get_center_y(this: godot.GridMap) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5474, "GridMap", "get_center_y", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GridMap.set_center_z(this: godot.GridMap, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5475, "GridMap", "set_center_z", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridMap.get_center_z(this: godot.GridMap) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5476, "GridMap", "get_center_z", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GridMap.clear(this: godot.GridMap) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5477, "GridMap", "clear", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridMap.get_used_cells(this: godot.GridMap) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5478, "GridMap", "get_used_cells", 3995934104, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn GridMap.get_used_cells_by_item(this: godot.GridMap, item: i64) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [item.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5479, "GridMap", "get_used_cells_by_item", 663333327, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn GridMap.get_used_octants(this: godot.GridMap) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5480, "GridMap", "get_used_octants", 3995934104, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn GridMap.get_used_octants_by_item(this: godot.GridMap, item: i64) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [item.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5481, "GridMap", "get_used_octants_by_item", 663333327, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn GridMap.get_used_cells_in_octant(this: godot.GridMap, octant_coords: godot.Vector3i) -> godot.Array needs { godot.Engine } {
+    let octant_coords_words = octant_coords.raw_words()
+    let engine_args: [u64; 2] = [octant_coords_words[0], octant_coords_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5482, "GridMap", "get_used_cells_in_octant", 2658725580, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn GridMap.get_used_cells_in_octant_by_item(this: godot.GridMap, octant_coords: godot.Vector3i, item: i64) -> godot.Array needs { godot.Engine } {
+    let octant_coords_words = octant_coords.raw_words()
+    let engine_args: [u64; 3] = [octant_coords_words[0], octant_coords_words[1], item.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5483, "GridMap", "get_used_cells_in_octant_by_item", 2384667821, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn GridMap.get_octants_in_bounds(this: godot.GridMap, bounds: godot.AABB) -> godot.Array needs { godot.Engine } {
+    let bounds_words = bounds.raw_words()
+    let engine_args: [u64; 3] = [bounds_words[0], bounds_words[1], bounds_words[2]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5484, "GridMap", "get_octants_in_bounds", 2489849902, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn GridMap.get_used_octants_in_bounds(this: godot.GridMap, bounds: godot.AABB) -> godot.Array needs { godot.Engine } {
+    let bounds_words = bounds.raw_words()
+    let engine_args: [u64; 3] = [bounds_words[0], bounds_words[1], bounds_words[2]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5485, "GridMap", "get_used_octants_in_bounds", 2489849902, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn GridMap.get_octant_coords_from_cell_coords(this: godot.GridMap, cell_coords: godot.Vector3i) -> godot.Vector3i needs { godot.Engine } {
+    let cell_coords_words = cell_coords.raw_words()
+    let engine_args: [u64; 2] = [cell_coords_words[0], cell_coords_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(5486, "GridMap", "get_octant_coords_from_cell_coords", 2075501597, this.pointer, engine_args, engine_offsets, 10, mut engine_ret)
+    godot.Vector3i.from_raw_words(engine_ret)
+}
+
+pub fn GridMap.get_meshes(this: godot.GridMap) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5487, "GridMap", "get_meshes", 3995934104, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn GridMap.get_bake_meshes(this: godot.GridMap) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5488, "GridMap", "get_bake_meshes", 2915620761, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn GridMap.get_bake_mesh_instance(this: godot.GridMap, idx: i64) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5489, "GridMap", "get_bake_mesh_instance", 937000113, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn GridMap.clear_baked_meshes(this: godot.GridMap) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5490, "GridMap", "clear_baked_meshes", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridMap.make_baked_meshes(this: godot.GridMap, gen_lightmap_uv: bool = false, lightmap_uv_texel_size: f64 = 0.1) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [if gen_lightmap_uv { 1 } else { 0 }, lightmap_uv_texel_size.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5491, "GridMap", "make_baked_meshes", 3609286057, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

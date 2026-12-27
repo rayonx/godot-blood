@@ -1,0 +1,83 @@
+namespace godot
+
+pub linear struct AudioEffectSpectrumAnalyzer { priv parent: godot.AudioEffect }
+
+impl godot.EngineObject for AudioEffectSpectrumAnalyzer {
+    fn class_slot() -> u32 { 73 }
+    fn class_name() -> str { "AudioEffectSpectrumAnalyzer" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioEffectSpectrumAnalyzer { godot.AudioEffectSpectrumAnalyzer { parent: godot.AudioEffect { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for AudioEffectSpectrumAnalyzer {
+    fn object_address(this: AudioEffectSpectrumAnalyzer) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsAudioEffect for AudioEffectSpectrumAnalyzer {}
+impl IsResource for AudioEffectSpectrumAnalyzer {}
+
+pub fn AudioEffectSpectrumAnalyzer.as_audio_effect(this: godot.AudioEffectSpectrumAnalyzer) -> view godot.AudioEffect { this.parent }
+
+pub fn AudioEffectSpectrumAnalyzer.as_resource(this: godot.AudioEffectSpectrumAnalyzer) -> view godot.Resource { this.parent.parent }
+
+pub fn AudioEffectSpectrumAnalyzer.as_ref_counted(this: godot.AudioEffectSpectrumAnalyzer) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn AudioEffectSpectrumAnalyzer.as_object(this: godot.AudioEffectSpectrumAnalyzer) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn AudioEffectSpectrumAnalyzer.is_null(this: godot.AudioEffectSpectrumAnalyzer) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn AudioEffectSpectrumAnalyzer.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioEffectSpectrumAnalyzer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioEffectSpectrumAnalyzer.new() -> godot.AudioEffectSpectrumAnalyzer needs { godot.Engine } {
+    godot.AudioEffectSpectrumAnalyzer.from_address(godot.Classes.create("AudioEffectSpectrumAnalyzer"))
+}
+
+pub fn AudioEffectSpectrumAnalyzer.retain(this: godot.AudioEffectSpectrumAnalyzer) -> godot.AudioEffectSpectrumAnalyzer needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.AudioEffectSpectrumAnalyzer.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn AudioEffectSpectrumAnalyzer.release(move this: godot.AudioEffectSpectrumAnalyzer) needs { godot.Engine } {
+    let AudioEffectSpectrumAnalyzer { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct AudioEffectSpectrumAnalyzer.FFTSize { pub value: i64 }
+
+pub const AudioEffectSpectrumAnalyzer.FFT_SIZE_256: godot.AudioEffectSpectrumAnalyzer.FFTSize = godot.AudioEffectSpectrumAnalyzer.FFTSize { value: 0 }
+pub const AudioEffectSpectrumAnalyzer.FFT_SIZE_512: godot.AudioEffectSpectrumAnalyzer.FFTSize = godot.AudioEffectSpectrumAnalyzer.FFTSize { value: 1 }
+pub const AudioEffectSpectrumAnalyzer.FFT_SIZE_1024: godot.AudioEffectSpectrumAnalyzer.FFTSize = godot.AudioEffectSpectrumAnalyzer.FFTSize { value: 2 }
+pub const AudioEffectSpectrumAnalyzer.FFT_SIZE_2048: godot.AudioEffectSpectrumAnalyzer.FFTSize = godot.AudioEffectSpectrumAnalyzer.FFTSize { value: 3 }
+pub const AudioEffectSpectrumAnalyzer.FFT_SIZE_4096: godot.AudioEffectSpectrumAnalyzer.FFTSize = godot.AudioEffectSpectrumAnalyzer.FFTSize { value: 4 }
+pub const AudioEffectSpectrumAnalyzer.FFT_SIZE_MAX: godot.AudioEffectSpectrumAnalyzer.FFTSize = godot.AudioEffectSpectrumAnalyzer.FFTSize { value: 5 }
+
+pub fn AudioEffectSpectrumAnalyzer.set_buffer_length(this: godot.AudioEffectSpectrumAnalyzer, seconds: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [seconds.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(932, "AudioEffectSpectrumAnalyzer", "set_buffer_length", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioEffectSpectrumAnalyzer.get_buffer_length(this: godot.AudioEffectSpectrumAnalyzer) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(933, "AudioEffectSpectrumAnalyzer", "get_buffer_length", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn AudioEffectSpectrumAnalyzer.set_fft_size(this: godot.AudioEffectSpectrumAnalyzer, size: godot.AudioEffectSpectrumAnalyzer.FFTSize) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [size.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(934, "AudioEffectSpectrumAnalyzer", "set_fft_size", 1202879215, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioEffectSpectrumAnalyzer.get_fft_size(this: godot.AudioEffectSpectrumAnalyzer) -> godot.AudioEffectSpectrumAnalyzer.FFTSize needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(935, "AudioEffectSpectrumAnalyzer", "get_fft_size", 3925405343, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.AudioEffectSpectrumAnalyzer.FFTSize { value: engine_ret[0].to_i64() }
+}

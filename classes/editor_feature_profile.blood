@@ -1,0 +1,156 @@
+namespace godot
+
+pub linear struct EditorFeatureProfile { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for EditorFeatureProfile {
+    fn class_slot() -> u32 { 231 }
+    fn class_name() -> str { "EditorFeatureProfile" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> EditorFeatureProfile { godot.EditorFeatureProfile { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for EditorFeatureProfile {
+    fn object_address(this: EditorFeatureProfile) -> u64 { this.parent.pointer }
+}
+
+pub fn EditorFeatureProfile.as_ref_counted(this: godot.EditorFeatureProfile) -> view godot.RefCounted { this.parent }
+
+pub fn EditorFeatureProfile.as_object(this: godot.EditorFeatureProfile) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn EditorFeatureProfile.is_null(this: godot.EditorFeatureProfile) -> bool { this.parent.pointer == 0 }
+
+pub fn EditorFeatureProfile.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorFeatureProfile) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorFeatureProfile.new() -> godot.EditorFeatureProfile needs { godot.Engine } {
+    godot.EditorFeatureProfile.from_address(godot.Classes.create("EditorFeatureProfile"))
+}
+
+pub fn EditorFeatureProfile.retain(this: godot.EditorFeatureProfile) -> godot.EditorFeatureProfile needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.EditorFeatureProfile.from_address(this.parent.pointer)
+}
+
+pub fn EditorFeatureProfile.release(move this: godot.EditorFeatureProfile) needs { godot.Engine } {
+    let EditorFeatureProfile { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct EditorFeatureProfile.Feature { pub value: i64 }
+
+pub const EditorFeatureProfile.FEATURE_3D: godot.EditorFeatureProfile.Feature = godot.EditorFeatureProfile.Feature { value: 0 }
+pub const EditorFeatureProfile.FEATURE_SCRIPT: godot.EditorFeatureProfile.Feature = godot.EditorFeatureProfile.Feature { value: 1 }
+pub const EditorFeatureProfile.FEATURE_ASSET_LIB: godot.EditorFeatureProfile.Feature = godot.EditorFeatureProfile.Feature { value: 2 }
+pub const EditorFeatureProfile.FEATURE_SCENE_TREE: godot.EditorFeatureProfile.Feature = godot.EditorFeatureProfile.Feature { value: 3 }
+pub const EditorFeatureProfile.FEATURE_NODE_DOCK: godot.EditorFeatureProfile.Feature = godot.EditorFeatureProfile.Feature { value: 4 }
+pub const EditorFeatureProfile.FEATURE_FILESYSTEM_DOCK: godot.EditorFeatureProfile.Feature = godot.EditorFeatureProfile.Feature { value: 5 }
+pub const EditorFeatureProfile.FEATURE_IMPORT_DOCK: godot.EditorFeatureProfile.Feature = godot.EditorFeatureProfile.Feature { value: 6 }
+pub const EditorFeatureProfile.FEATURE_HISTORY_DOCK: godot.EditorFeatureProfile.Feature = godot.EditorFeatureProfile.Feature { value: 7 }
+pub const EditorFeatureProfile.FEATURE_GAME: godot.EditorFeatureProfile.Feature = godot.EditorFeatureProfile.Feature { value: 8 }
+pub const EditorFeatureProfile.FEATURE_SIGNALS_DOCK: godot.EditorFeatureProfile.Feature = godot.EditorFeatureProfile.Feature { value: 9 }
+pub const EditorFeatureProfile.FEATURE_GROUPS_DOCK: godot.EditorFeatureProfile.Feature = godot.EditorFeatureProfile.Feature { value: 10 }
+pub const EditorFeatureProfile.FEATURE_MAX: godot.EditorFeatureProfile.Feature = godot.EditorFeatureProfile.Feature { value: 11 }
+
+pub fn EditorFeatureProfile.set_disable_class<A: ?Discard + godot.Text>(this: godot.EditorFeatureProfile, class_name: A, disable: bool) needs { godot.Engine } {
+    let class_name_held = godot.Passed.text(21, class_name)
+    defer godot.Passed.drop(move class_name_held)
+    let engine_args: [u64; 2] = [class_name_held.word(0), if disable { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3652, "EditorFeatureProfile", "set_disable_class", 2524380260, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorFeatureProfile.is_class_disabled<A: ?Discard + godot.Text>(this: godot.EditorFeatureProfile, class_name: A) -> bool needs { godot.Engine } {
+    let class_name_held = godot.Passed.text(21, class_name)
+    defer godot.Passed.drop(move class_name_held)
+    let engine_args: [u64; 1] = [class_name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3653, "EditorFeatureProfile", "is_class_disabled", 2619796661, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn EditorFeatureProfile.set_disable_class_editor<A: ?Discard + godot.Text>(this: godot.EditorFeatureProfile, class_name: A, disable: bool) needs { godot.Engine } {
+    let class_name_held = godot.Passed.text(21, class_name)
+    defer godot.Passed.drop(move class_name_held)
+    let engine_args: [u64; 2] = [class_name_held.word(0), if disable { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3654, "EditorFeatureProfile", "set_disable_class_editor", 2524380260, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorFeatureProfile.is_class_editor_disabled<A: ?Discard + godot.Text>(this: godot.EditorFeatureProfile, class_name: A) -> bool needs { godot.Engine } {
+    let class_name_held = godot.Passed.text(21, class_name)
+    defer godot.Passed.drop(move class_name_held)
+    let engine_args: [u64; 1] = [class_name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3655, "EditorFeatureProfile", "is_class_editor_disabled", 2619796661, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn EditorFeatureProfile.set_disable_class_property<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.EditorFeatureProfile, class_name: A, property: B, disable: bool) needs { godot.Engine } {
+    let class_name_held = godot.Passed.text(21, class_name)
+    defer godot.Passed.drop(move class_name_held)
+    let property_held = godot.Passed.text(21, property)
+    defer godot.Passed.drop(move property_held)
+    let engine_args: [u64; 3] = [class_name_held.word(0), property_held.word(0), if disable { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3656, "EditorFeatureProfile", "set_disable_class_property", 865197084, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorFeatureProfile.is_class_property_disabled<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.EditorFeatureProfile, class_name: A, property: B) -> bool needs { godot.Engine } {
+    let class_name_held = godot.Passed.text(21, class_name)
+    defer godot.Passed.drop(move class_name_held)
+    let property_held = godot.Passed.text(21, property)
+    defer godot.Passed.drop(move property_held)
+    let engine_args: [u64; 2] = [class_name_held.word(0), property_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3657, "EditorFeatureProfile", "is_class_property_disabled", 471820014, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn EditorFeatureProfile.set_disable_feature(this: godot.EditorFeatureProfile, feature: godot.EditorFeatureProfile.Feature, disable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [feature.value.to_u64(), if disable { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3658, "EditorFeatureProfile", "set_disable_feature", 1884871044, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorFeatureProfile.is_feature_disabled(this: godot.EditorFeatureProfile, feature: godot.EditorFeatureProfile.Feature) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [feature.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3659, "EditorFeatureProfile", "is_feature_disabled", 2974403161, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn EditorFeatureProfile.get_feature_name(this: godot.EditorFeatureProfile, feature: godot.EditorFeatureProfile.Feature) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [feature.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3660, "EditorFeatureProfile", "get_feature_name", 3401335809, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn EditorFeatureProfile.save_to_file<A: ?Discard + godot.Text>(this: godot.EditorFeatureProfile, path: A) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3661, "EditorFeatureProfile", "save_to_file", 166001499, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn EditorFeatureProfile.load_from_file<A: ?Discard + godot.Text>(this: godot.EditorFeatureProfile, path: A) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3662, "EditorFeatureProfile", "load_from_file", 166001499, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}

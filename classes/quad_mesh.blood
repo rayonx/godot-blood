@@ -1,0 +1,47 @@
+namespace godot
+
+pub linear struct QuadMesh { priv parent: godot.PlaneMesh }
+
+impl godot.EngineObject for QuadMesh {
+    fn class_slot() -> u32 { 636 }
+    fn class_name() -> str { "QuadMesh" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> QuadMesh { godot.QuadMesh { parent: godot.PlaneMesh { parent: godot.PrimitiveMesh { parent: godot.Mesh { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } } }
+}
+
+impl godot.Handle for QuadMesh {
+    fn object_address(this: QuadMesh) -> u64 { this.parent.parent.parent.parent.parent.pointer }
+}
+
+impl IsMesh for QuadMesh {}
+impl IsResource for QuadMesh {}
+
+pub fn QuadMesh.as_plane_mesh(this: godot.QuadMesh) -> view godot.PlaneMesh { this.parent }
+
+pub fn QuadMesh.as_primitive_mesh(this: godot.QuadMesh) -> view godot.PrimitiveMesh { this.parent.parent }
+
+pub fn QuadMesh.as_mesh(this: godot.QuadMesh) -> view godot.Mesh { this.parent.parent.parent }
+
+pub fn QuadMesh.as_resource(this: godot.QuadMesh) -> view godot.Resource { this.parent.parent.parent.parent }
+
+pub fn QuadMesh.as_ref_counted(this: godot.QuadMesh) -> view godot.RefCounted { this.parent.parent.parent.parent.parent }
+
+pub fn QuadMesh.as_object(this: godot.QuadMesh) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.parent.pointer) }
+
+pub fn QuadMesh.is_null(this: godot.QuadMesh) -> bool { this.parent.parent.parent.parent.parent.pointer == 0 }
+
+pub fn QuadMesh.cast<T: ?Discard + godot.EngineObject>(this: godot.QuadMesh) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn QuadMesh.new() -> godot.QuadMesh needs { godot.Engine } {
+    godot.QuadMesh.from_address(godot.Classes.create("QuadMesh"))
+}
+
+pub fn QuadMesh.retain(this: godot.QuadMesh) -> godot.QuadMesh needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.parent.pointer)
+    godot.QuadMesh.from_address(this.parent.parent.parent.parent.parent.pointer)
+}
+
+pub fn QuadMesh.release(move this: godot.QuadMesh) needs { godot.Engine } {
+    let QuadMesh { parent } = move this
+    parent.release()
+}

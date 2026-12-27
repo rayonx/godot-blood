@@ -1,0 +1,280 @@
+namespace godot
+
+pub linear struct GLTFDocument { priv parent: godot.Resource }
+
+impl godot.EngineObject for GLTFDocument {
+    fn class_slot() -> u32 { 301 }
+    fn class_name() -> str { "GLTFDocument" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> GLTFDocument { godot.GLTFDocument { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for GLTFDocument {
+    fn object_address(this: GLTFDocument) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsResource for GLTFDocument {}
+
+pub fn GLTFDocument.as_resource(this: godot.GLTFDocument) -> view godot.Resource { this.parent }
+
+pub fn GLTFDocument.as_ref_counted(this: godot.GLTFDocument) -> view godot.RefCounted { this.parent.parent }
+
+pub fn GLTFDocument.as_object(this: godot.GLTFDocument) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn GLTFDocument.is_null(this: godot.GLTFDocument) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn GLTFDocument.cast<T: ?Discard + godot.EngineObject>(this: godot.GLTFDocument) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn GLTFDocument.new() -> godot.GLTFDocument needs { godot.Engine } {
+    godot.GLTFDocument.from_address(godot.Classes.create("GLTFDocument"))
+}
+
+pub fn GLTFDocument.retain(this: godot.GLTFDocument) -> godot.GLTFDocument needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.GLTFDocument.from_address(this.parent.parent.pointer)
+}
+
+pub fn GLTFDocument.release(move this: godot.GLTFDocument) needs { godot.Engine } {
+    let GLTFDocument { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct GLTFDocument.RootNodeMode { pub value: i64 }
+
+pub const GLTFDocument.ROOT_NODE_MODE_SINGLE_ROOT: godot.GLTFDocument.RootNodeMode = godot.GLTFDocument.RootNodeMode { value: 0 }
+pub const GLTFDocument.ROOT_NODE_MODE_KEEP_ROOT: godot.GLTFDocument.RootNodeMode = godot.GLTFDocument.RootNodeMode { value: 1 }
+pub const GLTFDocument.ROOT_NODE_MODE_MULTI_ROOT: godot.GLTFDocument.RootNodeMode = godot.GLTFDocument.RootNodeMode { value: 2 }
+
+@derive(Copy, Eq)
+pub struct GLTFDocument.TextureMapMode { pub value: i64 }
+
+pub const GLTFDocument.TEXTURE_MAP_MODE_DO_NOT_REMAP: godot.GLTFDocument.TextureMapMode = godot.GLTFDocument.TextureMapMode { value: 0 }
+pub const GLTFDocument.TEXTURE_MAP_MODE_REMAP_TO_STANDARD_MATERIAL: godot.GLTFDocument.TextureMapMode = godot.GLTFDocument.TextureMapMode { value: 1 }
+
+@derive(Copy, Eq)
+pub struct GLTFDocument.VisibilityMode { pub value: i64 }
+
+pub const GLTFDocument.VISIBILITY_MODE_INCLUDE_REQUIRED: godot.GLTFDocument.VisibilityMode = godot.GLTFDocument.VisibilityMode { value: 0 }
+pub const GLTFDocument.VISIBILITY_MODE_INCLUDE_OPTIONAL: godot.GLTFDocument.VisibilityMode = godot.GLTFDocument.VisibilityMode { value: 1 }
+pub const GLTFDocument.VISIBILITY_MODE_EXCLUDE: godot.GLTFDocument.VisibilityMode = godot.GLTFDocument.VisibilityMode { value: 2 }
+
+@derive(Copy, Eq)
+pub struct GLTFDocument.ImportFlags { pub value: i64 }
+
+pub fn GLTFDocument.ImportFlags.with(this: godot.GLTFDocument.ImportFlags, other: godot.GLTFDocument.ImportFlags) -> godot.GLTFDocument.ImportFlags { godot.GLTFDocument.ImportFlags { value: this.value | other.value } }
+
+pub fn GLTFDocument.ImportFlags.has(this: godot.GLTFDocument.ImportFlags, other: godot.GLTFDocument.ImportFlags) -> bool { this.value & other.value == other.value }
+
+pub const GLTFDocument.IMPORT_FLAG_GENERATE_TANGENT_ARRAYS: godot.GLTFDocument.ImportFlags = godot.GLTFDocument.ImportFlags { value: 8 }
+pub const GLTFDocument.IMPORT_FLAG_USE_NAMED_SKIN_BINDS: godot.GLTFDocument.ImportFlags = godot.GLTFDocument.ImportFlags { value: 16 }
+pub const GLTFDocument.IMPORT_FLAG_DISCARD_MESHES_AND_MATERIALS: godot.GLTFDocument.ImportFlags = godot.GLTFDocument.ImportFlags { value: 32 }
+pub const GLTFDocument.IMPORT_FLAG_FORCE_DISABLE_MESH_COMPRESSION: godot.GLTFDocument.ImportFlags = godot.GLTFDocument.ImportFlags { value: 64 }
+
+pub fn GLTFDocument.set_image_format<A: ?Discard + godot.Text>(this: godot.GLTFDocument, image_format: A) needs { godot.Engine } {
+    let image_format_held = godot.Passed.text(4, image_format)
+    defer godot.Passed.drop(move image_format_held)
+    let engine_args: [u64; 1] = [image_format_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4731, "GLTFDocument", "set_image_format", 83702148, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GLTFDocument.get_image_format(this: godot.GLTFDocument) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4732, "GLTFDocument", "get_image_format", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn GLTFDocument.set_lossy_quality(this: godot.GLTFDocument, lossy_quality: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [lossy_quality.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4733, "GLTFDocument", "set_lossy_quality", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GLTFDocument.get_lossy_quality(this: godot.GLTFDocument) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4734, "GLTFDocument", "get_lossy_quality", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn GLTFDocument.set_fallback_image_format<A: ?Discard + godot.Text>(this: godot.GLTFDocument, fallback_image_format: A) needs { godot.Engine } {
+    let fallback_image_format_held = godot.Passed.text(4, fallback_image_format)
+    defer godot.Passed.drop(move fallback_image_format_held)
+    let engine_args: [u64; 1] = [fallback_image_format_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4735, "GLTFDocument", "set_fallback_image_format", 83702148, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GLTFDocument.get_fallback_image_format(this: godot.GLTFDocument) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4736, "GLTFDocument", "get_fallback_image_format", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn GLTFDocument.set_fallback_image_quality(this: godot.GLTFDocument, fallback_image_quality: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [fallback_image_quality.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4737, "GLTFDocument", "set_fallback_image_quality", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GLTFDocument.get_fallback_image_quality(this: godot.GLTFDocument) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4738, "GLTFDocument", "get_fallback_image_quality", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn GLTFDocument.set_root_node_mode(this: godot.GLTFDocument, root_node_mode: godot.GLTFDocument.RootNodeMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [root_node_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4739, "GLTFDocument", "set_root_node_mode", 463633402, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GLTFDocument.get_root_node_mode(this: godot.GLTFDocument) -> godot.GLTFDocument.RootNodeMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4740, "GLTFDocument", "get_root_node_mode", 948057992, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.GLTFDocument.RootNodeMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn GLTFDocument.set_texture_map_mode(this: godot.GLTFDocument, texture_map_mode: godot.GLTFDocument.TextureMapMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [texture_map_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4741, "GLTFDocument", "set_texture_map_mode", 3144426102, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GLTFDocument.get_texture_map_mode(this: godot.GLTFDocument) -> godot.GLTFDocument.TextureMapMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4742, "GLTFDocument", "get_texture_map_mode", 2113256994, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.GLTFDocument.TextureMapMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn GLTFDocument.set_visibility_mode(this: godot.GLTFDocument, visibility_mode: godot.GLTFDocument.VisibilityMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [visibility_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4743, "GLTFDocument", "set_visibility_mode", 2803579218, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GLTFDocument.get_visibility_mode(this: godot.GLTFDocument) -> godot.GLTFDocument.VisibilityMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4744, "GLTFDocument", "get_visibility_mode", 3885445962, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.GLTFDocument.VisibilityMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn GLTFDocument.append_from_file<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsGLTFState>(this: godot.GLTFDocument, path: A, state: B, flags: i64 = 0, base_path: str = "") -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let base_path_held = godot.Passed.text(4, base_path)
+    defer godot.Passed.drop(move base_path_held)
+    let engine_args: [u64; 4] = [path_held.word(0), state.object_address(), flags.to_u64(), base_path_held.word(0)]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4745, "GLTFDocument", "append_from_file", 866380864, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn GLTFDocument.append_from_buffer<B: ?Discard + godot.Text, C: ?Discard + godot.Handle + godot.IsGLTFState>(this: godot.GLTFDocument, bytes: godot.PackedByteArray, base_path: B, state: C, flags: i64 = 0) -> godot.Error needs { godot.Engine } {
+    let bytes_words = bytes.raw_words()
+    let base_path_held = godot.Passed.text(4, base_path)
+    defer godot.Passed.drop(move base_path_held)
+    let engine_args: [u64; 5] = [bytes_words[0], bytes_words[1], base_path_held.word(0), state.object_address(), flags.to_u64()]
+    let engine_offsets: [u32; 4] = [0, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4746, "GLTFDocument", "append_from_buffer", 1616081266, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn GLTFDocument.append_from_scene<A: ?Discard + godot.Handle + godot.IsNode, B: ?Discard + godot.Handle + godot.IsGLTFState>(this: godot.GLTFDocument, node: A, state: B, flags: i64 = 0) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 3] = [node.object_address(), state.object_address(), flags.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4747, "GLTFDocument", "append_from_scene", 1622574258, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn GLTFDocument.generate_scene<A: ?Discard + godot.Handle + godot.IsGLTFState>(this: godot.GLTFDocument, state: A, bake_fps: f64 = 30.0, trimming: bool = false, remove_immutable_tracks: bool = true) -> godot.Node needs { godot.Engine } {
+    let engine_args: [u64; 4] = [state.object_address(), bake_fps.to_bits(), if trimming { 1 } else { 0 }, if remove_immutable_tracks { 1 } else { 0 }]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4748, "GLTFDocument", "generate_scene", 596118388, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Node.from_address(engine_ret[0])
+}
+
+pub fn GLTFDocument.generate_buffer<A: ?Discard + godot.Handle + godot.IsGLTFState>(this: godot.GLTFDocument, state: A) -> godot.PackedByteArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [state.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(4749, "GLTFDocument", "generate_buffer", 741783455, this.parent.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    godot.PackedByteArray.from_raw_words(engine_ret)
+}
+
+pub fn GLTFDocument.write_to_filesystem<A: ?Discard + godot.Handle + godot.IsGLTFState, B: ?Discard + godot.Text>(this: godot.GLTFDocument, state: A, path: B) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 2] = [state.object_address(), path_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4750, "GLTFDocument", "write_to_filesystem", 1784551478, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn GLTFDocument.import_object_model_property<A: ?Discard + godot.Handle + godot.IsGLTFState, B: ?Discard + godot.Text>(state: A, json_pointer: B) -> godot.GLTFObjectModelProperty needs { godot.Engine } {
+    let json_pointer_held = godot.Passed.text(4, json_pointer)
+    defer godot.Passed.drop(move json_pointer_held)
+    let engine_args: [u64; 2] = [state.object_address(), json_pointer_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(4751, "GLTFDocument", "import_object_model_property", 1206708632, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.GLTFObjectModelProperty.from_address(engine_ret[0])
+}
+
+pub fn GLTFDocument.export_object_model_property<A: ?Discard + godot.Handle + godot.IsGLTFState, B: ?Discard + godot.Text, C: ?Discard + godot.Handle + godot.IsNode>(state: A, node_path: B, godot_node: C, gltf_node_index: i64) -> godot.GLTFObjectModelProperty needs { godot.Engine } {
+    let node_path_held = godot.Passed.text(22, node_path)
+    defer godot.Passed.drop(move node_path_held)
+    let engine_args: [u64; 4] = [state.object_address(), node_path_held.word(0), godot_node.object_address(), gltf_node_index.to_u64()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(4752, "GLTFDocument", "export_object_model_property", 314209806, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.GLTFObjectModelProperty.from_address(engine_ret[0])
+}
+
+pub fn GLTFDocument.register_gltf_document_extension<A: ?Discard + godot.Handle + godot.IsGLTFDocumentExtension>(extension: A, first_priority: bool = false) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [extension.object_address(), if first_priority { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(4753, "GLTFDocument", "register_gltf_document_extension", 3752678331, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GLTFDocument.unregister_gltf_document_extension<A: ?Discard + godot.Handle + godot.IsGLTFDocumentExtension>(extension: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [extension.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(4754, "GLTFDocument", "unregister_gltf_document_extension", 2684415758, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GLTFDocument.get_supported_gltf_extensions() -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call_static(4755, "GLTFDocument", "get_supported_gltf_extensions", 2981934095, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}

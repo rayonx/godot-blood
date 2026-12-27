@@ -1,0 +1,85 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct BoxContainer { priv pointer: u64 }
+
+impl godot.EngineObject for BoxContainer {
+    fn class_slot() -> u32 { 114 }
+    fn class_name() -> str { "BoxContainer" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> BoxContainer { godot.BoxContainer { pointer: address } }
+}
+
+impl godot.Handle for BoxContainer {
+    fn object_address(this: BoxContainer) -> u64 { this.pointer }
+}
+
+impl IsControl for BoxContainer {}
+impl IsNode for BoxContainer {}
+
+pub fn BoxContainer.as_container(this: godot.BoxContainer) -> godot.Container { godot.Container.from_address(this.pointer) }
+
+pub fn BoxContainer.as_control(this: godot.BoxContainer) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn BoxContainer.as_canvas_item(this: godot.BoxContainer) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn BoxContainer.as_node(this: godot.BoxContainer) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn BoxContainer.as_object(this: godot.BoxContainer) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn BoxContainer.is_null(this: godot.BoxContainer) -> bool { this.pointer == 0 }
+
+pub fn BoxContainer.cast<T: ?Discard + godot.EngineObject>(this: godot.BoxContainer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn BoxContainer.new() -> godot.BoxContainer needs { godot.Engine } {
+    godot.BoxContainer.from_address(godot.Classes.create("BoxContainer"))
+}
+
+pub fn BoxContainer.free(this: godot.BoxContainer) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct BoxContainer.AlignmentMode { pub value: i64 }
+
+pub const BoxContainer.ALIGNMENT_BEGIN: godot.BoxContainer.AlignmentMode = godot.BoxContainer.AlignmentMode { value: 0 }
+pub const BoxContainer.ALIGNMENT_CENTER: godot.BoxContainer.AlignmentMode = godot.BoxContainer.AlignmentMode { value: 1 }
+pub const BoxContainer.ALIGNMENT_END: godot.BoxContainer.AlignmentMode = godot.BoxContainer.AlignmentMode { value: 2 }
+
+pub fn BoxContainer.add_spacer(this: godot.BoxContainer, begin: bool) -> godot.Control needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if begin { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1541, "BoxContainer", "add_spacer", 1326660695, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Control.from_address(engine_ret[0])
+}
+
+pub fn BoxContainer.set_alignment(this: godot.BoxContainer, alignment: godot.BoxContainer.AlignmentMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [alignment.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1542, "BoxContainer", "set_alignment", 2456745134, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BoxContainer.get_alignment(this: godot.BoxContainer) -> godot.BoxContainer.AlignmentMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1543, "BoxContainer", "get_alignment", 1915476527, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.BoxContainer.AlignmentMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn BoxContainer.set_vertical(this: godot.BoxContainer, vertical: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if vertical { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1544, "BoxContainer", "set_vertical", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BoxContainer.is_vertical(this: godot.BoxContainer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1545, "BoxContainer", "is_vertical", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

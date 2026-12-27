@@ -1,0 +1,109 @@
+namespace godot
+
+pub linear struct Material { priv parent: godot.Resource }
+
+impl godot.EngineObject for Material {
+    fn class_slot() -> u32 { 426 }
+    fn class_name() -> str { "Material" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> Material { godot.Material { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for Material {
+    fn object_address(this: Material) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsMaterial {}
+
+impl IsMaterial for godot.Null {}
+
+impl IsMaterial for Material {}
+impl IsResource for Material {}
+
+pub fn Material.as_resource(this: godot.Material) -> view godot.Resource { this.parent }
+
+pub fn Material.as_ref_counted(this: godot.Material) -> view godot.RefCounted { this.parent.parent }
+
+pub fn Material.as_object(this: godot.Material) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn Material.is_null(this: godot.Material) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn Material.cast<T: ?Discard + godot.EngineObject>(this: godot.Material) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Material.new() -> godot.Material needs { godot.Engine } {
+    godot.Material.from_address(godot.Classes.create("Material"))
+}
+
+pub fn Material.retain(this: godot.Material) -> godot.Material needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.Material.from_address(this.parent.parent.pointer)
+}
+
+pub fn Material.release(move this: godot.Material) needs { godot.Engine } {
+    let Material { parent } = move this
+    parent.release()
+}
+
+pub const Material.RENDER_PRIORITY_MAX: i64 = 127
+pub const Material.RENDER_PRIORITY_MIN: i64 = -128
+
+pub fn Material.set_next_pass<A: ?Discard + godot.Handle + godot.IsMaterial>(this: godot.Material, next_pass: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [next_pass.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6666, "Material", "set_next_pass", 2757459619, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Material.get_next_pass(this: godot.Material) -> godot.Material needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6667, "Material", "get_next_pass", 5934680, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Material.from_address(engine_ret[0])
+}
+
+pub fn Material.set_render_priority(this: godot.Material, priority: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [priority.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6668, "Material", "set_render_priority", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Material.get_render_priority(this: godot.Material) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6669, "Material", "get_render_priority", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Material.inspect_native_shader_code(this: godot.Material) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6670, "Material", "inspect_native_shader_code", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Material.create_placeholder(this: godot.Material) -> godot.Resource needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6671, "Material", "create_placeholder", 121922552, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Resource.from_address(engine_ret[0])
+}
+
+pub fn Material.on_get_shader_rid<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.RID) needs { godot.Engine } {
+    class.bind_virtual("_get_shader_rid", 2944877500, 23, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn Material.on_get_shader_mode<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Shader.Mode) needs { godot.Engine } {
+    class.bind_virtual("_get_shader_mode", 3392948163, 2, 0) { instance, call => call.write(body(mut instance).value) }
+}
+
+pub fn Material.on_can_do_next_pass<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_can_do_next_pass", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn Material.on_can_use_render_priority<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_can_use_render_priority", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}

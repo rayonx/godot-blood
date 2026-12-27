@@ -1,0 +1,38 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct Popup { priv pointer: u64 }
+
+impl godot.EngineObject for Popup {
+    fn class_slot() -> u32 { 626 }
+    fn class_name() -> str { "Popup" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> Popup { godot.Popup { pointer: address } }
+}
+
+impl godot.Handle for Popup {
+    fn object_address(this: Popup) -> u64 { this.pointer }
+}
+
+impl IsWindow for Popup {}
+impl IsNode for Popup {}
+
+pub fn Popup.as_window(this: godot.Popup) -> godot.Window { godot.Window.from_address(this.pointer) }
+
+pub fn Popup.as_viewport(this: godot.Popup) -> godot.Viewport { godot.Viewport.from_address(this.pointer) }
+
+pub fn Popup.as_node(this: godot.Popup) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn Popup.as_object(this: godot.Popup) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn Popup.is_null(this: godot.Popup) -> bool { this.pointer == 0 }
+
+pub fn Popup.cast<T: ?Discard + godot.EngineObject>(this: godot.Popup) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Popup.new() -> godot.Popup needs { godot.Engine } {
+    godot.Popup.from_address(godot.Classes.create("Popup"))
+}
+
+pub fn Popup.free(this: godot.Popup) needs { godot.Engine } {
+    this.as_object().free()
+}

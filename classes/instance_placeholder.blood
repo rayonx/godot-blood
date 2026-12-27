@@ -1,0 +1,54 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct InstancePlaceholder { priv pointer: u64 }
+
+impl godot.EngineObject for InstancePlaceholder {
+    fn class_slot() -> u32 { 385 }
+    fn class_name() -> str { "InstancePlaceholder" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> InstancePlaceholder { godot.InstancePlaceholder { pointer: address } }
+}
+
+impl godot.Handle for InstancePlaceholder {
+    fn object_address(this: InstancePlaceholder) -> u64 { this.pointer }
+}
+
+impl IsNode for InstancePlaceholder {}
+
+pub fn InstancePlaceholder.as_node(this: godot.InstancePlaceholder) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn InstancePlaceholder.as_object(this: godot.InstancePlaceholder) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn InstancePlaceholder.is_null(this: godot.InstancePlaceholder) -> bool { this.pointer == 0 }
+
+pub fn InstancePlaceholder.cast<T: ?Discard + godot.EngineObject>(this: godot.InstancePlaceholder) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn InstancePlaceholder.free(this: godot.InstancePlaceholder) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn InstancePlaceholder.get_stored_values(this: godot.InstancePlaceholder, with_order: bool = false) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if with_order { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5958, "InstancePlaceholder", "get_stored_values", 2230153369, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn InstancePlaceholder.create_instance(this: godot.InstancePlaceholder, replace: bool = false, custom_scene: Option<view godot.PackedScene> = .None) -> godot.Node needs { godot.Engine } {
+    let custom_scene_address: u64 = if custom_scene is .Some(given) { given.object_address() } else { 0 }
+    let engine_args: [u64; 2] = [if replace { 1 } else { 0 }, custom_scene_address]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5959, "InstancePlaceholder", "create_instance", 3794612210, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Node.from_address(engine_ret[0])
+}
+
+pub fn InstancePlaceholder.get_instance_path(this: godot.InstancePlaceholder) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5960, "InstancePlaceholder", "get_instance_path", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}

@@ -1,0 +1,65 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct EditorCommandPalette { priv pointer: u64 }
+
+impl godot.EngineObject for EditorCommandPalette {
+    fn class_slot() -> u32 { 213 }
+    fn class_name() -> str { "EditorCommandPalette" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> EditorCommandPalette { godot.EditorCommandPalette { pointer: address } }
+}
+
+impl godot.Handle for EditorCommandPalette {
+    fn object_address(this: EditorCommandPalette) -> u64 { this.pointer }
+}
+
+impl IsWindow for EditorCommandPalette {}
+impl IsNode for EditorCommandPalette {}
+
+pub fn EditorCommandPalette.as_confirmation_dialog(this: godot.EditorCommandPalette) -> godot.ConfirmationDialog { godot.ConfirmationDialog.from_address(this.pointer) }
+
+pub fn EditorCommandPalette.as_accept_dialog(this: godot.EditorCommandPalette) -> godot.AcceptDialog { godot.AcceptDialog.from_address(this.pointer) }
+
+pub fn EditorCommandPalette.as_window(this: godot.EditorCommandPalette) -> godot.Window { godot.Window.from_address(this.pointer) }
+
+pub fn EditorCommandPalette.as_viewport(this: godot.EditorCommandPalette) -> godot.Viewport { godot.Viewport.from_address(this.pointer) }
+
+pub fn EditorCommandPalette.as_node(this: godot.EditorCommandPalette) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn EditorCommandPalette.as_object(this: godot.EditorCommandPalette) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn EditorCommandPalette.is_null(this: godot.EditorCommandPalette) -> bool { this.pointer == 0 }
+
+pub fn EditorCommandPalette.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorCommandPalette) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorCommandPalette.new() -> godot.EditorCommandPalette needs { godot.Engine } {
+    godot.EditorCommandPalette.from_address(godot.Classes.create("EditorCommandPalette"))
+}
+
+pub fn EditorCommandPalette.free(this: godot.EditorCommandPalette) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn EditorCommandPalette.add_command<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.EditorCommandPalette, command_name: A, key_name: B, binded_callable: godot.Callable, shortcut_text: str = "None") needs { godot.Engine } {
+    let command_name_held = godot.Passed.text(4, command_name)
+    defer godot.Passed.drop(move command_name_held)
+    let key_name_held = godot.Passed.text(4, key_name)
+    defer godot.Passed.drop(move key_name_held)
+    let binded_callable_words = binded_callable.raw_words()
+    let shortcut_text_held = godot.Passed.text(4, shortcut_text)
+    defer godot.Passed.drop(move shortcut_text_held)
+    let engine_args: [u64; 5] = [command_name_held.word(0), key_name_held.word(0), binded_callable_words[0], binded_callable_words[1], shortcut_text_held.word(0)]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3532, "EditorCommandPalette", "add_command", 864043298, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorCommandPalette.remove_command<A: ?Discard + godot.Text>(this: godot.EditorCommandPalette, key_name: A) needs { godot.Engine } {
+    let key_name_held = godot.Passed.text(4, key_name)
+    defer godot.Passed.drop(move key_name_held)
+    let engine_args: [u64; 1] = [key_name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3533, "EditorCommandPalette", "remove_command", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

@@ -1,0 +1,76 @@
+namespace godot
+
+pub linear struct ImageTexture { priv parent: godot.Texture2D }
+
+impl godot.EngineObject for ImageTexture {
+    fn class_slot() -> u32 { 360 }
+    fn class_name() -> str { "ImageTexture" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ImageTexture { godot.ImageTexture { parent: godot.Texture2D { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for ImageTexture {
+    fn object_address(this: ImageTexture) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsTexture2D for ImageTexture {}
+impl IsTexture for ImageTexture {}
+impl IsResource for ImageTexture {}
+
+pub fn ImageTexture.as_texture2d(this: godot.ImageTexture) -> view godot.Texture2D { this.parent }
+
+pub fn ImageTexture.as_texture(this: godot.ImageTexture) -> view godot.Texture { this.parent.parent }
+
+pub fn ImageTexture.as_resource(this: godot.ImageTexture) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn ImageTexture.as_ref_counted(this: godot.ImageTexture) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn ImageTexture.as_object(this: godot.ImageTexture) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn ImageTexture.is_null(this: godot.ImageTexture) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn ImageTexture.cast<T: ?Discard + godot.EngineObject>(this: godot.ImageTexture) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ImageTexture.new() -> godot.ImageTexture needs { godot.Engine } {
+    godot.ImageTexture.from_address(godot.Classes.create("ImageTexture"))
+}
+
+pub fn ImageTexture.retain(this: godot.ImageTexture) -> godot.ImageTexture needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.ImageTexture.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn ImageTexture.release(move this: godot.ImageTexture) needs { godot.Engine } {
+    let ImageTexture { parent } = move this
+    parent.release()
+}
+
+pub fn ImageTexture.create_from_image<A: ?Discard + godot.Handle + godot.IsImage>(image: A) -> godot.ImageTexture needs { godot.Engine } {
+    let engine_args: [u64; 1] = [image.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(5662, "ImageTexture", "create_from_image", 2775144163, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.ImageTexture.from_address(engine_ret[0])
+}
+
+pub fn ImageTexture.set_image<A: ?Discard + godot.Handle + godot.IsImage>(this: godot.ImageTexture, image: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [image.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5663, "ImageTexture", "set_image", 532598488, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ImageTexture.update<A: ?Discard + godot.Handle + godot.IsImage>(this: godot.ImageTexture, image: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [image.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5664, "ImageTexture", "update", 532598488, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ImageTexture.set_size_override(this: godot.ImageTexture, size: godot.Vector2i) needs { godot.Engine } {
+    let size_words = size.raw_words()
+    let engine_args: [u64; 1] = [size_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5665, "ImageTexture", "set_size_override", 1130785943, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

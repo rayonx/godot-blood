@@ -1,0 +1,62 @@
+namespace godot
+
+pub linear struct Texture2DRD { priv parent: godot.Texture2D }
+
+impl godot.EngineObject for Texture2DRD {
+    fn class_slot() -> u32 { 822 }
+    fn class_name() -> str { "Texture2DRD" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> Texture2DRD { godot.Texture2DRD { parent: godot.Texture2D { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for Texture2DRD {
+    fn object_address(this: Texture2DRD) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsTexture2D for Texture2DRD {}
+impl IsTexture for Texture2DRD {}
+impl IsResource for Texture2DRD {}
+
+pub fn Texture2DRD.as_texture2d(this: godot.Texture2DRD) -> view godot.Texture2D { this.parent }
+
+pub fn Texture2DRD.as_texture(this: godot.Texture2DRD) -> view godot.Texture { this.parent.parent }
+
+pub fn Texture2DRD.as_resource(this: godot.Texture2DRD) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn Texture2DRD.as_ref_counted(this: godot.Texture2DRD) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn Texture2DRD.as_object(this: godot.Texture2DRD) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn Texture2DRD.is_null(this: godot.Texture2DRD) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn Texture2DRD.cast<T: ?Discard + godot.EngineObject>(this: godot.Texture2DRD) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Texture2DRD.new() -> godot.Texture2DRD needs { godot.Engine } {
+    godot.Texture2DRD.from_address(godot.Classes.create("Texture2DRD"))
+}
+
+pub fn Texture2DRD.retain(this: godot.Texture2DRD) -> godot.Texture2DRD needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.Texture2DRD.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn Texture2DRD.release(move this: godot.Texture2DRD) needs { godot.Engine } {
+    let Texture2DRD { parent } = move this
+    parent.release()
+}
+
+pub fn Texture2DRD.set_texture_rd_rid(this: godot.Texture2DRD, texture_rd_rid: godot.RID) needs { godot.Engine } {
+    let texture_rd_rid_words = texture_rd_rid.raw_words()
+    let engine_args: [u64; 1] = [texture_rd_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13400, "Texture2DRD", "set_texture_rd_rid", 2722037293, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Texture2DRD.get_texture_rd_rid(this: godot.Texture2DRD) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13401, "Texture2DRD", "get_texture_rd_rid", 2944877500, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}

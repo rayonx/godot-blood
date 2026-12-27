@@ -1,0 +1,51 @@
+namespace godot
+
+pub linear struct EncodedObjectAsID { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for EncodedObjectAsID {
+    fn class_slot() -> u32 { 267 }
+    fn class_name() -> str { "EncodedObjectAsID" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> EncodedObjectAsID { godot.EncodedObjectAsID { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for EncodedObjectAsID {
+    fn object_address(this: EncodedObjectAsID) -> u64 { this.parent.pointer }
+}
+
+pub fn EncodedObjectAsID.as_ref_counted(this: godot.EncodedObjectAsID) -> view godot.RefCounted { this.parent }
+
+pub fn EncodedObjectAsID.as_object(this: godot.EncodedObjectAsID) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn EncodedObjectAsID.is_null(this: godot.EncodedObjectAsID) -> bool { this.parent.pointer == 0 }
+
+pub fn EncodedObjectAsID.cast<T: ?Discard + godot.EngineObject>(this: godot.EncodedObjectAsID) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EncodedObjectAsID.new() -> godot.EncodedObjectAsID needs { godot.Engine } {
+    godot.EncodedObjectAsID.from_address(godot.Classes.create("EncodedObjectAsID"))
+}
+
+pub fn EncodedObjectAsID.retain(this: godot.EncodedObjectAsID) -> godot.EncodedObjectAsID needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.EncodedObjectAsID.from_address(this.parent.pointer)
+}
+
+pub fn EncodedObjectAsID.release(move this: godot.EncodedObjectAsID) needs { godot.Engine } {
+    let EncodedObjectAsID { parent } = move this
+    parent.release()
+}
+
+pub fn EncodedObjectAsID.set_object_id(this: godot.EncodedObjectAsID, id: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3977, "EncodedObjectAsID", "set_object_id", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EncodedObjectAsID.get_object_id(this: godot.EncodedObjectAsID) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3978, "EncodedObjectAsID", "get_object_id", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

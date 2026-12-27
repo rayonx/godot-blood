@@ -1,0 +1,192 @@
+namespace godot
+
+pub linear struct WebXRInterface { priv parent: godot.XRInterface }
+
+impl godot.EngineObject for WebXRInterface {
+    fn class_slot() -> u32 { 1005 }
+    fn class_name() -> str { "WebXRInterface" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> WebXRInterface { godot.WebXRInterface { parent: godot.XRInterface { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for WebXRInterface {
+    fn object_address(this: WebXRInterface) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsXRInterface for WebXRInterface {}
+
+pub fn WebXRInterface.as_xr_interface(this: godot.WebXRInterface) -> view godot.XRInterface { this.parent }
+
+pub fn WebXRInterface.as_ref_counted(this: godot.WebXRInterface) -> view godot.RefCounted { this.parent.parent }
+
+pub fn WebXRInterface.as_object(this: godot.WebXRInterface) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn WebXRInterface.is_null(this: godot.WebXRInterface) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn WebXRInterface.cast<T: ?Discard + godot.EngineObject>(this: godot.WebXRInterface) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn WebXRInterface.retain(this: godot.WebXRInterface) -> godot.WebXRInterface needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.WebXRInterface.from_address(this.parent.parent.pointer)
+}
+
+pub fn WebXRInterface.release(move this: godot.WebXRInterface) needs { godot.Engine } {
+    let WebXRInterface { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct WebXRInterface.TargetRayMode { pub value: i64 }
+
+pub const WebXRInterface.TARGET_RAY_MODE_UNKNOWN: godot.WebXRInterface.TargetRayMode = godot.WebXRInterface.TargetRayMode { value: 0 }
+pub const WebXRInterface.TARGET_RAY_MODE_GAZE: godot.WebXRInterface.TargetRayMode = godot.WebXRInterface.TargetRayMode { value: 1 }
+pub const WebXRInterface.TARGET_RAY_MODE_TRACKED_POINTER: godot.WebXRInterface.TargetRayMode = godot.WebXRInterface.TargetRayMode { value: 2 }
+pub const WebXRInterface.TARGET_RAY_MODE_SCREEN: godot.WebXRInterface.TargetRayMode = godot.WebXRInterface.TargetRayMode { value: 3 }
+
+pub fn WebXRInterface.is_session_supported<A: ?Discard + godot.Text>(this: godot.WebXRInterface, session_mode: A) needs { godot.Engine } {
+    let session_mode_held = godot.Passed.text(4, session_mode)
+    defer godot.Passed.drop(move session_mode_held)
+    let engine_args: [u64; 1] = [session_mode_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15012, "WebXRInterface", "is_session_supported", 83702148, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn WebXRInterface.set_session_mode<A: ?Discard + godot.Text>(this: godot.WebXRInterface, session_mode: A) needs { godot.Engine } {
+    let session_mode_held = godot.Passed.text(4, session_mode)
+    defer godot.Passed.drop(move session_mode_held)
+    let engine_args: [u64; 1] = [session_mode_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15013, "WebXRInterface", "set_session_mode", 83702148, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn WebXRInterface.get_session_mode(this: godot.WebXRInterface) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15014, "WebXRInterface", "get_session_mode", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn WebXRInterface.set_required_features<A: ?Discard + godot.Text>(this: godot.WebXRInterface, required_features: A) needs { godot.Engine } {
+    let required_features_held = godot.Passed.text(4, required_features)
+    defer godot.Passed.drop(move required_features_held)
+    let engine_args: [u64; 1] = [required_features_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15015, "WebXRInterface", "set_required_features", 83702148, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn WebXRInterface.get_required_features(this: godot.WebXRInterface) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15016, "WebXRInterface", "get_required_features", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn WebXRInterface.set_optional_features<A: ?Discard + godot.Text>(this: godot.WebXRInterface, optional_features: A) needs { godot.Engine } {
+    let optional_features_held = godot.Passed.text(4, optional_features)
+    defer godot.Passed.drop(move optional_features_held)
+    let engine_args: [u64; 1] = [optional_features_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15017, "WebXRInterface", "set_optional_features", 83702148, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn WebXRInterface.get_optional_features(this: godot.WebXRInterface) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15018, "WebXRInterface", "get_optional_features", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn WebXRInterface.get_reference_space_type(this: godot.WebXRInterface) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15019, "WebXRInterface", "get_reference_space_type", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn WebXRInterface.get_enabled_features(this: godot.WebXRInterface) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15020, "WebXRInterface", "get_enabled_features", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn WebXRInterface.set_requested_reference_space_types<A: ?Discard + godot.Text>(this: godot.WebXRInterface, requested_reference_space_types: A) needs { godot.Engine } {
+    let requested_reference_space_types_held = godot.Passed.text(4, requested_reference_space_types)
+    defer godot.Passed.drop(move requested_reference_space_types_held)
+    let engine_args: [u64; 1] = [requested_reference_space_types_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15021, "WebXRInterface", "set_requested_reference_space_types", 83702148, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn WebXRInterface.get_requested_reference_space_types(this: godot.WebXRInterface) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15022, "WebXRInterface", "get_requested_reference_space_types", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn WebXRInterface.is_input_source_active(this: godot.WebXRInterface, input_source_id: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [input_source_id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15023, "WebXRInterface", "is_input_source_active", 1116898809, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn WebXRInterface.get_input_source_tracker(this: godot.WebXRInterface, input_source_id: i64) -> godot.XRControllerTracker needs { godot.Engine } {
+    let engine_args: [u64; 1] = [input_source_id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15024, "WebXRInterface", "get_input_source_tracker", 399776966, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.XRControllerTracker.from_address(engine_ret[0])
+}
+
+pub fn WebXRInterface.get_input_source_target_ray_mode(this: godot.WebXRInterface, input_source_id: i64) -> godot.WebXRInterface.TargetRayMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [input_source_id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15025, "WebXRInterface", "get_input_source_target_ray_mode", 2852387453, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.WebXRInterface.TargetRayMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn WebXRInterface.get_visibility_state(this: godot.WebXRInterface) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15026, "WebXRInterface", "get_visibility_state", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn WebXRInterface.get_display_refresh_rate(this: godot.WebXRInterface) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15027, "WebXRInterface", "get_display_refresh_rate", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn WebXRInterface.set_display_refresh_rate(this: godot.WebXRInterface, refresh_rate: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [refresh_rate.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15028, "WebXRInterface", "set_display_refresh_rate", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn WebXRInterface.get_available_display_refresh_rates(this: godot.WebXRInterface) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15029, "WebXRInterface", "get_available_display_refresh_rates", 3995934104, this.parent.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}

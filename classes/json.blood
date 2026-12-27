@@ -1,0 +1,133 @@
+namespace godot
+
+pub linear struct JSON { priv parent: godot.Resource }
+
+impl godot.EngineObject for JSON {
+    fn class_slot() -> u32 { 390 }
+    fn class_name() -> str { "JSON" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> JSON { godot.JSON { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for JSON {
+    fn object_address(this: JSON) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsResource for JSON {}
+
+pub fn JSON.as_resource(this: godot.JSON) -> view godot.Resource { this.parent }
+
+pub fn JSON.as_ref_counted(this: godot.JSON) -> view godot.RefCounted { this.parent.parent }
+
+pub fn JSON.as_object(this: godot.JSON) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn JSON.is_null(this: godot.JSON) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn JSON.cast<T: ?Discard + godot.EngineObject>(this: godot.JSON) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn JSON.new() -> godot.JSON needs { godot.Engine } {
+    godot.JSON.from_address(godot.Classes.create("JSON"))
+}
+
+pub fn JSON.retain(this: godot.JSON) -> godot.JSON needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.JSON.from_address(this.parent.parent.pointer)
+}
+
+pub fn JSON.release(move this: godot.JSON) needs { godot.Engine } {
+    let JSON { parent } = move this
+    parent.release()
+}
+
+pub fn JSON.stringify<A: ?Discard + godot.Argument>(data: A, indent: str = "", sort_keys: bool = true, full_precision: bool = false) -> godot.GString needs { godot.Engine } {
+    let data_held = godot.Passed.variant(data)
+    defer godot.Passed.drop(move data_held)
+    let indent_held = godot.Passed.text(4, indent)
+    defer godot.Passed.drop(move indent_held)
+    let engine_args: [u64; 6] = [data_held.word(0), data_held.word(1), data_held.word(2), indent_held.word(0), if sort_keys { 1 } else { 0 }, if full_precision { 1 } else { 0 }]
+    let engine_offsets: [u32; 4] = [0, 3, 4, 5]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(6069, "JSON", "stringify", 462733549, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn JSON.parse_string<A: ?Discard + godot.Text>(json_string: A) -> godot.Variant needs { godot.Engine } {
+    let json_string_held = godot.Passed.text(4, json_string)
+    defer godot.Passed.drop(move json_string_held)
+    let engine_args: [u64; 1] = [json_string_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call_static(6070, "JSON", "parse_string", 309047738, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn JSON.parse<A: ?Discard + godot.Text>(this: godot.JSON, json_text: A, keep_text: bool = false) -> godot.Error needs { godot.Engine } {
+    let json_text_held = godot.Passed.text(4, json_text)
+    defer godot.Passed.drop(move json_text_held)
+    let engine_args: [u64; 2] = [json_text_held.word(0), if keep_text { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6071, "JSON", "parse", 885841341, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn JSON.get_data(this: godot.JSON) -> godot.Variant needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(6072, "JSON", "get_data", 1214101251, this.parent.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn JSON.set_data<A: ?Discard + godot.Argument>(this: godot.JSON, data: A) needs { godot.Engine } {
+    let data_held = godot.Passed.variant(data)
+    defer godot.Passed.drop(move data_held)
+    let engine_args: [u64; 3] = [data_held.word(0), data_held.word(1), data_held.word(2)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6073, "JSON", "set_data", 1114965689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn JSON.get_parsed_text(this: godot.JSON) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6074, "JSON", "get_parsed_text", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn JSON.get_error_line(this: godot.JSON) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6075, "JSON", "get_error_line", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn JSON.get_error_message(this: godot.JSON) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6076, "JSON", "get_error_message", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn JSON.from_native<A: ?Discard + godot.Argument>(variant: A, full_objects: bool = false) -> godot.Variant needs { godot.Engine } {
+    let variant_held = godot.Passed.variant(variant)
+    defer godot.Passed.drop(move variant_held)
+    let engine_args: [u64; 4] = [variant_held.word(0), variant_held.word(1), variant_held.word(2), if full_objects { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 3]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call_static(6077, "JSON", "from_native", 2963479484, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn JSON.to_native<A: ?Discard + godot.Argument>(json: A, allow_objects: bool = false) -> godot.Variant needs { godot.Engine } {
+    let json_held = godot.Passed.variant(json)
+    defer godot.Passed.drop(move json_held)
+    let engine_args: [u64; 4] = [json_held.word(0), json_held.word(1), json_held.word(2), if allow_objects { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 3]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call_static(6078, "JSON", "to_native", 2963479484, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}

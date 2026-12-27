@@ -1,0 +1,117 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct JSONRPC { priv pointer: u64 }
+
+impl godot.EngineObject for JSONRPC {
+    fn class_slot() -> u32 { 391 }
+    fn class_name() -> str { "JSONRPC" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> JSONRPC { godot.JSONRPC { pointer: address } }
+}
+
+impl godot.Handle for JSONRPC {
+    fn object_address(this: JSONRPC) -> u64 { this.pointer }
+}
+
+pub fn JSONRPC.as_object(this: godot.JSONRPC) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn JSONRPC.is_null(this: godot.JSONRPC) -> bool { this.pointer == 0 }
+
+pub fn JSONRPC.cast<T: ?Discard + godot.EngineObject>(this: godot.JSONRPC) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn JSONRPC.new() -> godot.JSONRPC needs { godot.Engine } {
+    godot.JSONRPC.from_address(godot.Classes.create("JSONRPC"))
+}
+
+pub fn JSONRPC.free(this: godot.JSONRPC) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct JSONRPC.ErrorCode { pub value: i64 }
+
+pub const JSONRPC.PARSE_ERROR: godot.JSONRPC.ErrorCode = godot.JSONRPC.ErrorCode { value: -32700 }
+pub const JSONRPC.INVALID_REQUEST: godot.JSONRPC.ErrorCode = godot.JSONRPC.ErrorCode { value: -32600 }
+pub const JSONRPC.METHOD_NOT_FOUND: godot.JSONRPC.ErrorCode = godot.JSONRPC.ErrorCode { value: -32601 }
+pub const JSONRPC.INVALID_PARAMS: godot.JSONRPC.ErrorCode = godot.JSONRPC.ErrorCode { value: -32602 }
+pub const JSONRPC.INTERNAL_ERROR: godot.JSONRPC.ErrorCode = godot.JSONRPC.ErrorCode { value: -32603 }
+
+pub fn JSONRPC.set_method<A: ?Discard + godot.Text>(this: godot.JSONRPC, name: A, callback: godot.Callable) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let callback_words = callback.raw_words()
+    let engine_args: [u64; 3] = [name_held.word(0), callback_words[0], callback_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6079, "JSONRPC", "set_method", 2137474292, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn JSONRPC.process_action<A: ?Discard + godot.Argument>(this: godot.JSONRPC, action: A, recurse: bool = false) -> godot.Variant needs { godot.Engine } {
+    let action_held = godot.Passed.variant(action)
+    defer godot.Passed.drop(move action_held)
+    let engine_args: [u64; 4] = [action_held.word(0), action_held.word(1), action_held.word(2), if recurse { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 3]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(6080, "JSONRPC", "process_action", 2963479484, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn JSONRPC.process_string<A: ?Discard + godot.Text>(this: godot.JSONRPC, action: A) -> godot.GString needs { godot.Engine } {
+    let action_held = godot.Passed.text(4, action)
+    defer godot.Passed.drop(move action_held)
+    let engine_args: [u64; 1] = [action_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6081, "JSONRPC", "process_string", 1703090593, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn JSONRPC.make_request<A: ?Discard + godot.Text, B: ?Discard + godot.Argument, C: ?Discard + godot.Argument>(this: godot.JSONRPC, method: A, params: B, id: C) -> godot.Dictionary needs { godot.Engine } {
+    let method_held = godot.Passed.text(4, method)
+    defer godot.Passed.drop(move method_held)
+    let params_held = godot.Passed.variant(params)
+    defer godot.Passed.drop(move params_held)
+    let id_held = godot.Passed.variant(id)
+    defer godot.Passed.drop(move id_held)
+    let engine_args: [u64; 7] = [method_held.word(0), params_held.word(0), params_held.word(1), params_held.word(2), id_held.word(0), id_held.word(1), id_held.word(2)]
+    let engine_offsets: [u32; 3] = [0, 1, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6082, "JSONRPC", "make_request", 3423508980, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn JSONRPC.make_response<A: ?Discard + godot.Argument, B: ?Discard + godot.Argument>(this: godot.JSONRPC, result: A, id: B) -> godot.Dictionary needs { godot.Engine } {
+    let result_held = godot.Passed.variant(result)
+    defer godot.Passed.drop(move result_held)
+    let id_held = godot.Passed.variant(id)
+    defer godot.Passed.drop(move id_held)
+    let engine_args: [u64; 6] = [result_held.word(0), result_held.word(1), result_held.word(2), id_held.word(0), id_held.word(1), id_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6083, "JSONRPC", "make_response", 5053918, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn JSONRPC.make_notification<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.JSONRPC, method: A, params: B) -> godot.Dictionary needs { godot.Engine } {
+    let method_held = godot.Passed.text(4, method)
+    defer godot.Passed.drop(move method_held)
+    let params_held = godot.Passed.variant(params)
+    defer godot.Passed.drop(move params_held)
+    let engine_args: [u64; 4] = [method_held.word(0), params_held.word(0), params_held.word(1), params_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6084, "JSONRPC", "make_notification", 2949127017, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn JSONRPC.make_response_error<B: ?Discard + godot.Text>(this: godot.JSONRPC, code: i64, message: B, id: Option<view godot.Variant> = .None) -> godot.Dictionary needs { godot.Engine } {
+    let message_held = godot.Passed.text(4, message)
+    defer godot.Passed.drop(move message_held)
+    let id_words: [u64; 3] = if id is .Some(given) { given.raw_words() } else { [0, 0, 0] }
+    let engine_args: [u64; 5] = [code.to_u64(), message_held.word(0), id_words[0], id_words[1], id_words[2]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6085, "JSONRPC", "make_response_error", 928596297, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}

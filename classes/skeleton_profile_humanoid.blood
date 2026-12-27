@@ -1,0 +1,43 @@
+namespace godot
+
+pub linear struct SkeletonProfileHumanoid { priv parent: godot.SkeletonProfile }
+
+impl godot.EngineObject for SkeletonProfileHumanoid {
+    fn class_slot() -> u32 { 757 }
+    fn class_name() -> str { "SkeletonProfileHumanoid" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> SkeletonProfileHumanoid { godot.SkeletonProfileHumanoid { parent: godot.SkeletonProfile { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for SkeletonProfileHumanoid {
+    fn object_address(this: SkeletonProfileHumanoid) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsSkeletonProfile for SkeletonProfileHumanoid {}
+impl IsResource for SkeletonProfileHumanoid {}
+
+pub fn SkeletonProfileHumanoid.as_skeleton_profile(this: godot.SkeletonProfileHumanoid) -> view godot.SkeletonProfile { this.parent }
+
+pub fn SkeletonProfileHumanoid.as_resource(this: godot.SkeletonProfileHumanoid) -> view godot.Resource { this.parent.parent }
+
+pub fn SkeletonProfileHumanoid.as_ref_counted(this: godot.SkeletonProfileHumanoid) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn SkeletonProfileHumanoid.as_object(this: godot.SkeletonProfileHumanoid) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn SkeletonProfileHumanoid.is_null(this: godot.SkeletonProfileHumanoid) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn SkeletonProfileHumanoid.cast<T: ?Discard + godot.EngineObject>(this: godot.SkeletonProfileHumanoid) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn SkeletonProfileHumanoid.new() -> godot.SkeletonProfileHumanoid needs { godot.Engine } {
+    godot.SkeletonProfileHumanoid.from_address(godot.Classes.create("SkeletonProfileHumanoid"))
+}
+
+pub fn SkeletonProfileHumanoid.retain(this: godot.SkeletonProfileHumanoid) -> godot.SkeletonProfileHumanoid needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.SkeletonProfileHumanoid.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn SkeletonProfileHumanoid.release(move this: godot.SkeletonProfileHumanoid) needs { godot.Engine } {
+    let SkeletonProfileHumanoid { parent } = move this
+    parent.release()
+}

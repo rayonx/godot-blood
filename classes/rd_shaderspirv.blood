@@ -1,0 +1,238 @@
+namespace godot
+
+pub linear struct RDShaderSPIRV { priv parent: godot.Resource }
+
+impl godot.EngineObject for RDShaderSPIRV {
+    fn class_slot() -> u32 { 652 }
+    fn class_name() -> str { "RDShaderSPIRV" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> RDShaderSPIRV { godot.RDShaderSPIRV { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for RDShaderSPIRV {
+    fn object_address(this: RDShaderSPIRV) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsRDShaderSPIRV {}
+
+impl IsRDShaderSPIRV for godot.Null {}
+
+impl IsRDShaderSPIRV for RDShaderSPIRV {}
+impl IsResource for RDShaderSPIRV {}
+
+pub fn RDShaderSPIRV.as_resource(this: godot.RDShaderSPIRV) -> view godot.Resource { this.parent }
+
+pub fn RDShaderSPIRV.as_ref_counted(this: godot.RDShaderSPIRV) -> view godot.RefCounted { this.parent.parent }
+
+pub fn RDShaderSPIRV.as_object(this: godot.RDShaderSPIRV) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn RDShaderSPIRV.is_null(this: godot.RDShaderSPIRV) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn RDShaderSPIRV.cast<T: ?Discard + godot.EngineObject>(this: godot.RDShaderSPIRV) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn RDShaderSPIRV.new() -> godot.RDShaderSPIRV needs { godot.Engine } {
+    godot.RDShaderSPIRV.from_address(godot.Classes.create("RDShaderSPIRV"))
+}
+
+pub fn RDShaderSPIRV.retain(this: godot.RDShaderSPIRV) -> godot.RDShaderSPIRV needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.RDShaderSPIRV.from_address(this.parent.parent.pointer)
+}
+
+pub fn RDShaderSPIRV.release(move this: godot.RDShaderSPIRV) needs { godot.Engine } {
+    let RDShaderSPIRV { parent } = move this
+    parent.release()
+}
+
+pub fn RDShaderSPIRV.set_stage_bytecode(this: godot.RDShaderSPIRV, stage: godot.RenderingDevice.ShaderStage, bytecode: godot.PackedByteArray) needs { godot.Engine } {
+    let bytecode_words = bytecode.raw_words()
+    let engine_args: [u64; 3] = [stage.value.to_u64(), bytecode_words[0], bytecode_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10145, "RDShaderSPIRV", "set_stage_bytecode", 3514097977, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RDShaderSPIRV.get_stage_bytecode(this: godot.RDShaderSPIRV, stage: godot.RenderingDevice.ShaderStage) -> godot.PackedByteArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [stage.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(10146, "RDShaderSPIRV", "get_stage_bytecode", 3816765404, this.parent.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    godot.PackedByteArray.from_raw_words(engine_ret)
+}
+
+pub fn RDShaderSPIRV.set_stage_compile_error<B: ?Discard + godot.Text>(this: godot.RDShaderSPIRV, stage: godot.RenderingDevice.ShaderStage, compile_error: B) needs { godot.Engine } {
+    let compile_error_held = godot.Passed.text(4, compile_error)
+    defer godot.Passed.drop(move compile_error_held)
+    let engine_args: [u64; 2] = [stage.value.to_u64(), compile_error_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10147, "RDShaderSPIRV", "set_stage_compile_error", 620821314, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RDShaderSPIRV.get_stage_compile_error(this: godot.RDShaderSPIRV, stage: godot.RenderingDevice.ShaderStage) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [stage.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10148, "RDShaderSPIRV", "get_stage_compile_error", 3354920045, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn RDShaderSPIRV.get_bytecode_vertex(this: godot.RDShaderSPIRV) -> godot.PackedByteArray needs { godot.Engine } {
+    this.get_stage_bytecode(godot.RenderingDevice.SHADER_STAGE_VERTEX)
+}
+
+pub fn RDShaderSPIRV.set_bytecode_vertex(this: godot.RDShaderSPIRV, bytecode: godot.PackedByteArray) needs { godot.Engine } {
+    this.set_stage_bytecode(godot.RenderingDevice.SHADER_STAGE_VERTEX, bytecode)
+}
+
+pub fn RDShaderSPIRV.get_bytecode_fragment(this: godot.RDShaderSPIRV) -> godot.PackedByteArray needs { godot.Engine } {
+    this.get_stage_bytecode(godot.RenderingDevice.SHADER_STAGE_FRAGMENT)
+}
+
+pub fn RDShaderSPIRV.set_bytecode_fragment(this: godot.RDShaderSPIRV, bytecode: godot.PackedByteArray) needs { godot.Engine } {
+    this.set_stage_bytecode(godot.RenderingDevice.SHADER_STAGE_FRAGMENT, bytecode)
+}
+
+pub fn RDShaderSPIRV.get_bytecode_tesselation_control(this: godot.RDShaderSPIRV) -> godot.PackedByteArray needs { godot.Engine } {
+    this.get_stage_bytecode(godot.RenderingDevice.SHADER_STAGE_TESSELATION_CONTROL)
+}
+
+pub fn RDShaderSPIRV.set_bytecode_tesselation_control(this: godot.RDShaderSPIRV, bytecode: godot.PackedByteArray) needs { godot.Engine } {
+    this.set_stage_bytecode(godot.RenderingDevice.SHADER_STAGE_TESSELATION_CONTROL, bytecode)
+}
+
+pub fn RDShaderSPIRV.get_bytecode_tesselation_evaluation(this: godot.RDShaderSPIRV) -> godot.PackedByteArray needs { godot.Engine } {
+    this.get_stage_bytecode(godot.RenderingDevice.SHADER_STAGE_TESSELATION_EVALUATION)
+}
+
+pub fn RDShaderSPIRV.set_bytecode_tesselation_evaluation(this: godot.RDShaderSPIRV, bytecode: godot.PackedByteArray) needs { godot.Engine } {
+    this.set_stage_bytecode(godot.RenderingDevice.SHADER_STAGE_TESSELATION_EVALUATION, bytecode)
+}
+
+pub fn RDShaderSPIRV.get_bytecode_compute(this: godot.RDShaderSPIRV) -> godot.PackedByteArray needs { godot.Engine } {
+    this.get_stage_bytecode(godot.RenderingDevice.SHADER_STAGE_COMPUTE)
+}
+
+pub fn RDShaderSPIRV.set_bytecode_compute(this: godot.RDShaderSPIRV, bytecode: godot.PackedByteArray) needs { godot.Engine } {
+    this.set_stage_bytecode(godot.RenderingDevice.SHADER_STAGE_COMPUTE, bytecode)
+}
+
+pub fn RDShaderSPIRV.get_bytecode_raygen(this: godot.RDShaderSPIRV) -> godot.PackedByteArray needs { godot.Engine } {
+    this.get_stage_bytecode(godot.RenderingDevice.SHADER_STAGE_RAYGEN)
+}
+
+pub fn RDShaderSPIRV.set_bytecode_raygen(this: godot.RDShaderSPIRV, bytecode: godot.PackedByteArray) needs { godot.Engine } {
+    this.set_stage_bytecode(godot.RenderingDevice.SHADER_STAGE_RAYGEN, bytecode)
+}
+
+pub fn RDShaderSPIRV.get_bytecode_any_hit(this: godot.RDShaderSPIRV) -> godot.PackedByteArray needs { godot.Engine } {
+    this.get_stage_bytecode(godot.RenderingDevice.SHADER_STAGE_ANY_HIT)
+}
+
+pub fn RDShaderSPIRV.set_bytecode_any_hit(this: godot.RDShaderSPIRV, bytecode: godot.PackedByteArray) needs { godot.Engine } {
+    this.set_stage_bytecode(godot.RenderingDevice.SHADER_STAGE_ANY_HIT, bytecode)
+}
+
+pub fn RDShaderSPIRV.get_bytecode_closest_hit(this: godot.RDShaderSPIRV) -> godot.PackedByteArray needs { godot.Engine } {
+    this.get_stage_bytecode(godot.RenderingDevice.SHADER_STAGE_CLOSEST_HIT)
+}
+
+pub fn RDShaderSPIRV.set_bytecode_closest_hit(this: godot.RDShaderSPIRV, bytecode: godot.PackedByteArray) needs { godot.Engine } {
+    this.set_stage_bytecode(godot.RenderingDevice.SHADER_STAGE_CLOSEST_HIT, bytecode)
+}
+
+pub fn RDShaderSPIRV.get_bytecode_miss(this: godot.RDShaderSPIRV) -> godot.PackedByteArray needs { godot.Engine } {
+    this.get_stage_bytecode(godot.RenderingDevice.SHADER_STAGE_MISS)
+}
+
+pub fn RDShaderSPIRV.set_bytecode_miss(this: godot.RDShaderSPIRV, bytecode: godot.PackedByteArray) needs { godot.Engine } {
+    this.set_stage_bytecode(godot.RenderingDevice.SHADER_STAGE_MISS, bytecode)
+}
+
+pub fn RDShaderSPIRV.get_bytecode_intersection(this: godot.RDShaderSPIRV) -> godot.PackedByteArray needs { godot.Engine } {
+    this.get_stage_bytecode(godot.RenderingDevice.SHADER_STAGE_INTERSECTION)
+}
+
+pub fn RDShaderSPIRV.set_bytecode_intersection(this: godot.RDShaderSPIRV, bytecode: godot.PackedByteArray) needs { godot.Engine } {
+    this.set_stage_bytecode(godot.RenderingDevice.SHADER_STAGE_INTERSECTION, bytecode)
+}
+
+pub fn RDShaderSPIRV.get_compile_error_vertex(this: godot.RDShaderSPIRV) -> godot.GString needs { godot.Engine } {
+    this.get_stage_compile_error(godot.RenderingDevice.SHADER_STAGE_VERTEX)
+}
+
+pub fn RDShaderSPIRV.set_compile_error_vertex<A: ?Discard + godot.Text>(this: godot.RDShaderSPIRV, compile_error: A) needs { godot.Engine } {
+    this.set_stage_compile_error(godot.RenderingDevice.SHADER_STAGE_VERTEX, compile_error)
+}
+
+pub fn RDShaderSPIRV.get_compile_error_fragment(this: godot.RDShaderSPIRV) -> godot.GString needs { godot.Engine } {
+    this.get_stage_compile_error(godot.RenderingDevice.SHADER_STAGE_FRAGMENT)
+}
+
+pub fn RDShaderSPIRV.set_compile_error_fragment<A: ?Discard + godot.Text>(this: godot.RDShaderSPIRV, compile_error: A) needs { godot.Engine } {
+    this.set_stage_compile_error(godot.RenderingDevice.SHADER_STAGE_FRAGMENT, compile_error)
+}
+
+pub fn RDShaderSPIRV.get_compile_error_tesselation_control(this: godot.RDShaderSPIRV) -> godot.GString needs { godot.Engine } {
+    this.get_stage_compile_error(godot.RenderingDevice.SHADER_STAGE_TESSELATION_CONTROL)
+}
+
+pub fn RDShaderSPIRV.set_compile_error_tesselation_control<A: ?Discard + godot.Text>(this: godot.RDShaderSPIRV, compile_error: A) needs { godot.Engine } {
+    this.set_stage_compile_error(godot.RenderingDevice.SHADER_STAGE_TESSELATION_CONTROL, compile_error)
+}
+
+pub fn RDShaderSPIRV.get_compile_error_tesselation_evaluation(this: godot.RDShaderSPIRV) -> godot.GString needs { godot.Engine } {
+    this.get_stage_compile_error(godot.RenderingDevice.SHADER_STAGE_TESSELATION_EVALUATION)
+}
+
+pub fn RDShaderSPIRV.set_compile_error_tesselation_evaluation<A: ?Discard + godot.Text>(this: godot.RDShaderSPIRV, compile_error: A) needs { godot.Engine } {
+    this.set_stage_compile_error(godot.RenderingDevice.SHADER_STAGE_TESSELATION_EVALUATION, compile_error)
+}
+
+pub fn RDShaderSPIRV.get_compile_error_compute(this: godot.RDShaderSPIRV) -> godot.GString needs { godot.Engine } {
+    this.get_stage_compile_error(godot.RenderingDevice.SHADER_STAGE_COMPUTE)
+}
+
+pub fn RDShaderSPIRV.set_compile_error_compute<A: ?Discard + godot.Text>(this: godot.RDShaderSPIRV, compile_error: A) needs { godot.Engine } {
+    this.set_stage_compile_error(godot.RenderingDevice.SHADER_STAGE_COMPUTE, compile_error)
+}
+
+pub fn RDShaderSPIRV.get_compile_error_raygen(this: godot.RDShaderSPIRV) -> godot.GString needs { godot.Engine } {
+    this.get_stage_compile_error(godot.RenderingDevice.SHADER_STAGE_RAYGEN)
+}
+
+pub fn RDShaderSPIRV.set_compile_error_raygen<A: ?Discard + godot.Text>(this: godot.RDShaderSPIRV, compile_error: A) needs { godot.Engine } {
+    this.set_stage_compile_error(godot.RenderingDevice.SHADER_STAGE_RAYGEN, compile_error)
+}
+
+pub fn RDShaderSPIRV.get_compile_error_any_hit(this: godot.RDShaderSPIRV) -> godot.GString needs { godot.Engine } {
+    this.get_stage_compile_error(godot.RenderingDevice.SHADER_STAGE_ANY_HIT)
+}
+
+pub fn RDShaderSPIRV.set_compile_error_any_hit<A: ?Discard + godot.Text>(this: godot.RDShaderSPIRV, compile_error: A) needs { godot.Engine } {
+    this.set_stage_compile_error(godot.RenderingDevice.SHADER_STAGE_ANY_HIT, compile_error)
+}
+
+pub fn RDShaderSPIRV.get_compile_error_closest_hit(this: godot.RDShaderSPIRV) -> godot.GString needs { godot.Engine } {
+    this.get_stage_compile_error(godot.RenderingDevice.SHADER_STAGE_CLOSEST_HIT)
+}
+
+pub fn RDShaderSPIRV.set_compile_error_closest_hit<A: ?Discard + godot.Text>(this: godot.RDShaderSPIRV, compile_error: A) needs { godot.Engine } {
+    this.set_stage_compile_error(godot.RenderingDevice.SHADER_STAGE_CLOSEST_HIT, compile_error)
+}
+
+pub fn RDShaderSPIRV.get_compile_error_miss(this: godot.RDShaderSPIRV) -> godot.GString needs { godot.Engine } {
+    this.get_stage_compile_error(godot.RenderingDevice.SHADER_STAGE_MISS)
+}
+
+pub fn RDShaderSPIRV.set_compile_error_miss<A: ?Discard + godot.Text>(this: godot.RDShaderSPIRV, compile_error: A) needs { godot.Engine } {
+    this.set_stage_compile_error(godot.RenderingDevice.SHADER_STAGE_MISS, compile_error)
+}
+
+pub fn RDShaderSPIRV.get_compile_error_intersection(this: godot.RDShaderSPIRV) -> godot.GString needs { godot.Engine } {
+    this.get_stage_compile_error(godot.RenderingDevice.SHADER_STAGE_INTERSECTION)
+}
+
+pub fn RDShaderSPIRV.set_compile_error_intersection<A: ?Discard + godot.Text>(this: godot.RDShaderSPIRV, compile_error: A) needs { godot.Engine } {
+    this.set_stage_compile_error(godot.RenderingDevice.SHADER_STAGE_INTERSECTION, compile_error)
+}

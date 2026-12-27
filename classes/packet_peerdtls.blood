@@ -1,0 +1,80 @@
+namespace godot
+
+pub linear struct PacketPeerDTLS { priv parent: godot.PacketPeer }
+
+impl godot.EngineObject for PacketPeerDTLS {
+    fn class_slot() -> u32 { 562 }
+    fn class_name() -> str { "PacketPeerDTLS" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> PacketPeerDTLS { godot.PacketPeerDTLS { parent: godot.PacketPeer { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for PacketPeerDTLS {
+    fn object_address(this: PacketPeerDTLS) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn PacketPeerDTLS.as_packet_peer(this: godot.PacketPeerDTLS) -> view godot.PacketPeer { this.parent }
+
+pub fn PacketPeerDTLS.as_ref_counted(this: godot.PacketPeerDTLS) -> view godot.RefCounted { this.parent.parent }
+
+pub fn PacketPeerDTLS.as_object(this: godot.PacketPeerDTLS) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn PacketPeerDTLS.is_null(this: godot.PacketPeerDTLS) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn PacketPeerDTLS.cast<T: ?Discard + godot.EngineObject>(this: godot.PacketPeerDTLS) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn PacketPeerDTLS.new() -> godot.PacketPeerDTLS needs { godot.Engine } {
+    godot.PacketPeerDTLS.from_address(godot.Classes.create("PacketPeerDTLS"))
+}
+
+pub fn PacketPeerDTLS.retain(this: godot.PacketPeerDTLS) -> godot.PacketPeerDTLS needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.PacketPeerDTLS.from_address(this.parent.parent.pointer)
+}
+
+pub fn PacketPeerDTLS.release(move this: godot.PacketPeerDTLS) needs { godot.Engine } {
+    let PacketPeerDTLS { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct PacketPeerDTLS.Status { pub value: i64 }
+
+pub const PacketPeerDTLS.STATUS_DISCONNECTED: godot.PacketPeerDTLS.Status = godot.PacketPeerDTLS.Status { value: 0 }
+pub const PacketPeerDTLS.STATUS_HANDSHAKING: godot.PacketPeerDTLS.Status = godot.PacketPeerDTLS.Status { value: 1 }
+pub const PacketPeerDTLS.STATUS_CONNECTED: godot.PacketPeerDTLS.Status = godot.PacketPeerDTLS.Status { value: 2 }
+pub const PacketPeerDTLS.STATUS_ERROR: godot.PacketPeerDTLS.Status = godot.PacketPeerDTLS.Status { value: 3 }
+pub const PacketPeerDTLS.STATUS_ERROR_HOSTNAME_MISMATCH: godot.PacketPeerDTLS.Status = godot.PacketPeerDTLS.Status { value: 4 }
+
+pub fn PacketPeerDTLS.poll(this: godot.PacketPeerDTLS) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8767, "PacketPeerDTLS", "poll", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PacketPeerDTLS.connect_to_peer<A: ?Discard + godot.Handle + godot.IsPacketPeerUDP, B: ?Discard + godot.Text>(this: godot.PacketPeerDTLS, packet_peer: A, hostname: B, client_options: Option<view godot.TLSOptions> = .None) -> godot.Error needs { godot.Engine } {
+    let hostname_held = godot.Passed.text(4, hostname)
+    defer godot.Passed.drop(move hostname_held)
+    let client_options_address: u64 = if client_options is .Some(given) { given.object_address() } else { 0 }
+    let engine_args: [u64; 3] = [packet_peer.object_address(), hostname_held.word(0), client_options_address]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8768, "PacketPeerDTLS", "connect_to_peer", 2880188099, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn PacketPeerDTLS.get_status(this: godot.PacketPeerDTLS) -> godot.PacketPeerDTLS.Status needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8769, "PacketPeerDTLS", "get_status", 3248654679, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.PacketPeerDTLS.Status { value: engine_ret[0].to_i64() }
+}
+
+pub fn PacketPeerDTLS.disconnect_from_peer(this: godot.PacketPeerDTLS) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8770, "PacketPeerDTLS", "disconnect_from_peer", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

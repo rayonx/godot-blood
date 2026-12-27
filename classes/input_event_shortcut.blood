@@ -1,0 +1,58 @@
+namespace godot
+
+pub linear struct InputEventShortcut { priv parent: godot.InputEvent }
+
+impl godot.EngineObject for InputEventShortcut {
+    fn class_slot() -> u32 { 382 }
+    fn class_name() -> str { "InputEventShortcut" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> InputEventShortcut { godot.InputEventShortcut { parent: godot.InputEvent { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for InputEventShortcut {
+    fn object_address(this: InputEventShortcut) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsInputEvent for InputEventShortcut {}
+impl IsResource for InputEventShortcut {}
+
+pub fn InputEventShortcut.as_input_event(this: godot.InputEventShortcut) -> view godot.InputEvent { this.parent }
+
+pub fn InputEventShortcut.as_resource(this: godot.InputEventShortcut) -> view godot.Resource { this.parent.parent }
+
+pub fn InputEventShortcut.as_ref_counted(this: godot.InputEventShortcut) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn InputEventShortcut.as_object(this: godot.InputEventShortcut) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn InputEventShortcut.is_null(this: godot.InputEventShortcut) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn InputEventShortcut.cast<T: ?Discard + godot.EngineObject>(this: godot.InputEventShortcut) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn InputEventShortcut.new() -> godot.InputEventShortcut needs { godot.Engine } {
+    godot.InputEventShortcut.from_address(godot.Classes.create("InputEventShortcut"))
+}
+
+pub fn InputEventShortcut.retain(this: godot.InputEventShortcut) -> godot.InputEventShortcut needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.InputEventShortcut.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn InputEventShortcut.release(move this: godot.InputEventShortcut) needs { godot.Engine } {
+    let InputEventShortcut { parent } = move this
+    parent.release()
+}
+
+pub fn InputEventShortcut.set_shortcut<A: ?Discard + godot.Handle + godot.IsShortcut>(this: godot.InputEventShortcut, shortcut: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [shortcut.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5930, "InputEventShortcut", "set_shortcut", 857163497, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn InputEventShortcut.get_shortcut(this: godot.InputEventShortcut) -> godot.Shortcut needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5931, "InputEventShortcut", "get_shortcut", 3766804753, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Shortcut.from_address(engine_ret[0])
+}

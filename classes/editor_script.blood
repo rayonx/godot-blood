@@ -1,0 +1,63 @@
+namespace godot
+
+pub linear struct EditorScript { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for EditorScript {
+    fn class_slot() -> u32 { 257 }
+    fn class_name() -> str { "EditorScript" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> EditorScript { godot.EditorScript { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for EditorScript {
+    fn object_address(this: EditorScript) -> u64 { this.parent.pointer }
+}
+
+pub fn EditorScript.as_ref_counted(this: godot.EditorScript) -> view godot.RefCounted { this.parent }
+
+pub fn EditorScript.as_object(this: godot.EditorScript) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn EditorScript.is_null(this: godot.EditorScript) -> bool { this.parent.pointer == 0 }
+
+pub fn EditorScript.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorScript) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorScript.new() -> godot.EditorScript needs { godot.Engine } {
+    godot.EditorScript.from_address(godot.Classes.create("EditorScript"))
+}
+
+pub fn EditorScript.retain(this: godot.EditorScript) -> godot.EditorScript needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.EditorScript.from_address(this.parent.pointer)
+}
+
+pub fn EditorScript.release(move this: godot.EditorScript) needs { godot.Engine } {
+    let EditorScript { parent } = move this
+    parent.release()
+}
+
+pub fn EditorScript.add_root_node<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.EditorScript, node: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [node.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3906, "EditorScript", "add_root_node", 1078189570, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorScript.get_scene(this: godot.EditorScript) -> godot.Node needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3907, "EditorScript", "get_scene", 3160264692, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Node.from_address(engine_ret[0])
+}
+
+pub fn EditorScript.get_editor_interface(this: godot.EditorScript) -> godot.EditorInterface needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3908, "EditorScript", "get_editor_interface", 1976662476, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.EditorInterface.from_address(engine_ret[0])
+}
+
+pub fn EditorScript.on_run<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_run", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}

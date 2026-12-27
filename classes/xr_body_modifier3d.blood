@@ -1,0 +1,102 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct XRBodyModifier3D { priv pointer: u64 }
+
+impl godot.EngineObject for XRBodyModifier3D {
+    fn class_slot() -> u32 { 1016 }
+    fn class_name() -> str { "XRBodyModifier3D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> XRBodyModifier3D { godot.XRBodyModifier3D { pointer: address } }
+}
+
+impl godot.Handle for XRBodyModifier3D {
+    fn object_address(this: XRBodyModifier3D) -> u64 { this.pointer }
+}
+
+impl IsNode for XRBodyModifier3D {}
+
+pub fn XRBodyModifier3D.as_skeleton_modifier3d(this: godot.XRBodyModifier3D) -> godot.SkeletonModifier3D { godot.SkeletonModifier3D.from_address(this.pointer) }
+
+pub fn XRBodyModifier3D.as_node3d(this: godot.XRBodyModifier3D) -> godot.Node3D { godot.Node3D.from_address(this.pointer) }
+
+pub fn XRBodyModifier3D.as_node(this: godot.XRBodyModifier3D) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn XRBodyModifier3D.as_object(this: godot.XRBodyModifier3D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn XRBodyModifier3D.is_null(this: godot.XRBodyModifier3D) -> bool { this.pointer == 0 }
+
+pub fn XRBodyModifier3D.cast<T: ?Discard + godot.EngineObject>(this: godot.XRBodyModifier3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn XRBodyModifier3D.new() -> godot.XRBodyModifier3D needs { godot.Engine } {
+    godot.XRBodyModifier3D.from_address(godot.Classes.create("XRBodyModifier3D"))
+}
+
+pub fn XRBodyModifier3D.free(this: godot.XRBodyModifier3D) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct XRBodyModifier3D.BodyUpdate { pub value: i64 }
+
+pub fn XRBodyModifier3D.BodyUpdate.with(this: godot.XRBodyModifier3D.BodyUpdate, other: godot.XRBodyModifier3D.BodyUpdate) -> godot.XRBodyModifier3D.BodyUpdate { godot.XRBodyModifier3D.BodyUpdate { value: this.value | other.value } }
+
+pub fn XRBodyModifier3D.BodyUpdate.has(this: godot.XRBodyModifier3D.BodyUpdate, other: godot.XRBodyModifier3D.BodyUpdate) -> bool { this.value & other.value == other.value }
+
+pub const XRBodyModifier3D.BODY_UPDATE_UPPER_BODY: godot.XRBodyModifier3D.BodyUpdate = godot.XRBodyModifier3D.BodyUpdate { value: 1 }
+pub const XRBodyModifier3D.BODY_UPDATE_LOWER_BODY: godot.XRBodyModifier3D.BodyUpdate = godot.XRBodyModifier3D.BodyUpdate { value: 2 }
+pub const XRBodyModifier3D.BODY_UPDATE_HANDS: godot.XRBodyModifier3D.BodyUpdate = godot.XRBodyModifier3D.BodyUpdate { value: 4 }
+
+@derive(Copy, Eq)
+pub struct XRBodyModifier3D.BoneUpdate { pub value: i64 }
+
+pub const XRBodyModifier3D.BONE_UPDATE_FULL: godot.XRBodyModifier3D.BoneUpdate = godot.XRBodyModifier3D.BoneUpdate { value: 0 }
+pub const XRBodyModifier3D.BONE_UPDATE_ROTATION_ONLY: godot.XRBodyModifier3D.BoneUpdate = godot.XRBodyModifier3D.BoneUpdate { value: 1 }
+pub const XRBodyModifier3D.BONE_UPDATE_MAX: godot.XRBodyModifier3D.BoneUpdate = godot.XRBodyModifier3D.BoneUpdate { value: 2 }
+
+pub fn XRBodyModifier3D.set_body_tracker<A: ?Discard + godot.Text>(this: godot.XRBodyModifier3D, tracker_name: A) needs { godot.Engine } {
+    let tracker_name_held = godot.Passed.text(21, tracker_name)
+    defer godot.Passed.drop(move tracker_name_held)
+    let engine_args: [u64; 1] = [tracker_name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15221, "XRBodyModifier3D", "set_body_tracker", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRBodyModifier3D.get_body_tracker(this: godot.XRBodyModifier3D) -> godot.StringName needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15222, "XRBodyModifier3D", "get_body_tracker", 2002593661, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn XRBodyModifier3D.set_body_update(this: godot.XRBodyModifier3D, body_update: godot.XRBodyModifier3D.BodyUpdate) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [body_update.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15223, "XRBodyModifier3D", "set_body_update", 2211199417, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRBodyModifier3D.get_body_update(this: godot.XRBodyModifier3D) -> godot.XRBodyModifier3D.BodyUpdate needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15224, "XRBodyModifier3D", "get_body_update", 2642335328, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.XRBodyModifier3D.BodyUpdate { value: engine_ret[0].to_i64() }
+}
+
+pub fn XRBodyModifier3D.set_bone_update(this: godot.XRBodyModifier3D, bone_update: godot.XRBodyModifier3D.BoneUpdate) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bone_update.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15225, "XRBodyModifier3D", "set_bone_update", 3356796943, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRBodyModifier3D.get_bone_update(this: godot.XRBodyModifier3D) -> godot.XRBodyModifier3D.BoneUpdate needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15226, "XRBodyModifier3D", "get_bone_update", 1309305964, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.XRBodyModifier3D.BoneUpdate { value: engine_ret[0].to_i64() }
+}

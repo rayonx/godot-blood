@@ -1,0 +1,924 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct AudioStreamPlayer { priv pointer: u64 }
+
+impl godot.EngineObject for AudioStreamPlayer {
+    fn class_slot() -> u32 { 95 }
+    fn class_name() -> str { "AudioStreamPlayer" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> AudioStreamPlayer { godot.AudioStreamPlayer { pointer: address } }
+}
+
+impl godot.Handle for AudioStreamPlayer {
+    fn object_address(this: AudioStreamPlayer) -> u64 { this.pointer }
+}
+
+impl IsNode for AudioStreamPlayer {}
+
+pub fn AudioStreamPlayer.as_node(this: godot.AudioStreamPlayer) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn AudioStreamPlayer.as_object(this: godot.AudioStreamPlayer) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn AudioStreamPlayer.is_null(this: godot.AudioStreamPlayer) -> bool { this.pointer == 0 }
+
+pub fn AudioStreamPlayer.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioStreamPlayer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioStreamPlayer.new() -> godot.AudioStreamPlayer needs { godot.Engine } {
+    godot.AudioStreamPlayer.from_address(godot.Classes.create("AudioStreamPlayer"))
+}
+
+pub fn AudioStreamPlayer.free(this: godot.AudioStreamPlayer) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct AudioStreamPlayer.MixTarget { pub value: i64 }
+
+pub const AudioStreamPlayer.MIX_TARGET_STEREO: godot.AudioStreamPlayer.MixTarget = godot.AudioStreamPlayer.MixTarget { value: 0 }
+pub const AudioStreamPlayer.MIX_TARGET_SURROUND: godot.AudioStreamPlayer.MixTarget = godot.AudioStreamPlayer.MixTarget { value: 1 }
+pub const AudioStreamPlayer.MIX_TARGET_CENTER: godot.AudioStreamPlayer.MixTarget = godot.AudioStreamPlayer.MixTarget { value: 2 }
+
+pub fn AudioStreamPlayer.set_stream<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlayer, stream: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [stream.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1098, "AudioStreamPlayer", "set_stream", 2210767741, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlayer.get_stream(this: godot.AudioStreamPlayer) -> godot.AudioStream needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1099, "AudioStreamPlayer", "get_stream", 160907539, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.AudioStream.from_address(engine_ret[0])
+}
+
+pub fn AudioStreamPlayer.set_volume_db(this: godot.AudioStreamPlayer, volume_db: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [volume_db.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1100, "AudioStreamPlayer", "set_volume_db", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlayer.get_volume_db(this: godot.AudioStreamPlayer) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1101, "AudioStreamPlayer", "get_volume_db", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn AudioStreamPlayer.set_volume_linear(this: godot.AudioStreamPlayer, volume_linear: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [volume_linear.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1102, "AudioStreamPlayer", "set_volume_linear", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlayer.get_volume_linear(this: godot.AudioStreamPlayer) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1103, "AudioStreamPlayer", "get_volume_linear", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn AudioStreamPlayer.set_pitch_scale(this: godot.AudioStreamPlayer, pitch_scale: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [pitch_scale.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1104, "AudioStreamPlayer", "set_pitch_scale", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlayer.get_pitch_scale(this: godot.AudioStreamPlayer) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1105, "AudioStreamPlayer", "get_pitch_scale", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn AudioStreamPlayer.play(this: godot.AudioStreamPlayer, from_position: f64 = 0.0) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [from_position.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1106, "AudioStreamPlayer", "play", 1958160172, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlayer.seek(this: godot.AudioStreamPlayer, to_position: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [to_position.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1107, "AudioStreamPlayer", "seek", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlayer.stop(this: godot.AudioStreamPlayer) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1108, "AudioStreamPlayer", "stop", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlayer.is_playing(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1109, "AudioStreamPlayer", "is_playing", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AudioStreamPlayer.get_playback_position(this: godot.AudioStreamPlayer) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1110, "AudioStreamPlayer", "get_playback_position", 191475506, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn AudioStreamPlayer.set_bus<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, bus: A) needs { godot.Engine } {
+    let bus_held = godot.Passed.text(21, bus)
+    defer godot.Passed.drop(move bus_held)
+    let engine_args: [u64; 1] = [bus_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1111, "AudioStreamPlayer", "set_bus", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlayer.get_bus(this: godot.AudioStreamPlayer) -> godot.StringName needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1112, "AudioStreamPlayer", "get_bus", 2002593661, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn AudioStreamPlayer.set_autoplay(this: godot.AudioStreamPlayer, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1113, "AudioStreamPlayer", "set_autoplay", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlayer.is_autoplay_enabled(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1114, "AudioStreamPlayer", "is_autoplay_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AudioStreamPlayer.set_mix_target(this: godot.AudioStreamPlayer, mix_target: godot.AudioStreamPlayer.MixTarget) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mix_target.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1115, "AudioStreamPlayer", "set_mix_target", 2300306138, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlayer.get_mix_target(this: godot.AudioStreamPlayer) -> godot.AudioStreamPlayer.MixTarget needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1116, "AudioStreamPlayer", "get_mix_target", 172807476, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.AudioStreamPlayer.MixTarget { value: engine_ret[0].to_i64() }
+}
+
+pub fn AudioStreamPlayer.set_playing(this: godot.AudioStreamPlayer, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1117, "AudioStreamPlayer", "set_playing", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlayer.set_stream_paused(this: godot.AudioStreamPlayer, pause: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if pause { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1118, "AudioStreamPlayer", "set_stream_paused", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlayer.get_stream_paused(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1119, "AudioStreamPlayer", "get_stream_paused", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AudioStreamPlayer.set_max_polyphony(this: godot.AudioStreamPlayer, max_polyphony: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [max_polyphony.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1120, "AudioStreamPlayer", "set_max_polyphony", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlayer.get_max_polyphony(this: godot.AudioStreamPlayer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1121, "AudioStreamPlayer", "get_max_polyphony", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AudioStreamPlayer.has_stream_playback(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1122, "AudioStreamPlayer", "has_stream_playback", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AudioStreamPlayer.get_stream_playback(this: godot.AudioStreamPlayer) -> godot.AudioStreamPlayback needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1123, "AudioStreamPlayer", "get_stream_playback", 210135309, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.AudioStreamPlayback.from_address(engine_ret[0])
+}
+
+pub fn AudioStreamPlayer.set_playback_type(this: godot.AudioStreamPlayer, playback_type: godot.AudioServer.PlaybackType) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [playback_type.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1124, "AudioStreamPlayer", "set_playback_type", 725473817, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlayer.get_playback_type(this: godot.AudioStreamPlayer) -> godot.AudioServer.PlaybackType needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1125, "AudioStreamPlayer", "get_playback_type", 4011264623, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.AudioServer.PlaybackType { value: engine_ret[0].to_i64() }
+}
+
+pub fn AudioStreamPlayer.add_sibling<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.AudioStreamPlayer, sibling: A, force_readable_name: bool = false) needs { godot.Engine } {
+    this.as_node().add_sibling(sibling, force_readable_name)
+}
+
+pub fn AudioStreamPlayer.set_name<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, name: A) needs { godot.Engine } {
+    this.as_node().set_name(name)
+}
+
+pub fn AudioStreamPlayer.get_name(this: godot.AudioStreamPlayer) -> godot.StringName needs { godot.Engine } {
+    this.as_node().get_name()
+}
+
+pub fn AudioStreamPlayer.add_child<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.AudioStreamPlayer, node: A, force_readable_name: bool = false, internal: godot.Node.InternalMode = godot.Node.INTERNAL_MODE_DISABLED) needs { godot.Engine } {
+    this.as_node().add_child(node, force_readable_name, internal)
+}
+
+pub fn AudioStreamPlayer.remove_child<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.AudioStreamPlayer, node: A) needs { godot.Engine } {
+    this.as_node().remove_child(node)
+}
+
+pub fn AudioStreamPlayer.reparent<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.AudioStreamPlayer, new_parent: A, keep_global_transform: bool = true) needs { godot.Engine } {
+    this.as_node().reparent(new_parent, keep_global_transform)
+}
+
+pub fn AudioStreamPlayer.get_child_count(this: godot.AudioStreamPlayer, include_internal: bool = false) -> i64 needs { godot.Engine } {
+    this.as_node().get_child_count(include_internal)
+}
+
+pub fn AudioStreamPlayer.get_children(this: godot.AudioStreamPlayer, include_internal: bool = false) -> godot.Array needs { godot.Engine } {
+    this.as_node().get_children(include_internal)
+}
+
+pub fn AudioStreamPlayer.get_child(this: godot.AudioStreamPlayer, idx: i64, include_internal: bool = false) -> godot.Node needs { godot.Engine } {
+    this.as_node().get_child(idx, include_internal)
+}
+
+pub fn AudioStreamPlayer.has_node<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, path: A) -> bool needs { godot.Engine } {
+    this.as_node().has_node(path)
+}
+
+pub fn AudioStreamPlayer.get_node<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, path: A) -> godot.Node needs { godot.Engine } {
+    this.as_node().get_node(path)
+}
+
+pub fn AudioStreamPlayer.get_node_or_null<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, path: A) -> godot.Node needs { godot.Engine } {
+    this.as_node().get_node_or_null(path)
+}
+
+pub fn AudioStreamPlayer.get_parent(this: godot.AudioStreamPlayer) -> godot.Node needs { godot.Engine } {
+    this.as_node().get_parent()
+}
+
+pub fn AudioStreamPlayer.find_child<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, pattern: A, recursive: bool = true, owned: bool = true) -> godot.Node needs { godot.Engine } {
+    this.as_node().find_child(pattern, recursive, owned)
+}
+
+pub fn AudioStreamPlayer.find_children<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, pattern: A, r#type: str = "", recursive: bool = true, owned: bool = true) -> godot.Array needs { godot.Engine } {
+    this.as_node().find_children(pattern, r#type, recursive, owned)
+}
+
+pub fn AudioStreamPlayer.find_parent<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, pattern: A) -> godot.Node needs { godot.Engine } {
+    this.as_node().find_parent(pattern)
+}
+
+pub fn AudioStreamPlayer.has_node_and_resource<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, path: A) -> bool needs { godot.Engine } {
+    this.as_node().has_node_and_resource(path)
+}
+
+pub fn AudioStreamPlayer.get_node_and_resource<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, path: A) -> godot.Array needs { godot.Engine } {
+    this.as_node().get_node_and_resource(path)
+}
+
+pub fn AudioStreamPlayer.is_inside_tree(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    this.as_node().is_inside_tree()
+}
+
+pub fn AudioStreamPlayer.is_part_of_edited_scene(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    this.as_node().is_part_of_edited_scene()
+}
+
+pub fn AudioStreamPlayer.is_ancestor_of<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.AudioStreamPlayer, node: A) -> bool needs { godot.Engine } {
+    this.as_node().is_ancestor_of(node)
+}
+
+pub fn AudioStreamPlayer.is_greater_than<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.AudioStreamPlayer, node: A) -> bool needs { godot.Engine } {
+    this.as_node().is_greater_than(node)
+}
+
+pub fn AudioStreamPlayer.get_path(this: godot.AudioStreamPlayer) -> godot.NodePath needs { godot.Engine } {
+    this.as_node().get_path()
+}
+
+pub fn AudioStreamPlayer.get_path_to<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.AudioStreamPlayer, node: A, use_unique_path: bool = false) -> godot.NodePath needs { godot.Engine } {
+    this.as_node().get_path_to(node, use_unique_path)
+}
+
+pub fn AudioStreamPlayer.add_to_group<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, group: A, persistent: bool = false) needs { godot.Engine } {
+    this.as_node().add_to_group(group, persistent)
+}
+
+pub fn AudioStreamPlayer.remove_from_group<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, group: A) needs { godot.Engine } {
+    this.as_node().remove_from_group(group)
+}
+
+pub fn AudioStreamPlayer.is_in_group<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, group: A) -> bool needs { godot.Engine } {
+    this.as_node().is_in_group(group)
+}
+
+pub fn AudioStreamPlayer.move_child<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.AudioStreamPlayer, child_node: A, to_index: i64) needs { godot.Engine } {
+    this.as_node().move_child(child_node, to_index)
+}
+
+pub fn AudioStreamPlayer.get_groups(this: godot.AudioStreamPlayer) -> godot.Array needs { godot.Engine } {
+    this.as_node().get_groups()
+}
+
+pub fn AudioStreamPlayer.set_owner<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.AudioStreamPlayer, owner: A) needs { godot.Engine } {
+    this.as_node().set_owner(owner)
+}
+
+pub fn AudioStreamPlayer.get_owner(this: godot.AudioStreamPlayer) -> godot.Node needs { godot.Engine } {
+    this.as_node().get_owner()
+}
+
+pub fn AudioStreamPlayer.get_index(this: godot.AudioStreamPlayer, include_internal: bool = false) -> i64 needs { godot.Engine } {
+    this.as_node().get_index(include_internal)
+}
+
+pub fn AudioStreamPlayer.print_tree(this: godot.AudioStreamPlayer) needs { godot.Engine } {
+    this.as_node().print_tree()
+}
+
+pub fn AudioStreamPlayer.print_tree_pretty(this: godot.AudioStreamPlayer) needs { godot.Engine } {
+    this.as_node().print_tree_pretty()
+}
+
+pub fn AudioStreamPlayer.get_tree_string(this: godot.AudioStreamPlayer) -> godot.GString needs { godot.Engine } {
+    this.as_node().get_tree_string()
+}
+
+pub fn AudioStreamPlayer.get_tree_string_pretty(this: godot.AudioStreamPlayer) -> godot.GString needs { godot.Engine } {
+    this.as_node().get_tree_string_pretty()
+}
+
+pub fn AudioStreamPlayer.set_scene_file_path<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, scene_file_path: A) needs { godot.Engine } {
+    this.as_node().set_scene_file_path(scene_file_path)
+}
+
+pub fn AudioStreamPlayer.get_scene_file_path(this: godot.AudioStreamPlayer) -> godot.GString needs { godot.Engine } {
+    this.as_node().get_scene_file_path()
+}
+
+pub fn AudioStreamPlayer.propagate_notification(this: godot.AudioStreamPlayer, what: i64) needs { godot.Engine } {
+    this.as_node().propagate_notification(what)
+}
+
+pub fn AudioStreamPlayer.propagate_call<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, method: A, args: Option<view godot.Array> = .None, parent_first: bool = false) needs { godot.Engine } {
+    this.as_node().propagate_call(method, args, parent_first)
+}
+
+pub fn AudioStreamPlayer.set_physics_process(this: godot.AudioStreamPlayer, enable: bool) needs { godot.Engine } {
+    this.as_node().set_physics_process(enable)
+}
+
+pub fn AudioStreamPlayer.get_physics_process_delta_time(this: godot.AudioStreamPlayer) -> f64 needs { godot.Engine } {
+    this.as_node().get_physics_process_delta_time()
+}
+
+pub fn AudioStreamPlayer.is_physics_processing(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    this.as_node().is_physics_processing()
+}
+
+pub fn AudioStreamPlayer.get_process_delta_time(this: godot.AudioStreamPlayer) -> f64 needs { godot.Engine } {
+    this.as_node().get_process_delta_time()
+}
+
+pub fn AudioStreamPlayer.set_process(this: godot.AudioStreamPlayer, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process(enable)
+}
+
+pub fn AudioStreamPlayer.set_process_priority(this: godot.AudioStreamPlayer, priority: i64) needs { godot.Engine } {
+    this.as_node().set_process_priority(priority)
+}
+
+pub fn AudioStreamPlayer.get_process_priority(this: godot.AudioStreamPlayer) -> i64 needs { godot.Engine } {
+    this.as_node().get_process_priority()
+}
+
+pub fn AudioStreamPlayer.set_physics_process_priority(this: godot.AudioStreamPlayer, priority: i64) needs { godot.Engine } {
+    this.as_node().set_physics_process_priority(priority)
+}
+
+pub fn AudioStreamPlayer.get_physics_process_priority(this: godot.AudioStreamPlayer) -> i64 needs { godot.Engine } {
+    this.as_node().get_physics_process_priority()
+}
+
+pub fn AudioStreamPlayer.is_processing(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    this.as_node().is_processing()
+}
+
+pub fn AudioStreamPlayer.set_process_input(this: godot.AudioStreamPlayer, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process_input(enable)
+}
+
+pub fn AudioStreamPlayer.is_processing_input(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    this.as_node().is_processing_input()
+}
+
+pub fn AudioStreamPlayer.set_process_shortcut_input(this: godot.AudioStreamPlayer, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process_shortcut_input(enable)
+}
+
+pub fn AudioStreamPlayer.is_processing_shortcut_input(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    this.as_node().is_processing_shortcut_input()
+}
+
+pub fn AudioStreamPlayer.set_process_unhandled_input(this: godot.AudioStreamPlayer, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process_unhandled_input(enable)
+}
+
+pub fn AudioStreamPlayer.is_processing_unhandled_input(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    this.as_node().is_processing_unhandled_input()
+}
+
+pub fn AudioStreamPlayer.set_process_unhandled_key_input(this: godot.AudioStreamPlayer, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process_unhandled_key_input(enable)
+}
+
+pub fn AudioStreamPlayer.is_processing_unhandled_key_input(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    this.as_node().is_processing_unhandled_key_input()
+}
+
+pub fn AudioStreamPlayer.set_process_mode(this: godot.AudioStreamPlayer, mode: godot.Node.ProcessMode) needs { godot.Engine } {
+    this.as_node().set_process_mode(mode)
+}
+
+pub fn AudioStreamPlayer.get_process_mode(this: godot.AudioStreamPlayer) -> godot.Node.ProcessMode needs { godot.Engine } {
+    this.as_node().get_process_mode()
+}
+
+pub fn AudioStreamPlayer.can_process(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    this.as_node().can_process()
+}
+
+pub fn AudioStreamPlayer.set_process_thread_group(this: godot.AudioStreamPlayer, mode: godot.Node.ProcessThreadGroup) needs { godot.Engine } {
+    this.as_node().set_process_thread_group(mode)
+}
+
+pub fn AudioStreamPlayer.get_process_thread_group(this: godot.AudioStreamPlayer) -> godot.Node.ProcessThreadGroup needs { godot.Engine } {
+    this.as_node().get_process_thread_group()
+}
+
+pub fn AudioStreamPlayer.set_process_thread_messages(this: godot.AudioStreamPlayer, flags: godot.Node.ProcessThreadMessages) needs { godot.Engine } {
+    this.as_node().set_process_thread_messages(flags)
+}
+
+pub fn AudioStreamPlayer.get_process_thread_messages(this: godot.AudioStreamPlayer) -> godot.Node.ProcessThreadMessages needs { godot.Engine } {
+    this.as_node().get_process_thread_messages()
+}
+
+pub fn AudioStreamPlayer.set_process_thread_group_order(this: godot.AudioStreamPlayer, order: i64) needs { godot.Engine } {
+    this.as_node().set_process_thread_group_order(order)
+}
+
+pub fn AudioStreamPlayer.get_process_thread_group_order(this: godot.AudioStreamPlayer) -> i64 needs { godot.Engine } {
+    this.as_node().get_process_thread_group_order()
+}
+
+pub fn AudioStreamPlayer.queue_accessibility_update(this: godot.AudioStreamPlayer) needs { godot.Engine } {
+    this.as_node().queue_accessibility_update()
+}
+
+pub fn AudioStreamPlayer.get_accessibility_element(this: godot.AudioStreamPlayer) -> godot.RID needs { godot.Engine } {
+    this.as_node().get_accessibility_element()
+}
+
+pub fn AudioStreamPlayer.set_display_folded(this: godot.AudioStreamPlayer, fold: bool) needs { godot.Engine } {
+    this.as_node().set_display_folded(fold)
+}
+
+pub fn AudioStreamPlayer.is_displayed_folded(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    this.as_node().is_displayed_folded()
+}
+
+pub fn AudioStreamPlayer.set_process_internal(this: godot.AudioStreamPlayer, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process_internal(enable)
+}
+
+pub fn AudioStreamPlayer.is_processing_internal(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    this.as_node().is_processing_internal()
+}
+
+pub fn AudioStreamPlayer.set_physics_process_internal(this: godot.AudioStreamPlayer, enable: bool) needs { godot.Engine } {
+    this.as_node().set_physics_process_internal(enable)
+}
+
+pub fn AudioStreamPlayer.is_physics_processing_internal(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    this.as_node().is_physics_processing_internal()
+}
+
+pub fn AudioStreamPlayer.set_physics_interpolation_mode(this: godot.AudioStreamPlayer, mode: godot.Node.PhysicsInterpolationMode) needs { godot.Engine } {
+    this.as_node().set_physics_interpolation_mode(mode)
+}
+
+pub fn AudioStreamPlayer.get_physics_interpolation_mode(this: godot.AudioStreamPlayer) -> godot.Node.PhysicsInterpolationMode needs { godot.Engine } {
+    this.as_node().get_physics_interpolation_mode()
+}
+
+pub fn AudioStreamPlayer.is_physics_interpolated(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    this.as_node().is_physics_interpolated()
+}
+
+pub fn AudioStreamPlayer.is_physics_interpolated_and_enabled(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    this.as_node().is_physics_interpolated_and_enabled()
+}
+
+pub fn AudioStreamPlayer.reset_physics_interpolation(this: godot.AudioStreamPlayer) needs { godot.Engine } {
+    this.as_node().reset_physics_interpolation()
+}
+
+pub fn AudioStreamPlayer.set_auto_translate_mode(this: godot.AudioStreamPlayer, mode: godot.Node.AutoTranslateMode) needs { godot.Engine } {
+    this.as_node().set_auto_translate_mode(mode)
+}
+
+pub fn AudioStreamPlayer.get_auto_translate_mode(this: godot.AudioStreamPlayer) -> godot.Node.AutoTranslateMode needs { godot.Engine } {
+    this.as_node().get_auto_translate_mode()
+}
+
+pub fn AudioStreamPlayer.can_auto_translate(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    this.as_node().can_auto_translate()
+}
+
+pub fn AudioStreamPlayer.set_translation_domain_inherited(this: godot.AudioStreamPlayer) needs { godot.Engine } {
+    this.as_node().set_translation_domain_inherited()
+}
+
+pub fn AudioStreamPlayer.get_window(this: godot.AudioStreamPlayer) -> godot.Window needs { godot.Engine } {
+    this.as_node().get_window()
+}
+
+pub fn AudioStreamPlayer.get_last_exclusive_window(this: godot.AudioStreamPlayer) -> godot.Window needs { godot.Engine } {
+    this.as_node().get_last_exclusive_window()
+}
+
+pub fn AudioStreamPlayer.get_tree(this: godot.AudioStreamPlayer) -> godot.SceneTree needs { godot.Engine } {
+    this.as_node().get_tree()
+}
+
+pub fn AudioStreamPlayer.create_tween(this: godot.AudioStreamPlayer) -> godot.Tween needs { godot.Engine } {
+    this.as_node().create_tween()
+}
+
+pub fn AudioStreamPlayer.duplicate(this: godot.AudioStreamPlayer, flags: i64 = 15) -> godot.Node needs { godot.Engine } {
+    this.as_node().duplicate(flags)
+}
+
+pub fn AudioStreamPlayer.replace_by<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.AudioStreamPlayer, node: A, keep_groups: bool = false) needs { godot.Engine } {
+    this.as_node().replace_by(node, keep_groups)
+}
+
+pub fn AudioStreamPlayer.set_scene_instance_load_placeholder(this: godot.AudioStreamPlayer, load_placeholder: bool) needs { godot.Engine } {
+    this.as_node().set_scene_instance_load_placeholder(load_placeholder)
+}
+
+pub fn AudioStreamPlayer.get_scene_instance_load_placeholder(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    this.as_node().get_scene_instance_load_placeholder()
+}
+
+pub fn AudioStreamPlayer.set_editable_instance<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.AudioStreamPlayer, node: A, is_editable: bool) needs { godot.Engine } {
+    this.as_node().set_editable_instance(node, is_editable)
+}
+
+pub fn AudioStreamPlayer.is_editable_instance<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.AudioStreamPlayer, node: A) -> bool needs { godot.Engine } {
+    this.as_node().is_editable_instance(node)
+}
+
+pub fn AudioStreamPlayer.get_viewport(this: godot.AudioStreamPlayer) -> godot.Viewport needs { godot.Engine } {
+    this.as_node().get_viewport()
+}
+
+pub fn AudioStreamPlayer.queue_free(this: godot.AudioStreamPlayer) needs { godot.Engine } {
+    this.as_node().queue_free()
+}
+
+pub fn AudioStreamPlayer.request_ready(this: godot.AudioStreamPlayer) needs { godot.Engine } {
+    this.as_node().request_ready()
+}
+
+pub fn AudioStreamPlayer.is_node_ready(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    this.as_node().is_node_ready()
+}
+
+pub fn AudioStreamPlayer.set_multiplayer_authority(this: godot.AudioStreamPlayer, id: i64, recursive: bool = true) needs { godot.Engine } {
+    this.as_node().set_multiplayer_authority(id, recursive)
+}
+
+pub fn AudioStreamPlayer.get_multiplayer_authority(this: godot.AudioStreamPlayer) -> i64 needs { godot.Engine } {
+    this.as_node().get_multiplayer_authority()
+}
+
+pub fn AudioStreamPlayer.is_multiplayer_authority(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    this.as_node().is_multiplayer_authority()
+}
+
+pub fn AudioStreamPlayer.get_multiplayer(this: godot.AudioStreamPlayer) -> godot.MultiplayerAPI needs { godot.Engine } {
+    this.as_node().get_multiplayer()
+}
+
+pub fn AudioStreamPlayer.rpc_config<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.AudioStreamPlayer, method: A, config: B) needs { godot.Engine } {
+    this.as_node().rpc_config(method, config)
+}
+
+pub fn AudioStreamPlayer.get_node_rpc_config(this: godot.AudioStreamPlayer) -> godot.Variant needs { godot.Engine } {
+    this.as_node().get_node_rpc_config()
+}
+
+pub fn AudioStreamPlayer.set_editor_description<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, editor_description: A) needs { godot.Engine } {
+    this.as_node().set_editor_description(editor_description)
+}
+
+pub fn AudioStreamPlayer.get_editor_description(this: godot.AudioStreamPlayer) -> godot.GString needs { godot.Engine } {
+    this.as_node().get_editor_description()
+}
+
+pub fn AudioStreamPlayer.set_unique_name_in_owner(this: godot.AudioStreamPlayer, enable: bool) needs { godot.Engine } {
+    this.as_node().set_unique_name_in_owner(enable)
+}
+
+pub fn AudioStreamPlayer.is_unique_name_in_owner(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    this.as_node().is_unique_name_in_owner()
+}
+
+pub fn AudioStreamPlayer.atr<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, message: A, context: str = "") -> godot.GString needs { godot.Engine } {
+    this.as_node().atr(message, context)
+}
+
+pub fn AudioStreamPlayer.atr_n<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, message: A, plural_message: B, n: i64, context: str = "") -> godot.GString needs { godot.Engine } {
+    this.as_node().atr_n(message, plural_message, n, context)
+}
+
+pub fn AudioStreamPlayer.rpc<A: ?Discard + godot.Argument>(this: godot.AudioStreamPlayer, method: A, extra_args: [godot.Arg]) -> godot.Error needs { godot.Engine } {
+    this.as_node().rpc(method, extra_args)
+}
+
+pub fn AudioStreamPlayer.rpc_id<A: ?Discard + godot.Argument, B: ?Discard + godot.Argument>(this: godot.AudioStreamPlayer, peer_id: A, method: B, extra_args: [godot.Arg]) -> godot.Error needs { godot.Engine } {
+    this.as_node().rpc_id(peer_id, method, extra_args)
+}
+
+pub fn AudioStreamPlayer.update_configuration_warnings(this: godot.AudioStreamPlayer) needs { godot.Engine } {
+    this.as_node().update_configuration_warnings()
+}
+
+pub fn AudioStreamPlayer.call_deferred_thread_group<A: ?Discard + godot.Argument>(this: godot.AudioStreamPlayer, method: A, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    this.as_node().call_deferred_thread_group(method, extra_args)
+}
+
+pub fn AudioStreamPlayer.set_deferred_thread_group<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.AudioStreamPlayer, property: A, value: B) needs { godot.Engine } {
+    this.as_node().set_deferred_thread_group(property, value)
+}
+
+pub fn AudioStreamPlayer.notify_deferred_thread_group(this: godot.AudioStreamPlayer, what: i64) needs { godot.Engine } {
+    this.as_node().notify_deferred_thread_group(what)
+}
+
+pub fn AudioStreamPlayer.call_thread_safe<A: ?Discard + godot.Argument>(this: godot.AudioStreamPlayer, method: A, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    this.as_node().call_thread_safe(method, extra_args)
+}
+
+pub fn AudioStreamPlayer.set_thread_safe<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.AudioStreamPlayer, property: A, value: B) needs { godot.Engine } {
+    this.as_node().set_thread_safe(property, value)
+}
+
+pub fn AudioStreamPlayer.notify_thread_safe(this: godot.AudioStreamPlayer, what: i64) needs { godot.Engine } {
+    this.as_node().notify_thread_safe(what)
+}
+
+pub fn AudioStreamPlayer.get_class(this: godot.AudioStreamPlayer) -> godot.GString needs { godot.Engine } {
+    this.as_object().get_class()
+}
+
+pub fn AudioStreamPlayer.is_class<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, class: A) -> bool needs { godot.Engine } {
+    this.as_object().is_class(class)
+}
+
+pub fn AudioStreamPlayer.set<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.AudioStreamPlayer, property: A, value: B) needs { godot.Engine } {
+    this.as_object().set(property, value)
+}
+
+pub fn AudioStreamPlayer.get<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, property: A) -> godot.Variant needs { godot.Engine } {
+    this.as_object().get(property)
+}
+
+pub fn AudioStreamPlayer.set_indexed<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.AudioStreamPlayer, property_path: A, value: B) needs { godot.Engine } {
+    this.as_object().set_indexed(property_path, value)
+}
+
+pub fn AudioStreamPlayer.get_indexed<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, property_path: A) -> godot.Variant needs { godot.Engine } {
+    this.as_object().get_indexed(property_path)
+}
+
+pub fn AudioStreamPlayer.get_property_list(this: godot.AudioStreamPlayer) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_property_list()
+}
+
+pub fn AudioStreamPlayer.get_method_list(this: godot.AudioStreamPlayer) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_method_list()
+}
+
+pub fn AudioStreamPlayer.property_can_revert<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, property: A) -> bool needs { godot.Engine } {
+    this.as_object().property_can_revert(property)
+}
+
+pub fn AudioStreamPlayer.property_get_revert<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, property: A) -> godot.Variant needs { godot.Engine } {
+    this.as_object().property_get_revert(property)
+}
+
+pub fn AudioStreamPlayer.notification(this: godot.AudioStreamPlayer, what: i64, reversed: bool = false) needs { godot.Engine } {
+    this.as_object().notification(what, reversed)
+}
+
+pub fn AudioStreamPlayer.to_string(this: godot.AudioStreamPlayer) -> godot.GString needs { godot.Engine } {
+    this.as_object().to_string()
+}
+
+pub fn AudioStreamPlayer.get_instance_id(this: godot.AudioStreamPlayer) -> i64 needs { godot.Engine } {
+    this.as_object().get_instance_id()
+}
+
+pub fn AudioStreamPlayer.set_script<A: ?Discard + godot.Argument>(this: godot.AudioStreamPlayer, script: A) needs { godot.Engine } {
+    this.as_object().set_script(script)
+}
+
+pub fn AudioStreamPlayer.get_script(this: godot.AudioStreamPlayer) -> godot.Variant needs { godot.Engine } {
+    this.as_object().get_script()
+}
+
+pub fn AudioStreamPlayer.set_meta<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.AudioStreamPlayer, name: A, value: B) needs { godot.Engine } {
+    this.as_object().set_meta(name, value)
+}
+
+pub fn AudioStreamPlayer.remove_meta<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, name: A) needs { godot.Engine } {
+    this.as_object().remove_meta(name)
+}
+
+pub fn AudioStreamPlayer.get_meta<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, name: A, r#default: Option<view godot.Variant> = .None) -> godot.Variant needs { godot.Engine } {
+    this.as_object().get_meta(name, r#default)
+}
+
+pub fn AudioStreamPlayer.has_meta<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, name: A) -> bool needs { godot.Engine } {
+    this.as_object().has_meta(name)
+}
+
+pub fn AudioStreamPlayer.get_meta_list(this: godot.AudioStreamPlayer) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_meta_list()
+}
+
+pub fn AudioStreamPlayer.add_user_signal<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, signal: A, arguments: Option<view godot.Array> = .None) needs { godot.Engine } {
+    this.as_object().add_user_signal(signal, arguments)
+}
+
+pub fn AudioStreamPlayer.has_user_signal<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, signal: A) -> bool needs { godot.Engine } {
+    this.as_object().has_user_signal(signal)
+}
+
+pub fn AudioStreamPlayer.remove_user_signal<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, signal: A) needs { godot.Engine } {
+    this.as_object().remove_user_signal(signal)
+}
+
+pub fn AudioStreamPlayer.emit_signal<A: ?Discard + godot.Argument>(this: godot.AudioStreamPlayer, signal: A, extra_args: [godot.Arg]) -> godot.Error needs { godot.Engine } {
+    this.as_object().emit_signal(signal, extra_args)
+}
+
+pub fn AudioStreamPlayer.call<A: ?Discard + godot.Argument>(this: godot.AudioStreamPlayer, method: A, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    this.as_object().call(method, extra_args)
+}
+
+pub fn AudioStreamPlayer.call_deferred<A: ?Discard + godot.Argument>(this: godot.AudioStreamPlayer, method: A, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    this.as_object().call_deferred(method, extra_args)
+}
+
+pub fn AudioStreamPlayer.set_deferred<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.AudioStreamPlayer, property: A, value: B) needs { godot.Engine } {
+    this.as_object().set_deferred(property, value)
+}
+
+pub fn AudioStreamPlayer.callv<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, method: A, arg_array: godot.Array) -> godot.Variant needs { godot.Engine } {
+    this.as_object().callv(method, arg_array)
+}
+
+pub fn AudioStreamPlayer.has_method<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, method: A) -> bool needs { godot.Engine } {
+    this.as_object().has_method(method)
+}
+
+pub fn AudioStreamPlayer.get_method_argument_count<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, method: A) -> i64 needs { godot.Engine } {
+    this.as_object().get_method_argument_count(method)
+}
+
+pub fn AudioStreamPlayer.has_signal<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, signal: A) -> bool needs { godot.Engine } {
+    this.as_object().has_signal(signal)
+}
+
+pub fn AudioStreamPlayer.get_signal_list(this: godot.AudioStreamPlayer) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_signal_list()
+}
+
+pub fn AudioStreamPlayer.get_signal_connection_list<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, signal: A) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_signal_connection_list(signal)
+}
+
+pub fn AudioStreamPlayer.get_incoming_connections(this: godot.AudioStreamPlayer) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_incoming_connections()
+}
+
+pub fn AudioStreamPlayer.connect<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, signal: A, callable: godot.Callable, flags: i64 = 0) -> godot.Error needs { godot.Engine } {
+    this.as_object().connect(signal, callable, flags)
+}
+
+pub fn AudioStreamPlayer.disconnect<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, signal: A, callable: godot.Callable) needs { godot.Engine } {
+    this.as_object().disconnect(signal, callable)
+}
+
+pub fn AudioStreamPlayer.is_connected<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, signal: A, callable: godot.Callable) -> bool needs { godot.Engine } {
+    this.as_object().is_connected(signal, callable)
+}
+
+pub fn AudioStreamPlayer.has_connections<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, signal: A) -> bool needs { godot.Engine } {
+    this.as_object().has_connections(signal)
+}
+
+pub fn AudioStreamPlayer.set_block_signals(this: godot.AudioStreamPlayer, enable: bool) needs { godot.Engine } {
+    this.as_object().set_block_signals(enable)
+}
+
+pub fn AudioStreamPlayer.is_blocking_signals(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    this.as_object().is_blocking_signals()
+}
+
+pub fn AudioStreamPlayer.notify_property_list_changed(this: godot.AudioStreamPlayer) needs { godot.Engine } {
+    this.as_object().notify_property_list_changed()
+}
+
+pub fn AudioStreamPlayer.set_message_translation(this: godot.AudioStreamPlayer, enable: bool) needs { godot.Engine } {
+    this.as_object().set_message_translation(enable)
+}
+
+pub fn AudioStreamPlayer.can_translate_messages(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    this.as_object().can_translate_messages()
+}
+
+pub fn AudioStreamPlayer.tr<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, message: A, context: str = "") -> godot.GString needs { godot.Engine } {
+    this.as_object().tr(message, context)
+}
+
+pub fn AudioStreamPlayer.tr_n<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, message: A, plural_message: B, n: i64, context: str = "") -> godot.GString needs { godot.Engine } {
+    this.as_object().tr_n(message, plural_message, n, context)
+}
+
+pub fn AudioStreamPlayer.get_translation_domain(this: godot.AudioStreamPlayer) -> godot.StringName needs { godot.Engine } {
+    this.as_object().get_translation_domain()
+}
+
+pub fn AudioStreamPlayer.set_translation_domain<A: ?Discard + godot.Text>(this: godot.AudioStreamPlayer, domain: A) needs { godot.Engine } {
+    this.as_object().set_translation_domain(domain)
+}
+
+pub fn AudioStreamPlayer.is_queued_for_deletion(this: godot.AudioStreamPlayer) -> bool needs { godot.Engine } {
+    this.as_object().is_queued_for_deletion()
+}
+
+pub fn AudioStreamPlayer.cancel_free(this: godot.AudioStreamPlayer) needs { godot.Engine } {
+    this.as_object().cancel_free()
+}

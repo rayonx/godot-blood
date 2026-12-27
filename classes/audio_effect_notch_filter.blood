@@ -1,0 +1,45 @@
+namespace godot
+
+pub linear struct AudioEffectNotchFilter { priv parent: godot.AudioEffectFilter }
+
+impl godot.EngineObject for AudioEffectNotchFilter {
+    fn class_slot() -> u32 { 67 }
+    fn class_name() -> str { "AudioEffectNotchFilter" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioEffectNotchFilter { godot.AudioEffectNotchFilter { parent: godot.AudioEffectFilter { parent: godot.AudioEffect { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for AudioEffectNotchFilter {
+    fn object_address(this: AudioEffectNotchFilter) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsAudioEffect for AudioEffectNotchFilter {}
+impl IsResource for AudioEffectNotchFilter {}
+
+pub fn AudioEffectNotchFilter.as_audio_effect_filter(this: godot.AudioEffectNotchFilter) -> view godot.AudioEffectFilter { this.parent }
+
+pub fn AudioEffectNotchFilter.as_audio_effect(this: godot.AudioEffectNotchFilter) -> view godot.AudioEffect { this.parent.parent }
+
+pub fn AudioEffectNotchFilter.as_resource(this: godot.AudioEffectNotchFilter) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn AudioEffectNotchFilter.as_ref_counted(this: godot.AudioEffectNotchFilter) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn AudioEffectNotchFilter.as_object(this: godot.AudioEffectNotchFilter) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn AudioEffectNotchFilter.is_null(this: godot.AudioEffectNotchFilter) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn AudioEffectNotchFilter.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioEffectNotchFilter) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioEffectNotchFilter.new() -> godot.AudioEffectNotchFilter needs { godot.Engine } {
+    godot.AudioEffectNotchFilter.from_address(godot.Classes.create("AudioEffectNotchFilter"))
+}
+
+pub fn AudioEffectNotchFilter.retain(this: godot.AudioEffectNotchFilter) -> godot.AudioEffectNotchFilter needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.AudioEffectNotchFilter.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn AudioEffectNotchFilter.release(move this: godot.AudioEffectNotchFilter) needs { godot.Engine } {
+    let AudioEffectNotchFilter { parent } = move this
+    parent.release()
+}

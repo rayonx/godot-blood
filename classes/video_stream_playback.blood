@@ -1,0 +1,105 @@
+namespace godot
+
+pub linear struct VideoStreamPlayback { priv parent: godot.Resource }
+
+impl godot.EngineObject for VideoStreamPlayback {
+    fn class_slot() -> u32 { 872 }
+    fn class_name() -> str { "VideoStreamPlayback" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> VideoStreamPlayback { godot.VideoStreamPlayback { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for VideoStreamPlayback {
+    fn object_address(this: VideoStreamPlayback) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsResource for VideoStreamPlayback {}
+
+pub fn VideoStreamPlayback.as_resource(this: godot.VideoStreamPlayback) -> view godot.Resource { this.parent }
+
+pub fn VideoStreamPlayback.as_ref_counted(this: godot.VideoStreamPlayback) -> view godot.RefCounted { this.parent.parent }
+
+pub fn VideoStreamPlayback.as_object(this: godot.VideoStreamPlayback) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn VideoStreamPlayback.is_null(this: godot.VideoStreamPlayback) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn VideoStreamPlayback.cast<T: ?Discard + godot.EngineObject>(this: godot.VideoStreamPlayback) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn VideoStreamPlayback.new() -> godot.VideoStreamPlayback needs { godot.Engine } {
+    godot.VideoStreamPlayback.from_address(godot.Classes.create("VideoStreamPlayback"))
+}
+
+pub fn VideoStreamPlayback.retain(this: godot.VideoStreamPlayback) -> godot.VideoStreamPlayback needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.VideoStreamPlayback.from_address(this.parent.parent.pointer)
+}
+
+pub fn VideoStreamPlayback.release(move this: godot.VideoStreamPlayback) needs { godot.Engine } {
+    let VideoStreamPlayback { parent } = move this
+    parent.release()
+}
+
+pub fn VideoStreamPlayback.mix_audio(this: godot.VideoStreamPlayback, num_frames: i64, buffer: Option<view godot.PackedFloat32Array> = .None, offset: i64 = 0) -> i64 needs { godot.Engine } {
+    let buffer_words: [u64; 2] = if buffer is .Some(given) { given.raw_words() } else { [0, 0] }
+    let engine_args: [u64; 4] = [num_frames.to_u64(), buffer_words[0], buffer_words[1], offset.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14418, "VideoStreamPlayback", "mix_audio", 93876830, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn VideoStreamPlayback.on_stop<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_stop", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn VideoStreamPlayback.on_play<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_play", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn VideoStreamPlayback.on_is_playing<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_is_playing", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn VideoStreamPlayback.on_set_paused<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, bool) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_set_paused", 2586408642, 40, 0) { instance, call => body(mut instance, call.read<bool>(0)) }
+}
+
+pub fn VideoStreamPlayback.on_is_paused<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_is_paused", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn VideoStreamPlayback.on_get_length<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> f64) needs { godot.Engine } {
+    class.bind_virtual("_get_length", 1740695150, 3, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn VideoStreamPlayback.on_get_playback_position<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> f64) needs { godot.Engine } {
+    class.bind_virtual("_get_playback_position", 1740695150, 3, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn VideoStreamPlayback.on_seek<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, f64) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_seek", 373806689, 40, 0) { instance, call => body(mut instance, call.read<f64>(0)) }
+}
+
+pub fn VideoStreamPlayback.on_set_audio_track<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_set_audio_track", 1286410249, 40, 0) { instance, call => body(mut instance, call.read<i64>(0)) }
+}
+
+pub fn VideoStreamPlayback.on_get_texture<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Texture2D) needs { godot.Engine } {
+    class.bind_virtual("_get_texture", 3635182373, 24, 1) { instance, call =>
+        let result = body(mut instance)
+        call.write_ref(result)
+        result.release()
+    }
+}
+
+pub fn VideoStreamPlayback.on_update<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, f64) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_update", 373806689, 40, 0) { instance, call => body(mut instance, call.read<f64>(0)) }
+}
+
+pub fn VideoStreamPlayback.on_get_channels<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_channels", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn VideoStreamPlayback.on_get_mix_rate<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_mix_rate", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}

@@ -1,0 +1,334 @@
+namespace godot
+
+pub fn PackedVector4Array.new() -> PackedVector4Array needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.constructor(1936, TYPE_PACKED_VECTOR4_ARRAY, 0)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    packedvector4array_from_words(ret)
+}
+
+pub fn PackedVector4Array.from_packed_vector4_array(from: PackedVector4Array) -> PackedVector4Array needs { Engine } {
+    let from_packed: [u64; 2] = packedvector4array_words(from)
+    let args: [u64; 2] = [from_packed[0], from_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.constructor(1937, TYPE_PACKED_VECTOR4_ARRAY, 1)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    packedvector4array_from_words(ret)
+}
+
+pub fn PackedVector4Array.from_array(from: Array) -> PackedVector4Array needs { Engine } {
+    let from_packed: [u64; 1] = array_words(from)
+    let args: [u64; 1] = [from_packed[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.constructor(1938, TYPE_PACKED_VECTOR4_ARRAY, 2)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    packedvector4array_from_words(ret)
+}
+
+pub fn PackedVector4Array.get_index(value: PackedVector4Array, index: i64) -> Vector4 needs { Engine } {
+    let base: [u64; 2] = packedvector4array_words(value)
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.index_getter(1939, TYPE_PACKED_VECTOR4_ARRAY)
+    Builtin.get_index(function, base, index, mut ret)
+    vector4_from_words(ret)
+}
+
+pub fn PackedVector4Array.set_index(mut value: PackedVector4Array, index: i64, to: Vector4) needs { Engine } {
+    let to_packed: [u64; 2] = vector4_words(to)
+    let args: [u64; 2] = [to_packed[0], to_packed[1]]
+    let function = Builtin.index_setter(1940, TYPE_PACKED_VECTOR4_ARRAY)
+    Builtin.set_index(function, mut value.words, index, args)
+}
+
+pub fn PackedVector4Array.get(value: PackedVector4Array, index: i64) -> Vector4 needs { Engine } {
+    let base: [u64; 2] = packedvector4array_words(value)
+    let args: [u64; 1] = [index.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(1941, TYPE_PACKED_VECTOR4_ARRAY, "get", 1227817084)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector4_from_words(ret)
+}
+
+pub fn PackedVector4Array.set(mut target: PackedVector4Array, index: i64, value: Vector4) needs { Engine } {
+    let value_packed: [u64; 2] = vector4_words(value)
+    let args: [u64; 3] = [index.to_u64(), value_packed[0], value_packed[1]]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1942, TYPE_PACKED_VECTOR4_ARRAY, "set", 1350366223)
+    Builtin.method_call_mut(function, mut target.words, mut ret, args, offsets)
+}
+
+pub fn PackedVector4Array.size(value: PackedVector4Array) -> i64 needs { Engine } {
+    let base: [u64; 2] = packedvector4array_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1943, TYPE_PACKED_VECTOR4_ARRAY, "size", 3173160232)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn PackedVector4Array.is_empty(value: PackedVector4Array) -> bool needs { Engine } {
+    let base: [u64; 2] = packedvector4array_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1944, TYPE_PACKED_VECTOR4_ARRAY, "is_empty", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn PackedVector4Array.push_back(mut target: PackedVector4Array, value: Vector4) -> bool needs { Engine } {
+    let value_packed: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [value_packed[0], value_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1945, TYPE_PACKED_VECTOR4_ARRAY, "push_back", 3289167688)
+    Builtin.method_call_mut(function, mut target.words, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn PackedVector4Array.append(mut target: PackedVector4Array, value: Vector4) -> bool needs { Engine } {
+    let value_packed: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [value_packed[0], value_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1946, TYPE_PACKED_VECTOR4_ARRAY, "append", 3289167688)
+    Builtin.method_call_mut(function, mut target.words, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn PackedVector4Array.append_array(mut value: PackedVector4Array, array: PackedVector4Array) needs { Engine } {
+    let array_packed: [u64; 2] = packedvector4array_words(array)
+    let args: [u64; 2] = [array_packed[0], array_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1947, TYPE_PACKED_VECTOR4_ARRAY, "append_array", 537428395)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+}
+
+pub fn PackedVector4Array.remove_at(mut value: PackedVector4Array, index: i64) needs { Engine } {
+    let args: [u64; 1] = [index.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1948, TYPE_PACKED_VECTOR4_ARRAY, "remove_at", 2823966027)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+}
+
+pub fn PackedVector4Array.insert(mut target: PackedVector4Array, at_index: i64, value: Vector4) -> i64 needs { Engine } {
+    let value_packed: [u64; 2] = vector4_words(value)
+    let args: [u64; 3] = [at_index.to_u64(), value_packed[0], value_packed[1]]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1949, TYPE_PACKED_VECTOR4_ARRAY, "insert", 11085009)
+    Builtin.method_call_mut(function, mut target.words, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn PackedVector4Array.fill(mut target: PackedVector4Array, value: Vector4) needs { Engine } {
+    let value_packed: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [value_packed[0], value_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1950, TYPE_PACKED_VECTOR4_ARRAY, "fill", 3761353134)
+    Builtin.method_call_mut(function, mut target.words, mut ret, args, offsets)
+}
+
+pub fn PackedVector4Array.resize(mut value: PackedVector4Array, new_size: i64) -> i64 needs { Engine } {
+    let args: [u64; 1] = [new_size.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1951, TYPE_PACKED_VECTOR4_ARRAY, "resize", 848867239)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn PackedVector4Array.clear(mut value: PackedVector4Array) needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1952, TYPE_PACKED_VECTOR4_ARRAY, "clear", 3218959716)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+}
+
+pub fn PackedVector4Array.has(target: PackedVector4Array, value: Vector4) -> bool needs { Engine } {
+    let value_packed: [u64; 2] = vector4_words(value)
+    let base: [u64; 2] = packedvector4array_words(target)
+    let args: [u64; 2] = [value_packed[0], value_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1953, TYPE_PACKED_VECTOR4_ARRAY, "has", 88913544)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn PackedVector4Array.reverse(mut value: PackedVector4Array) needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1954, TYPE_PACKED_VECTOR4_ARRAY, "reverse", 3218959716)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+}
+
+pub fn PackedVector4Array.slice(value: PackedVector4Array, begin: i64, end: i64 = 2147483647) -> PackedVector4Array needs { Engine } {
+    let base: [u64; 2] = packedvector4array_words(value)
+    let args: [u64; 2] = [begin.to_u64(), end.to_u64()]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(1955, TYPE_PACKED_VECTOR4_ARRAY, "slice", 2942803855)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    packedvector4array_from_words(ret)
+}
+
+pub fn PackedVector4Array.to_byte_array(value: PackedVector4Array) -> PackedByteArray needs { Engine } {
+    let base: [u64; 2] = packedvector4array_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(1956, TYPE_PACKED_VECTOR4_ARRAY, "to_byte_array", 247621236)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    packedbytearray_from_words(ret)
+}
+
+pub fn PackedVector4Array.sort(mut value: PackedVector4Array) needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1957, TYPE_PACKED_VECTOR4_ARRAY, "sort", 3218959716)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+}
+
+pub fn PackedVector4Array.bsearch(target: PackedVector4Array, value: Vector4, before: bool = true) -> i64 needs { Engine } {
+    let value_packed: [u64; 2] = vector4_words(value)
+    let base: [u64; 2] = packedvector4array_words(target)
+    let args: [u64; 3] = [value_packed[0], value_packed[1], if before { 1 } else { 0 }]
+    let offsets: [u32; 2] = [0, 2]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1958, TYPE_PACKED_VECTOR4_ARRAY, "bsearch", 1822067054)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn PackedVector4Array.duplicate(value: PackedVector4Array) -> PackedVector4Array needs { Engine } {
+    let base: [u64; 2] = packedvector4array_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(1959, TYPE_PACKED_VECTOR4_ARRAY, "duplicate", 146203628)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    packedvector4array_from_words(ret)
+}
+
+pub fn PackedVector4Array.find(target: PackedVector4Array, value: Vector4, from: i64 = 0) -> i64 needs { Engine } {
+    let value_packed: [u64; 2] = vector4_words(value)
+    let base: [u64; 2] = packedvector4array_words(target)
+    let args: [u64; 3] = [value_packed[0], value_packed[1], from.to_u64()]
+    let offsets: [u32; 2] = [0, 2]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1960, TYPE_PACKED_VECTOR4_ARRAY, "find", 3091171314)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn PackedVector4Array.rfind(target: PackedVector4Array, value: Vector4, from: i64 = -1) -> i64 needs { Engine } {
+    let value_packed: [u64; 2] = vector4_words(value)
+    let base: [u64; 2] = packedvector4array_words(target)
+    let args: [u64; 3] = [value_packed[0], value_packed[1], from.to_u64()]
+    let offsets: [u32; 2] = [0, 2]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1961, TYPE_PACKED_VECTOR4_ARRAY, "rfind", 3091171314)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn PackedVector4Array.count(target: PackedVector4Array, value: Vector4) -> i64 needs { Engine } {
+    let value_packed: [u64; 2] = vector4_words(value)
+    let base: [u64; 2] = packedvector4array_words(target)
+    let args: [u64; 2] = [value_packed[0], value_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1962, TYPE_PACKED_VECTOR4_ARRAY, "count", 3956594488)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn PackedVector4Array.erase(mut target: PackedVector4Array, value: Vector4) -> bool needs { Engine } {
+    let value_packed: [u64; 2] = vector4_words(value)
+    let args: [u64; 2] = [value_packed[0], value_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1963, TYPE_PACKED_VECTOR4_ARRAY, "erase", 3289167688)
+    Builtin.method_call_mut(function, mut target.words, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn PackedVector4Array.equal_variant<A: ?Discard + Argument>(value: PackedVector4Array, right: A) -> bool needs { Engine } {
+    evaluate(0, value, right).into<bool>()
+}
+
+pub fn PackedVector4Array.not_equal_variant<A: ?Discard + Argument>(value: PackedVector4Array, right: A) -> bool needs { Engine } {
+    evaluate(1, value, right).into<bool>()
+}
+
+pub fn PackedVector4Array.not(value: PackedVector4Array) -> bool needs { Engine } {
+    let base: [u64; 2] = packedvector4array_words(value)
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1964, 23, TYPE_PACKED_VECTOR4_ARRAY, TYPE_NIL)
+    Builtin.operator_call(function, base, [0], mut ret)
+    ret[0] != 0
+}
+
+pub fn PackedVector4Array.in_dictionary(value: PackedVector4Array, right: Dictionary) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = dictionary_words(right)
+    let base: [u64; 2] = packedvector4array_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1965, 24, TYPE_PACKED_VECTOR4_ARRAY, TYPE_DICTIONARY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn PackedVector4Array.in_array(value: PackedVector4Array, right: Array) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = array_words(right)
+    let base: [u64; 2] = packedvector4array_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1966, 24, TYPE_PACKED_VECTOR4_ARRAY, TYPE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn PackedVector4Array.equal(value: PackedVector4Array, right: PackedVector4Array) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedvector4array_words(right)
+    let base: [u64; 2] = packedvector4array_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1967, 0, TYPE_PACKED_VECTOR4_ARRAY, TYPE_PACKED_VECTOR4_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn PackedVector4Array.not_equal(value: PackedVector4Array, right: PackedVector4Array) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedvector4array_words(right)
+    let base: [u64; 2] = packedvector4array_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1968, 1, TYPE_PACKED_VECTOR4_ARRAY, TYPE_PACKED_VECTOR4_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn PackedVector4Array.add(value: PackedVector4Array, right: PackedVector4Array) -> PackedVector4Array needs { Engine } {
+    let right_packed: [u64; 2] = packedvector4array_words(right)
+    let base: [u64; 2] = packedvector4array_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.operator(1969, 6, TYPE_PACKED_VECTOR4_ARRAY, TYPE_PACKED_VECTOR4_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    packedvector4array_from_words(ret)
+}

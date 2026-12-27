@@ -1,0 +1,140 @@
+namespace godot
+
+pub linear struct EditorImportPlugin { priv parent: godot.ResourceImporter }
+
+impl godot.EngineObject for EditorImportPlugin {
+    fn class_slot() -> u32 { 236 }
+    fn class_name() -> str { "EditorImportPlugin" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> EditorImportPlugin { godot.EditorImportPlugin { parent: godot.ResourceImporter { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for EditorImportPlugin {
+    fn object_address(this: EditorImportPlugin) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsEditorImportPlugin {}
+
+impl IsEditorImportPlugin for godot.Null {}
+
+impl IsEditorImportPlugin for EditorImportPlugin {}
+
+pub fn EditorImportPlugin.as_resource_importer(this: godot.EditorImportPlugin) -> view godot.ResourceImporter { this.parent }
+
+pub fn EditorImportPlugin.as_ref_counted(this: godot.EditorImportPlugin) -> view godot.RefCounted { this.parent.parent }
+
+pub fn EditorImportPlugin.as_object(this: godot.EditorImportPlugin) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn EditorImportPlugin.is_null(this: godot.EditorImportPlugin) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn EditorImportPlugin.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorImportPlugin) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorImportPlugin.new() -> godot.EditorImportPlugin needs { godot.Engine } {
+    godot.EditorImportPlugin.from_address(godot.Classes.create("EditorImportPlugin"))
+}
+
+pub fn EditorImportPlugin.retain(this: godot.EditorImportPlugin) -> godot.EditorImportPlugin needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.EditorImportPlugin.from_address(this.parent.parent.pointer)
+}
+
+pub fn EditorImportPlugin.release(move this: godot.EditorImportPlugin) needs { godot.Engine } {
+    let EditorImportPlugin { parent } = move this
+    parent.release()
+}
+
+pub fn EditorImportPlugin.append_import_external_resource<A: ?Discard + godot.Text>(this: godot.EditorImportPlugin, path: A, custom_options: Option<view godot.Dictionary> = .None, custom_importer: str = "", generator_parameters: Option<view godot.Variant> = .None) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let custom_options_held = godot.Passed.empty(27)
+    defer godot.Passed.drop(move custom_options_held)
+    let custom_options_words: [u64; 1] = if custom_options is .Some(given) { given.raw_words() } else { [custom_options_held.word(0)] }
+    let custom_importer_held = godot.Passed.text(4, custom_importer)
+    defer godot.Passed.drop(move custom_importer_held)
+    let generator_parameters_words: [u64; 3] = if generator_parameters is .Some(given) { given.raw_words() } else { [0, 0, 0] }
+    let engine_args: [u64; 6] = [path_held.word(0), custom_options_words[0], custom_importer_held.word(0), generator_parameters_words[0], generator_parameters_words[1], generator_parameters_words[2]]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3690, "EditorImportPlugin", "append_import_external_resource", 320493106, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn EditorImportPlugin.on_get_importer_name<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_importer_name", 201670096, 4, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorImportPlugin.on_get_visible_name<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_visible_name", 201670096, 4, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorImportPlugin.on_get_preset_count<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_preset_count", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorImportPlugin.on_get_preset_name<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_preset_name", 844755477, 4, 0) { instance, call => call.write(body(mut instance, call.read<i64>(0))) }
+}
+
+pub fn EditorImportPlugin.on_get_recognized_extensions<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.PackedStringArray) needs { godot.Engine } {
+    class.bind_virtual("_get_recognized_extensions", 1139954409, 34, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorImportPlugin.on_get_import_options<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, i64) -> godot.Array) needs { godot.Engine } {
+    class.bind_virtual("_get_import_options", 520498173, 28, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0, call.read<i64>(1)))
+    }
+}
+
+pub fn EditorImportPlugin.on_get_save_extension<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_save_extension", 201670096, 4, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorImportPlugin.on_get_resource_type<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_resource_type", 201670096, 4, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorImportPlugin.on_get_priority<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> f64) needs { godot.Engine } {
+    class.bind_virtual("_get_priority", 1740695150, 3, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorImportPlugin.on_get_import_order<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_import_order", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorImportPlugin.on_get_format_version<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_format_version", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorImportPlugin.on_get_option_visibility<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, godot.StringName, godot.Dictionary) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_get_option_visibility", 240466755, 1, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg1 = call.read<godot.StringName>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        let arg2 = call.read<godot.Dictionary>(2)
+        defer godot.VirtualCall.drop(move arg2)
+        call.write(body(mut instance, arg0, arg1, arg2))
+    }
+}
+
+pub fn EditorImportPlugin.on_import<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, godot.GString, godot.Dictionary, godot.Array, godot.Array) -> godot.Error) needs { godot.Engine } {
+    class.bind_virtual("_import", 4108152118, 2, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg1 = call.read<godot.GString>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        let arg2 = call.read<godot.Dictionary>(2)
+        defer godot.VirtualCall.drop(move arg2)
+        let arg3 = call.read<godot.Array>(3)
+        defer godot.VirtualCall.drop(move arg3)
+        let arg4 = call.read<godot.Array>(4)
+        defer godot.VirtualCall.drop(move arg4)
+        call.write(body(mut instance, arg0, arg1, arg2, arg3, arg4).value)
+    }
+}
+
+pub fn EditorImportPlugin.on_can_import_threaded<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_can_import_threaded", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}

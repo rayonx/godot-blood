@@ -1,0 +1,142 @@
+namespace godot
+
+pub linear struct XRPositionalTracker { priv parent: godot.XRTracker }
+
+impl godot.EngineObject for XRPositionalTracker {
+    fn class_slot() -> u32 { 1030 }
+    fn class_name() -> str { "XRPositionalTracker" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> XRPositionalTracker { godot.XRPositionalTracker { parent: godot.XRTracker { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for XRPositionalTracker {
+    fn object_address(this: XRPositionalTracker) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsXRTracker for XRPositionalTracker {}
+
+pub fn XRPositionalTracker.as_xr_tracker(this: godot.XRPositionalTracker) -> view godot.XRTracker { this.parent }
+
+pub fn XRPositionalTracker.as_ref_counted(this: godot.XRPositionalTracker) -> view godot.RefCounted { this.parent.parent }
+
+pub fn XRPositionalTracker.as_object(this: godot.XRPositionalTracker) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn XRPositionalTracker.is_null(this: godot.XRPositionalTracker) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn XRPositionalTracker.cast<T: ?Discard + godot.EngineObject>(this: godot.XRPositionalTracker) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn XRPositionalTracker.new() -> godot.XRPositionalTracker needs { godot.Engine } {
+    godot.XRPositionalTracker.from_address(godot.Classes.create("XRPositionalTracker"))
+}
+
+pub fn XRPositionalTracker.retain(this: godot.XRPositionalTracker) -> godot.XRPositionalTracker needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.XRPositionalTracker.from_address(this.parent.parent.pointer)
+}
+
+pub fn XRPositionalTracker.release(move this: godot.XRPositionalTracker) needs { godot.Engine } {
+    let XRPositionalTracker { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct XRPositionalTracker.TrackerHand { pub value: i64 }
+
+pub const XRPositionalTracker.TRACKER_HAND_UNKNOWN: godot.XRPositionalTracker.TrackerHand = godot.XRPositionalTracker.TrackerHand { value: 0 }
+pub const XRPositionalTracker.TRACKER_HAND_LEFT: godot.XRPositionalTracker.TrackerHand = godot.XRPositionalTracker.TrackerHand { value: 1 }
+pub const XRPositionalTracker.TRACKER_HAND_RIGHT: godot.XRPositionalTracker.TrackerHand = godot.XRPositionalTracker.TrackerHand { value: 2 }
+pub const XRPositionalTracker.TRACKER_HAND_MAX: godot.XRPositionalTracker.TrackerHand = godot.XRPositionalTracker.TrackerHand { value: 3 }
+
+pub fn XRPositionalTracker.get_tracker_profile(this: godot.XRPositionalTracker) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15326, "XRPositionalTracker", "get_tracker_profile", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn XRPositionalTracker.set_tracker_profile<A: ?Discard + godot.Text>(this: godot.XRPositionalTracker, profile: A) needs { godot.Engine } {
+    let profile_held = godot.Passed.text(4, profile)
+    defer godot.Passed.drop(move profile_held)
+    let engine_args: [u64; 1] = [profile_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15327, "XRPositionalTracker", "set_tracker_profile", 83702148, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRPositionalTracker.get_tracker_hand(this: godot.XRPositionalTracker) -> godot.XRPositionalTracker.TrackerHand needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15328, "XRPositionalTracker", "get_tracker_hand", 4181770860, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.XRPositionalTracker.TrackerHand { value: engine_ret[0].to_i64() }
+}
+
+pub fn XRPositionalTracker.set_tracker_hand(this: godot.XRPositionalTracker, hand: godot.XRPositionalTracker.TrackerHand) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [hand.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15329, "XRPositionalTracker", "set_tracker_hand", 3904108980, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRPositionalTracker.has_pose<A: ?Discard + godot.Text>(this: godot.XRPositionalTracker, name: A) -> bool needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15330, "XRPositionalTracker", "has_pose", 2619796661, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn XRPositionalTracker.get_pose<A: ?Discard + godot.Text>(this: godot.XRPositionalTracker, name: A) -> godot.XRPose needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15331, "XRPositionalTracker", "get_pose", 4099720006, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.XRPose.from_address(engine_ret[0])
+}
+
+pub fn XRPositionalTracker.invalidate_pose<A: ?Discard + godot.Text>(this: godot.XRPositionalTracker, name: A) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15332, "XRPositionalTracker", "invalidate_pose", 3304788590, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRPositionalTracker.set_pose<A: ?Discard + godot.Text>(this: godot.XRPositionalTracker, name: A, transform: godot.Transform3D, linear_velocity: godot.Vector3, angular_velocity: godot.Vector3, tracking_confidence: godot.XRPose.TrackingConfidence) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let transform_words = transform.raw_words()
+    let linear_velocity_words = linear_velocity.raw_words()
+    let angular_velocity_words = angular_velocity.raw_words()
+    let engine_args: [u64; 12] = [name_held.word(0), transform_words[0], transform_words[1], transform_words[2], transform_words[3], transform_words[4], transform_words[5], linear_velocity_words[0], linear_velocity_words[1], angular_velocity_words[0], angular_velocity_words[1], tracking_confidence.value.to_u64()]
+    let engine_offsets: [u32; 5] = [0, 1, 7, 9, 11]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15333, "XRPositionalTracker", "set_pose", 3451230163, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRPositionalTracker.get_input<A: ?Discard + godot.Text>(this: godot.XRPositionalTracker, name: A) -> godot.Variant needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(15334, "XRPositionalTracker", "get_input", 2760726917, this.parent.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn XRPositionalTracker.set_input<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.XRPositionalTracker, name: A, value: B) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let engine_args: [u64; 4] = [name_held.word(0), value_held.word(0), value_held.word(1), value_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15335, "XRPositionalTracker", "set_input", 3776071444, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

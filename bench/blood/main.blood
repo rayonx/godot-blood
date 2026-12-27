@@ -1,0 +1,81 @@
+namespace bench
+
+@derive(Copy)
+pub struct Point {
+    pub x: f32
+    pub y: f32
+}
+
+pub fn nearest(ticks: u64) -> i64 {
+    let n: u64 = 1000
+    let x = Vec.filled<i64>(n, 0)
+    let y = Vec.filled<i64>(n, 0)
+    let s: i64 = 42
+    for i in 0..n {
+        s = (s * 1103515245 + 12345) % 2147483648
+        x[i] = s % 10000
+        s = (s * 1103515245 + 12345) % 2147483648
+        y[i] = s % 10000
+    }
+    let acc: i64 = 0
+    for t in 0..ticks {
+        for i in 0..n {
+            let best: i64 = 9000000000000
+            let xi = x[i]
+            let yi = y[i]
+            for j in 0..n {
+                if i != j {
+                    let dx = xi - x[j]
+                    let dy = yi - y[j]
+                    let d = dx * dx + dy * dy
+                    if d < best {
+                        best = d
+                    }
+                }
+            }
+            acc += best
+        }
+        for i in 0..n {
+            x[i] = (x[i] + (i % 7).to_i64() - 3 + 10000) % 10000
+            y[i] = (y[i] + (i % 5).to_i64() - 2 + 10000) % 10000
+        }
+    }
+    acc
+}
+
+pub fn bulk(count: u64, frames: u64) -> i64 {
+    let latest: Vec<Point> = []
+    for frame in 0..frames {
+        let points = Vec.filled<Point>(count, Point { x: 0.0, y: 0.0 })
+        let f = frame.to_i64()
+        for i in 0..count {
+            let k = i.to_i64()
+            points[i] = Point {
+                x: ((k * 31 + f * 17) % 1920).to_f32()
+                y: ((k * 17 + f * 31) % 1080).to_f32()
+            }
+        }
+        latest = points
+    }
+    let acc: i64 = 0
+    for p in latest {
+        acc = (acc * 31 + p.x.to_i64() * 1080 + p.y.to_i64()) % 2147483647
+    }
+    acc
+}
+
+priv fn report(workload: str, checksum: i64, ns: u64) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let ms = ns.to_f64() / 1000000.0
+    std.sys.Stdio.write_out("BENCH blood_standalone $workload $checksum $ms\n")?
+}
+
+pub fn main() fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let first = std.time.Timer.start()
+        let a = nearest(20)
+        report("nearest", a, first.elapsed_ns())?
+        let second = std.time.Timer.start()
+        let b = bulk(10000, 200)
+        report("bulk", b, second.elapsed_ns())?
+    }
+}

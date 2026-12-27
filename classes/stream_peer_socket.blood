@@ -1,0 +1,67 @@
+namespace godot
+
+pub linear struct StreamPeerSocket { priv parent: godot.StreamPeer }
+
+impl godot.EngineObject for StreamPeerSocket {
+    fn class_slot() -> u32 { 790 }
+    fn class_name() -> str { "StreamPeerSocket" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> StreamPeerSocket { godot.StreamPeerSocket { parent: godot.StreamPeer { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for StreamPeerSocket {
+    fn object_address(this: StreamPeerSocket) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsStreamPeer for StreamPeerSocket {}
+
+pub fn StreamPeerSocket.as_stream_peer(this: godot.StreamPeerSocket) -> view godot.StreamPeer { this.parent }
+
+pub fn StreamPeerSocket.as_ref_counted(this: godot.StreamPeerSocket) -> view godot.RefCounted { this.parent.parent }
+
+pub fn StreamPeerSocket.as_object(this: godot.StreamPeerSocket) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn StreamPeerSocket.is_null(this: godot.StreamPeerSocket) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn StreamPeerSocket.cast<T: ?Discard + godot.EngineObject>(this: godot.StreamPeerSocket) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn StreamPeerSocket.retain(this: godot.StreamPeerSocket) -> godot.StreamPeerSocket needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.StreamPeerSocket.from_address(this.parent.parent.pointer)
+}
+
+pub fn StreamPeerSocket.release(move this: godot.StreamPeerSocket) needs { godot.Engine } {
+    let StreamPeerSocket { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct StreamPeerSocket.Status { pub value: i64 }
+
+pub const StreamPeerSocket.STATUS_NONE: godot.StreamPeerSocket.Status = godot.StreamPeerSocket.Status { value: 0 }
+pub const StreamPeerSocket.STATUS_CONNECTING: godot.StreamPeerSocket.Status = godot.StreamPeerSocket.Status { value: 1 }
+pub const StreamPeerSocket.STATUS_CONNECTED: godot.StreamPeerSocket.Status = godot.StreamPeerSocket.Status { value: 2 }
+pub const StreamPeerSocket.STATUS_ERROR: godot.StreamPeerSocket.Status = godot.StreamPeerSocket.Status { value: 3 }
+
+pub fn StreamPeerSocket.poll(this: godot.StreamPeerSocket) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12451, "StreamPeerSocket", "poll", 166280745, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn StreamPeerSocket.get_status(this: godot.StreamPeerSocket) -> godot.StreamPeerSocket.Status needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12452, "StreamPeerSocket", "get_status", 1156122502, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.StreamPeerSocket.Status { value: engine_ret[0].to_i64() }
+}
+
+pub fn StreamPeerSocket.disconnect_from_host(this: godot.StreamPeerSocket) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12453, "StreamPeerSocket", "disconnect_from_host", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

@@ -1,0 +1,216 @@
+namespace godot
+
+pub linear struct AudioStreamWAV { priv parent: godot.AudioStream }
+
+impl godot.EngineObject for AudioStreamWAV {
+    fn class_slot() -> u32 { 102 }
+    fn class_name() -> str { "AudioStreamWAV" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioStreamWAV { godot.AudioStreamWAV { parent: godot.AudioStream { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for AudioStreamWAV {
+    fn object_address(this: AudioStreamWAV) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsAudioStream for AudioStreamWAV {}
+impl IsResource for AudioStreamWAV {}
+
+pub fn AudioStreamWAV.as_audio_stream(this: godot.AudioStreamWAV) -> view godot.AudioStream { this.parent }
+
+pub fn AudioStreamWAV.as_resource(this: godot.AudioStreamWAV) -> view godot.Resource { this.parent.parent }
+
+pub fn AudioStreamWAV.as_ref_counted(this: godot.AudioStreamWAV) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn AudioStreamWAV.as_object(this: godot.AudioStreamWAV) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn AudioStreamWAV.is_null(this: godot.AudioStreamWAV) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn AudioStreamWAV.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioStreamWAV) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioStreamWAV.new() -> godot.AudioStreamWAV needs { godot.Engine } {
+    godot.AudioStreamWAV.from_address(godot.Classes.create("AudioStreamWAV"))
+}
+
+pub fn AudioStreamWAV.retain(this: godot.AudioStreamWAV) -> godot.AudioStreamWAV needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.AudioStreamWAV.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn AudioStreamWAV.release(move this: godot.AudioStreamWAV) needs { godot.Engine } {
+    let AudioStreamWAV { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct AudioStreamWAV.Format { pub value: i64 }
+
+pub const AudioStreamWAV.FORMAT_8_BITS: godot.AudioStreamWAV.Format = godot.AudioStreamWAV.Format { value: 0 }
+pub const AudioStreamWAV.FORMAT_16_BITS: godot.AudioStreamWAV.Format = godot.AudioStreamWAV.Format { value: 1 }
+pub const AudioStreamWAV.FORMAT_IMA_ADPCM: godot.AudioStreamWAV.Format = godot.AudioStreamWAV.Format { value: 2 }
+pub const AudioStreamWAV.FORMAT_QOA: godot.AudioStreamWAV.Format = godot.AudioStreamWAV.Format { value: 3 }
+
+@derive(Copy, Eq)
+pub struct AudioStreamWAV.LoopMode { pub value: i64 }
+
+pub const AudioStreamWAV.LOOP_DISABLED: godot.AudioStreamWAV.LoopMode = godot.AudioStreamWAV.LoopMode { value: 0 }
+pub const AudioStreamWAV.LOOP_FORWARD: godot.AudioStreamWAV.LoopMode = godot.AudioStreamWAV.LoopMode { value: 1 }
+pub const AudioStreamWAV.LOOP_PINGPONG: godot.AudioStreamWAV.LoopMode = godot.AudioStreamWAV.LoopMode { value: 2 }
+pub const AudioStreamWAV.LOOP_BACKWARD: godot.AudioStreamWAV.LoopMode = godot.AudioStreamWAV.LoopMode { value: 3 }
+
+pub fn AudioStreamWAV.load_from_buffer(stream_data: godot.PackedByteArray, options: Option<view godot.Dictionary> = .None) -> godot.AudioStreamWAV needs { godot.Engine } {
+    let stream_data_words = stream_data.raw_words()
+    let options_held = godot.Passed.empty(27)
+    defer godot.Passed.drop(move options_held)
+    let options_words: [u64; 1] = if options is .Some(given) { given.raw_words() } else { [options_held.word(0)] }
+    let engine_args: [u64; 3] = [stream_data_words[0], stream_data_words[1], options_words[0]]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(1246, "AudioStreamWAV", "load_from_buffer", 4266838938, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.AudioStreamWAV.from_address(engine_ret[0])
+}
+
+pub fn AudioStreamWAV.load_from_file<A: ?Discard + godot.Text>(path: A, options: Option<view godot.Dictionary> = .None) -> godot.AudioStreamWAV needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let options_held = godot.Passed.empty(27)
+    defer godot.Passed.drop(move options_held)
+    let options_words: [u64; 1] = if options is .Some(given) { given.raw_words() } else { [options_held.word(0)] }
+    let engine_args: [u64; 2] = [path_held.word(0), options_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(1247, "AudioStreamWAV", "load_from_file", 4015802384, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.AudioStreamWAV.from_address(engine_ret[0])
+}
+
+pub fn AudioStreamWAV.set_data(this: godot.AudioStreamWAV, data: godot.PackedByteArray) needs { godot.Engine } {
+    let data_words = data.raw_words()
+    let engine_args: [u64; 2] = [data_words[0], data_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1248, "AudioStreamWAV", "set_data", 2971499966, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamWAV.get_data(this: godot.AudioStreamWAV) -> godot.PackedByteArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(1249, "AudioStreamWAV", "get_data", 2362200018, this.parent.parent.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    godot.PackedByteArray.from_raw_words(engine_ret)
+}
+
+pub fn AudioStreamWAV.set_format(this: godot.AudioStreamWAV, format: godot.AudioStreamWAV.Format) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [format.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1250, "AudioStreamWAV", "set_format", 60648488, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamWAV.get_format(this: godot.AudioStreamWAV) -> godot.AudioStreamWAV.Format needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1251, "AudioStreamWAV", "get_format", 3151724922, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.AudioStreamWAV.Format { value: engine_ret[0].to_i64() }
+}
+
+pub fn AudioStreamWAV.set_loop_mode(this: godot.AudioStreamWAV, loop_mode: godot.AudioStreamWAV.LoopMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [loop_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1252, "AudioStreamWAV", "set_loop_mode", 2444882972, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamWAV.get_loop_mode(this: godot.AudioStreamWAV) -> godot.AudioStreamWAV.LoopMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1253, "AudioStreamWAV", "get_loop_mode", 393560655, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.AudioStreamWAV.LoopMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn AudioStreamWAV.set_loop_begin(this: godot.AudioStreamWAV, loop_begin: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [loop_begin.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1254, "AudioStreamWAV", "set_loop_begin", 1286410249, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamWAV.get_loop_begin(this: godot.AudioStreamWAV) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1255, "AudioStreamWAV", "get_loop_begin", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AudioStreamWAV.set_loop_end(this: godot.AudioStreamWAV, loop_end: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [loop_end.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1256, "AudioStreamWAV", "set_loop_end", 1286410249, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamWAV.get_loop_end(this: godot.AudioStreamWAV) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1257, "AudioStreamWAV", "get_loop_end", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AudioStreamWAV.set_mix_rate(this: godot.AudioStreamWAV, mix_rate: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mix_rate.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1258, "AudioStreamWAV", "set_mix_rate", 1286410249, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamWAV.get_mix_rate(this: godot.AudioStreamWAV) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1259, "AudioStreamWAV", "get_mix_rate", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AudioStreamWAV.set_stereo(this: godot.AudioStreamWAV, stereo: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if stereo { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1260, "AudioStreamWAV", "set_stereo", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamWAV.is_stereo(this: godot.AudioStreamWAV) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1261, "AudioStreamWAV", "is_stereo", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AudioStreamWAV.set_tags(this: godot.AudioStreamWAV, tags: godot.Dictionary) needs { godot.Engine } {
+    let tags_words = tags.raw_words()
+    let engine_args: [u64; 1] = [tags_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1262, "AudioStreamWAV", "set_tags", 4155329257, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamWAV.get_tags(this: godot.AudioStreamWAV) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1263, "AudioStreamWAV", "get_tags", 3102165223, this.parent.parent.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn AudioStreamWAV.save_to_wav<A: ?Discard + godot.Text>(this: godot.AudioStreamWAV, path: A) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1264, "AudioStreamWAV", "save_to_wav", 166001499, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}

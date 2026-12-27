@@ -1,0 +1,40 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct VSeparator { priv pointer: u64 }
+
+impl godot.EngineObject for VSeparator {
+    fn class_slot() -> u32 { 866 }
+    fn class_name() -> str { "VSeparator" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> VSeparator { godot.VSeparator { pointer: address } }
+}
+
+impl godot.Handle for VSeparator {
+    fn object_address(this: VSeparator) -> u64 { this.pointer }
+}
+
+impl IsControl for VSeparator {}
+impl IsNode for VSeparator {}
+
+pub fn VSeparator.as_separator(this: godot.VSeparator) -> godot.Separator { godot.Separator.from_address(this.pointer) }
+
+pub fn VSeparator.as_control(this: godot.VSeparator) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn VSeparator.as_canvas_item(this: godot.VSeparator) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn VSeparator.as_node(this: godot.VSeparator) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn VSeparator.as_object(this: godot.VSeparator) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn VSeparator.is_null(this: godot.VSeparator) -> bool { this.pointer == 0 }
+
+pub fn VSeparator.cast<T: ?Discard + godot.EngineObject>(this: godot.VSeparator) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn VSeparator.new() -> godot.VSeparator needs { godot.Engine } {
+    godot.VSeparator.from_address(godot.Classes.create("VSeparator"))
+}
+
+pub fn VSeparator.free(this: godot.VSeparator) needs { godot.Engine } {
+    this.as_object().free()
+}

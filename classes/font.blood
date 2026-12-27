@@ -1,0 +1,369 @@
+namespace godot
+
+pub linear struct Font { priv parent: godot.Resource }
+
+impl godot.EngineObject for Font {
+    fn class_slot() -> u32 { 286 }
+    fn class_name() -> str { "Font" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> Font { godot.Font { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for Font {
+    fn object_address(this: Font) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsFont {}
+
+impl IsFont for godot.Null {}
+
+impl IsFont for Font {}
+impl IsResource for Font {}
+
+pub fn Font.as_resource(this: godot.Font) -> view godot.Resource { this.parent }
+
+pub fn Font.as_ref_counted(this: godot.Font) -> view godot.RefCounted { this.parent.parent }
+
+pub fn Font.as_object(this: godot.Font) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn Font.is_null(this: godot.Font) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn Font.cast<T: ?Discard + godot.EngineObject>(this: godot.Font) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Font.retain(this: godot.Font) -> godot.Font needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.Font.from_address(this.parent.parent.pointer)
+}
+
+pub fn Font.release(move this: godot.Font) needs { godot.Engine } {
+    let Font { parent } = move this
+    parent.release()
+}
+
+pub fn Font.set_fallbacks(this: godot.Font, fallbacks: godot.Array) needs { godot.Engine } {
+    let fallbacks_words = fallbacks.raw_words()
+    let engine_args: [u64; 1] = [fallbacks_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4454, "Font", "set_fallbacks", 381264803, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Font.get_fallbacks(this: godot.Font) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4455, "Font", "get_fallbacks", 3995934104, this.parent.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Font.find_variation(this: godot.Font, variation_coordinates: godot.Dictionary, face_index: i64 = 0, strength: f64 = 0.0, transform: godot.Transform2D = godot.Transform2D { x: godot.Vector2 { x: 1.0, y: 0.0 }, y: godot.Vector2 { x: 0.0, y: 1.0 }, origin: godot.Vector2 { x: 0.0, y: 0.0 } }, spacing_top: i64 = 0, spacing_bottom: i64 = 0, spacing_space: i64 = 0, spacing_glyph: i64 = 0, baseline_offset: f64 = 0.0, palette_index: i64 = 0, custom_colors: Option<view godot.PackedColorArray> = .None) -> godot.RID needs { godot.Engine } {
+    let variation_coordinates_words = variation_coordinates.raw_words()
+    let transform_words = transform.raw_words()
+    let custom_colors_words: [u64; 2] = if custom_colors is .Some(given) { given.raw_words() } else { [0, 0] }
+    let engine_args: [u64; 14] = [variation_coordinates_words[0], face_index.to_u64(), strength.to_bits(), transform_words[0], transform_words[1], transform_words[2], spacing_top.to_u64(), spacing_bottom.to_u64(), spacing_space.to_u64(), spacing_glyph.to_u64(), baseline_offset.to_bits(), palette_index.to_u64(), custom_colors_words[0], custom_colors_words[1]]
+    let engine_offsets: [u32; 11] = [0, 1, 2, 3, 6, 7, 8, 9, 10, 11, 12]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4456, "Font", "find_variation", 3275867622, this.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn Font.get_rids(this: godot.Font) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4457, "Font", "get_rids", 3995934104, this.parent.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Font.get_height(this: godot.Font, font_size: i64 = 16) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [font_size.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4458, "Font", "get_height", 378113874, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Font.get_ascent(this: godot.Font, font_size: i64 = 16) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [font_size.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4459, "Font", "get_ascent", 378113874, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Font.get_descent(this: godot.Font, font_size: i64 = 16) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [font_size.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4460, "Font", "get_descent", 378113874, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Font.get_underline_position(this: godot.Font, font_size: i64 = 16) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [font_size.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4461, "Font", "get_underline_position", 378113874, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Font.get_underline_thickness(this: godot.Font, font_size: i64 = 16) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [font_size.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4462, "Font", "get_underline_thickness", 378113874, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Font.get_font_name(this: godot.Font) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4463, "Font", "get_font_name", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Font.get_font_style_name(this: godot.Font) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4464, "Font", "get_font_style_name", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Font.get_ot_name_strings(this: godot.Font) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4465, "Font", "get_ot_name_strings", 3102165223, this.parent.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn Font.get_font_style(this: godot.Font) -> godot.TextServer.FontStyle needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4466, "Font", "get_font_style", 2520224254, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.FontStyle { value: engine_ret[0].to_i64() }
+}
+
+pub fn Font.get_font_weight(this: godot.Font) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4467, "Font", "get_font_weight", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Font.get_font_stretch(this: godot.Font) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4468, "Font", "get_font_stretch", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Font.get_palette_count(this: godot.Font) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4469, "Font", "get_palette_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Font.get_palette_name(this: godot.Font, index: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4470, "Font", "get_palette_name", 844755477, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Font.get_palette_colors(this: godot.Font, index: i64) -> godot.PackedColorArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(4471, "Font", "get_palette_colors", 2552048864, this.parent.parent.pointer, engine_args, engine_offsets, 37, mut engine_ret)
+    godot.PackedColorArray.from_raw_words(engine_ret)
+}
+
+pub fn Font.get_spacing(this: godot.Font, spacing: godot.TextServer.SpacingType) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [spacing.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4472, "Font", "get_spacing", 1310880908, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Font.get_opentype_features(this: godot.Font) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4473, "Font", "get_opentype_features", 3102165223, this.parent.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn Font.set_cache_capacity(this: godot.Font, single_line: i64, multi_line: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [single_line.to_u64(), multi_line.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4474, "Font", "set_cache_capacity", 3937882851, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Font.get_string_size<A: ?Discard + godot.Text>(this: godot.Font, text: A, alignment: godot.HorizontalAlignment = godot.HORIZONTAL_ALIGNMENT_LEFT, width: f64 = -1.0, font_size: i64 = 16, justification_flags: godot.TextServer.JustificationFlag = godot.TextServer.JustificationFlag { value: 3 }, direction: godot.TextServer.Direction = godot.TextServer.DIRECTION_AUTO, orientation: godot.TextServer.Orientation = godot.TextServer.ORIENTATION_HORIZONTAL) -> godot.Vector2 needs { godot.Engine } {
+    let text_held = godot.Passed.text(4, text)
+    defer godot.Passed.drop(move text_held)
+    let engine_args: [u64; 7] = [text_held.word(0), alignment.value.to_u64(), width.to_bits(), font_size.to_u64(), justification_flags.value.to_u64(), direction.value.to_u64(), orientation.value.to_u64()]
+    let engine_offsets: [u32; 7] = [0, 1, 2, 3, 4, 5, 6]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4475, "Font", "get_string_size", 1868866121, this.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn Font.get_multiline_string_size<A: ?Discard + godot.Text>(this: godot.Font, text: A, alignment: godot.HorizontalAlignment = godot.HORIZONTAL_ALIGNMENT_LEFT, width: f64 = -1.0, font_size: i64 = 16, max_lines: i64 = -1, brk_flags: godot.TextServer.LineBreakFlag = godot.TextServer.LineBreakFlag { value: 3 }, justification_flags: godot.TextServer.JustificationFlag = godot.TextServer.JustificationFlag { value: 3 }, direction: godot.TextServer.Direction = godot.TextServer.DIRECTION_AUTO, orientation: godot.TextServer.Orientation = godot.TextServer.ORIENTATION_HORIZONTAL) -> godot.Vector2 needs { godot.Engine } {
+    let text_held = godot.Passed.text(4, text)
+    defer godot.Passed.drop(move text_held)
+    let engine_args: [u64; 9] = [text_held.word(0), alignment.value.to_u64(), width.to_bits(), font_size.to_u64(), max_lines.to_u64(), brk_flags.value.to_u64(), justification_flags.value.to_u64(), direction.value.to_u64(), orientation.value.to_u64()]
+    let engine_offsets: [u32; 9] = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4476, "Font", "get_multiline_string_size", 519636710, this.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn Font.draw_string<C: ?Discard + godot.Text>(this: godot.Font, canvas_item: godot.RID, pos: godot.Vector2, text: C, alignment: godot.HorizontalAlignment = godot.HORIZONTAL_ALIGNMENT_LEFT, width: f64 = -1.0, font_size: i64 = 16, modulate: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, justification_flags: godot.TextServer.JustificationFlag = godot.TextServer.JustificationFlag { value: 3 }, direction: godot.TextServer.Direction = godot.TextServer.DIRECTION_AUTO, orientation: godot.TextServer.Orientation = godot.TextServer.ORIENTATION_HORIZONTAL, oversampling: f64 = 0.0) needs { godot.Engine } {
+    let canvas_item_words = canvas_item.raw_words()
+    let pos_words = pos.raw_words()
+    let text_held = godot.Passed.text(4, text)
+    defer godot.Passed.drop(move text_held)
+    let modulate_words = modulate.raw_words()
+    let engine_args: [u64; 12] = [canvas_item_words[0], pos_words[0], text_held.word(0), alignment.value.to_u64(), width.to_bits(), font_size.to_u64(), modulate_words[0], modulate_words[1], justification_flags.value.to_u64(), direction.value.to_u64(), orientation.value.to_u64(), oversampling.to_bits()]
+    let engine_offsets: [u32; 11] = [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4477, "Font", "draw_string", 1976686372, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Font.draw_multiline_string<C: ?Discard + godot.Text>(this: godot.Font, canvas_item: godot.RID, pos: godot.Vector2, text: C, alignment: godot.HorizontalAlignment = godot.HORIZONTAL_ALIGNMENT_LEFT, width: f64 = -1.0, font_size: i64 = 16, max_lines: i64 = -1, modulate: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, brk_flags: godot.TextServer.LineBreakFlag = godot.TextServer.LineBreakFlag { value: 3 }, justification_flags: godot.TextServer.JustificationFlag = godot.TextServer.JustificationFlag { value: 3 }, direction: godot.TextServer.Direction = godot.TextServer.DIRECTION_AUTO, orientation: godot.TextServer.Orientation = godot.TextServer.ORIENTATION_HORIZONTAL, oversampling: f64 = 0.0) needs { godot.Engine } {
+    let canvas_item_words = canvas_item.raw_words()
+    let pos_words = pos.raw_words()
+    let text_held = godot.Passed.text(4, text)
+    defer godot.Passed.drop(move text_held)
+    let modulate_words = modulate.raw_words()
+    let engine_args: [u64; 14] = [canvas_item_words[0], pos_words[0], text_held.word(0), alignment.value.to_u64(), width.to_bits(), font_size.to_u64(), max_lines.to_u64(), modulate_words[0], modulate_words[1], brk_flags.value.to_u64(), justification_flags.value.to_u64(), direction.value.to_u64(), orientation.value.to_u64(), oversampling.to_bits()]
+    let engine_offsets: [u32; 13] = [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4478, "Font", "draw_multiline_string", 2686601589, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Font.draw_string_outline<C: ?Discard + godot.Text>(this: godot.Font, canvas_item: godot.RID, pos: godot.Vector2, text: C, alignment: godot.HorizontalAlignment = godot.HORIZONTAL_ALIGNMENT_LEFT, width: f64 = -1.0, font_size: i64 = 16, size: i64 = 1, modulate: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, justification_flags: godot.TextServer.JustificationFlag = godot.TextServer.JustificationFlag { value: 3 }, direction: godot.TextServer.Direction = godot.TextServer.DIRECTION_AUTO, orientation: godot.TextServer.Orientation = godot.TextServer.ORIENTATION_HORIZONTAL, oversampling: f64 = 0.0) needs { godot.Engine } {
+    let canvas_item_words = canvas_item.raw_words()
+    let pos_words = pos.raw_words()
+    let text_held = godot.Passed.text(4, text)
+    defer godot.Passed.drop(move text_held)
+    let modulate_words = modulate.raw_words()
+    let engine_args: [u64; 13] = [canvas_item_words[0], pos_words[0], text_held.word(0), alignment.value.to_u64(), width.to_bits(), font_size.to_u64(), size.to_u64(), modulate_words[0], modulate_words[1], justification_flags.value.to_u64(), direction.value.to_u64(), orientation.value.to_u64(), oversampling.to_bits()]
+    let engine_offsets: [u32; 12] = [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4479, "Font", "draw_string_outline", 701417663, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Font.draw_multiline_string_outline<C: ?Discard + godot.Text>(this: godot.Font, canvas_item: godot.RID, pos: godot.Vector2, text: C, alignment: godot.HorizontalAlignment = godot.HORIZONTAL_ALIGNMENT_LEFT, width: f64 = -1.0, font_size: i64 = 16, max_lines: i64 = -1, size: i64 = 1, modulate: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, brk_flags: godot.TextServer.LineBreakFlag = godot.TextServer.LineBreakFlag { value: 3 }, justification_flags: godot.TextServer.JustificationFlag = godot.TextServer.JustificationFlag { value: 3 }, direction: godot.TextServer.Direction = godot.TextServer.DIRECTION_AUTO, orientation: godot.TextServer.Orientation = godot.TextServer.ORIENTATION_HORIZONTAL, oversampling: f64 = 0.0) needs { godot.Engine } {
+    let canvas_item_words = canvas_item.raw_words()
+    let pos_words = pos.raw_words()
+    let text_held = godot.Passed.text(4, text)
+    defer godot.Passed.drop(move text_held)
+    let modulate_words = modulate.raw_words()
+    let engine_args: [u64; 15] = [canvas_item_words[0], pos_words[0], text_held.word(0), alignment.value.to_u64(), width.to_bits(), font_size.to_u64(), max_lines.to_u64(), size.to_u64(), modulate_words[0], modulate_words[1], brk_flags.value.to_u64(), justification_flags.value.to_u64(), direction.value.to_u64(), orientation.value.to_u64(), oversampling.to_bits()]
+    let engine_offsets: [u32; 14] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4480, "Font", "draw_multiline_string_outline", 4147839237, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Font.get_char_size(this: godot.Font, char: i64, font_size: i64) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 2] = [char.to_u64(), font_size.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4481, "Font", "get_char_size", 3016396712, this.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn Font.draw_char(this: godot.Font, canvas_item: godot.RID, pos: godot.Vector2, char: i64, font_size: i64, modulate: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, oversampling: f64 = 0.0) -> f64 needs { godot.Engine } {
+    let canvas_item_words = canvas_item.raw_words()
+    let pos_words = pos.raw_words()
+    let modulate_words = modulate.raw_words()
+    let engine_args: [u64; 7] = [canvas_item_words[0], pos_words[0], char.to_u64(), font_size.to_u64(), modulate_words[0], modulate_words[1], oversampling.to_bits()]
+    let engine_offsets: [u32; 6] = [0, 1, 2, 3, 4, 6]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4482, "Font", "draw_char", 3500170256, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Font.draw_char_outline(this: godot.Font, canvas_item: godot.RID, pos: godot.Vector2, char: i64, font_size: i64, size: i64 = -1, modulate: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, oversampling: f64 = 0.0) -> f64 needs { godot.Engine } {
+    let canvas_item_words = canvas_item.raw_words()
+    let pos_words = pos.raw_words()
+    let modulate_words = modulate.raw_words()
+    let engine_args: [u64; 8] = [canvas_item_words[0], pos_words[0], char.to_u64(), font_size.to_u64(), size.to_u64(), modulate_words[0], modulate_words[1], oversampling.to_bits()]
+    let engine_offsets: [u32; 7] = [0, 1, 2, 3, 4, 5, 7]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4483, "Font", "draw_char_outline", 1684114874, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Font.has_char(this: godot.Font, char: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [char.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4484, "Font", "has_char", 1116898809, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Font.get_supported_chars(this: godot.Font) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4485, "Font", "get_supported_chars", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Font.is_language_supported<A: ?Discard + godot.Text>(this: godot.Font, language: A) -> bool needs { godot.Engine } {
+    let language_held = godot.Passed.text(4, language)
+    defer godot.Passed.drop(move language_held)
+    let engine_args: [u64; 1] = [language_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4486, "Font", "is_language_supported", 3927539163, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Font.is_script_supported<A: ?Discard + godot.Text>(this: godot.Font, script: A) -> bool needs { godot.Engine } {
+    let script_held = godot.Passed.text(4, script)
+    defer godot.Passed.drop(move script_held)
+    let engine_args: [u64; 1] = [script_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4487, "Font", "is_script_supported", 3927539163, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Font.get_supported_feature_list(this: godot.Font) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4488, "Font", "get_supported_feature_list", 3102165223, this.parent.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn Font.get_supported_variation_list(this: godot.Font) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4489, "Font", "get_supported_variation_list", 3102165223, this.parent.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn Font.get_face_count(this: godot.Font) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4490, "Font", "get_face_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

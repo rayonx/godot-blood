@@ -1,0 +1,143 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct GraphFrame { priv pointer: u64 }
+
+impl godot.EngineObject for GraphFrame {
+    fn class_slot() -> u32 { 337 }
+    fn class_name() -> str { "GraphFrame" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> GraphFrame { godot.GraphFrame { pointer: address } }
+}
+
+impl godot.Handle for GraphFrame {
+    fn object_address(this: GraphFrame) -> u64 { this.pointer }
+}
+
+impl IsControl for GraphFrame {}
+impl IsNode for GraphFrame {}
+
+pub fn GraphFrame.as_graph_element(this: godot.GraphFrame) -> godot.GraphElement { godot.GraphElement.from_address(this.pointer) }
+
+pub fn GraphFrame.as_container(this: godot.GraphFrame) -> godot.Container { godot.Container.from_address(this.pointer) }
+
+pub fn GraphFrame.as_control(this: godot.GraphFrame) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn GraphFrame.as_canvas_item(this: godot.GraphFrame) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn GraphFrame.as_node(this: godot.GraphFrame) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn GraphFrame.as_object(this: godot.GraphFrame) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn GraphFrame.is_null(this: godot.GraphFrame) -> bool { this.pointer == 0 }
+
+pub fn GraphFrame.cast<T: ?Discard + godot.EngineObject>(this: godot.GraphFrame) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn GraphFrame.new() -> godot.GraphFrame needs { godot.Engine } {
+    godot.GraphFrame.from_address(godot.Classes.create("GraphFrame"))
+}
+
+pub fn GraphFrame.free(this: godot.GraphFrame) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn GraphFrame.set_title<A: ?Discard + godot.Text>(this: godot.GraphFrame, title: A) needs { godot.Engine } {
+    let title_held = godot.Passed.text(4, title)
+    defer godot.Passed.drop(move title_held)
+    let engine_args: [u64; 1] = [title_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5379, "GraphFrame", "set_title", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphFrame.get_title(this: godot.GraphFrame) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5380, "GraphFrame", "get_title", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn GraphFrame.get_titlebar_hbox(this: godot.GraphFrame) -> godot.HBoxContainer needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5381, "GraphFrame", "get_titlebar_hbox", 3590609951, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.HBoxContainer.from_address(engine_ret[0])
+}
+
+pub fn GraphFrame.set_autoshrink_enabled(this: godot.GraphFrame, shrink: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if shrink { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5382, "GraphFrame", "set_autoshrink_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphFrame.is_autoshrink_enabled(this: godot.GraphFrame) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5383, "GraphFrame", "is_autoshrink_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GraphFrame.set_autoshrink_margin(this: godot.GraphFrame, autoshrink_margin: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [autoshrink_margin.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5384, "GraphFrame", "set_autoshrink_margin", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphFrame.get_autoshrink_margin(this: godot.GraphFrame) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5385, "GraphFrame", "get_autoshrink_margin", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn GraphFrame.set_drag_margin(this: godot.GraphFrame, drag_margin: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [drag_margin.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5386, "GraphFrame", "set_drag_margin", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphFrame.get_drag_margin(this: godot.GraphFrame) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5387, "GraphFrame", "get_drag_margin", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn GraphFrame.set_tint_color_enabled(this: godot.GraphFrame, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5388, "GraphFrame", "set_tint_color_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphFrame.is_tint_color_enabled(this: godot.GraphFrame) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5389, "GraphFrame", "is_tint_color_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GraphFrame.set_tint_color(this: godot.GraphFrame, color: godot.Color) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 2] = [color_words[0], color_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5390, "GraphFrame", "set_tint_color", 2920490490, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphFrame.get_tint_color(this: godot.GraphFrame) -> godot.Color needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(5391, "GraphFrame", "get_tint_color", 3444240500, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    godot.Color.from_raw_words(engine_ret)
+}

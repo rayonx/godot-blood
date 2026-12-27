@@ -1,0 +1,32 @@
+namespace godot
+
+pub linear struct Tweener { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for Tweener {
+    fn class_slot() -> u32 { 855 }
+    fn class_name() -> str { "Tweener" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> Tweener { godot.Tweener { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for Tweener {
+    fn object_address(this: Tweener) -> u64 { this.parent.pointer }
+}
+
+pub fn Tweener.as_ref_counted(this: godot.Tweener) -> view godot.RefCounted { this.parent }
+
+pub fn Tweener.as_object(this: godot.Tweener) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn Tweener.is_null(this: godot.Tweener) -> bool { this.parent.pointer == 0 }
+
+pub fn Tweener.cast<T: ?Discard + godot.EngineObject>(this: godot.Tweener) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Tweener.retain(this: godot.Tweener) -> godot.Tweener needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.Tweener.from_address(this.parent.pointer)
+}
+
+pub fn Tweener.release(move this: godot.Tweener) needs { godot.Engine } {
+    let Tweener { parent } = move this
+    parent.release()
+}

@@ -1,0 +1,45 @@
+namespace godot
+
+pub linear struct AudioEffectEQ10 { priv parent: godot.AudioEffectEQ }
+
+impl godot.EngineObject for AudioEffectEQ10 {
+    fn class_slot() -> u32 { 56 }
+    fn class_name() -> str { "AudioEffectEQ10" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioEffectEQ10 { godot.AudioEffectEQ10 { parent: godot.AudioEffectEQ { parent: godot.AudioEffect { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for AudioEffectEQ10 {
+    fn object_address(this: AudioEffectEQ10) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsAudioEffect for AudioEffectEQ10 {}
+impl IsResource for AudioEffectEQ10 {}
+
+pub fn AudioEffectEQ10.as_audio_effecteq(this: godot.AudioEffectEQ10) -> view godot.AudioEffectEQ { this.parent }
+
+pub fn AudioEffectEQ10.as_audio_effect(this: godot.AudioEffectEQ10) -> view godot.AudioEffect { this.parent.parent }
+
+pub fn AudioEffectEQ10.as_resource(this: godot.AudioEffectEQ10) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn AudioEffectEQ10.as_ref_counted(this: godot.AudioEffectEQ10) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn AudioEffectEQ10.as_object(this: godot.AudioEffectEQ10) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn AudioEffectEQ10.is_null(this: godot.AudioEffectEQ10) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn AudioEffectEQ10.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioEffectEQ10) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioEffectEQ10.new() -> godot.AudioEffectEQ10 needs { godot.Engine } {
+    godot.AudioEffectEQ10.from_address(godot.Classes.create("AudioEffectEQ10"))
+}
+
+pub fn AudioEffectEQ10.retain(this: godot.AudioEffectEQ10) -> godot.AudioEffectEQ10 needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.AudioEffectEQ10.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn AudioEffectEQ10.release(move this: godot.AudioEffectEQ10) needs { godot.Engine } {
+    let AudioEffectEQ10 { parent } = move this
+    parent.release()
+}

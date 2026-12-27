@@ -1,0 +1,66 @@
+namespace godot
+
+pub linear struct AudioEffectEQ { priv parent: godot.AudioEffect }
+
+impl godot.EngineObject for AudioEffectEQ {
+    fn class_slot() -> u32 { 55 }
+    fn class_name() -> str { "AudioEffectEQ" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioEffectEQ { godot.AudioEffectEQ { parent: godot.AudioEffect { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for AudioEffectEQ {
+    fn object_address(this: AudioEffectEQ) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsAudioEffect for AudioEffectEQ {}
+impl IsResource for AudioEffectEQ {}
+
+pub fn AudioEffectEQ.as_audio_effect(this: godot.AudioEffectEQ) -> view godot.AudioEffect { this.parent }
+
+pub fn AudioEffectEQ.as_resource(this: godot.AudioEffectEQ) -> view godot.Resource { this.parent.parent }
+
+pub fn AudioEffectEQ.as_ref_counted(this: godot.AudioEffectEQ) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn AudioEffectEQ.as_object(this: godot.AudioEffectEQ) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn AudioEffectEQ.is_null(this: godot.AudioEffectEQ) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn AudioEffectEQ.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioEffectEQ) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioEffectEQ.new() -> godot.AudioEffectEQ needs { godot.Engine } {
+    godot.AudioEffectEQ.from_address(godot.Classes.create("AudioEffectEQ"))
+}
+
+pub fn AudioEffectEQ.retain(this: godot.AudioEffectEQ) -> godot.AudioEffectEQ needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.AudioEffectEQ.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn AudioEffectEQ.release(move this: godot.AudioEffectEQ) needs { godot.Engine } {
+    let AudioEffectEQ { parent } = move this
+    parent.release()
+}
+
+pub fn AudioEffectEQ.set_band_gain_db(this: godot.AudioEffectEQ, band_idx: i64, volume_db: f64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [band_idx.to_u64(), volume_db.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(868, "AudioEffectEQ", "set_band_gain_db", 1602489585, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioEffectEQ.get_band_gain_db(this: godot.AudioEffectEQ, band_idx: i64) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [band_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(869, "AudioEffectEQ", "get_band_gain_db", 2339986948, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn AudioEffectEQ.get_band_count(this: godot.AudioEffectEQ) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(870, "AudioEffectEQ", "get_band_count", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

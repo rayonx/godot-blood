@@ -1,0 +1,108 @@
+namespace godot
+
+pub linear struct UDPServer { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for UDPServer {
+    fn class_slot() -> u32 { 857 }
+    fn class_name() -> str { "UDPServer" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> UDPServer { godot.UDPServer { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for UDPServer {
+    fn object_address(this: UDPServer) -> u64 { this.parent.pointer }
+}
+
+pub fn UDPServer.as_ref_counted(this: godot.UDPServer) -> view godot.RefCounted { this.parent }
+
+pub fn UDPServer.as_object(this: godot.UDPServer) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn UDPServer.is_null(this: godot.UDPServer) -> bool { this.parent.pointer == 0 }
+
+pub fn UDPServer.cast<T: ?Discard + godot.EngineObject>(this: godot.UDPServer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn UDPServer.new() -> godot.UDPServer needs { godot.Engine } {
+    godot.UDPServer.from_address(godot.Classes.create("UDPServer"))
+}
+
+pub fn UDPServer.retain(this: godot.UDPServer) -> godot.UDPServer needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.UDPServer.from_address(this.parent.pointer)
+}
+
+pub fn UDPServer.release(move this: godot.UDPServer) needs { godot.Engine } {
+    let UDPServer { parent } = move this
+    parent.release()
+}
+
+pub fn UDPServer.listen(this: godot.UDPServer, port: i64, bind_address: str = "*") -> godot.Error needs { godot.Engine } {
+    let bind_address_held = godot.Passed.text(4, bind_address)
+    defer godot.Passed.drop(move bind_address_held)
+    let engine_args: [u64; 2] = [port.to_u64(), bind_address_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14308, "UDPServer", "listen", 3167955072, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn UDPServer.poll(this: godot.UDPServer) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14309, "UDPServer", "poll", 166280745, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn UDPServer.is_connection_available(this: godot.UDPServer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14310, "UDPServer", "is_connection_available", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn UDPServer.get_local_port(this: godot.UDPServer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14311, "UDPServer", "get_local_port", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn UDPServer.is_listening(this: godot.UDPServer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14312, "UDPServer", "is_listening", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn UDPServer.take_connection(this: godot.UDPServer) -> godot.PacketPeerUDP needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14313, "UDPServer", "take_connection", 808734560, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.PacketPeerUDP.from_address(engine_ret[0])
+}
+
+pub fn UDPServer.stop(this: godot.UDPServer) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14314, "UDPServer", "stop", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn UDPServer.set_max_pending_connections(this: godot.UDPServer, max_pending_connections: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [max_pending_connections.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14315, "UDPServer", "set_max_pending_connections", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn UDPServer.get_max_pending_connections(this: godot.UDPServer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14316, "UDPServer", "get_max_pending_connections", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

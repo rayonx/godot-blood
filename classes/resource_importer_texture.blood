@@ -1,0 +1,38 @@
+namespace godot
+
+pub linear struct ResourceImporterTexture { priv parent: godot.ResourceImporter }
+
+impl godot.EngineObject for ResourceImporterTexture {
+    fn class_slot() -> u32 { 699 }
+    fn class_name() -> str { "ResourceImporterTexture" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ResourceImporterTexture { godot.ResourceImporterTexture { parent: godot.ResourceImporter { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for ResourceImporterTexture {
+    fn object_address(this: ResourceImporterTexture) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn ResourceImporterTexture.as_resource_importer(this: godot.ResourceImporterTexture) -> view godot.ResourceImporter { this.parent }
+
+pub fn ResourceImporterTexture.as_ref_counted(this: godot.ResourceImporterTexture) -> view godot.RefCounted { this.parent.parent }
+
+pub fn ResourceImporterTexture.as_object(this: godot.ResourceImporterTexture) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn ResourceImporterTexture.is_null(this: godot.ResourceImporterTexture) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn ResourceImporterTexture.cast<T: ?Discard + godot.EngineObject>(this: godot.ResourceImporterTexture) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ResourceImporterTexture.new() -> godot.ResourceImporterTexture needs { godot.Engine } {
+    godot.ResourceImporterTexture.from_address(godot.Classes.create("ResourceImporterTexture"))
+}
+
+pub fn ResourceImporterTexture.retain(this: godot.ResourceImporterTexture) -> godot.ResourceImporterTexture needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.ResourceImporterTexture.from_address(this.parent.parent.pointer)
+}
+
+pub fn ResourceImporterTexture.release(move this: godot.ResourceImporterTexture) needs { godot.Engine } {
+    let ResourceImporterTexture { parent } = move this
+    parent.release()
+}

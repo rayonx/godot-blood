@@ -1,0 +1,121 @@
+namespace godot
+
+pub linear struct ImmediateMesh { priv parent: godot.Mesh }
+
+impl godot.EngineObject for ImmediateMesh {
+    fn class_slot() -> u32 { 363 }
+    fn class_name() -> str { "ImmediateMesh" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ImmediateMesh { godot.ImmediateMesh { parent: godot.Mesh { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for ImmediateMesh {
+    fn object_address(this: ImmediateMesh) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsMesh for ImmediateMesh {}
+impl IsResource for ImmediateMesh {}
+
+pub fn ImmediateMesh.as_mesh(this: godot.ImmediateMesh) -> view godot.Mesh { this.parent }
+
+pub fn ImmediateMesh.as_resource(this: godot.ImmediateMesh) -> view godot.Resource { this.parent.parent }
+
+pub fn ImmediateMesh.as_ref_counted(this: godot.ImmediateMesh) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn ImmediateMesh.as_object(this: godot.ImmediateMesh) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn ImmediateMesh.is_null(this: godot.ImmediateMesh) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn ImmediateMesh.cast<T: ?Discard + godot.EngineObject>(this: godot.ImmediateMesh) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ImmediateMesh.new() -> godot.ImmediateMesh needs { godot.Engine } {
+    godot.ImmediateMesh.from_address(godot.Classes.create("ImmediateMesh"))
+}
+
+pub fn ImmediateMesh.retain(this: godot.ImmediateMesh) -> godot.ImmediateMesh needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.ImmediateMesh.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn ImmediateMesh.release(move this: godot.ImmediateMesh) needs { godot.Engine } {
+    let ImmediateMesh { parent } = move this
+    parent.release()
+}
+
+pub fn ImmediateMesh.surface_begin(this: godot.ImmediateMesh, primitive: godot.Mesh.PrimitiveType, material: Option<view godot.Material> = .None) needs { godot.Engine } {
+    let material_address: u64 = if material is .Some(given) { given.object_address() } else { 0 }
+    let engine_args: [u64; 2] = [primitive.value.to_u64(), material_address]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5670, "ImmediateMesh", "surface_begin", 2794442543, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ImmediateMesh.surface_set_color(this: godot.ImmediateMesh, color: godot.Color) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 2] = [color_words[0], color_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5671, "ImmediateMesh", "surface_set_color", 2920490490, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ImmediateMesh.surface_set_normal(this: godot.ImmediateMesh, normal: godot.Vector3) needs { godot.Engine } {
+    let normal_words = normal.raw_words()
+    let engine_args: [u64; 2] = [normal_words[0], normal_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5672, "ImmediateMesh", "surface_set_normal", 3460891852, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ImmediateMesh.surface_set_tangent(this: godot.ImmediateMesh, tangent: godot.Plane) needs { godot.Engine } {
+    let tangent_words = tangent.raw_words()
+    let engine_args: [u64; 2] = [tangent_words[0], tangent_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5673, "ImmediateMesh", "surface_set_tangent", 3505987427, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ImmediateMesh.surface_set_uv(this: godot.ImmediateMesh, uv: godot.Vector2) needs { godot.Engine } {
+    let uv_words = uv.raw_words()
+    let engine_args: [u64; 1] = [uv_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5674, "ImmediateMesh", "surface_set_uv", 743155724, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ImmediateMesh.surface_set_uv2(this: godot.ImmediateMesh, uv2: godot.Vector2) needs { godot.Engine } {
+    let uv2_words = uv2.raw_words()
+    let engine_args: [u64; 1] = [uv2_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5675, "ImmediateMesh", "surface_set_uv2", 743155724, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ImmediateMesh.surface_add_vertex(this: godot.ImmediateMesh, vertex: godot.Vector3) needs { godot.Engine } {
+    let vertex_words = vertex.raw_words()
+    let engine_args: [u64; 2] = [vertex_words[0], vertex_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5676, "ImmediateMesh", "surface_add_vertex", 3460891852, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ImmediateMesh.surface_add_vertex_2d(this: godot.ImmediateMesh, vertex: godot.Vector2) needs { godot.Engine } {
+    let vertex_words = vertex.raw_words()
+    let engine_args: [u64; 1] = [vertex_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5677, "ImmediateMesh", "surface_add_vertex_2d", 743155724, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ImmediateMesh.surface_end(this: godot.ImmediateMesh) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5678, "ImmediateMesh", "surface_end", 3218959716, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ImmediateMesh.clear_surfaces(this: godot.ImmediateMesh) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5679, "ImmediateMesh", "clear_surfaces", 3218959716, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

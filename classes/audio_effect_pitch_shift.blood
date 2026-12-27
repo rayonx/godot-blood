@@ -1,0 +1,98 @@
+namespace godot
+
+pub linear struct AudioEffectPitchShift { priv parent: godot.AudioEffect }
+
+impl godot.EngineObject for AudioEffectPitchShift {
+    fn class_slot() -> u32 { 70 }
+    fn class_name() -> str { "AudioEffectPitchShift" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioEffectPitchShift { godot.AudioEffectPitchShift { parent: godot.AudioEffect { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for AudioEffectPitchShift {
+    fn object_address(this: AudioEffectPitchShift) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsAudioEffect for AudioEffectPitchShift {}
+impl IsResource for AudioEffectPitchShift {}
+
+pub fn AudioEffectPitchShift.as_audio_effect(this: godot.AudioEffectPitchShift) -> view godot.AudioEffect { this.parent }
+
+pub fn AudioEffectPitchShift.as_resource(this: godot.AudioEffectPitchShift) -> view godot.Resource { this.parent.parent }
+
+pub fn AudioEffectPitchShift.as_ref_counted(this: godot.AudioEffectPitchShift) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn AudioEffectPitchShift.as_object(this: godot.AudioEffectPitchShift) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn AudioEffectPitchShift.is_null(this: godot.AudioEffectPitchShift) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn AudioEffectPitchShift.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioEffectPitchShift) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioEffectPitchShift.new() -> godot.AudioEffectPitchShift needs { godot.Engine } {
+    godot.AudioEffectPitchShift.from_address(godot.Classes.create("AudioEffectPitchShift"))
+}
+
+pub fn AudioEffectPitchShift.retain(this: godot.AudioEffectPitchShift) -> godot.AudioEffectPitchShift needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.AudioEffectPitchShift.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn AudioEffectPitchShift.release(move this: godot.AudioEffectPitchShift) needs { godot.Engine } {
+    let AudioEffectPitchShift { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct AudioEffectPitchShift.FFTSize { pub value: i64 }
+
+pub const AudioEffectPitchShift.FFT_SIZE_256: godot.AudioEffectPitchShift.FFTSize = godot.AudioEffectPitchShift.FFTSize { value: 0 }
+pub const AudioEffectPitchShift.FFT_SIZE_512: godot.AudioEffectPitchShift.FFTSize = godot.AudioEffectPitchShift.FFTSize { value: 1 }
+pub const AudioEffectPitchShift.FFT_SIZE_1024: godot.AudioEffectPitchShift.FFTSize = godot.AudioEffectPitchShift.FFTSize { value: 2 }
+pub const AudioEffectPitchShift.FFT_SIZE_2048: godot.AudioEffectPitchShift.FFTSize = godot.AudioEffectPitchShift.FFTSize { value: 3 }
+pub const AudioEffectPitchShift.FFT_SIZE_4096: godot.AudioEffectPitchShift.FFTSize = godot.AudioEffectPitchShift.FFTSize { value: 4 }
+pub const AudioEffectPitchShift.FFT_SIZE_MAX: godot.AudioEffectPitchShift.FFTSize = godot.AudioEffectPitchShift.FFTSize { value: 5 }
+
+pub fn AudioEffectPitchShift.set_pitch_scale(this: godot.AudioEffectPitchShift, rate: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [rate.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(905, "AudioEffectPitchShift", "set_pitch_scale", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioEffectPitchShift.get_pitch_scale(this: godot.AudioEffectPitchShift) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(906, "AudioEffectPitchShift", "get_pitch_scale", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn AudioEffectPitchShift.set_oversampling(this: godot.AudioEffectPitchShift, amount: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [amount.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(907, "AudioEffectPitchShift", "set_oversampling", 1286410249, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioEffectPitchShift.get_oversampling(this: godot.AudioEffectPitchShift) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(908, "AudioEffectPitchShift", "get_oversampling", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AudioEffectPitchShift.set_fft_size(this: godot.AudioEffectPitchShift, size: godot.AudioEffectPitchShift.FFTSize) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [size.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(909, "AudioEffectPitchShift", "set_fft_size", 2323518741, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioEffectPitchShift.get_fft_size(this: godot.AudioEffectPitchShift) -> godot.AudioEffectPitchShift.FFTSize needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(910, "AudioEffectPitchShift", "get_fft_size", 2361246789, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.AudioEffectPitchShift.FFTSize { value: engine_ret[0].to_i64() }
+}

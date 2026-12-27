@@ -1,0 +1,158 @@
+namespace godot
+
+pub linear struct WebRTCDataChannel { priv parent: godot.PacketPeer }
+
+impl godot.EngineObject for WebRTCDataChannel {
+    fn class_slot() -> u32 { 998 }
+    fn class_name() -> str { "WebRTCDataChannel" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> WebRTCDataChannel { godot.WebRTCDataChannel { parent: godot.PacketPeer { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for WebRTCDataChannel {
+    fn object_address(this: WebRTCDataChannel) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn WebRTCDataChannel.as_packet_peer(this: godot.WebRTCDataChannel) -> view godot.PacketPeer { this.parent }
+
+pub fn WebRTCDataChannel.as_ref_counted(this: godot.WebRTCDataChannel) -> view godot.RefCounted { this.parent.parent }
+
+pub fn WebRTCDataChannel.as_object(this: godot.WebRTCDataChannel) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn WebRTCDataChannel.is_null(this: godot.WebRTCDataChannel) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn WebRTCDataChannel.cast<T: ?Discard + godot.EngineObject>(this: godot.WebRTCDataChannel) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn WebRTCDataChannel.retain(this: godot.WebRTCDataChannel) -> godot.WebRTCDataChannel needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.WebRTCDataChannel.from_address(this.parent.parent.pointer)
+}
+
+pub fn WebRTCDataChannel.release(move this: godot.WebRTCDataChannel) needs { godot.Engine } {
+    let WebRTCDataChannel { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct WebRTCDataChannel.WriteMode { pub value: i64 }
+
+pub const WebRTCDataChannel.WRITE_MODE_TEXT: godot.WebRTCDataChannel.WriteMode = godot.WebRTCDataChannel.WriteMode { value: 0 }
+pub const WebRTCDataChannel.WRITE_MODE_BINARY: godot.WebRTCDataChannel.WriteMode = godot.WebRTCDataChannel.WriteMode { value: 1 }
+
+@derive(Copy, Eq)
+pub struct WebRTCDataChannel.ChannelState { pub value: i64 }
+
+pub const WebRTCDataChannel.STATE_CONNECTING: godot.WebRTCDataChannel.ChannelState = godot.WebRTCDataChannel.ChannelState { value: 0 }
+pub const WebRTCDataChannel.STATE_OPEN: godot.WebRTCDataChannel.ChannelState = godot.WebRTCDataChannel.ChannelState { value: 1 }
+pub const WebRTCDataChannel.STATE_CLOSING: godot.WebRTCDataChannel.ChannelState = godot.WebRTCDataChannel.ChannelState { value: 2 }
+pub const WebRTCDataChannel.STATE_CLOSED: godot.WebRTCDataChannel.ChannelState = godot.WebRTCDataChannel.ChannelState { value: 3 }
+
+pub fn WebRTCDataChannel.poll(this: godot.WebRTCDataChannel) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14933, "WebRTCDataChannel", "poll", 166280745, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn WebRTCDataChannel.close(this: godot.WebRTCDataChannel) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14934, "WebRTCDataChannel", "close", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn WebRTCDataChannel.was_string_packet(this: godot.WebRTCDataChannel) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14935, "WebRTCDataChannel", "was_string_packet", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn WebRTCDataChannel.set_write_mode(this: godot.WebRTCDataChannel, write_mode: godot.WebRTCDataChannel.WriteMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [write_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14936, "WebRTCDataChannel", "set_write_mode", 1999768052, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn WebRTCDataChannel.get_write_mode(this: godot.WebRTCDataChannel) -> godot.WebRTCDataChannel.WriteMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14937, "WebRTCDataChannel", "get_write_mode", 2848495172, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.WebRTCDataChannel.WriteMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn WebRTCDataChannel.get_ready_state(this: godot.WebRTCDataChannel) -> godot.WebRTCDataChannel.ChannelState needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14938, "WebRTCDataChannel", "get_ready_state", 3501143017, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.WebRTCDataChannel.ChannelState { value: engine_ret[0].to_i64() }
+}
+
+pub fn WebRTCDataChannel.get_label(this: godot.WebRTCDataChannel) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14939, "WebRTCDataChannel", "get_label", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn WebRTCDataChannel.is_ordered(this: godot.WebRTCDataChannel) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14940, "WebRTCDataChannel", "is_ordered", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn WebRTCDataChannel.get_id(this: godot.WebRTCDataChannel) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14941, "WebRTCDataChannel", "get_id", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn WebRTCDataChannel.get_max_packet_life_time(this: godot.WebRTCDataChannel) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14942, "WebRTCDataChannel", "get_max_packet_life_time", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn WebRTCDataChannel.get_max_retransmits(this: godot.WebRTCDataChannel) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14943, "WebRTCDataChannel", "get_max_retransmits", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn WebRTCDataChannel.get_protocol(this: godot.WebRTCDataChannel) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14944, "WebRTCDataChannel", "get_protocol", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn WebRTCDataChannel.is_negotiated(this: godot.WebRTCDataChannel) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14945, "WebRTCDataChannel", "is_negotiated", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn WebRTCDataChannel.get_buffered_amount(this: godot.WebRTCDataChannel) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14946, "WebRTCDataChannel", "get_buffered_amount", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

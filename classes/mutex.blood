@@ -1,0 +1,58 @@
+namespace godot
+
+pub linear struct Mutex { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for Mutex {
+    fn class_slot() -> u32 { 451 }
+    fn class_name() -> str { "Mutex" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> Mutex { godot.Mutex { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for Mutex {
+    fn object_address(this: Mutex) -> u64 { this.parent.pointer }
+}
+
+pub fn Mutex.as_ref_counted(this: godot.Mutex) -> view godot.RefCounted { this.parent }
+
+pub fn Mutex.as_object(this: godot.Mutex) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn Mutex.is_null(this: godot.Mutex) -> bool { this.parent.pointer == 0 }
+
+pub fn Mutex.cast<T: ?Discard + godot.EngineObject>(this: godot.Mutex) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Mutex.new() -> godot.Mutex needs { godot.Engine } {
+    godot.Mutex.from_address(godot.Classes.create("Mutex"))
+}
+
+pub fn Mutex.retain(this: godot.Mutex) -> godot.Mutex needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.Mutex.from_address(this.parent.pointer)
+}
+
+pub fn Mutex.release(move this: godot.Mutex) needs { godot.Engine } {
+    let Mutex { parent } = move this
+    parent.release()
+}
+
+pub fn Mutex.lock(this: godot.Mutex) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6972, "Mutex", "lock", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Mutex.try_lock(this: godot.Mutex) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6973, "Mutex", "try_lock", 2240911060, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Mutex.unlock(this: godot.Mutex) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6974, "Mutex", "unlock", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

@@ -1,0 +1,42 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct VBoxContainer { priv pointer: u64 }
+
+impl godot.EngineObject for VBoxContainer {
+    fn class_slot() -> u32 { 863 }
+    fn class_name() -> str { "VBoxContainer" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> VBoxContainer { godot.VBoxContainer { pointer: address } }
+}
+
+impl godot.Handle for VBoxContainer {
+    fn object_address(this: VBoxContainer) -> u64 { this.pointer }
+}
+
+impl IsControl for VBoxContainer {}
+impl IsNode for VBoxContainer {}
+
+pub fn VBoxContainer.as_box_container(this: godot.VBoxContainer) -> godot.BoxContainer { godot.BoxContainer.from_address(this.pointer) }
+
+pub fn VBoxContainer.as_container(this: godot.VBoxContainer) -> godot.Container { godot.Container.from_address(this.pointer) }
+
+pub fn VBoxContainer.as_control(this: godot.VBoxContainer) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn VBoxContainer.as_canvas_item(this: godot.VBoxContainer) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn VBoxContainer.as_node(this: godot.VBoxContainer) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn VBoxContainer.as_object(this: godot.VBoxContainer) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn VBoxContainer.is_null(this: godot.VBoxContainer) -> bool { this.pointer == 0 }
+
+pub fn VBoxContainer.cast<T: ?Discard + godot.EngineObject>(this: godot.VBoxContainer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn VBoxContainer.new() -> godot.VBoxContainer needs { godot.Engine } {
+    godot.VBoxContainer.from_address(godot.Classes.create("VBoxContainer"))
+}
+
+pub fn VBoxContainer.free(this: godot.VBoxContainer) needs { godot.Engine } {
+    this.as_object().free()
+}

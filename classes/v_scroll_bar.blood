@@ -1,0 +1,42 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct VScrollBar { priv pointer: u64 }
+
+impl godot.EngineObject for VScrollBar {
+    fn class_slot() -> u32 { 865 }
+    fn class_name() -> str { "VScrollBar" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> VScrollBar { godot.VScrollBar { pointer: address } }
+}
+
+impl godot.Handle for VScrollBar {
+    fn object_address(this: VScrollBar) -> u64 { this.pointer }
+}
+
+impl IsControl for VScrollBar {}
+impl IsNode for VScrollBar {}
+
+pub fn VScrollBar.as_scroll_bar(this: godot.VScrollBar) -> godot.ScrollBar { godot.ScrollBar.from_address(this.pointer) }
+
+pub fn VScrollBar.as_range(this: godot.VScrollBar) -> godot.Range { godot.Range.from_address(this.pointer) }
+
+pub fn VScrollBar.as_control(this: godot.VScrollBar) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn VScrollBar.as_canvas_item(this: godot.VScrollBar) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn VScrollBar.as_node(this: godot.VScrollBar) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn VScrollBar.as_object(this: godot.VScrollBar) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn VScrollBar.is_null(this: godot.VScrollBar) -> bool { this.pointer == 0 }
+
+pub fn VScrollBar.cast<T: ?Discard + godot.EngineObject>(this: godot.VScrollBar) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn VScrollBar.new() -> godot.VScrollBar needs { godot.Engine } {
+    godot.VScrollBar.from_address(godot.Classes.create("VScrollBar"))
+}
+
+pub fn VScrollBar.free(this: godot.VScrollBar) needs { godot.Engine } {
+    this.as_object().free()
+}

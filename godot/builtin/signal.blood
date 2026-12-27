@@ -1,0 +1,195 @@
+namespace godot
+
+pub fn Signal.default() -> Signal needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.constructor(1444, TYPE_SIGNAL, 0)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    signal_from_words(ret)
+}
+
+pub fn Signal.from_signal(from: Signal) -> Signal needs { Engine } {
+    let from_packed: [u64; 2] = signal_words(from)
+    let args: [u64; 2] = [from_packed[0], from_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.constructor(1445, TYPE_SIGNAL, 1)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    signal_from_words(ret)
+}
+
+pub fn Signal.new<B: ?Discard + Text>(object: Object, signal: B) -> Signal needs { Engine } {
+    let signal_held = hold_text(TYPE_STRING_NAME, signal)
+    defer drop_held(move signal_held)
+    let args: [u64; 2] = [object.pointer(), signal_held.words[0]]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.constructor(1446, TYPE_SIGNAL, 2)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    signal_from_words(ret)
+}
+
+pub fn Signal.is_null(value: Signal) -> bool needs { Engine } {
+    let base: [u64; 2] = signal_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1447, TYPE_SIGNAL, "is_null", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn Signal.get_object(value: Signal) -> Object needs { Engine } {
+    let base: [u64; 2] = signal_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1448, TYPE_SIGNAL, "get_object", 4008621732)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    Object.from_pointer(ret[0])
+}
+
+pub fn Signal.get_object_id(value: Signal) -> i64 needs { Engine } {
+    let base: [u64; 2] = signal_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1449, TYPE_SIGNAL, "get_object_id", 3173160232)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn Signal.get_name(value: Signal) -> StringName needs { Engine } {
+    let base: [u64; 2] = signal_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1450, TYPE_SIGNAL, "get_name", 1825232092)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    stringname_from_words(ret)
+}
+
+pub fn Signal.connect(mut value: Signal, callable: Callable, flags: i64 = 0) -> i64 needs { Engine } {
+    let callable_packed: [u64; 2] = callable_words(callable)
+    let args: [u64; 3] = [callable_packed[0], callable_packed[1], flags.to_u64()]
+    let offsets: [u32; 2] = [0, 2]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1451, TYPE_SIGNAL, "connect", 979702392)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn Signal.disconnect(mut value: Signal, callable: Callable) needs { Engine } {
+    let callable_packed: [u64; 2] = callable_words(callable)
+    let args: [u64; 2] = [callable_packed[0], callable_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1452, TYPE_SIGNAL, "disconnect", 3470848906)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+}
+
+pub fn Signal.is_connected(value: Signal, callable: Callable) -> bool needs { Engine } {
+    let callable_packed: [u64; 2] = callable_words(callable)
+    let base: [u64; 2] = signal_words(value)
+    let args: [u64; 2] = [callable_packed[0], callable_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1453, TYPE_SIGNAL, "is_connected", 4129521963)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn Signal.get_connections(value: Signal) -> Array needs { Engine } {
+    let base: [u64; 2] = signal_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    Builtin.default_value(TYPE_ARRAY, mut ret)
+    let function = Builtin.method(1454, TYPE_SIGNAL, "get_connections", 4144163970)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    array_from_words(ret)
+}
+
+pub fn Signal.has_connections(value: Signal) -> bool needs { Engine } {
+    let base: [u64; 2] = signal_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1455, TYPE_SIGNAL, "has_connections", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn Signal.emit(value: Signal) needs { Engine } {
+    let base: [u64; 2] = signal_words(value)
+    let variants: [u64; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1456, TYPE_SIGNAL, "emit", 3286317445)
+    Builtin.method_call_variadic(function, base, mut ret, variants)
+}
+
+pub fn Signal.emit_with(value: Signal, values: [Arg]) needs { Engine } {
+    let base: [u64; 2] = signal_words(value)
+    let variants = variant_list(values)
+    defer drop_variants(move variants)
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1456, TYPE_SIGNAL, "emit", 3286317445)
+    Builtin.method_call_variadic(function, base, mut ret, variants)
+}
+
+pub fn Signal.equal_variant<A: ?Discard + Argument>(value: Signal, right: A) -> bool needs { Engine } {
+    evaluate(0, value, right).into<bool>()
+}
+
+pub fn Signal.not_equal_variant<A: ?Discard + Argument>(value: Signal, right: A) -> bool needs { Engine } {
+    evaluate(1, value, right).into<bool>()
+}
+
+pub fn Signal.not(value: Signal) -> bool needs { Engine } {
+    let base: [u64; 2] = signal_words(value)
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1457, 23, TYPE_SIGNAL, TYPE_NIL)
+    Builtin.operator_call(function, base, [0], mut ret)
+    ret[0] != 0
+}
+
+pub fn Signal.equal(value: Signal, right: Signal) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = signal_words(right)
+    let base: [u64; 2] = signal_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1458, 0, TYPE_SIGNAL, TYPE_SIGNAL)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Signal.not_equal(value: Signal, right: Signal) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = signal_words(right)
+    let base: [u64; 2] = signal_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1459, 1, TYPE_SIGNAL, TYPE_SIGNAL)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Signal.in_dictionary(value: Signal, right: Dictionary) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = dictionary_words(right)
+    let base: [u64; 2] = signal_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1460, 24, TYPE_SIGNAL, TYPE_DICTIONARY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Signal.in_array(value: Signal, right: Array) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = array_words(right)
+    let base: [u64; 2] = signal_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1461, 24, TYPE_SIGNAL, TYPE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}

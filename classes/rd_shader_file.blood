@@ -1,0 +1,84 @@
+namespace godot
+
+pub linear struct RDShaderFile { priv parent: godot.Resource }
+
+impl godot.EngineObject for RDShaderFile {
+    fn class_slot() -> u32 { 651 }
+    fn class_name() -> str { "RDShaderFile" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> RDShaderFile { godot.RDShaderFile { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for RDShaderFile {
+    fn object_address(this: RDShaderFile) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsResource for RDShaderFile {}
+
+pub fn RDShaderFile.as_resource(this: godot.RDShaderFile) -> view godot.Resource { this.parent }
+
+pub fn RDShaderFile.as_ref_counted(this: godot.RDShaderFile) -> view godot.RefCounted { this.parent.parent }
+
+pub fn RDShaderFile.as_object(this: godot.RDShaderFile) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn RDShaderFile.is_null(this: godot.RDShaderFile) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn RDShaderFile.cast<T: ?Discard + godot.EngineObject>(this: godot.RDShaderFile) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn RDShaderFile.new() -> godot.RDShaderFile needs { godot.Engine } {
+    godot.RDShaderFile.from_address(godot.Classes.create("RDShaderFile"))
+}
+
+pub fn RDShaderFile.retain(this: godot.RDShaderFile) -> godot.RDShaderFile needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.RDShaderFile.from_address(this.parent.parent.pointer)
+}
+
+pub fn RDShaderFile.release(move this: godot.RDShaderFile) needs { godot.Engine } {
+    let RDShaderFile { parent } = move this
+    parent.release()
+}
+
+pub fn RDShaderFile.set_bytecode<A: ?Discard + godot.Handle + godot.IsRDShaderSPIRV>(this: godot.RDShaderFile, bytecode: A, version: str = "") needs { godot.Engine } {
+    let version_held = godot.Passed.text(21, version)
+    defer godot.Passed.drop(move version_held)
+    let engine_args: [u64; 2] = [bytecode.object_address(), version_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10140, "RDShaderFile", "set_bytecode", 1526857008, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RDShaderFile.get_spirv(this: godot.RDShaderFile, version: str = "") -> godot.RDShaderSPIRV needs { godot.Engine } {
+    let version_held = godot.Passed.text(21, version)
+    defer godot.Passed.drop(move version_held)
+    let engine_args: [u64; 1] = [version_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10141, "RDShaderFile", "get_spirv", 2689310080, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.RDShaderSPIRV.from_address(engine_ret[0])
+}
+
+pub fn RDShaderFile.get_version_list(this: godot.RDShaderFile) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10142, "RDShaderFile", "get_version_list", 3995934104, this.parent.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn RDShaderFile.set_base_error<A: ?Discard + godot.Text>(this: godot.RDShaderFile, error: A) needs { godot.Engine } {
+    let error_held = godot.Passed.text(4, error)
+    defer godot.Passed.drop(move error_held)
+    let engine_args: [u64; 1] = [error_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10143, "RDShaderFile", "set_base_error", 83702148, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RDShaderFile.get_base_error(this: godot.RDShaderFile) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10144, "RDShaderFile", "get_base_error", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}

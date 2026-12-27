@@ -1,0 +1,187 @@
+namespace godot
+
+pub linear struct Translation { priv parent: godot.Resource }
+
+impl godot.EngineObject for Translation {
+    fn class_slot() -> u32 { 847 }
+    fn class_name() -> str { "Translation" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> Translation { godot.Translation { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for Translation {
+    fn object_address(this: Translation) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsTranslation {}
+
+impl IsTranslation for godot.Null {}
+
+impl IsTranslation for Translation {}
+impl IsResource for Translation {}
+
+pub fn Translation.as_resource(this: godot.Translation) -> view godot.Resource { this.parent }
+
+pub fn Translation.as_ref_counted(this: godot.Translation) -> view godot.RefCounted { this.parent.parent }
+
+pub fn Translation.as_object(this: godot.Translation) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn Translation.is_null(this: godot.Translation) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn Translation.cast<T: ?Discard + godot.EngineObject>(this: godot.Translation) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Translation.new() -> godot.Translation needs { godot.Engine } {
+    godot.Translation.from_address(godot.Classes.create("Translation"))
+}
+
+pub fn Translation.retain(this: godot.Translation) -> godot.Translation needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.Translation.from_address(this.parent.parent.pointer)
+}
+
+pub fn Translation.release(move this: godot.Translation) needs { godot.Engine } {
+    let Translation { parent } = move this
+    parent.release()
+}
+
+pub fn Translation.set_locale<A: ?Discard + godot.Text>(this: godot.Translation, locale: A) needs { godot.Engine } {
+    let locale_held = godot.Passed.text(4, locale)
+    defer godot.Passed.drop(move locale_held)
+    let engine_args: [u64; 1] = [locale_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13956, "Translation", "set_locale", 83702148, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Translation.get_locale(this: godot.Translation) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13957, "Translation", "get_locale", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Translation.add_message<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.Translation, src_message: A, xlated_message: B, context: str = "") needs { godot.Engine } {
+    let src_message_held = godot.Passed.text(21, src_message)
+    defer godot.Passed.drop(move src_message_held)
+    let xlated_message_held = godot.Passed.text(21, xlated_message)
+    defer godot.Passed.drop(move xlated_message_held)
+    let context_held = godot.Passed.text(21, context)
+    defer godot.Passed.drop(move context_held)
+    let engine_args: [u64; 3] = [src_message_held.word(0), xlated_message_held.word(0), context_held.word(0)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13958, "Translation", "add_message", 3898530326, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Translation.add_plural_message<A: ?Discard + godot.Text>(this: godot.Translation, src_message: A, xlated_messages: godot.PackedStringArray, context: str = "") needs { godot.Engine } {
+    let src_message_held = godot.Passed.text(21, src_message)
+    defer godot.Passed.drop(move src_message_held)
+    let xlated_messages_words = xlated_messages.raw_words()
+    let context_held = godot.Passed.text(21, context)
+    defer godot.Passed.drop(move context_held)
+    let engine_args: [u64; 4] = [src_message_held.word(0), xlated_messages_words[0], xlated_messages_words[1], context_held.word(0)]
+    let engine_offsets: [u32; 3] = [0, 1, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13959, "Translation", "add_plural_message", 2356982266, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Translation.get_message<A: ?Discard + godot.Text>(this: godot.Translation, src_message: A, context: str = "") -> godot.StringName needs { godot.Engine } {
+    let src_message_held = godot.Passed.text(21, src_message)
+    defer godot.Passed.drop(move src_message_held)
+    let context_held = godot.Passed.text(21, context)
+    defer godot.Passed.drop(move context_held)
+    let engine_args: [u64; 2] = [src_message_held.word(0), context_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13960, "Translation", "get_message", 1829228469, this.parent.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn Translation.get_plural_message<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.Translation, src_message: A, src_plural_message: B, n: i64, context: str = "") -> godot.StringName needs { godot.Engine } {
+    let src_message_held = godot.Passed.text(21, src_message)
+    defer godot.Passed.drop(move src_message_held)
+    let src_plural_message_held = godot.Passed.text(21, src_plural_message)
+    defer godot.Passed.drop(move src_plural_message_held)
+    let context_held = godot.Passed.text(21, context)
+    defer godot.Passed.drop(move context_held)
+    let engine_args: [u64; 4] = [src_message_held.word(0), src_plural_message_held.word(0), n.to_u64(), context_held.word(0)]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13961, "Translation", "get_plural_message", 229954002, this.parent.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn Translation.erase_message<A: ?Discard + godot.Text>(this: godot.Translation, src_message: A, context: str = "") needs { godot.Engine } {
+    let src_message_held = godot.Passed.text(21, src_message)
+    defer godot.Passed.drop(move src_message_held)
+    let context_held = godot.Passed.text(21, context)
+    defer godot.Passed.drop(move context_held)
+    let engine_args: [u64; 2] = [src_message_held.word(0), context_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13962, "Translation", "erase_message", 3959009644, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Translation.get_message_list(this: godot.Translation) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(13963, "Translation", "get_message_list", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn Translation.get_translated_message_list(this: godot.Translation) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(13964, "Translation", "get_translated_message_list", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn Translation.get_message_count(this: godot.Translation) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13965, "Translation", "get_message_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Translation.set_plural_rules_override<A: ?Discard + godot.Text>(this: godot.Translation, rules: A) needs { godot.Engine } {
+    let rules_held = godot.Passed.text(4, rules)
+    defer godot.Passed.drop(move rules_held)
+    let engine_args: [u64; 1] = [rules_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13966, "Translation", "set_plural_rules_override", 83702148, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Translation.get_plural_rules_override(this: godot.Translation) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13967, "Translation", "get_plural_rules_override", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Translation.on_get_plural_message<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.StringName, godot.StringName, i64, godot.StringName) -> godot.StringName) needs { godot.Engine } {
+    class.bind_virtual("_get_plural_message", 1970324172, 21, 0) { instance, call =>
+        let arg0 = call.read<godot.StringName>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg1 = call.read<godot.StringName>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        let arg3 = call.read<godot.StringName>(3)
+        defer godot.VirtualCall.drop(move arg3)
+        call.write(body(mut instance, arg0, arg1, call.read<i64>(2), arg3))
+    }
+}
+
+pub fn Translation.on_get_message<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.StringName, godot.StringName) -> godot.StringName) needs { godot.Engine } {
+    class.bind_virtual("_get_message", 3639719779, 21, 0) { instance, call =>
+        let arg0 = call.read<godot.StringName>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg1 = call.read<godot.StringName>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        call.write(body(mut instance, arg0, arg1))
+    }
+}

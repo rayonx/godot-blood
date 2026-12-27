@@ -1,0 +1,45 @@
+namespace godot
+
+pub linear struct AnimationNodeSub2 { priv parent: godot.AnimationNodeSync }
+
+impl godot.EngineObject for AnimationNodeSub2 {
+    fn class_slot() -> u32 { 30 }
+    fn class_name() -> str { "AnimationNodeSub2" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AnimationNodeSub2 { godot.AnimationNodeSub2 { parent: godot.AnimationNodeSync { parent: godot.AnimationNode { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for AnimationNodeSub2 {
+    fn object_address(this: AnimationNodeSub2) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsAnimationNode for AnimationNodeSub2 {}
+impl IsResource for AnimationNodeSub2 {}
+
+pub fn AnimationNodeSub2.as_animation_node_sync(this: godot.AnimationNodeSub2) -> view godot.AnimationNodeSync { this.parent }
+
+pub fn AnimationNodeSub2.as_animation_node(this: godot.AnimationNodeSub2) -> view godot.AnimationNode { this.parent.parent }
+
+pub fn AnimationNodeSub2.as_resource(this: godot.AnimationNodeSub2) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn AnimationNodeSub2.as_ref_counted(this: godot.AnimationNodeSub2) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn AnimationNodeSub2.as_object(this: godot.AnimationNodeSub2) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn AnimationNodeSub2.is_null(this: godot.AnimationNodeSub2) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn AnimationNodeSub2.cast<T: ?Discard + godot.EngineObject>(this: godot.AnimationNodeSub2) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AnimationNodeSub2.new() -> godot.AnimationNodeSub2 needs { godot.Engine } {
+    godot.AnimationNodeSub2.from_address(godot.Classes.create("AnimationNodeSub2"))
+}
+
+pub fn AnimationNodeSub2.retain(this: godot.AnimationNodeSub2) -> godot.AnimationNodeSub2 needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.AnimationNodeSub2.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn AnimationNodeSub2.release(move this: godot.AnimationNodeSub2) needs { godot.Engine } {
+    let AnimationNodeSub2 { parent } = move this
+    parent.release()
+}

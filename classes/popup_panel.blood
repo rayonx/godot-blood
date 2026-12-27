@@ -1,0 +1,40 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct PopupPanel { priv pointer: u64 }
+
+impl godot.EngineObject for PopupPanel {
+    fn class_slot() -> u32 { 628 }
+    fn class_name() -> str { "PopupPanel" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> PopupPanel { godot.PopupPanel { pointer: address } }
+}
+
+impl godot.Handle for PopupPanel {
+    fn object_address(this: PopupPanel) -> u64 { this.pointer }
+}
+
+impl IsWindow for PopupPanel {}
+impl IsNode for PopupPanel {}
+
+pub fn PopupPanel.as_popup(this: godot.PopupPanel) -> godot.Popup { godot.Popup.from_address(this.pointer) }
+
+pub fn PopupPanel.as_window(this: godot.PopupPanel) -> godot.Window { godot.Window.from_address(this.pointer) }
+
+pub fn PopupPanel.as_viewport(this: godot.PopupPanel) -> godot.Viewport { godot.Viewport.from_address(this.pointer) }
+
+pub fn PopupPanel.as_node(this: godot.PopupPanel) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn PopupPanel.as_object(this: godot.PopupPanel) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn PopupPanel.is_null(this: godot.PopupPanel) -> bool { this.pointer == 0 }
+
+pub fn PopupPanel.cast<T: ?Discard + godot.EngineObject>(this: godot.PopupPanel) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn PopupPanel.new() -> godot.PopupPanel needs { godot.Engine } {
+    godot.PopupPanel.from_address(godot.Classes.create("PopupPanel"))
+}
+
+pub fn PopupPanel.free(this: godot.PopupPanel) needs { godot.Engine } {
+    this.as_object().free()
+}

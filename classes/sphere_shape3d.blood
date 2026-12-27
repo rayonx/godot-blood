@@ -1,0 +1,58 @@
+namespace godot
+
+pub linear struct SphereShape3D { priv parent: godot.Shape3D }
+
+impl godot.EngineObject for SphereShape3D {
+    fn class_slot() -> u32 { 767 }
+    fn class_name() -> str { "SphereShape3D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> SphereShape3D { godot.SphereShape3D { parent: godot.Shape3D { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for SphereShape3D {
+    fn object_address(this: SphereShape3D) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsShape3D for SphereShape3D {}
+impl IsResource for SphereShape3D {}
+
+pub fn SphereShape3D.as_shape3d(this: godot.SphereShape3D) -> view godot.Shape3D { this.parent }
+
+pub fn SphereShape3D.as_resource(this: godot.SphereShape3D) -> view godot.Resource { this.parent.parent }
+
+pub fn SphereShape3D.as_ref_counted(this: godot.SphereShape3D) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn SphereShape3D.as_object(this: godot.SphereShape3D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn SphereShape3D.is_null(this: godot.SphereShape3D) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn SphereShape3D.cast<T: ?Discard + godot.EngineObject>(this: godot.SphereShape3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn SphereShape3D.new() -> godot.SphereShape3D needs { godot.Engine } {
+    godot.SphereShape3D.from_address(godot.Classes.create("SphereShape3D"))
+}
+
+pub fn SphereShape3D.retain(this: godot.SphereShape3D) -> godot.SphereShape3D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.SphereShape3D.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn SphereShape3D.release(move this: godot.SphereShape3D) needs { godot.Engine } {
+    let SphereShape3D { parent } = move this
+    parent.release()
+}
+
+pub fn SphereShape3D.set_radius(this: godot.SphereShape3D, radius: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [radius.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12118, "SphereShape3D", "set_radius", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SphereShape3D.get_radius(this: godot.SphereShape3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12119, "SphereShape3D", "get_radius", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}

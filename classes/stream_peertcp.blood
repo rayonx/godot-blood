@@ -1,0 +1,93 @@
+namespace godot
+
+pub linear struct StreamPeerTCP { priv parent: godot.StreamPeerSocket }
+
+impl godot.EngineObject for StreamPeerTCP {
+    fn class_slot() -> u32 { 791 }
+    fn class_name() -> str { "StreamPeerTCP" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> StreamPeerTCP { godot.StreamPeerTCP { parent: godot.StreamPeerSocket { parent: godot.StreamPeer { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for StreamPeerTCP {
+    fn object_address(this: StreamPeerTCP) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsStreamPeer for StreamPeerTCP {}
+
+pub fn StreamPeerTCP.as_stream_peer_socket(this: godot.StreamPeerTCP) -> view godot.StreamPeerSocket { this.parent }
+
+pub fn StreamPeerTCP.as_stream_peer(this: godot.StreamPeerTCP) -> view godot.StreamPeer { this.parent.parent }
+
+pub fn StreamPeerTCP.as_ref_counted(this: godot.StreamPeerTCP) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn StreamPeerTCP.as_object(this: godot.StreamPeerTCP) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn StreamPeerTCP.is_null(this: godot.StreamPeerTCP) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn StreamPeerTCP.cast<T: ?Discard + godot.EngineObject>(this: godot.StreamPeerTCP) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn StreamPeerTCP.new() -> godot.StreamPeerTCP needs { godot.Engine } {
+    godot.StreamPeerTCP.from_address(godot.Classes.create("StreamPeerTCP"))
+}
+
+pub fn StreamPeerTCP.retain(this: godot.StreamPeerTCP) -> godot.StreamPeerTCP needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.StreamPeerTCP.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn StreamPeerTCP.release(move this: godot.StreamPeerTCP) needs { godot.Engine } {
+    let StreamPeerTCP { parent } = move this
+    parent.release()
+}
+
+pub fn StreamPeerTCP.bind(this: godot.StreamPeerTCP, port: i64, host: str = "*") -> godot.Error needs { godot.Engine } {
+    let host_held = godot.Passed.text(4, host)
+    defer godot.Passed.drop(move host_held)
+    let engine_args: [u64; 2] = [port.to_u64(), host_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12454, "StreamPeerTCP", "bind", 3167955072, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn StreamPeerTCP.connect_to_host<A: ?Discard + godot.Text>(this: godot.StreamPeerTCP, host: A, port: i64) -> godot.Error needs { godot.Engine } {
+    let host_held = godot.Passed.text(4, host)
+    defer godot.Passed.drop(move host_held)
+    let engine_args: [u64; 2] = [host_held.word(0), port.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12455, "StreamPeerTCP", "connect_to_host", 993915709, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn StreamPeerTCP.get_connected_host(this: godot.StreamPeerTCP) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12456, "StreamPeerTCP", "get_connected_host", 201670096, this.parent.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn StreamPeerTCP.get_connected_port(this: godot.StreamPeerTCP) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12457, "StreamPeerTCP", "get_connected_port", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn StreamPeerTCP.get_local_port(this: godot.StreamPeerTCP) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12458, "StreamPeerTCP", "get_local_port", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn StreamPeerTCP.set_no_delay(this: godot.StreamPeerTCP, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12459, "StreamPeerTCP", "set_no_delay", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

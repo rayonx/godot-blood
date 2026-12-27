@@ -1,0 +1,147 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct DirectionalLight3D { priv pointer: u64 }
+
+impl godot.EngineObject for DirectionalLight3D {
+    fn class_slot() -> u32 { 207 }
+    fn class_name() -> str { "DirectionalLight3D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> DirectionalLight3D { godot.DirectionalLight3D { pointer: address } }
+}
+
+impl godot.Handle for DirectionalLight3D {
+    fn object_address(this: DirectionalLight3D) -> u64 { this.pointer }
+}
+
+impl IsLight3D for DirectionalLight3D {}
+impl IsNode for DirectionalLight3D {}
+
+pub fn DirectionalLight3D.as_light3d(this: godot.DirectionalLight3D) -> godot.Light3D { godot.Light3D.from_address(this.pointer) }
+
+pub fn DirectionalLight3D.as_visual_instance3d(this: godot.DirectionalLight3D) -> godot.VisualInstance3D { godot.VisualInstance3D.from_address(this.pointer) }
+
+pub fn DirectionalLight3D.as_node3d(this: godot.DirectionalLight3D) -> godot.Node3D { godot.Node3D.from_address(this.pointer) }
+
+pub fn DirectionalLight3D.as_node(this: godot.DirectionalLight3D) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn DirectionalLight3D.as_object(this: godot.DirectionalLight3D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn DirectionalLight3D.is_null(this: godot.DirectionalLight3D) -> bool { this.pointer == 0 }
+
+pub fn DirectionalLight3D.cast<T: ?Discard + godot.EngineObject>(this: godot.DirectionalLight3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn DirectionalLight3D.new() -> godot.DirectionalLight3D needs { godot.Engine } {
+    godot.DirectionalLight3D.from_address(godot.Classes.create("DirectionalLight3D"))
+}
+
+pub fn DirectionalLight3D.free(this: godot.DirectionalLight3D) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct DirectionalLight3D.ShadowMode { pub value: i64 }
+
+pub const DirectionalLight3D.SHADOW_ORTHOGONAL: godot.DirectionalLight3D.ShadowMode = godot.DirectionalLight3D.ShadowMode { value: 0 }
+pub const DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS: godot.DirectionalLight3D.ShadowMode = godot.DirectionalLight3D.ShadowMode { value: 1 }
+pub const DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS: godot.DirectionalLight3D.ShadowMode = godot.DirectionalLight3D.ShadowMode { value: 2 }
+
+@derive(Copy, Eq)
+pub struct DirectionalLight3D.SkyMode { pub value: i64 }
+
+pub const DirectionalLight3D.SKY_MODE_LIGHT_AND_SKY: godot.DirectionalLight3D.SkyMode = godot.DirectionalLight3D.SkyMode { value: 0 }
+pub const DirectionalLight3D.SKY_MODE_LIGHT_ONLY: godot.DirectionalLight3D.SkyMode = godot.DirectionalLight3D.SkyMode { value: 1 }
+pub const DirectionalLight3D.SKY_MODE_SKY_ONLY: godot.DirectionalLight3D.SkyMode = godot.DirectionalLight3D.SkyMode { value: 2 }
+
+pub fn DirectionalLight3D.set_shadow_mode(this: godot.DirectionalLight3D, mode: godot.DirectionalLight3D.ShadowMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3191, "DirectionalLight3D", "set_shadow_mode", 1261211726, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn DirectionalLight3D.get_shadow_mode(this: godot.DirectionalLight3D) -> godot.DirectionalLight3D.ShadowMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3192, "DirectionalLight3D", "get_shadow_mode", 2765228544, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.DirectionalLight3D.ShadowMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn DirectionalLight3D.set_blend_splits(this: godot.DirectionalLight3D, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3193, "DirectionalLight3D", "set_blend_splits", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn DirectionalLight3D.is_blend_splits_enabled(this: godot.DirectionalLight3D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3194, "DirectionalLight3D", "is_blend_splits_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn DirectionalLight3D.set_sky_mode(this: godot.DirectionalLight3D, mode: godot.DirectionalLight3D.SkyMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3195, "DirectionalLight3D", "set_sky_mode", 2691194817, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn DirectionalLight3D.get_sky_mode(this: godot.DirectionalLight3D) -> godot.DirectionalLight3D.SkyMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3196, "DirectionalLight3D", "get_sky_mode", 3819982774, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.DirectionalLight3D.SkyMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn DirectionalLight3D.get_directional_shadow_split_1(this: godot.DirectionalLight3D) -> f64 needs { godot.Engine } {
+    this.as_light3d().get_param(godot.Light3D.PARAM_SHADOW_SPLIT_1_OFFSET)
+}
+
+pub fn DirectionalLight3D.set_directional_shadow_split_1(this: godot.DirectionalLight3D, value: f64) needs { godot.Engine } {
+    this.as_light3d().set_param(godot.Light3D.PARAM_SHADOW_SPLIT_1_OFFSET, value)
+}
+
+pub fn DirectionalLight3D.get_directional_shadow_split_2(this: godot.DirectionalLight3D) -> f64 needs { godot.Engine } {
+    this.as_light3d().get_param(godot.Light3D.PARAM_SHADOW_SPLIT_2_OFFSET)
+}
+
+pub fn DirectionalLight3D.set_directional_shadow_split_2(this: godot.DirectionalLight3D, value: f64) needs { godot.Engine } {
+    this.as_light3d().set_param(godot.Light3D.PARAM_SHADOW_SPLIT_2_OFFSET, value)
+}
+
+pub fn DirectionalLight3D.get_directional_shadow_split_3(this: godot.DirectionalLight3D) -> f64 needs { godot.Engine } {
+    this.as_light3d().get_param(godot.Light3D.PARAM_SHADOW_SPLIT_3_OFFSET)
+}
+
+pub fn DirectionalLight3D.set_directional_shadow_split_3(this: godot.DirectionalLight3D, value: f64) needs { godot.Engine } {
+    this.as_light3d().set_param(godot.Light3D.PARAM_SHADOW_SPLIT_3_OFFSET, value)
+}
+
+pub fn DirectionalLight3D.get_directional_shadow_fade_start(this: godot.DirectionalLight3D) -> f64 needs { godot.Engine } {
+    this.as_light3d().get_param(godot.Light3D.PARAM_SHADOW_FADE_START)
+}
+
+pub fn DirectionalLight3D.set_directional_shadow_fade_start(this: godot.DirectionalLight3D, value: f64) needs { godot.Engine } {
+    this.as_light3d().set_param(godot.Light3D.PARAM_SHADOW_FADE_START, value)
+}
+
+pub fn DirectionalLight3D.get_directional_shadow_max_distance(this: godot.DirectionalLight3D) -> f64 needs { godot.Engine } {
+    this.as_light3d().get_param(godot.Light3D.PARAM_SHADOW_MAX_DISTANCE)
+}
+
+pub fn DirectionalLight3D.set_directional_shadow_max_distance(this: godot.DirectionalLight3D, value: f64) needs { godot.Engine } {
+    this.as_light3d().set_param(godot.Light3D.PARAM_SHADOW_MAX_DISTANCE, value)
+}
+
+pub fn DirectionalLight3D.get_directional_shadow_pancake_size(this: godot.DirectionalLight3D) -> f64 needs { godot.Engine } {
+    this.as_light3d().get_param(godot.Light3D.PARAM_SHADOW_PANCAKE_SIZE)
+}
+
+pub fn DirectionalLight3D.set_directional_shadow_pancake_size(this: godot.DirectionalLight3D, value: f64) needs { godot.Engine } {
+    this.as_light3d().set_param(godot.Light3D.PARAM_SHADOW_PANCAKE_SIZE, value)
+}

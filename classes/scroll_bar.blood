@@ -1,0 +1,51 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct ScrollBar { priv pointer: u64 }
+
+impl godot.EngineObject for ScrollBar {
+    fn class_slot() -> u32 { 726 }
+    fn class_name() -> str { "ScrollBar" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> ScrollBar { godot.ScrollBar { pointer: address } }
+}
+
+impl godot.Handle for ScrollBar {
+    fn object_address(this: ScrollBar) -> u64 { this.pointer }
+}
+
+impl IsControl for ScrollBar {}
+impl IsNode for ScrollBar {}
+
+pub fn ScrollBar.as_range(this: godot.ScrollBar) -> godot.Range { godot.Range.from_address(this.pointer) }
+
+pub fn ScrollBar.as_control(this: godot.ScrollBar) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn ScrollBar.as_canvas_item(this: godot.ScrollBar) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn ScrollBar.as_node(this: godot.ScrollBar) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn ScrollBar.as_object(this: godot.ScrollBar) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn ScrollBar.is_null(this: godot.ScrollBar) -> bool { this.pointer == 0 }
+
+pub fn ScrollBar.cast<T: ?Discard + godot.EngineObject>(this: godot.ScrollBar) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ScrollBar.free(this: godot.ScrollBar) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn ScrollBar.set_custom_step(this: godot.ScrollBar, step: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [step.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11624, "ScrollBar", "set_custom_step", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ScrollBar.get_custom_step(this: godot.ScrollBar) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11625, "ScrollBar", "get_custom_step", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}

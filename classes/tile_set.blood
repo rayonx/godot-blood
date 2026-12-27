@@ -1,0 +1,789 @@
+namespace godot
+
+pub linear struct TileSet { priv parent: godot.Resource }
+
+impl godot.EngineObject for TileSet {
+    fn class_slot() -> u32 { 839 }
+    fn class_name() -> str { "TileSet" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> TileSet { godot.TileSet { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for TileSet {
+    fn object_address(this: TileSet) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsTileSet {}
+
+impl IsTileSet for godot.Null {}
+
+impl IsTileSet for TileSet {}
+impl IsResource for TileSet {}
+
+pub fn TileSet.as_resource(this: godot.TileSet) -> view godot.Resource { this.parent }
+
+pub fn TileSet.as_ref_counted(this: godot.TileSet) -> view godot.RefCounted { this.parent.parent }
+
+pub fn TileSet.as_object(this: godot.TileSet) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn TileSet.is_null(this: godot.TileSet) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn TileSet.cast<T: ?Discard + godot.EngineObject>(this: godot.TileSet) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn TileSet.new() -> godot.TileSet needs { godot.Engine } {
+    godot.TileSet.from_address(godot.Classes.create("TileSet"))
+}
+
+pub fn TileSet.retain(this: godot.TileSet) -> godot.TileSet needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.TileSet.from_address(this.parent.parent.pointer)
+}
+
+pub fn TileSet.release(move this: godot.TileSet) needs { godot.Engine } {
+    let TileSet { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct TileSet.TileShape { pub value: i64 }
+
+pub const TileSet.TILE_SHAPE_SQUARE: godot.TileSet.TileShape = godot.TileSet.TileShape { value: 0 }
+pub const TileSet.TILE_SHAPE_ISOMETRIC: godot.TileSet.TileShape = godot.TileSet.TileShape { value: 1 }
+pub const TileSet.TILE_SHAPE_HALF_OFFSET_SQUARE: godot.TileSet.TileShape = godot.TileSet.TileShape { value: 2 }
+pub const TileSet.TILE_SHAPE_HEXAGON: godot.TileSet.TileShape = godot.TileSet.TileShape { value: 3 }
+
+@derive(Copy, Eq)
+pub struct TileSet.TileLayout { pub value: i64 }
+
+pub const TileSet.TILE_LAYOUT_STACKED: godot.TileSet.TileLayout = godot.TileSet.TileLayout { value: 0 }
+pub const TileSet.TILE_LAYOUT_STACKED_OFFSET: godot.TileSet.TileLayout = godot.TileSet.TileLayout { value: 1 }
+pub const TileSet.TILE_LAYOUT_STAIRS_RIGHT: godot.TileSet.TileLayout = godot.TileSet.TileLayout { value: 2 }
+pub const TileSet.TILE_LAYOUT_STAIRS_DOWN: godot.TileSet.TileLayout = godot.TileSet.TileLayout { value: 3 }
+pub const TileSet.TILE_LAYOUT_DIAMOND_RIGHT: godot.TileSet.TileLayout = godot.TileSet.TileLayout { value: 4 }
+pub const TileSet.TILE_LAYOUT_DIAMOND_DOWN: godot.TileSet.TileLayout = godot.TileSet.TileLayout { value: 5 }
+
+@derive(Copy, Eq)
+pub struct TileSet.TileOffsetAxis { pub value: i64 }
+
+pub const TileSet.TILE_OFFSET_AXIS_HORIZONTAL: godot.TileSet.TileOffsetAxis = godot.TileSet.TileOffsetAxis { value: 0 }
+pub const TileSet.TILE_OFFSET_AXIS_VERTICAL: godot.TileSet.TileOffsetAxis = godot.TileSet.TileOffsetAxis { value: 1 }
+
+@derive(Copy, Eq)
+pub struct TileSet.CellNeighbor { pub value: i64 }
+
+pub const TileSet.CELL_NEIGHBOR_RIGHT_SIDE: godot.TileSet.CellNeighbor = godot.TileSet.CellNeighbor { value: 0 }
+pub const TileSet.CELL_NEIGHBOR_RIGHT_CORNER: godot.TileSet.CellNeighbor = godot.TileSet.CellNeighbor { value: 1 }
+pub const TileSet.CELL_NEIGHBOR_BOTTOM_RIGHT_SIDE: godot.TileSet.CellNeighbor = godot.TileSet.CellNeighbor { value: 2 }
+pub const TileSet.CELL_NEIGHBOR_BOTTOM_RIGHT_CORNER: godot.TileSet.CellNeighbor = godot.TileSet.CellNeighbor { value: 3 }
+pub const TileSet.CELL_NEIGHBOR_BOTTOM_SIDE: godot.TileSet.CellNeighbor = godot.TileSet.CellNeighbor { value: 4 }
+pub const TileSet.CELL_NEIGHBOR_BOTTOM_CORNER: godot.TileSet.CellNeighbor = godot.TileSet.CellNeighbor { value: 5 }
+pub const TileSet.CELL_NEIGHBOR_BOTTOM_LEFT_SIDE: godot.TileSet.CellNeighbor = godot.TileSet.CellNeighbor { value: 6 }
+pub const TileSet.CELL_NEIGHBOR_BOTTOM_LEFT_CORNER: godot.TileSet.CellNeighbor = godot.TileSet.CellNeighbor { value: 7 }
+pub const TileSet.CELL_NEIGHBOR_LEFT_SIDE: godot.TileSet.CellNeighbor = godot.TileSet.CellNeighbor { value: 8 }
+pub const TileSet.CELL_NEIGHBOR_LEFT_CORNER: godot.TileSet.CellNeighbor = godot.TileSet.CellNeighbor { value: 9 }
+pub const TileSet.CELL_NEIGHBOR_TOP_LEFT_SIDE: godot.TileSet.CellNeighbor = godot.TileSet.CellNeighbor { value: 10 }
+pub const TileSet.CELL_NEIGHBOR_TOP_LEFT_CORNER: godot.TileSet.CellNeighbor = godot.TileSet.CellNeighbor { value: 11 }
+pub const TileSet.CELL_NEIGHBOR_TOP_SIDE: godot.TileSet.CellNeighbor = godot.TileSet.CellNeighbor { value: 12 }
+pub const TileSet.CELL_NEIGHBOR_TOP_CORNER: godot.TileSet.CellNeighbor = godot.TileSet.CellNeighbor { value: 13 }
+pub const TileSet.CELL_NEIGHBOR_TOP_RIGHT_SIDE: godot.TileSet.CellNeighbor = godot.TileSet.CellNeighbor { value: 14 }
+pub const TileSet.CELL_NEIGHBOR_TOP_RIGHT_CORNER: godot.TileSet.CellNeighbor = godot.TileSet.CellNeighbor { value: 15 }
+
+@derive(Copy, Eq)
+pub struct TileSet.TerrainMode { pub value: i64 }
+
+pub const TileSet.TERRAIN_MODE_MATCH_CORNERS_AND_SIDES: godot.TileSet.TerrainMode = godot.TileSet.TerrainMode { value: 0 }
+pub const TileSet.TERRAIN_MODE_MATCH_CORNERS: godot.TileSet.TerrainMode = godot.TileSet.TerrainMode { value: 1 }
+pub const TileSet.TERRAIN_MODE_MATCH_SIDES: godot.TileSet.TerrainMode = godot.TileSet.TerrainMode { value: 2 }
+
+pub fn TileSet.get_next_source_id(this: godot.TileSet) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13744, "TileSet", "get_next_source_id", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileSet.add_source<A: ?Discard + godot.Handle + godot.IsTileSetSource>(this: godot.TileSet, source: A, atlas_source_id_override: i64 = -1) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 2] = [source.object_address(), atlas_source_id_override.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13745, "TileSet", "add_source", 1059186179, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileSet.remove_source(this: godot.TileSet, source_id: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [source_id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13746, "TileSet", "remove_source", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.set_source_id(this: godot.TileSet, source_id: i64, new_source_id: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [source_id.to_u64(), new_source_id.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13747, "TileSet", "set_source_id", 3937882851, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.get_source_count(this: godot.TileSet) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13748, "TileSet", "get_source_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileSet.get_source_id(this: godot.TileSet, index: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13749, "TileSet", "get_source_id", 923996154, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileSet.has_source(this: godot.TileSet, source_id: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [source_id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13750, "TileSet", "has_source", 1116898809, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TileSet.get_source(this: godot.TileSet, source_id: i64) -> godot.TileSetSource needs { godot.Engine } {
+    let engine_args: [u64; 1] = [source_id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13751, "TileSet", "get_source", 1763540252, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.TileSetSource.from_address(engine_ret[0])
+}
+
+pub fn TileSet.set_tile_shape(this: godot.TileSet, shape: godot.TileSet.TileShape) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [shape.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13752, "TileSet", "set_tile_shape", 2131427112, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.get_tile_shape(this: godot.TileSet) -> godot.TileSet.TileShape needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13753, "TileSet", "get_tile_shape", 716918169, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TileSet.TileShape { value: engine_ret[0].to_i64() }
+}
+
+pub fn TileSet.set_tile_layout(this: godot.TileSet, layout: godot.TileSet.TileLayout) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [layout.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13754, "TileSet", "set_tile_layout", 1071216679, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.get_tile_layout(this: godot.TileSet) -> godot.TileSet.TileLayout needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13755, "TileSet", "get_tile_layout", 194628839, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TileSet.TileLayout { value: engine_ret[0].to_i64() }
+}
+
+pub fn TileSet.set_tile_offset_axis(this: godot.TileSet, alignment: godot.TileSet.TileOffsetAxis) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [alignment.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13756, "TileSet", "set_tile_offset_axis", 3300198521, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.get_tile_offset_axis(this: godot.TileSet) -> godot.TileSet.TileOffsetAxis needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13757, "TileSet", "get_tile_offset_axis", 762494114, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TileSet.TileOffsetAxis { value: engine_ret[0].to_i64() }
+}
+
+pub fn TileSet.set_tile_size(this: godot.TileSet, size: godot.Vector2i) needs { godot.Engine } {
+    let size_words = size.raw_words()
+    let engine_args: [u64; 1] = [size_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13758, "TileSet", "set_tile_size", 1130785943, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.get_tile_size(this: godot.TileSet) -> godot.Vector2i needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13759, "TileSet", "get_tile_size", 3690982128, this.parent.parent.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    godot.Vector2i.from_raw_words(engine_ret)
+}
+
+pub fn TileSet.set_uv_clipping(this: godot.TileSet, uv_clipping: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if uv_clipping { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13760, "TileSet", "set_uv_clipping", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.is_uv_clipping(this: godot.TileSet) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13761, "TileSet", "is_uv_clipping", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TileSet.get_occlusion_layers_count(this: godot.TileSet) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13762, "TileSet", "get_occlusion_layers_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileSet.add_occlusion_layer(this: godot.TileSet, to_position: i64 = -1) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [to_position.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13763, "TileSet", "add_occlusion_layer", 1025054187, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.move_occlusion_layer(this: godot.TileSet, layer_index: i64, to_position: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [layer_index.to_u64(), to_position.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13764, "TileSet", "move_occlusion_layer", 3937882851, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.remove_occlusion_layer(this: godot.TileSet, layer_index: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [layer_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13765, "TileSet", "remove_occlusion_layer", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.set_occlusion_layer_light_mask(this: godot.TileSet, layer_index: i64, light_mask: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [layer_index.to_u64(), light_mask.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13766, "TileSet", "set_occlusion_layer_light_mask", 3937882851, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.get_occlusion_layer_light_mask(this: godot.TileSet, layer_index: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [layer_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13767, "TileSet", "get_occlusion_layer_light_mask", 923996154, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileSet.set_occlusion_layer_sdf_collision(this: godot.TileSet, layer_index: i64, sdf_collision: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [layer_index.to_u64(), if sdf_collision { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13768, "TileSet", "set_occlusion_layer_sdf_collision", 300928843, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.get_occlusion_layer_sdf_collision(this: godot.TileSet, layer_index: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [layer_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13769, "TileSet", "get_occlusion_layer_sdf_collision", 1116898809, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TileSet.get_physics_layers_count(this: godot.TileSet) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13770, "TileSet", "get_physics_layers_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileSet.add_physics_layer(this: godot.TileSet, to_position: i64 = -1) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [to_position.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13771, "TileSet", "add_physics_layer", 1025054187, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.move_physics_layer(this: godot.TileSet, layer_index: i64, to_position: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [layer_index.to_u64(), to_position.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13772, "TileSet", "move_physics_layer", 3937882851, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.remove_physics_layer(this: godot.TileSet, layer_index: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [layer_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13773, "TileSet", "remove_physics_layer", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.set_physics_layer_collision_layer(this: godot.TileSet, layer_index: i64, r#layer: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [layer_index.to_u64(), r#layer.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13774, "TileSet", "set_physics_layer_collision_layer", 3937882851, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.get_physics_layer_collision_layer(this: godot.TileSet, layer_index: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [layer_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13775, "TileSet", "get_physics_layer_collision_layer", 923996154, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileSet.set_physics_layer_collision_mask(this: godot.TileSet, layer_index: i64, mask: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [layer_index.to_u64(), mask.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13776, "TileSet", "set_physics_layer_collision_mask", 3937882851, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.get_physics_layer_collision_mask(this: godot.TileSet, layer_index: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [layer_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13777, "TileSet", "get_physics_layer_collision_mask", 923996154, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileSet.set_physics_layer_collision_priority(this: godot.TileSet, layer_index: i64, priority: f64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [layer_index.to_u64(), priority.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13778, "TileSet", "set_physics_layer_collision_priority", 1602489585, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.get_physics_layer_collision_priority(this: godot.TileSet, layer_index: i64) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [layer_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13779, "TileSet", "get_physics_layer_collision_priority", 2339986948, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn TileSet.set_physics_layer_physics_material<B: ?Discard + godot.Handle + godot.IsPhysicsMaterial>(this: godot.TileSet, layer_index: i64, physics_material: B) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [layer_index.to_u64(), physics_material.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13780, "TileSet", "set_physics_layer_physics_material", 1018687357, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.get_physics_layer_physics_material(this: godot.TileSet, layer_index: i64) -> godot.PhysicsMaterial needs { godot.Engine } {
+    let engine_args: [u64; 1] = [layer_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13781, "TileSet", "get_physics_layer_physics_material", 788318639, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.PhysicsMaterial.from_address(engine_ret[0])
+}
+
+pub fn TileSet.get_terrain_sets_count(this: godot.TileSet) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13782, "TileSet", "get_terrain_sets_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileSet.add_terrain_set(this: godot.TileSet, to_position: i64 = -1) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [to_position.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13783, "TileSet", "add_terrain_set", 1025054187, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.move_terrain_set(this: godot.TileSet, terrain_set: i64, to_position: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [terrain_set.to_u64(), to_position.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13784, "TileSet", "move_terrain_set", 3937882851, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.remove_terrain_set(this: godot.TileSet, terrain_set: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [terrain_set.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13785, "TileSet", "remove_terrain_set", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.set_terrain_set_mode(this: godot.TileSet, terrain_set: i64, mode: godot.TileSet.TerrainMode) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [terrain_set.to_u64(), mode.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13786, "TileSet", "set_terrain_set_mode", 3943003916, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.get_terrain_set_mode(this: godot.TileSet, terrain_set: i64) -> godot.TileSet.TerrainMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [terrain_set.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13787, "TileSet", "get_terrain_set_mode", 2084469411, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TileSet.TerrainMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn TileSet.get_terrains_count(this: godot.TileSet, terrain_set: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [terrain_set.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13788, "TileSet", "get_terrains_count", 923996154, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileSet.add_terrain(this: godot.TileSet, terrain_set: i64, to_position: i64 = -1) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [terrain_set.to_u64(), to_position.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13789, "TileSet", "add_terrain", 1230568737, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.move_terrain(this: godot.TileSet, terrain_set: i64, terrain_index: i64, to_position: i64) needs { godot.Engine } {
+    let engine_args: [u64; 3] = [terrain_set.to_u64(), terrain_index.to_u64(), to_position.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13790, "TileSet", "move_terrain", 1649997291, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.remove_terrain(this: godot.TileSet, terrain_set: i64, terrain_index: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [terrain_set.to_u64(), terrain_index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13791, "TileSet", "remove_terrain", 3937882851, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.clear_terrains(this: godot.TileSet, terrain_set: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [terrain_set.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13792, "TileSet", "clear_terrains", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.set_terrain_name<C: ?Discard + godot.Text>(this: godot.TileSet, terrain_set: i64, terrain_index: i64, name: C) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 3] = [terrain_set.to_u64(), terrain_index.to_u64(), name_held.word(0)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13793, "TileSet", "set_terrain_name", 2285447957, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.get_terrain_name(this: godot.TileSet, terrain_set: i64, terrain_index: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 2] = [terrain_set.to_u64(), terrain_index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13794, "TileSet", "get_terrain_name", 1391810591, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TileSet.set_terrain_color(this: godot.TileSet, terrain_set: i64, terrain_index: i64, color: godot.Color) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 4] = [terrain_set.to_u64(), terrain_index.to_u64(), color_words[0], color_words[1]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13795, "TileSet", "set_terrain_color", 3733378741, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.get_terrain_color(this: godot.TileSet, terrain_set: i64, terrain_index: i64) -> godot.Color needs { godot.Engine } {
+    let engine_args: [u64; 2] = [terrain_set.to_u64(), terrain_index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(13796, "TileSet", "get_terrain_color", 2165839948, this.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    godot.Color.from_raw_words(engine_ret)
+}
+
+pub fn TileSet.get_navigation_layers_count(this: godot.TileSet) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13797, "TileSet", "get_navigation_layers_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileSet.add_navigation_layer(this: godot.TileSet, to_position: i64 = -1) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [to_position.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13798, "TileSet", "add_navigation_layer", 1025054187, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.move_navigation_layer(this: godot.TileSet, layer_index: i64, to_position: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [layer_index.to_u64(), to_position.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13799, "TileSet", "move_navigation_layer", 3937882851, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.remove_navigation_layer(this: godot.TileSet, layer_index: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [layer_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13800, "TileSet", "remove_navigation_layer", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.set_navigation_layer_layers(this: godot.TileSet, layer_index: i64, layers: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [layer_index.to_u64(), layers.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13801, "TileSet", "set_navigation_layer_layers", 3937882851, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.get_navigation_layer_layers(this: godot.TileSet, layer_index: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [layer_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13802, "TileSet", "get_navigation_layer_layers", 923996154, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileSet.set_navigation_layer_layer_value(this: godot.TileSet, layer_index: i64, layer_number: i64, value: bool) needs { godot.Engine } {
+    let engine_args: [u64; 3] = [layer_index.to_u64(), layer_number.to_u64(), if value { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13803, "TileSet", "set_navigation_layer_layer_value", 1383440665, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.get_navigation_layer_layer_value(this: godot.TileSet, layer_index: i64, layer_number: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 2] = [layer_index.to_u64(), layer_number.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13804, "TileSet", "get_navigation_layer_layer_value", 2522259332, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TileSet.get_custom_data_layers_count(this: godot.TileSet) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13805, "TileSet", "get_custom_data_layers_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileSet.add_custom_data_layer(this: godot.TileSet, to_position: i64 = -1) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [to_position.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13806, "TileSet", "add_custom_data_layer", 1025054187, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.move_custom_data_layer(this: godot.TileSet, layer_index: i64, to_position: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [layer_index.to_u64(), to_position.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13807, "TileSet", "move_custom_data_layer", 3937882851, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.remove_custom_data_layer(this: godot.TileSet, layer_index: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [layer_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13808, "TileSet", "remove_custom_data_layer", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.get_custom_data_layer_by_name<A: ?Discard + godot.Text>(this: godot.TileSet, layer_name: A) -> i64 needs { godot.Engine } {
+    let layer_name_held = godot.Passed.text(4, layer_name)
+    defer godot.Passed.drop(move layer_name_held)
+    let engine_args: [u64; 1] = [layer_name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13809, "TileSet", "get_custom_data_layer_by_name", 1321353865, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileSet.set_custom_data_layer_name<B: ?Discard + godot.Text>(this: godot.TileSet, layer_index: i64, layer_name: B) needs { godot.Engine } {
+    let layer_name_held = godot.Passed.text(4, layer_name)
+    defer godot.Passed.drop(move layer_name_held)
+    let engine_args: [u64; 2] = [layer_index.to_u64(), layer_name_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13810, "TileSet", "set_custom_data_layer_name", 501894301, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.has_custom_data_layer_by_name<A: ?Discard + godot.Text>(this: godot.TileSet, layer_name: A) -> bool needs { godot.Engine } {
+    let layer_name_held = godot.Passed.text(4, layer_name)
+    defer godot.Passed.drop(move layer_name_held)
+    let engine_args: [u64; 1] = [layer_name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13811, "TileSet", "has_custom_data_layer_by_name", 3927539163, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TileSet.get_custom_data_layer_name(this: godot.TileSet, layer_index: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [layer_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13812, "TileSet", "get_custom_data_layer_name", 844755477, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TileSet.set_custom_data_layer_type(this: godot.TileSet, layer_index: i64, layer_type: godot.Variant.Type) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [layer_index.to_u64(), layer_type.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13813, "TileSet", "set_custom_data_layer_type", 3492912874, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.get_custom_data_layer_type(this: godot.TileSet, layer_index: i64) -> godot.Variant.Type needs { godot.Engine } {
+    let engine_args: [u64; 1] = [layer_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13814, "TileSet", "get_custom_data_layer_type", 2990820875, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Variant.Type { value: engine_ret[0].to_i64() }
+}
+
+pub fn TileSet.set_source_level_tile_proxy(this: godot.TileSet, source_from: i64, source_to: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [source_from.to_u64(), source_to.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13815, "TileSet", "set_source_level_tile_proxy", 3937882851, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.get_source_level_tile_proxy(this: godot.TileSet, source_from: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [source_from.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13816, "TileSet", "get_source_level_tile_proxy", 3744713108, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileSet.has_source_level_tile_proxy(this: godot.TileSet, source_from: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [source_from.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13817, "TileSet", "has_source_level_tile_proxy", 3067735520, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TileSet.remove_source_level_tile_proxy(this: godot.TileSet, source_from: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [source_from.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13818, "TileSet", "remove_source_level_tile_proxy", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.set_coords_level_tile_proxy(this: godot.TileSet, source_from: i64, coords_from: godot.Vector2i, source_to: i64, coords_to: godot.Vector2i) needs { godot.Engine } {
+    let coords_from_words = coords_from.raw_words()
+    let coords_to_words = coords_to.raw_words()
+    let engine_args: [u64; 4] = [source_from.to_u64(), coords_from_words[0], source_to.to_u64(), coords_to_words[0]]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13819, "TileSet", "set_coords_level_tile_proxy", 1769939278, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.get_coords_level_tile_proxy(this: godot.TileSet, source_from: i64, coords_from: godot.Vector2i) -> godot.Array needs { godot.Engine } {
+    let coords_from_words = coords_from.raw_words()
+    let engine_args: [u64; 2] = [source_from.to_u64(), coords_from_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13820, "TileSet", "get_coords_level_tile_proxy", 2856536371, this.parent.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn TileSet.has_coords_level_tile_proxy(this: godot.TileSet, source_from: i64, coords_from: godot.Vector2i) -> bool needs { godot.Engine } {
+    let coords_from_words = coords_from.raw_words()
+    let engine_args: [u64; 2] = [source_from.to_u64(), coords_from_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13821, "TileSet", "has_coords_level_tile_proxy", 3957903770, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TileSet.remove_coords_level_tile_proxy(this: godot.TileSet, source_from: i64, coords_from: godot.Vector2i) needs { godot.Engine } {
+    let coords_from_words = coords_from.raw_words()
+    let engine_args: [u64; 2] = [source_from.to_u64(), coords_from_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13822, "TileSet", "remove_coords_level_tile_proxy", 2311374912, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.set_alternative_level_tile_proxy(this: godot.TileSet, source_from: i64, coords_from: godot.Vector2i, alternative_from: i64, source_to: i64, coords_to: godot.Vector2i, alternative_to: i64) needs { godot.Engine } {
+    let coords_from_words = coords_from.raw_words()
+    let coords_to_words = coords_to.raw_words()
+    let engine_args: [u64; 6] = [source_from.to_u64(), coords_from_words[0], alternative_from.to_u64(), source_to.to_u64(), coords_to_words[0], alternative_to.to_u64()]
+    let engine_offsets: [u32; 6] = [0, 1, 2, 3, 4, 5]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13823, "TileSet", "set_alternative_level_tile_proxy", 3862385460, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.get_alternative_level_tile_proxy(this: godot.TileSet, source_from: i64, coords_from: godot.Vector2i, alternative_from: i64) -> godot.Array needs { godot.Engine } {
+    let coords_from_words = coords_from.raw_words()
+    let engine_args: [u64; 3] = [source_from.to_u64(), coords_from_words[0], alternative_from.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13824, "TileSet", "get_alternative_level_tile_proxy", 2303761075, this.parent.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn TileSet.has_alternative_level_tile_proxy(this: godot.TileSet, source_from: i64, coords_from: godot.Vector2i, alternative_from: i64) -> bool needs { godot.Engine } {
+    let coords_from_words = coords_from.raw_words()
+    let engine_args: [u64; 3] = [source_from.to_u64(), coords_from_words[0], alternative_from.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13825, "TileSet", "has_alternative_level_tile_proxy", 180086755, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TileSet.remove_alternative_level_tile_proxy(this: godot.TileSet, source_from: i64, coords_from: godot.Vector2i, alternative_from: i64) needs { godot.Engine } {
+    let coords_from_words = coords_from.raw_words()
+    let engine_args: [u64; 3] = [source_from.to_u64(), coords_from_words[0], alternative_from.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13826, "TileSet", "remove_alternative_level_tile_proxy", 2328951467, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.map_tile_proxy(this: godot.TileSet, source_from: i64, coords_from: godot.Vector2i, alternative_from: i64) -> godot.Array needs { godot.Engine } {
+    let coords_from_words = coords_from.raw_words()
+    let engine_args: [u64; 3] = [source_from.to_u64(), coords_from_words[0], alternative_from.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13827, "TileSet", "map_tile_proxy", 4267935328, this.parent.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn TileSet.cleanup_invalid_tile_proxies(this: godot.TileSet) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13828, "TileSet", "cleanup_invalid_tile_proxies", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.clear_tile_proxies(this: godot.TileSet) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13829, "TileSet", "clear_tile_proxies", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.add_pattern<A: ?Discard + godot.Handle + godot.IsTileMapPattern>(this: godot.TileSet, pattern: A, index: i64 = -1) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 2] = [pattern.object_address(), index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13830, "TileSet", "add_pattern", 763712015, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileSet.get_pattern(this: godot.TileSet, index: i64 = -1) -> godot.TileMapPattern needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13831, "TileSet", "get_pattern", 4207737510, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.TileMapPattern.from_address(engine_ret[0])
+}
+
+pub fn TileSet.remove_pattern(this: godot.TileSet, index: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13832, "TileSet", "remove_pattern", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileSet.get_patterns_count(this: godot.TileSet) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13833, "TileSet", "get_patterns_count", 2455072627, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

@@ -1,0 +1,316 @@
+namespace godot
+
+pub linear struct HTTPClient { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for HTTPClient {
+    fn class_slot() -> u32 { 350 }
+    fn class_name() -> str { "HTTPClient" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> HTTPClient { godot.HTTPClient { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for HTTPClient {
+    fn object_address(this: HTTPClient) -> u64 { this.parent.pointer }
+}
+
+pub fn HTTPClient.as_ref_counted(this: godot.HTTPClient) -> view godot.RefCounted { this.parent }
+
+pub fn HTTPClient.as_object(this: godot.HTTPClient) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn HTTPClient.is_null(this: godot.HTTPClient) -> bool { this.parent.pointer == 0 }
+
+pub fn HTTPClient.cast<T: ?Discard + godot.EngineObject>(this: godot.HTTPClient) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn HTTPClient.new() -> godot.HTTPClient needs { godot.Engine } {
+    godot.HTTPClient.from_address(godot.Classes.create("HTTPClient"))
+}
+
+pub fn HTTPClient.retain(this: godot.HTTPClient) -> godot.HTTPClient needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.HTTPClient.from_address(this.parent.pointer)
+}
+
+pub fn HTTPClient.release(move this: godot.HTTPClient) needs { godot.Engine } {
+    let HTTPClient { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct HTTPClient.Method { pub value: i64 }
+
+pub const HTTPClient.METHOD_GET: godot.HTTPClient.Method = godot.HTTPClient.Method { value: 0 }
+pub const HTTPClient.METHOD_HEAD: godot.HTTPClient.Method = godot.HTTPClient.Method { value: 1 }
+pub const HTTPClient.METHOD_POST: godot.HTTPClient.Method = godot.HTTPClient.Method { value: 2 }
+pub const HTTPClient.METHOD_PUT: godot.HTTPClient.Method = godot.HTTPClient.Method { value: 3 }
+pub const HTTPClient.METHOD_DELETE: godot.HTTPClient.Method = godot.HTTPClient.Method { value: 4 }
+pub const HTTPClient.METHOD_OPTIONS: godot.HTTPClient.Method = godot.HTTPClient.Method { value: 5 }
+pub const HTTPClient.METHOD_TRACE: godot.HTTPClient.Method = godot.HTTPClient.Method { value: 6 }
+pub const HTTPClient.METHOD_CONNECT: godot.HTTPClient.Method = godot.HTTPClient.Method { value: 7 }
+pub const HTTPClient.METHOD_PATCH: godot.HTTPClient.Method = godot.HTTPClient.Method { value: 8 }
+pub const HTTPClient.METHOD_MAX: godot.HTTPClient.Method = godot.HTTPClient.Method { value: 9 }
+
+@derive(Copy, Eq)
+pub struct HTTPClient.Status { pub value: i64 }
+
+pub const HTTPClient.STATUS_DISCONNECTED: godot.HTTPClient.Status = godot.HTTPClient.Status { value: 0 }
+pub const HTTPClient.STATUS_RESOLVING: godot.HTTPClient.Status = godot.HTTPClient.Status { value: 1 }
+pub const HTTPClient.STATUS_CANT_RESOLVE: godot.HTTPClient.Status = godot.HTTPClient.Status { value: 2 }
+pub const HTTPClient.STATUS_CONNECTING: godot.HTTPClient.Status = godot.HTTPClient.Status { value: 3 }
+pub const HTTPClient.STATUS_CANT_CONNECT: godot.HTTPClient.Status = godot.HTTPClient.Status { value: 4 }
+pub const HTTPClient.STATUS_CONNECTED: godot.HTTPClient.Status = godot.HTTPClient.Status { value: 5 }
+pub const HTTPClient.STATUS_REQUESTING: godot.HTTPClient.Status = godot.HTTPClient.Status { value: 6 }
+pub const HTTPClient.STATUS_BODY: godot.HTTPClient.Status = godot.HTTPClient.Status { value: 7 }
+pub const HTTPClient.STATUS_CONNECTION_ERROR: godot.HTTPClient.Status = godot.HTTPClient.Status { value: 8 }
+pub const HTTPClient.STATUS_TLS_HANDSHAKE_ERROR: godot.HTTPClient.Status = godot.HTTPClient.Status { value: 9 }
+
+@derive(Copy, Eq)
+pub struct HTTPClient.ResponseCode { pub value: i64 }
+
+pub const HTTPClient.RESPONSE_CONTINUE: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 100 }
+pub const HTTPClient.RESPONSE_SWITCHING_PROTOCOLS: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 101 }
+pub const HTTPClient.RESPONSE_PROCESSING: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 102 }
+pub const HTTPClient.RESPONSE_OK: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 200 }
+pub const HTTPClient.RESPONSE_CREATED: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 201 }
+pub const HTTPClient.RESPONSE_ACCEPTED: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 202 }
+pub const HTTPClient.RESPONSE_NON_AUTHORITATIVE_INFORMATION: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 203 }
+pub const HTTPClient.RESPONSE_NO_CONTENT: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 204 }
+pub const HTTPClient.RESPONSE_RESET_CONTENT: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 205 }
+pub const HTTPClient.RESPONSE_PARTIAL_CONTENT: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 206 }
+pub const HTTPClient.RESPONSE_MULTI_STATUS: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 207 }
+pub const HTTPClient.RESPONSE_ALREADY_REPORTED: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 208 }
+pub const HTTPClient.RESPONSE_IM_USED: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 226 }
+pub const HTTPClient.RESPONSE_MULTIPLE_CHOICES: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 300 }
+pub const HTTPClient.RESPONSE_MOVED_PERMANENTLY: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 301 }
+pub const HTTPClient.RESPONSE_FOUND: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 302 }
+pub const HTTPClient.RESPONSE_SEE_OTHER: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 303 }
+pub const HTTPClient.RESPONSE_NOT_MODIFIED: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 304 }
+pub const HTTPClient.RESPONSE_USE_PROXY: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 305 }
+pub const HTTPClient.RESPONSE_SWITCH_PROXY: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 306 }
+pub const HTTPClient.RESPONSE_TEMPORARY_REDIRECT: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 307 }
+pub const HTTPClient.RESPONSE_PERMANENT_REDIRECT: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 308 }
+pub const HTTPClient.RESPONSE_BAD_REQUEST: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 400 }
+pub const HTTPClient.RESPONSE_UNAUTHORIZED: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 401 }
+pub const HTTPClient.RESPONSE_PAYMENT_REQUIRED: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 402 }
+pub const HTTPClient.RESPONSE_FORBIDDEN: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 403 }
+pub const HTTPClient.RESPONSE_NOT_FOUND: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 404 }
+pub const HTTPClient.RESPONSE_METHOD_NOT_ALLOWED: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 405 }
+pub const HTTPClient.RESPONSE_NOT_ACCEPTABLE: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 406 }
+pub const HTTPClient.RESPONSE_PROXY_AUTHENTICATION_REQUIRED: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 407 }
+pub const HTTPClient.RESPONSE_REQUEST_TIMEOUT: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 408 }
+pub const HTTPClient.RESPONSE_CONFLICT: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 409 }
+pub const HTTPClient.RESPONSE_GONE: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 410 }
+pub const HTTPClient.RESPONSE_LENGTH_REQUIRED: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 411 }
+pub const HTTPClient.RESPONSE_PRECONDITION_FAILED: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 412 }
+pub const HTTPClient.RESPONSE_REQUEST_ENTITY_TOO_LARGE: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 413 }
+pub const HTTPClient.RESPONSE_REQUEST_URI_TOO_LONG: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 414 }
+pub const HTTPClient.RESPONSE_UNSUPPORTED_MEDIA_TYPE: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 415 }
+pub const HTTPClient.RESPONSE_REQUESTED_RANGE_NOT_SATISFIABLE: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 416 }
+pub const HTTPClient.RESPONSE_EXPECTATION_FAILED: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 417 }
+pub const HTTPClient.RESPONSE_IM_A_TEAPOT: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 418 }
+pub const HTTPClient.RESPONSE_MISDIRECTED_REQUEST: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 421 }
+pub const HTTPClient.RESPONSE_UNPROCESSABLE_ENTITY: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 422 }
+pub const HTTPClient.RESPONSE_LOCKED: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 423 }
+pub const HTTPClient.RESPONSE_FAILED_DEPENDENCY: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 424 }
+pub const HTTPClient.RESPONSE_UPGRADE_REQUIRED: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 426 }
+pub const HTTPClient.RESPONSE_PRECONDITION_REQUIRED: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 428 }
+pub const HTTPClient.RESPONSE_TOO_MANY_REQUESTS: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 429 }
+pub const HTTPClient.RESPONSE_REQUEST_HEADER_FIELDS_TOO_LARGE: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 431 }
+pub const HTTPClient.RESPONSE_UNAVAILABLE_FOR_LEGAL_REASONS: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 451 }
+pub const HTTPClient.RESPONSE_INTERNAL_SERVER_ERROR: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 500 }
+pub const HTTPClient.RESPONSE_NOT_IMPLEMENTED: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 501 }
+pub const HTTPClient.RESPONSE_BAD_GATEWAY: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 502 }
+pub const HTTPClient.RESPONSE_SERVICE_UNAVAILABLE: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 503 }
+pub const HTTPClient.RESPONSE_GATEWAY_TIMEOUT: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 504 }
+pub const HTTPClient.RESPONSE_HTTP_VERSION_NOT_SUPPORTED: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 505 }
+pub const HTTPClient.RESPONSE_VARIANT_ALSO_NEGOTIATES: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 506 }
+pub const HTTPClient.RESPONSE_INSUFFICIENT_STORAGE: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 507 }
+pub const HTTPClient.RESPONSE_LOOP_DETECTED: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 508 }
+pub const HTTPClient.RESPONSE_NOT_EXTENDED: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 510 }
+pub const HTTPClient.RESPONSE_NETWORK_AUTH_REQUIRED: godot.HTTPClient.ResponseCode = godot.HTTPClient.ResponseCode { value: 511 }
+
+pub fn HTTPClient.connect_to_host<A: ?Discard + godot.Text>(this: godot.HTTPClient, host: A, port: i64 = -1, tls_options: Option<view godot.TLSOptions> = .None) -> godot.Error needs { godot.Engine } {
+    let host_held = godot.Passed.text(4, host)
+    defer godot.Passed.drop(move host_held)
+    let tls_options_address: u64 = if tls_options is .Some(given) { given.object_address() } else { 0 }
+    let engine_args: [u64; 3] = [host_held.word(0), port.to_u64(), tls_options_address]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5507, "HTTPClient", "connect_to_host", 504540374, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn HTTPClient.set_connection<A: ?Discard + godot.Handle + godot.IsStreamPeer>(this: godot.HTTPClient, connection: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [connection.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5508, "HTTPClient", "set_connection", 3281897016, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn HTTPClient.get_connection(this: godot.HTTPClient) -> godot.StreamPeer needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5509, "HTTPClient", "get_connection", 2741655269, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.StreamPeer.from_address(engine_ret[0])
+}
+
+pub fn HTTPClient.request_raw<B: ?Discard + godot.Text>(this: godot.HTTPClient, method: godot.HTTPClient.Method, url: B, headers: godot.PackedStringArray, body: godot.PackedByteArray) -> godot.Error needs { godot.Engine } {
+    let url_held = godot.Passed.text(4, url)
+    defer godot.Passed.drop(move url_held)
+    let headers_words = headers.raw_words()
+    let body_words = body.raw_words()
+    let engine_args: [u64; 6] = [method.value.to_u64(), url_held.word(0), headers_words[0], headers_words[1], body_words[0], body_words[1]]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5510, "HTTPClient", "request_raw", 540161961, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn HTTPClient.request<B: ?Discard + godot.Text>(this: godot.HTTPClient, method: godot.HTTPClient.Method, url: B, headers: godot.PackedStringArray, body: str = "") -> godot.Error needs { godot.Engine } {
+    let url_held = godot.Passed.text(4, url)
+    defer godot.Passed.drop(move url_held)
+    let headers_words = headers.raw_words()
+    let body_held = godot.Passed.text(4, body)
+    defer godot.Passed.drop(move body_held)
+    let engine_args: [u64; 5] = [method.value.to_u64(), url_held.word(0), headers_words[0], headers_words[1], body_held.word(0)]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5511, "HTTPClient", "request", 3778990155, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn HTTPClient.close(this: godot.HTTPClient) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5512, "HTTPClient", "close", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn HTTPClient.has_response(this: godot.HTTPClient) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5513, "HTTPClient", "has_response", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn HTTPClient.is_response_chunked(this: godot.HTTPClient) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5514, "HTTPClient", "is_response_chunked", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn HTTPClient.get_response_code(this: godot.HTTPClient) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5515, "HTTPClient", "get_response_code", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn HTTPClient.get_response_headers(this: godot.HTTPClient) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(5516, "HTTPClient", "get_response_headers", 2981934095, this.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn HTTPClient.get_response_headers_as_dictionary(this: godot.HTTPClient) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5517, "HTTPClient", "get_response_headers_as_dictionary", 2382534195, this.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn HTTPClient.get_response_body_length(this: godot.HTTPClient) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5518, "HTTPClient", "get_response_body_length", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn HTTPClient.read_response_body_chunk(this: godot.HTTPClient) -> godot.PackedByteArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(5519, "HTTPClient", "read_response_body_chunk", 2115431945, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    godot.PackedByteArray.from_raw_words(engine_ret)
+}
+
+pub fn HTTPClient.set_read_chunk_size(this: godot.HTTPClient, bytes: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bytes.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5520, "HTTPClient", "set_read_chunk_size", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn HTTPClient.get_read_chunk_size(this: godot.HTTPClient) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5521, "HTTPClient", "get_read_chunk_size", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn HTTPClient.set_blocking_mode(this: godot.HTTPClient, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5522, "HTTPClient", "set_blocking_mode", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn HTTPClient.is_blocking_mode_enabled(this: godot.HTTPClient) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5523, "HTTPClient", "is_blocking_mode_enabled", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn HTTPClient.get_status(this: godot.HTTPClient) -> godot.HTTPClient.Status needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5524, "HTTPClient", "get_status", 1426656811, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.HTTPClient.Status { value: engine_ret[0].to_i64() }
+}
+
+pub fn HTTPClient.poll(this: godot.HTTPClient) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5525, "HTTPClient", "poll", 166280745, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn HTTPClient.set_http_proxy<A: ?Discard + godot.Text>(this: godot.HTTPClient, host: A, port: i64) needs { godot.Engine } {
+    let host_held = godot.Passed.text(4, host)
+    defer godot.Passed.drop(move host_held)
+    let engine_args: [u64; 2] = [host_held.word(0), port.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5526, "HTTPClient", "set_http_proxy", 2956805083, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn HTTPClient.set_https_proxy<A: ?Discard + godot.Text>(this: godot.HTTPClient, host: A, port: i64) needs { godot.Engine } {
+    let host_held = godot.Passed.text(4, host)
+    defer godot.Passed.drop(move host_held)
+    let engine_args: [u64; 2] = [host_held.word(0), port.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5527, "HTTPClient", "set_https_proxy", 2956805083, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn HTTPClient.query_string_from_dict(this: godot.HTTPClient, fields: godot.Dictionary) -> godot.GString needs { godot.Engine } {
+    let fields_words = fields.raw_words()
+    let engine_args: [u64; 1] = [fields_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5528, "HTTPClient", "query_string_from_dict", 2538086567, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}

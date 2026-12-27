@@ -1,0 +1,62 @@
+namespace godot
+
+pub linear struct MethodTweener { priv parent: godot.Tweener }
+
+impl godot.EngineObject for MethodTweener {
+    fn class_slot() -> u32 { 436 }
+    fn class_name() -> str { "MethodTweener" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> MethodTweener { godot.MethodTweener { parent: godot.Tweener { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for MethodTweener {
+    fn object_address(this: MethodTweener) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn MethodTweener.as_tweener(this: godot.MethodTweener) -> view godot.Tweener { this.parent }
+
+pub fn MethodTweener.as_ref_counted(this: godot.MethodTweener) -> view godot.RefCounted { this.parent.parent }
+
+pub fn MethodTweener.as_object(this: godot.MethodTweener) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn MethodTweener.is_null(this: godot.MethodTweener) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn MethodTweener.cast<T: ?Discard + godot.EngineObject>(this: godot.MethodTweener) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn MethodTweener.new() -> godot.MethodTweener needs { godot.Engine } {
+    godot.MethodTweener.from_address(godot.Classes.create("MethodTweener"))
+}
+
+pub fn MethodTweener.retain(this: godot.MethodTweener) -> godot.MethodTweener needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.MethodTweener.from_address(this.parent.parent.pointer)
+}
+
+pub fn MethodTweener.release(move this: godot.MethodTweener) needs { godot.Engine } {
+    let MethodTweener { parent } = move this
+    parent.release()
+}
+
+pub fn MethodTweener.set_delay(this: godot.MethodTweener, delay: f64) -> godot.MethodTweener needs { godot.Engine } {
+    let engine_args: [u64; 1] = [delay.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6837, "MethodTweener", "set_delay", 266477812, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.MethodTweener.from_address(engine_ret[0])
+}
+
+pub fn MethodTweener.set_trans(this: godot.MethodTweener, trans: godot.Tween.TransitionType) -> godot.MethodTweener needs { godot.Engine } {
+    let engine_args: [u64; 1] = [trans.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6838, "MethodTweener", "set_trans", 3740975367, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.MethodTweener.from_address(engine_ret[0])
+}
+
+pub fn MethodTweener.set_ease(this: godot.MethodTweener, ease: godot.Tween.EaseType) -> godot.MethodTweener needs { godot.Engine } {
+    let engine_args: [u64; 1] = [ease.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6839, "MethodTweener", "set_ease", 315540545, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.MethodTweener.from_address(engine_ret[0])
+}

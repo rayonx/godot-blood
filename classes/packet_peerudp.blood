@@ -1,0 +1,160 @@
+namespace godot
+
+pub linear struct PacketPeerUDP { priv parent: godot.PacketPeer }
+
+impl godot.EngineObject for PacketPeerUDP {
+    fn class_slot() -> u32 { 565 }
+    fn class_name() -> str { "PacketPeerUDP" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> PacketPeerUDP { godot.PacketPeerUDP { parent: godot.PacketPeer { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for PacketPeerUDP {
+    fn object_address(this: PacketPeerUDP) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsPacketPeerUDP {}
+
+impl IsPacketPeerUDP for godot.Null {}
+
+impl IsPacketPeerUDP for PacketPeerUDP {}
+
+pub fn PacketPeerUDP.as_packet_peer(this: godot.PacketPeerUDP) -> view godot.PacketPeer { this.parent }
+
+pub fn PacketPeerUDP.as_ref_counted(this: godot.PacketPeerUDP) -> view godot.RefCounted { this.parent.parent }
+
+pub fn PacketPeerUDP.as_object(this: godot.PacketPeerUDP) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn PacketPeerUDP.is_null(this: godot.PacketPeerUDP) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn PacketPeerUDP.cast<T: ?Discard + godot.EngineObject>(this: godot.PacketPeerUDP) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn PacketPeerUDP.new() -> godot.PacketPeerUDP needs { godot.Engine } {
+    godot.PacketPeerUDP.from_address(godot.Classes.create("PacketPeerUDP"))
+}
+
+pub fn PacketPeerUDP.retain(this: godot.PacketPeerUDP) -> godot.PacketPeerUDP needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.PacketPeerUDP.from_address(this.parent.parent.pointer)
+}
+
+pub fn PacketPeerUDP.release(move this: godot.PacketPeerUDP) needs { godot.Engine } {
+    let PacketPeerUDP { parent } = move this
+    parent.release()
+}
+
+pub fn PacketPeerUDP.bind(this: godot.PacketPeerUDP, port: i64, bind_address: str = "*", recv_buf_size: i64 = 65536) -> godot.Error needs { godot.Engine } {
+    let bind_address_held = godot.Passed.text(4, bind_address)
+    defer godot.Passed.drop(move bind_address_held)
+    let engine_args: [u64; 3] = [port.to_u64(), bind_address_held.word(0), recv_buf_size.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8777, "PacketPeerUDP", "bind", 4051239242, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn PacketPeerUDP.close(this: godot.PacketPeerUDP) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8778, "PacketPeerUDP", "close", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PacketPeerUDP.wait(this: godot.PacketPeerUDP) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8779, "PacketPeerUDP", "wait", 166280745, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn PacketPeerUDP.is_bound(this: godot.PacketPeerUDP) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8780, "PacketPeerUDP", "is_bound", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PacketPeerUDP.connect_to_host<A: ?Discard + godot.Text>(this: godot.PacketPeerUDP, host: A, port: i64) -> godot.Error needs { godot.Engine } {
+    let host_held = godot.Passed.text(4, host)
+    defer godot.Passed.drop(move host_held)
+    let engine_args: [u64; 2] = [host_held.word(0), port.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8781, "PacketPeerUDP", "connect_to_host", 993915709, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn PacketPeerUDP.is_socket_connected(this: godot.PacketPeerUDP) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8782, "PacketPeerUDP", "is_socket_connected", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PacketPeerUDP.get_packet_ip(this: godot.PacketPeerUDP) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8783, "PacketPeerUDP", "get_packet_ip", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn PacketPeerUDP.get_packet_port(this: godot.PacketPeerUDP) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8784, "PacketPeerUDP", "get_packet_port", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PacketPeerUDP.get_local_port(this: godot.PacketPeerUDP) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8785, "PacketPeerUDP", "get_local_port", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PacketPeerUDP.set_dest_address<A: ?Discard + godot.Text>(this: godot.PacketPeerUDP, host: A, port: i64) -> godot.Error needs { godot.Engine } {
+    let host_held = godot.Passed.text(4, host)
+    defer godot.Passed.drop(move host_held)
+    let engine_args: [u64; 2] = [host_held.word(0), port.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8786, "PacketPeerUDP", "set_dest_address", 993915709, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn PacketPeerUDP.set_broadcast_enabled(this: godot.PacketPeerUDP, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8787, "PacketPeerUDP", "set_broadcast_enabled", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PacketPeerUDP.join_multicast_group<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.PacketPeerUDP, multicast_address: A, interface_name: B) -> godot.Error needs { godot.Engine } {
+    let multicast_address_held = godot.Passed.text(4, multicast_address)
+    defer godot.Passed.drop(move multicast_address_held)
+    let interface_name_held = godot.Passed.text(4, interface_name)
+    defer godot.Passed.drop(move interface_name_held)
+    let engine_args: [u64; 2] = [multicast_address_held.word(0), interface_name_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8788, "PacketPeerUDP", "join_multicast_group", 852856452, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn PacketPeerUDP.leave_multicast_group<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.PacketPeerUDP, multicast_address: A, interface_name: B) -> godot.Error needs { godot.Engine } {
+    let multicast_address_held = godot.Passed.text(4, multicast_address)
+    defer godot.Passed.drop(move multicast_address_held)
+    let interface_name_held = godot.Passed.text(4, interface_name)
+    defer godot.Passed.drop(move interface_name_held)
+    let engine_args: [u64; 2] = [multicast_address_held.word(0), interface_name_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8789, "PacketPeerUDP", "leave_multicast_group", 852856452, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}

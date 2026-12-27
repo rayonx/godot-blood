@@ -1,0 +1,42 @@
+namespace godot
+
+pub linear struct AudioSamplePlayback { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for AudioSamplePlayback {
+    fn class_slot() -> u32 { 79 }
+    fn class_name() -> str { "AudioSamplePlayback" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioSamplePlayback { godot.AudioSamplePlayback { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for AudioSamplePlayback {
+    fn object_address(this: AudioSamplePlayback) -> u64 { this.parent.pointer }
+}
+
+pub trait IsAudioSamplePlayback {}
+
+impl IsAudioSamplePlayback for godot.Null {}
+
+impl IsAudioSamplePlayback for AudioSamplePlayback {}
+
+pub fn AudioSamplePlayback.as_ref_counted(this: godot.AudioSamplePlayback) -> view godot.RefCounted { this.parent }
+
+pub fn AudioSamplePlayback.as_object(this: godot.AudioSamplePlayback) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn AudioSamplePlayback.is_null(this: godot.AudioSamplePlayback) -> bool { this.parent.pointer == 0 }
+
+pub fn AudioSamplePlayback.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioSamplePlayback) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioSamplePlayback.new() -> godot.AudioSamplePlayback needs { godot.Engine } {
+    godot.AudioSamplePlayback.from_address(godot.Classes.create("AudioSamplePlayback"))
+}
+
+pub fn AudioSamplePlayback.retain(this: godot.AudioSamplePlayback) -> godot.AudioSamplePlayback needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.AudioSamplePlayback.from_address(this.parent.pointer)
+}
+
+pub fn AudioSamplePlayback.release(move this: godot.AudioSamplePlayback) needs { godot.Engine } {
+    let AudioSamplePlayback { parent } = move this
+    parent.release()
+}

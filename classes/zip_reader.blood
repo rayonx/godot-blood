@@ -1,0 +1,92 @@
+namespace godot
+
+pub linear struct ZIPReader { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for ZIPReader {
+    fn class_slot() -> u32 { 1035 }
+    fn class_name() -> str { "ZIPReader" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ZIPReader { godot.ZIPReader { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for ZIPReader {
+    fn object_address(this: ZIPReader) -> u64 { this.parent.pointer }
+}
+
+pub fn ZIPReader.as_ref_counted(this: godot.ZIPReader) -> view godot.RefCounted { this.parent }
+
+pub fn ZIPReader.as_object(this: godot.ZIPReader) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn ZIPReader.is_null(this: godot.ZIPReader) -> bool { this.parent.pointer == 0 }
+
+pub fn ZIPReader.cast<T: ?Discard + godot.EngineObject>(this: godot.ZIPReader) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ZIPReader.new() -> godot.ZIPReader needs { godot.Engine } {
+    godot.ZIPReader.from_address(godot.Classes.create("ZIPReader"))
+}
+
+pub fn ZIPReader.retain(this: godot.ZIPReader) -> godot.ZIPReader needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.ZIPReader.from_address(this.parent.pointer)
+}
+
+pub fn ZIPReader.release(move this: godot.ZIPReader) needs { godot.Engine } {
+    let ZIPReader { parent } = move this
+    parent.release()
+}
+
+pub fn ZIPReader.open<A: ?Discard + godot.Text>(this: godot.ZIPReader, path: A) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15379, "ZIPReader", "open", 166001499, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn ZIPReader.close(this: godot.ZIPReader) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15380, "ZIPReader", "close", 166280745, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn ZIPReader.get_files(this: godot.ZIPReader) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(15381, "ZIPReader", "get_files", 2981934095, this.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn ZIPReader.read_file<A: ?Discard + godot.Text>(this: godot.ZIPReader, path: A, case_sensitive: bool = true) -> godot.PackedByteArray needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 2] = [path_held.word(0), if case_sensitive { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(15382, "ZIPReader", "read_file", 740857591, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    godot.PackedByteArray.from_raw_words(engine_ret)
+}
+
+pub fn ZIPReader.file_exists<A: ?Discard + godot.Text>(this: godot.ZIPReader, path: A, case_sensitive: bool = true) -> bool needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 2] = [path_held.word(0), if case_sensitive { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15383, "ZIPReader", "file_exists", 35364943, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ZIPReader.get_compression_level<A: ?Discard + godot.Text>(this: godot.ZIPReader, path: A, case_sensitive: bool = true) -> i64 needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 2] = [path_held.word(0), if case_sensitive { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15384, "ZIPReader", "get_compression_level", 3694577386, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

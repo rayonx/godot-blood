@@ -1,0 +1,119 @@
+namespace demo
+
+pub struct Scout {
+    range: i64
+    notified: i64
+    order_parent_first: bool
+}
+
+const SCOUT: std.hot.BoxKey<Scout> = godot.key<Scout>()
+
+fn Scout.ready(mut scout: Scout) needs { godot.Engine } {
+    godot.lend(mut scout) { => godot.with_parent<Rover, ()>(Rover.ready) }
+    scout.range *= 2
+}
+
+fn Scout.notification(mut scout: Scout, what: i64) needs { godot.Engine } {
+    if what == 999 {
+        scout.notified += 1
+        let parent_count = godot.with_parent<Rover, i64> { rover => rover.notified }
+        scout.order_parent_first = parent_count == scout.notified
+    }
+}
+
+fn Scout.parent_frames(mut scout: Scout) -> i64 needs { godot.Engine } {
+    godot.with_parent<Rover, i64> { rover => rover.frames }
+}
+
+fn describe_scout(mut library: godot.Library) needs { godot.Engine } {
+    library.class("Scout", "Rover", { => Scout { range: 50, notified: 0, order_parent_first: false } }) { class =>
+        class.key(SCOUT)
+        godot.Node.on_ready(mut class, Scout.ready)
+        class.notification(Scout.notification)
+        class.read_only_property("range", { scout => scout.range })
+        class.read_only_property("scout_notified", { scout => scout.notified })
+        class.read_only_property("order_parent_first", { scout => scout.order_parent_first })
+        class.method0("parent_frames", Scout.parent_frames)
+    }
+}
+
+pub struct Route { calls: i64 }
+
+fn Route.compute_cost(mut route: Route, from: i64, to: i64) -> f64 {
+    route.calls += 1
+    if from + to == 4 { 100.0 } else { 1.0 }
+}
+
+fn Route.estimate_cost(mut route: Route, from: i64, end: i64) -> f64 { 0.0 }
+
+fn describe_route(mut library: godot.Library) needs { godot.Engine } {
+    library.class("Route", "AStar2D", { => Route { calls: 0 } }) { class =>
+        godot.AStar2D.on_compute_cost(mut class, Route.compute_cost)
+        godot.AStar2D.on_estimate_cost(mut class, Route.estimate_cost)
+        class.read_only_property("calls", { route => route.calls })
+    }
+}
+
+pub struct SolidTexture {
+    width: i64
+    height: i64
+    mode: i64
+}
+
+fn SolidTexture.get_width(mut tex: SolidTexture) -> i64 { tex.width }
+
+fn SolidTexture.get_height(mut tex: SolidTexture) -> i64 { tex.height }
+
+fn SolidTexture.get_image(mut tex: SolidTexture) -> godot.Image needs { godot.Engine } {
+    if tex.mode == 0 {
+        return godot.Image.create_empty(tex.width, tex.height, false, godot.Image.FORMAT_RGBA8)
+    }
+    if tex.mode == 1 {
+        return godot.Image.new()
+    }
+    godot.Image.from_address(0)
+}
+
+fn SolidTexture.to_string(tex: SolidTexture) -> str { "SolidTexture(${tex.width}x${tex.height})" }
+
+fn describe_texture(mut library: godot.Library) needs { godot.Engine } {
+    library.class("SolidTexture", "Texture2D", { => SolidTexture { width: 4, height: 3, mode: 0 } }) { class =>
+        godot.Texture2D.on_get_width(mut class, SolidTexture.get_width)
+        godot.Texture2D.on_get_height(mut class, SolidTexture.get_height)
+        godot.Texture2D.on_get_image(mut class, SolidTexture.get_image)
+        class.to_string(SolidTexture.to_string)
+        class.property("mode", { tex => tex.mode }, { tex, v => tex.mode = v })
+    }
+}
+
+pub struct DoomNode {
+    tag: str
+    saw_null: bool
+}
+
+fn DoomNode.free_self(mut doom: DoomNode) -> bool needs { godot.Engine } {
+    let me = godot.this()
+    godot.lend(mut doom) { => me.free() }
+    doom.saw_null = godot.this().is_null()
+    doom.tag = "after"
+    doom.saw_null
+}
+
+fn DoomNode.run_and_survive(mut doom: DoomNode, cb: godot.Callable) -> bool needs { godot.Engine } {
+    let args = godot.Array.new()
+    defer args.release()
+    godot.lend(mut doom) { =>
+        let res = cb.callv(args)
+        res.release()
+    }
+    doom.saw_null = godot.this().is_null()
+    doom.tag = "after_cb"
+    doom.saw_null
+}
+
+fn describe_doom(mut library: godot.Library) needs { godot.Engine } {
+    library.class("DoomNode", "Node", { => DoomNode { tag: "node", saw_null: false } }) { class =>
+        class.method0("free_self", DoomNode.free_self)
+        class.method1("run_and_survive", "cb", DoomNode.run_and_survive)
+    }
+}

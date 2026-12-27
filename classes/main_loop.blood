@@ -1,0 +1,58 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct MainLoop { priv pointer: u64 }
+
+impl godot.EngineObject for MainLoop {
+    fn class_slot() -> u32 { 421 }
+    fn class_name() -> str { "MainLoop" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> MainLoop { godot.MainLoop { pointer: address } }
+}
+
+impl godot.Handle for MainLoop {
+    fn object_address(this: MainLoop) -> u64 { this.pointer }
+}
+
+pub fn MainLoop.as_object(this: godot.MainLoop) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn MainLoop.is_null(this: godot.MainLoop) -> bool { this.pointer == 0 }
+
+pub fn MainLoop.cast<T: ?Discard + godot.EngineObject>(this: godot.MainLoop) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn MainLoop.new() -> godot.MainLoop needs { godot.Engine } {
+    godot.MainLoop.from_address(godot.Classes.create("MainLoop"))
+}
+
+pub fn MainLoop.free(this: godot.MainLoop) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub const MainLoop.NOTIFICATION_OS_MEMORY_WARNING: i64 = 2009
+pub const MainLoop.NOTIFICATION_TRANSLATION_CHANGED: i64 = 2010
+pub const MainLoop.NOTIFICATION_WM_ABOUT: i64 = 2011
+pub const MainLoop.NOTIFICATION_CRASH: i64 = 2012
+pub const MainLoop.NOTIFICATION_OS_IME_UPDATE: i64 = 2013
+pub const MainLoop.NOTIFICATION_APPLICATION_RESUMED: i64 = 2014
+pub const MainLoop.NOTIFICATION_APPLICATION_PAUSED: i64 = 2015
+pub const MainLoop.NOTIFICATION_APPLICATION_FOCUS_IN: i64 = 2016
+pub const MainLoop.NOTIFICATION_APPLICATION_FOCUS_OUT: i64 = 2017
+pub const MainLoop.NOTIFICATION_TEXT_SERVER_CHANGED: i64 = 2018
+pub const MainLoop.NOTIFICATION_APPLICATION_PIP_MODE_ENTERED: i64 = 2019
+pub const MainLoop.NOTIFICATION_APPLICATION_PIP_MODE_EXITED: i64 = 2020
+
+pub fn MainLoop.on_initialize<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_initialize", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn MainLoop.on_physics_process<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, f64) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_physics_process", 330693286, 1, 0) { instance, call => call.write(body(mut instance, call.read<f64>(0))) }
+}
+
+pub fn MainLoop.on_process<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, f64) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_process", 330693286, 1, 0) { instance, call => call.write(body(mut instance, call.read<f64>(0))) }
+}
+
+pub fn MainLoop.on_finalize<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_finalize", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}

@@ -1,0 +1,119 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct Slider { priv pointer: u64 }
+
+impl godot.EngineObject for Slider {
+    fn class_slot() -> u32 { 761 }
+    fn class_name() -> str { "Slider" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> Slider { godot.Slider { pointer: address } }
+}
+
+impl godot.Handle for Slider {
+    fn object_address(this: Slider) -> u64 { this.pointer }
+}
+
+impl IsControl for Slider {}
+impl IsNode for Slider {}
+
+pub fn Slider.as_range(this: godot.Slider) -> godot.Range { godot.Range.from_address(this.pointer) }
+
+pub fn Slider.as_control(this: godot.Slider) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn Slider.as_canvas_item(this: godot.Slider) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn Slider.as_node(this: godot.Slider) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn Slider.as_object(this: godot.Slider) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn Slider.is_null(this: godot.Slider) -> bool { this.pointer == 0 }
+
+pub fn Slider.cast<T: ?Discard + godot.EngineObject>(this: godot.Slider) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Slider.free(this: godot.Slider) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct Slider.TickPosition { pub value: i64 }
+
+pub const Slider.TICK_POSITION_BOTTOM_RIGHT: godot.Slider.TickPosition = godot.Slider.TickPosition { value: 0 }
+pub const Slider.TICK_POSITION_TOP_LEFT: godot.Slider.TickPosition = godot.Slider.TickPosition { value: 1 }
+pub const Slider.TICK_POSITION_BOTH: godot.Slider.TickPosition = godot.Slider.TickPosition { value: 2 }
+pub const Slider.TICK_POSITION_CENTER: godot.Slider.TickPosition = godot.Slider.TickPosition { value: 3 }
+
+pub fn Slider.set_ticks(this: godot.Slider, count: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [count.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12051, "Slider", "set_ticks", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Slider.get_ticks(this: godot.Slider) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12052, "Slider", "get_ticks", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Slider.get_ticks_on_borders(this: godot.Slider) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12053, "Slider", "get_ticks_on_borders", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Slider.set_ticks_on_borders(this: godot.Slider, ticks_on_border: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if ticks_on_border { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12054, "Slider", "set_ticks_on_borders", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Slider.get_ticks_position(this: godot.Slider) -> godot.Slider.TickPosition needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12055, "Slider", "get_ticks_position", 3567635531, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Slider.TickPosition { value: engine_ret[0].to_i64() }
+}
+
+pub fn Slider.set_ticks_position(this: godot.Slider, ticks_on_border: godot.Slider.TickPosition) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [ticks_on_border.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12056, "Slider", "set_ticks_position", 2952822224, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Slider.set_editable(this: godot.Slider, editable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if editable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12057, "Slider", "set_editable", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Slider.is_editable(this: godot.Slider) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12058, "Slider", "is_editable", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Slider.set_scrollable(this: godot.Slider, scrollable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if scrollable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12059, "Slider", "set_scrollable", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Slider.is_scrollable(this: godot.Slider) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12060, "Slider", "is_scrollable", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

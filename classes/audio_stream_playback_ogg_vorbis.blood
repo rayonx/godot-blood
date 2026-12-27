@@ -1,0 +1,40 @@
+namespace godot
+
+pub linear struct AudioStreamPlaybackOggVorbis { priv parent: godot.AudioStreamPlaybackResampled }
+
+impl godot.EngineObject for AudioStreamPlaybackOggVorbis {
+    fn class_slot() -> u32 { 90 }
+    fn class_name() -> str { "AudioStreamPlaybackOggVorbis" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioStreamPlaybackOggVorbis { godot.AudioStreamPlaybackOggVorbis { parent: godot.AudioStreamPlaybackResampled { parent: godot.AudioStreamPlayback { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for AudioStreamPlaybackOggVorbis {
+    fn object_address(this: AudioStreamPlaybackOggVorbis) -> u64 { this.parent.parent.parent.pointer }
+}
+
+pub fn AudioStreamPlaybackOggVorbis.as_audio_stream_playback_resampled(this: godot.AudioStreamPlaybackOggVorbis) -> view godot.AudioStreamPlaybackResampled { this.parent }
+
+pub fn AudioStreamPlaybackOggVorbis.as_audio_stream_playback(this: godot.AudioStreamPlaybackOggVorbis) -> view godot.AudioStreamPlayback { this.parent.parent }
+
+pub fn AudioStreamPlaybackOggVorbis.as_ref_counted(this: godot.AudioStreamPlaybackOggVorbis) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn AudioStreamPlaybackOggVorbis.as_object(this: godot.AudioStreamPlaybackOggVorbis) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn AudioStreamPlaybackOggVorbis.is_null(this: godot.AudioStreamPlaybackOggVorbis) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn AudioStreamPlaybackOggVorbis.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioStreamPlaybackOggVorbis) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioStreamPlaybackOggVorbis.new() -> godot.AudioStreamPlaybackOggVorbis needs { godot.Engine } {
+    godot.AudioStreamPlaybackOggVorbis.from_address(godot.Classes.create("AudioStreamPlaybackOggVorbis"))
+}
+
+pub fn AudioStreamPlaybackOggVorbis.retain(this: godot.AudioStreamPlaybackOggVorbis) -> godot.AudioStreamPlaybackOggVorbis needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.AudioStreamPlaybackOggVorbis.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn AudioStreamPlaybackOggVorbis.release(move this: godot.AudioStreamPlaybackOggVorbis) needs { godot.Engine } {
+    let AudioStreamPlaybackOggVorbis { parent } = move this
+    parent.release()
+}

@@ -1,0 +1,133 @@
+namespace godot
+
+pub linear struct Skin { priv parent: godot.Resource }
+
+impl godot.EngineObject for Skin {
+    fn class_slot() -> u32 { 758 }
+    fn class_name() -> str { "Skin" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> Skin { godot.Skin { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for Skin {
+    fn object_address(this: Skin) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsSkin {}
+
+impl IsSkin for godot.Null {}
+
+impl IsSkin for Skin {}
+impl IsResource for Skin {}
+
+pub fn Skin.as_resource(this: godot.Skin) -> view godot.Resource { this.parent }
+
+pub fn Skin.as_ref_counted(this: godot.Skin) -> view godot.RefCounted { this.parent.parent }
+
+pub fn Skin.as_object(this: godot.Skin) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn Skin.is_null(this: godot.Skin) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn Skin.cast<T: ?Discard + godot.EngineObject>(this: godot.Skin) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Skin.new() -> godot.Skin needs { godot.Engine } {
+    godot.Skin.from_address(godot.Classes.create("Skin"))
+}
+
+pub fn Skin.retain(this: godot.Skin) -> godot.Skin needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.Skin.from_address(this.parent.parent.pointer)
+}
+
+pub fn Skin.release(move this: godot.Skin) needs { godot.Engine } {
+    let Skin { parent } = move this
+    parent.release()
+}
+
+pub fn Skin.set_bind_count(this: godot.Skin, bind_count: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bind_count.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12032, "Skin", "set_bind_count", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skin.get_bind_count(this: godot.Skin) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12033, "Skin", "get_bind_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Skin.add_bind(this: godot.Skin, bone: i64, pose: godot.Transform3D) needs { godot.Engine } {
+    let pose_words = pose.raw_words()
+    let engine_args: [u64; 7] = [bone.to_u64(), pose_words[0], pose_words[1], pose_words[2], pose_words[3], pose_words[4], pose_words[5]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12034, "Skin", "add_bind", 3616898986, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skin.add_named_bind<A: ?Discard + godot.Text>(this: godot.Skin, name: A, pose: godot.Transform3D) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let pose_words = pose.raw_words()
+    let engine_args: [u64; 7] = [name_held.word(0), pose_words[0], pose_words[1], pose_words[2], pose_words[3], pose_words[4], pose_words[5]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12035, "Skin", "add_named_bind", 3154712474, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skin.set_bind_pose(this: godot.Skin, bind_index: i64, pose: godot.Transform3D) needs { godot.Engine } {
+    let pose_words = pose.raw_words()
+    let engine_args: [u64; 7] = [bind_index.to_u64(), pose_words[0], pose_words[1], pose_words[2], pose_words[3], pose_words[4], pose_words[5]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12036, "Skin", "set_bind_pose", 3616898986, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skin.get_bind_pose(this: godot.Skin, bind_index: i64) -> godot.Transform3D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bind_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 6] = [0, 0, 0, 0, 0, 0]
+    godot.Classes.call(12037, "Skin", "get_bind_pose", 1965739696, this.parent.parent.pointer, engine_args, engine_offsets, 18, mut engine_ret)
+    godot.Transform3D.from_raw_words(engine_ret)
+}
+
+pub fn Skin.set_bind_name<B: ?Discard + godot.Text>(this: godot.Skin, bind_index: i64, name: B) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [bind_index.to_u64(), name_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12038, "Skin", "set_bind_name", 3780747571, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skin.get_bind_name(this: godot.Skin, bind_index: i64) -> godot.StringName needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bind_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12039, "Skin", "get_bind_name", 659327637, this.parent.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn Skin.set_bind_bone(this: godot.Skin, bind_index: i64, bone: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [bind_index.to_u64(), bone.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12040, "Skin", "set_bind_bone", 3937882851, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skin.get_bind_bone(this: godot.Skin, bind_index: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bind_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12041, "Skin", "get_bind_bone", 923996154, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Skin.clear_binds(this: godot.Skin) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12042, "Skin", "clear_binds", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

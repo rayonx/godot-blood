@@ -1,0 +1,38 @@
+namespace godot
+
+pub linear struct ResourceImporterScene { priv parent: godot.ResourceImporter }
+
+impl godot.EngineObject for ResourceImporterScene {
+    fn class_slot() -> u32 { 697 }
+    fn class_name() -> str { "ResourceImporterScene" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ResourceImporterScene { godot.ResourceImporterScene { parent: godot.ResourceImporter { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for ResourceImporterScene {
+    fn object_address(this: ResourceImporterScene) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn ResourceImporterScene.as_resource_importer(this: godot.ResourceImporterScene) -> view godot.ResourceImporter { this.parent }
+
+pub fn ResourceImporterScene.as_ref_counted(this: godot.ResourceImporterScene) -> view godot.RefCounted { this.parent.parent }
+
+pub fn ResourceImporterScene.as_object(this: godot.ResourceImporterScene) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn ResourceImporterScene.is_null(this: godot.ResourceImporterScene) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn ResourceImporterScene.cast<T: ?Discard + godot.EngineObject>(this: godot.ResourceImporterScene) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ResourceImporterScene.new() -> godot.ResourceImporterScene needs { godot.Engine } {
+    godot.ResourceImporterScene.from_address(godot.Classes.create("ResourceImporterScene"))
+}
+
+pub fn ResourceImporterScene.retain(this: godot.ResourceImporterScene) -> godot.ResourceImporterScene needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.ResourceImporterScene.from_address(this.parent.parent.pointer)
+}
+
+pub fn ResourceImporterScene.release(move this: godot.ResourceImporterScene) needs { godot.Engine } {
+    let ResourceImporterScene { parent } = move this
+    parent.release()
+}

@@ -1,0 +1,110 @@
+namespace godot
+
+pub linear struct Sky { priv parent: godot.Resource }
+
+impl godot.EngineObject for Sky {
+    fn class_slot() -> u32 { 760 }
+    fn class_name() -> str { "Sky" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> Sky { godot.Sky { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for Sky {
+    fn object_address(this: Sky) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsSky {}
+
+impl IsSky for godot.Null {}
+
+impl IsSky for Sky {}
+impl IsResource for Sky {}
+
+pub fn Sky.as_resource(this: godot.Sky) -> view godot.Resource { this.parent }
+
+pub fn Sky.as_ref_counted(this: godot.Sky) -> view godot.RefCounted { this.parent.parent }
+
+pub fn Sky.as_object(this: godot.Sky) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn Sky.is_null(this: godot.Sky) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn Sky.cast<T: ?Discard + godot.EngineObject>(this: godot.Sky) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Sky.new() -> godot.Sky needs { godot.Engine } {
+    godot.Sky.from_address(godot.Classes.create("Sky"))
+}
+
+pub fn Sky.retain(this: godot.Sky) -> godot.Sky needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.Sky.from_address(this.parent.parent.pointer)
+}
+
+pub fn Sky.release(move this: godot.Sky) needs { godot.Engine } {
+    let Sky { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct Sky.RadianceSize { pub value: i64 }
+
+pub const Sky.RADIANCE_SIZE_32: godot.Sky.RadianceSize = godot.Sky.RadianceSize { value: 0 }
+pub const Sky.RADIANCE_SIZE_64: godot.Sky.RadianceSize = godot.Sky.RadianceSize { value: 1 }
+pub const Sky.RADIANCE_SIZE_128: godot.Sky.RadianceSize = godot.Sky.RadianceSize { value: 2 }
+pub const Sky.RADIANCE_SIZE_256: godot.Sky.RadianceSize = godot.Sky.RadianceSize { value: 3 }
+pub const Sky.RADIANCE_SIZE_512: godot.Sky.RadianceSize = godot.Sky.RadianceSize { value: 4 }
+pub const Sky.RADIANCE_SIZE_1024: godot.Sky.RadianceSize = godot.Sky.RadianceSize { value: 5 }
+pub const Sky.RADIANCE_SIZE_2048: godot.Sky.RadianceSize = godot.Sky.RadianceSize { value: 6 }
+pub const Sky.RADIANCE_SIZE_MAX: godot.Sky.RadianceSize = godot.Sky.RadianceSize { value: 7 }
+
+@derive(Copy, Eq)
+pub struct Sky.ProcessMode { pub value: i64 }
+
+pub const Sky.PROCESS_MODE_AUTOMATIC: godot.Sky.ProcessMode = godot.Sky.ProcessMode { value: 0 }
+pub const Sky.PROCESS_MODE_QUALITY: godot.Sky.ProcessMode = godot.Sky.ProcessMode { value: 1 }
+pub const Sky.PROCESS_MODE_INCREMENTAL: godot.Sky.ProcessMode = godot.Sky.ProcessMode { value: 2 }
+pub const Sky.PROCESS_MODE_REALTIME: godot.Sky.ProcessMode = godot.Sky.ProcessMode { value: 3 }
+
+pub fn Sky.set_radiance_size(this: godot.Sky, size: godot.Sky.RadianceSize) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [size.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12045, "Sky", "set_radiance_size", 1512957179, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Sky.get_radiance_size(this: godot.Sky) -> godot.Sky.RadianceSize needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12046, "Sky", "get_radiance_size", 2708733976, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Sky.RadianceSize { value: engine_ret[0].to_i64() }
+}
+
+pub fn Sky.set_process_mode(this: godot.Sky, mode: godot.Sky.ProcessMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12047, "Sky", "set_process_mode", 875986769, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Sky.get_process_mode(this: godot.Sky) -> godot.Sky.ProcessMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12048, "Sky", "get_process_mode", 731245043, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Sky.ProcessMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn Sky.set_material<A: ?Discard + godot.Handle + godot.IsMaterial>(this: godot.Sky, material: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [material.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12049, "Sky", "set_material", 2757459619, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Sky.get_material(this: godot.Sky) -> godot.Material needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12050, "Sky", "get_material", 5934680, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Material.from_address(engine_ret[0])
+}

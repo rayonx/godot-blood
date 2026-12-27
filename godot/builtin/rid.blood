@@ -1,0 +1,136 @@
+namespace godot
+
+pub fn RID.new() -> RID needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(1402, TYPE_RID, 0)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    rid_from_words(ret)
+}
+
+pub fn RID.from_rid(from: RID) -> RID needs { Engine } {
+    let from_packed: [u64; 1] = rid_words(from)
+    let args: [u64; 1] = [from_packed[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(1403, TYPE_RID, 1)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    rid_from_words(ret)
+}
+
+pub fn RID.is_valid(value: RID) -> bool needs { Engine } {
+    let base: [u64; 1] = rid_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1404, TYPE_RID, "is_valid", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn RID.get_id(value: RID) -> i64 needs { Engine } {
+    let base: [u64; 1] = rid_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1405, TYPE_RID, "get_id", 3173160232)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn RID.equal_variant<A: ?Discard + Argument>(value: RID, right: A) -> bool needs { Engine } {
+    evaluate(0, value, right).into<bool>()
+}
+
+pub fn RID.not_equal_variant<A: ?Discard + Argument>(value: RID, right: A) -> bool needs { Engine } {
+    evaluate(1, value, right).into<bool>()
+}
+
+pub fn RID.not(value: RID) -> bool needs { Engine } {
+    let base: [u64; 1] = rid_words(value)
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1406, 23, TYPE_RID, TYPE_NIL)
+    Builtin.operator_call(function, base, [0], mut ret)
+    ret[0] != 0
+}
+
+pub fn RID.equal(value: RID, right: RID) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = rid_words(right)
+    let base: [u64; 1] = rid_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1407, 0, TYPE_RID, TYPE_RID)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn RID.not_equal(value: RID, right: RID) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = rid_words(right)
+    let base: [u64; 1] = rid_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1408, 1, TYPE_RID, TYPE_RID)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn RID.less(value: RID, right: RID) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = rid_words(right)
+    let base: [u64; 1] = rid_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1409, 2, TYPE_RID, TYPE_RID)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn RID.less_equal(value: RID, right: RID) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = rid_words(right)
+    let base: [u64; 1] = rid_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1410, 3, TYPE_RID, TYPE_RID)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn RID.greater(value: RID, right: RID) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = rid_words(right)
+    let base: [u64; 1] = rid_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1411, 4, TYPE_RID, TYPE_RID)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn RID.greater_equal(value: RID, right: RID) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = rid_words(right)
+    let base: [u64; 1] = rid_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1412, 5, TYPE_RID, TYPE_RID)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn RID.in_dictionary(value: RID, right: Dictionary) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = dictionary_words(right)
+    let base: [u64; 1] = rid_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1413, 24, TYPE_RID, TYPE_DICTIONARY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn RID.in_array(value: RID, right: Array) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = array_words(right)
+    let base: [u64; 1] = rid_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1414, 24, TYPE_RID, TYPE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}

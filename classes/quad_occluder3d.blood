@@ -1,0 +1,59 @@
+namespace godot
+
+pub linear struct QuadOccluder3D { priv parent: godot.Occluder3D }
+
+impl godot.EngineObject for QuadOccluder3D {
+    fn class_slot() -> u32 { 637 }
+    fn class_name() -> str { "QuadOccluder3D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> QuadOccluder3D { godot.QuadOccluder3D { parent: godot.Occluder3D { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for QuadOccluder3D {
+    fn object_address(this: QuadOccluder3D) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsOccluder3D for QuadOccluder3D {}
+impl IsResource for QuadOccluder3D {}
+
+pub fn QuadOccluder3D.as_occluder3d(this: godot.QuadOccluder3D) -> view godot.Occluder3D { this.parent }
+
+pub fn QuadOccluder3D.as_resource(this: godot.QuadOccluder3D) -> view godot.Resource { this.parent.parent }
+
+pub fn QuadOccluder3D.as_ref_counted(this: godot.QuadOccluder3D) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn QuadOccluder3D.as_object(this: godot.QuadOccluder3D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn QuadOccluder3D.is_null(this: godot.QuadOccluder3D) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn QuadOccluder3D.cast<T: ?Discard + godot.EngineObject>(this: godot.QuadOccluder3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn QuadOccluder3D.new() -> godot.QuadOccluder3D needs { godot.Engine } {
+    godot.QuadOccluder3D.from_address(godot.Classes.create("QuadOccluder3D"))
+}
+
+pub fn QuadOccluder3D.retain(this: godot.QuadOccluder3D) -> godot.QuadOccluder3D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.QuadOccluder3D.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn QuadOccluder3D.release(move this: godot.QuadOccluder3D) needs { godot.Engine } {
+    let QuadOccluder3D { parent } = move this
+    parent.release()
+}
+
+pub fn QuadOccluder3D.set_size(this: godot.QuadOccluder3D, size: godot.Vector2) needs { godot.Engine } {
+    let size_words = size.raw_words()
+    let engine_args: [u64; 1] = [size_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9941, "QuadOccluder3D", "set_size", 743155724, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn QuadOccluder3D.get_size(this: godot.QuadOccluder3D) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9942, "QuadOccluder3D", "get_size", 3341600327, this.parent.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}

@@ -1,0 +1,14 @@
+namespace godot
+
+pub fn PackedVector2Array.from_slice(values: [Vector2]) -> PackedVector2Array needs { Engine } {
+    let packed = PackedVector2Array.new()
+    let _ = packed.resize(values.len().to_i64())
+    Core.packed_vector2_write(mut packed.words, values)
+    packed
+}
+
+pub fn PackedVector2Array.to_vec(packed: PackedVector2Array) -> Vec<Vector2> needs { Engine } {
+    let values = Vec.filled<Vector2>(packed.size().to_u64(), Vector2 { x: 0.0, y: 0.0 })
+    Core.packed_vector2_read(packed.words, mut values)
+    values
+}

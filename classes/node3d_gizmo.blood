@@ -1,0 +1,38 @@
+namespace godot
+
+pub linear struct Node3DGizmo { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for Node3DGizmo {
+    fn class_slot() -> u32 { 478 }
+    fn class_name() -> str { "Node3DGizmo" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> Node3DGizmo { godot.Node3DGizmo { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for Node3DGizmo {
+    fn object_address(this: Node3DGizmo) -> u64 { this.parent.pointer }
+}
+
+pub trait IsNode3DGizmo {}
+
+impl IsNode3DGizmo for godot.Null {}
+
+impl IsNode3DGizmo for Node3DGizmo {}
+
+pub fn Node3DGizmo.as_ref_counted(this: godot.Node3DGizmo) -> view godot.RefCounted { this.parent }
+
+pub fn Node3DGizmo.as_object(this: godot.Node3DGizmo) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn Node3DGizmo.is_null(this: godot.Node3DGizmo) -> bool { this.parent.pointer == 0 }
+
+pub fn Node3DGizmo.cast<T: ?Discard + godot.EngineObject>(this: godot.Node3DGizmo) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Node3DGizmo.retain(this: godot.Node3DGizmo) -> godot.Node3DGizmo needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.Node3DGizmo.from_address(this.parent.pointer)
+}
+
+pub fn Node3DGizmo.release(move this: godot.Node3DGizmo) needs { godot.Engine } {
+    let Node3DGizmo { parent } = move this
+    parent.release()
+}

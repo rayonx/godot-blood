@@ -1,0 +1,168 @@
+namespace godot
+
+pub linear struct AudioStreamOggVorbis { priv parent: godot.AudioStream }
+
+impl godot.EngineObject for AudioStreamOggVorbis {
+    fn class_slot() -> u32 { 87 }
+    fn class_name() -> str { "AudioStreamOggVorbis" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioStreamOggVorbis { godot.AudioStreamOggVorbis { parent: godot.AudioStream { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for AudioStreamOggVorbis {
+    fn object_address(this: AudioStreamOggVorbis) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsAudioStream for AudioStreamOggVorbis {}
+impl IsResource for AudioStreamOggVorbis {}
+
+pub fn AudioStreamOggVorbis.as_audio_stream(this: godot.AudioStreamOggVorbis) -> view godot.AudioStream { this.parent }
+
+pub fn AudioStreamOggVorbis.as_resource(this: godot.AudioStreamOggVorbis) -> view godot.Resource { this.parent.parent }
+
+pub fn AudioStreamOggVorbis.as_ref_counted(this: godot.AudioStreamOggVorbis) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn AudioStreamOggVorbis.as_object(this: godot.AudioStreamOggVorbis) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn AudioStreamOggVorbis.is_null(this: godot.AudioStreamOggVorbis) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn AudioStreamOggVorbis.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioStreamOggVorbis) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioStreamOggVorbis.new() -> godot.AudioStreamOggVorbis needs { godot.Engine } {
+    godot.AudioStreamOggVorbis.from_address(godot.Classes.create("AudioStreamOggVorbis"))
+}
+
+pub fn AudioStreamOggVorbis.retain(this: godot.AudioStreamOggVorbis) -> godot.AudioStreamOggVorbis needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.AudioStreamOggVorbis.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn AudioStreamOggVorbis.release(move this: godot.AudioStreamOggVorbis) needs { godot.Engine } {
+    let AudioStreamOggVorbis { parent } = move this
+    parent.release()
+}
+
+pub fn AudioStreamOggVorbis.load_from_buffer(stream_data: godot.PackedByteArray) -> godot.AudioStreamOggVorbis needs { godot.Engine } {
+    let stream_data_words = stream_data.raw_words()
+    let engine_args: [u64; 2] = [stream_data_words[0], stream_data_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(1064, "AudioStreamOggVorbis", "load_from_buffer", 354904730, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.AudioStreamOggVorbis.from_address(engine_ret[0])
+}
+
+pub fn AudioStreamOggVorbis.load_from_file<A: ?Discard + godot.Text>(path: A) -> godot.AudioStreamOggVorbis needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(1065, "AudioStreamOggVorbis", "load_from_file", 797568536, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.AudioStreamOggVorbis.from_address(engine_ret[0])
+}
+
+pub fn AudioStreamOggVorbis.set_packet_sequence<A: ?Discard + godot.Handle + godot.IsOggPacketSequence>(this: godot.AudioStreamOggVorbis, packet_sequence: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [packet_sequence.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1066, "AudioStreamOggVorbis", "set_packet_sequence", 438882457, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamOggVorbis.get_packet_sequence(this: godot.AudioStreamOggVorbis) -> godot.OggPacketSequence needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1067, "AudioStreamOggVorbis", "get_packet_sequence", 2801636033, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.OggPacketSequence.from_address(engine_ret[0])
+}
+
+pub fn AudioStreamOggVorbis.set_loop(this: godot.AudioStreamOggVorbis, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1068, "AudioStreamOggVorbis", "set_loop", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamOggVorbis.has_loop(this: godot.AudioStreamOggVorbis) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1069, "AudioStreamOggVorbis", "has_loop", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AudioStreamOggVorbis.set_loop_offset(this: godot.AudioStreamOggVorbis, seconds: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [seconds.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1070, "AudioStreamOggVorbis", "set_loop_offset", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamOggVorbis.get_loop_offset(this: godot.AudioStreamOggVorbis) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1071, "AudioStreamOggVorbis", "get_loop_offset", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn AudioStreamOggVorbis.set_bpm(this: godot.AudioStreamOggVorbis, bpm: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bpm.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1072, "AudioStreamOggVorbis", "set_bpm", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamOggVorbis.get_bpm(this: godot.AudioStreamOggVorbis) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1073, "AudioStreamOggVorbis", "get_bpm", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn AudioStreamOggVorbis.set_beat_count(this: godot.AudioStreamOggVorbis, count: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [count.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1074, "AudioStreamOggVorbis", "set_beat_count", 1286410249, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamOggVorbis.get_beat_count(this: godot.AudioStreamOggVorbis) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1075, "AudioStreamOggVorbis", "get_beat_count", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AudioStreamOggVorbis.set_bar_beats(this: godot.AudioStreamOggVorbis, count: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [count.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1076, "AudioStreamOggVorbis", "set_bar_beats", 1286410249, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamOggVorbis.get_bar_beats(this: godot.AudioStreamOggVorbis) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1077, "AudioStreamOggVorbis", "get_bar_beats", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AudioStreamOggVorbis.set_tags(this: godot.AudioStreamOggVorbis, tags: godot.Dictionary) needs { godot.Engine } {
+    let tags_words = tags.raw_words()
+    let engine_args: [u64; 1] = [tags_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1078, "AudioStreamOggVorbis", "set_tags", 4155329257, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamOggVorbis.get_tags(this: godot.AudioStreamOggVorbis) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1079, "AudioStreamOggVorbis", "get_tags", 3102165223, this.parent.parent.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}

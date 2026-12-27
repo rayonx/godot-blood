@@ -1,0 +1,260 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct Decal { priv pointer: u64 }
+
+impl godot.EngineObject for Decal {
+    fn class_slot() -> u32 { 204 }
+    fn class_name() -> str { "Decal" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> Decal { godot.Decal { pointer: address } }
+}
+
+impl godot.Handle for Decal {
+    fn object_address(this: Decal) -> u64 { this.pointer }
+}
+
+impl IsNode for Decal {}
+
+pub fn Decal.as_visual_instance3d(this: godot.Decal) -> godot.VisualInstance3D { godot.VisualInstance3D.from_address(this.pointer) }
+
+pub fn Decal.as_node3d(this: godot.Decal) -> godot.Node3D { godot.Node3D.from_address(this.pointer) }
+
+pub fn Decal.as_node(this: godot.Decal) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn Decal.as_object(this: godot.Decal) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn Decal.is_null(this: godot.Decal) -> bool { this.pointer == 0 }
+
+pub fn Decal.cast<T: ?Discard + godot.EngineObject>(this: godot.Decal) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Decal.new() -> godot.Decal needs { godot.Engine } {
+    godot.Decal.from_address(godot.Classes.create("Decal"))
+}
+
+pub fn Decal.free(this: godot.Decal) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct Decal.DecalTexture { pub value: i64 }
+
+pub const Decal.TEXTURE_ALBEDO: godot.Decal.DecalTexture = godot.Decal.DecalTexture { value: 0 }
+pub const Decal.TEXTURE_NORMAL: godot.Decal.DecalTexture = godot.Decal.DecalTexture { value: 1 }
+pub const Decal.TEXTURE_ORM: godot.Decal.DecalTexture = godot.Decal.DecalTexture { value: 2 }
+pub const Decal.TEXTURE_EMISSION: godot.Decal.DecalTexture = godot.Decal.DecalTexture { value: 3 }
+pub const Decal.TEXTURE_MAX: godot.Decal.DecalTexture = godot.Decal.DecalTexture { value: 4 }
+
+pub fn Decal.set_size(this: godot.Decal, size: godot.Vector3) needs { godot.Engine } {
+    let size_words = size.raw_words()
+    let engine_args: [u64; 2] = [size_words[0], size_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3123, "Decal", "set_size", 3460891852, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Decal.get_size(this: godot.Decal) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(3124, "Decal", "get_size", 3360562783, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn Decal.set_texture<B: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.Decal, r#type: godot.Decal.DecalTexture, texture: B) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [r#type.value.to_u64(), texture.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3125, "Decal", "set_texture", 2086764391, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Decal.get_texture(this: godot.Decal, r#type: godot.Decal.DecalTexture) -> godot.Texture2D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#type.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3126, "Decal", "get_texture", 3244119503, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Texture2D.from_address(engine_ret[0])
+}
+
+pub fn Decal.set_emission_energy(this: godot.Decal, energy: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [energy.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3127, "Decal", "set_emission_energy", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Decal.get_emission_energy(this: godot.Decal) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3128, "Decal", "get_emission_energy", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Decal.set_albedo_mix(this: godot.Decal, energy: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [energy.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3129, "Decal", "set_albedo_mix", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Decal.get_albedo_mix(this: godot.Decal) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3130, "Decal", "get_albedo_mix", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Decal.set_modulate(this: godot.Decal, color: godot.Color) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 2] = [color_words[0], color_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3131, "Decal", "set_modulate", 2920490490, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Decal.get_modulate(this: godot.Decal) -> godot.Color needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(3132, "Decal", "get_modulate", 3444240500, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    godot.Color.from_raw_words(engine_ret)
+}
+
+pub fn Decal.set_upper_fade(this: godot.Decal, fade: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [fade.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3133, "Decal", "set_upper_fade", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Decal.get_upper_fade(this: godot.Decal) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3134, "Decal", "get_upper_fade", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Decal.set_lower_fade(this: godot.Decal, fade: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [fade.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3135, "Decal", "set_lower_fade", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Decal.get_lower_fade(this: godot.Decal) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3136, "Decal", "get_lower_fade", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Decal.set_normal_fade(this: godot.Decal, fade: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [fade.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3137, "Decal", "set_normal_fade", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Decal.get_normal_fade(this: godot.Decal) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3138, "Decal", "get_normal_fade", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Decal.set_enable_distance_fade(this: godot.Decal, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3139, "Decal", "set_enable_distance_fade", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Decal.is_distance_fade_enabled(this: godot.Decal) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3140, "Decal", "is_distance_fade_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Decal.set_distance_fade_begin(this: godot.Decal, distance: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [distance.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3141, "Decal", "set_distance_fade_begin", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Decal.get_distance_fade_begin(this: godot.Decal) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3142, "Decal", "get_distance_fade_begin", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Decal.set_distance_fade_length(this: godot.Decal, distance: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [distance.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3143, "Decal", "set_distance_fade_length", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Decal.get_distance_fade_length(this: godot.Decal) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3144, "Decal", "get_distance_fade_length", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Decal.set_cull_mask(this: godot.Decal, mask: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mask.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3145, "Decal", "set_cull_mask", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Decal.get_cull_mask(this: godot.Decal) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3146, "Decal", "get_cull_mask", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Decal.get_texture_albedo(this: godot.Decal) -> godot.Texture2D needs { godot.Engine } {
+    this.get_texture(godot.Decal.TEXTURE_ALBEDO)
+}
+
+pub fn Decal.set_texture_albedo<A: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.Decal, texture: A) needs { godot.Engine } {
+    this.set_texture(godot.Decal.TEXTURE_ALBEDO, texture)
+}
+
+pub fn Decal.get_texture_normal(this: godot.Decal) -> godot.Texture2D needs { godot.Engine } {
+    this.get_texture(godot.Decal.TEXTURE_NORMAL)
+}
+
+pub fn Decal.set_texture_normal<A: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.Decal, texture: A) needs { godot.Engine } {
+    this.set_texture(godot.Decal.TEXTURE_NORMAL, texture)
+}
+
+pub fn Decal.get_texture_orm(this: godot.Decal) -> godot.Texture2D needs { godot.Engine } {
+    this.get_texture(godot.Decal.TEXTURE_ORM)
+}
+
+pub fn Decal.set_texture_orm<A: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.Decal, texture: A) needs { godot.Engine } {
+    this.set_texture(godot.Decal.TEXTURE_ORM, texture)
+}
+
+pub fn Decal.get_texture_emission(this: godot.Decal) -> godot.Texture2D needs { godot.Engine } {
+    this.get_texture(godot.Decal.TEXTURE_EMISSION)
+}
+
+pub fn Decal.set_texture_emission<A: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.Decal, texture: A) needs { godot.Engine } {
+    this.set_texture(godot.Decal.TEXTURE_EMISSION, texture)
+}

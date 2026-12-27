@@ -1,0 +1,77 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct OmniLight3D { priv pointer: u64 }
+
+impl godot.EngineObject for OmniLight3D {
+    fn class_slot() -> u32 { 491 }
+    fn class_name() -> str { "OmniLight3D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> OmniLight3D { godot.OmniLight3D { pointer: address } }
+}
+
+impl godot.Handle for OmniLight3D {
+    fn object_address(this: OmniLight3D) -> u64 { this.pointer }
+}
+
+impl IsLight3D for OmniLight3D {}
+impl IsNode for OmniLight3D {}
+
+pub fn OmniLight3D.as_light3d(this: godot.OmniLight3D) -> godot.Light3D { godot.Light3D.from_address(this.pointer) }
+
+pub fn OmniLight3D.as_visual_instance3d(this: godot.OmniLight3D) -> godot.VisualInstance3D { godot.VisualInstance3D.from_address(this.pointer) }
+
+pub fn OmniLight3D.as_node3d(this: godot.OmniLight3D) -> godot.Node3D { godot.Node3D.from_address(this.pointer) }
+
+pub fn OmniLight3D.as_node(this: godot.OmniLight3D) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn OmniLight3D.as_object(this: godot.OmniLight3D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn OmniLight3D.is_null(this: godot.OmniLight3D) -> bool { this.pointer == 0 }
+
+pub fn OmniLight3D.cast<T: ?Discard + godot.EngineObject>(this: godot.OmniLight3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn OmniLight3D.new() -> godot.OmniLight3D needs { godot.Engine } {
+    godot.OmniLight3D.from_address(godot.Classes.create("OmniLight3D"))
+}
+
+pub fn OmniLight3D.free(this: godot.OmniLight3D) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct OmniLight3D.ShadowMode { pub value: i64 }
+
+pub const OmniLight3D.SHADOW_DUAL_PARABOLOID: godot.OmniLight3D.ShadowMode = godot.OmniLight3D.ShadowMode { value: 0 }
+pub const OmniLight3D.SHADOW_CUBE: godot.OmniLight3D.ShadowMode = godot.OmniLight3D.ShadowMode { value: 1 }
+
+pub fn OmniLight3D.set_shadow_mode(this: godot.OmniLight3D, mode: godot.OmniLight3D.ShadowMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8287, "OmniLight3D", "set_shadow_mode", 121862228, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn OmniLight3D.get_shadow_mode(this: godot.OmniLight3D) -> godot.OmniLight3D.ShadowMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8288, "OmniLight3D", "get_shadow_mode", 4181586331, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.OmniLight3D.ShadowMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn OmniLight3D.get_omni_range(this: godot.OmniLight3D) -> f64 needs { godot.Engine } {
+    this.as_light3d().get_param(godot.Light3D.PARAM_RANGE)
+}
+
+pub fn OmniLight3D.set_omni_range(this: godot.OmniLight3D, value: f64) needs { godot.Engine } {
+    this.as_light3d().set_param(godot.Light3D.PARAM_RANGE, value)
+}
+
+pub fn OmniLight3D.get_omni_attenuation(this: godot.OmniLight3D) -> f64 needs { godot.Engine } {
+    this.as_light3d().get_param(godot.Light3D.PARAM_ATTENUATION)
+}
+
+pub fn OmniLight3D.set_omni_attenuation(this: godot.OmniLight3D, value: f64) needs { godot.Engine } {
+    this.as_light3d().set_param(godot.Light3D.PARAM_ATTENUATION, value)
+}

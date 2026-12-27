@@ -1,0 +1,640 @@
+namespace godot
+
+pub linear struct AudioStreamPlaylist { priv parent: godot.AudioStream }
+
+impl godot.EngineObject for AudioStreamPlaylist {
+    fn class_slot() -> u32 { 98 }
+    fn class_name() -> str { "AudioStreamPlaylist" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioStreamPlaylist { godot.AudioStreamPlaylist { parent: godot.AudioStream { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for AudioStreamPlaylist {
+    fn object_address(this: AudioStreamPlaylist) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsAudioStream for AudioStreamPlaylist {}
+impl IsResource for AudioStreamPlaylist {}
+
+pub fn AudioStreamPlaylist.as_audio_stream(this: godot.AudioStreamPlaylist) -> view godot.AudioStream { this.parent }
+
+pub fn AudioStreamPlaylist.as_resource(this: godot.AudioStreamPlaylist) -> view godot.Resource { this.parent.parent }
+
+pub fn AudioStreamPlaylist.as_ref_counted(this: godot.AudioStreamPlaylist) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn AudioStreamPlaylist.as_object(this: godot.AudioStreamPlaylist) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn AudioStreamPlaylist.is_null(this: godot.AudioStreamPlaylist) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn AudioStreamPlaylist.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioStreamPlaylist) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioStreamPlaylist.new() -> godot.AudioStreamPlaylist needs { godot.Engine } {
+    godot.AudioStreamPlaylist.from_address(godot.Classes.create("AudioStreamPlaylist"))
+}
+
+pub fn AudioStreamPlaylist.retain(this: godot.AudioStreamPlaylist) -> godot.AudioStreamPlaylist needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.AudioStreamPlaylist.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn AudioStreamPlaylist.release(move this: godot.AudioStreamPlaylist) needs { godot.Engine } {
+    let AudioStreamPlaylist { parent } = move this
+    parent.release()
+}
+
+pub const AudioStreamPlaylist.MAX_STREAMS: i64 = 64
+
+pub fn AudioStreamPlaylist.set_stream_count(this: godot.AudioStreamPlaylist, stream_count: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [stream_count.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1210, "AudioStreamPlaylist", "set_stream_count", 1286410249, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlaylist.get_stream_count(this: godot.AudioStreamPlaylist) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1211, "AudioStreamPlaylist", "get_stream_count", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AudioStreamPlaylist.get_bpm(this: godot.AudioStreamPlaylist) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1212, "AudioStreamPlaylist", "get_bpm", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn AudioStreamPlaylist.set_list_stream<B: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, stream_index: i64, audio_stream: B) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [stream_index.to_u64(), audio_stream.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1213, "AudioStreamPlaylist", "set_list_stream", 111075094, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlaylist.get_list_stream(this: godot.AudioStreamPlaylist, stream_index: i64) -> godot.AudioStream needs { godot.Engine } {
+    let engine_args: [u64; 1] = [stream_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1214, "AudioStreamPlaylist", "get_list_stream", 2739380747, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.AudioStream.from_address(engine_ret[0])
+}
+
+pub fn AudioStreamPlaylist.set_shuffle(this: godot.AudioStreamPlaylist, shuffle: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if shuffle { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1215, "AudioStreamPlaylist", "set_shuffle", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlaylist.get_shuffle(this: godot.AudioStreamPlaylist) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1216, "AudioStreamPlaylist", "get_shuffle", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AudioStreamPlaylist.set_fade_time(this: godot.AudioStreamPlaylist, dec: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [dec.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1217, "AudioStreamPlaylist", "set_fade_time", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlaylist.get_fade_time(this: godot.AudioStreamPlaylist) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1218, "AudioStreamPlaylist", "get_fade_time", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn AudioStreamPlaylist.set_loop(this: godot.AudioStreamPlaylist, r#loop: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if r#loop { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1219, "AudioStreamPlaylist", "set_loop", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlaylist.has_loop(this: godot.AudioStreamPlaylist) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1220, "AudioStreamPlaylist", "has_loop", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AudioStreamPlaylist.get_stream_0(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(0)
+}
+
+pub fn AudioStreamPlaylist.set_stream_0<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(0, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_1(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(1)
+}
+
+pub fn AudioStreamPlaylist.set_stream_1<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(1, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_2(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(2)
+}
+
+pub fn AudioStreamPlaylist.set_stream_2<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(2, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_3(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(3)
+}
+
+pub fn AudioStreamPlaylist.set_stream_3<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(3, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_4(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(4)
+}
+
+pub fn AudioStreamPlaylist.set_stream_4<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(4, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_5(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(5)
+}
+
+pub fn AudioStreamPlaylist.set_stream_5<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(5, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_6(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(6)
+}
+
+pub fn AudioStreamPlaylist.set_stream_6<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(6, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_7(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(7)
+}
+
+pub fn AudioStreamPlaylist.set_stream_7<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(7, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_8(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(8)
+}
+
+pub fn AudioStreamPlaylist.set_stream_8<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(8, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_9(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(9)
+}
+
+pub fn AudioStreamPlaylist.set_stream_9<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(9, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_10(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(10)
+}
+
+pub fn AudioStreamPlaylist.set_stream_10<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(10, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_11(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(11)
+}
+
+pub fn AudioStreamPlaylist.set_stream_11<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(11, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_12(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(12)
+}
+
+pub fn AudioStreamPlaylist.set_stream_12<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(12, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_13(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(13)
+}
+
+pub fn AudioStreamPlaylist.set_stream_13<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(13, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_14(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(14)
+}
+
+pub fn AudioStreamPlaylist.set_stream_14<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(14, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_15(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(15)
+}
+
+pub fn AudioStreamPlaylist.set_stream_15<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(15, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_16(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(16)
+}
+
+pub fn AudioStreamPlaylist.set_stream_16<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(16, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_17(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(17)
+}
+
+pub fn AudioStreamPlaylist.set_stream_17<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(17, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_18(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(18)
+}
+
+pub fn AudioStreamPlaylist.set_stream_18<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(18, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_19(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(19)
+}
+
+pub fn AudioStreamPlaylist.set_stream_19<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(19, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_20(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(20)
+}
+
+pub fn AudioStreamPlaylist.set_stream_20<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(20, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_21(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(21)
+}
+
+pub fn AudioStreamPlaylist.set_stream_21<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(21, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_22(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(22)
+}
+
+pub fn AudioStreamPlaylist.set_stream_22<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(22, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_23(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(23)
+}
+
+pub fn AudioStreamPlaylist.set_stream_23<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(23, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_24(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(24)
+}
+
+pub fn AudioStreamPlaylist.set_stream_24<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(24, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_25(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(25)
+}
+
+pub fn AudioStreamPlaylist.set_stream_25<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(25, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_26(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(26)
+}
+
+pub fn AudioStreamPlaylist.set_stream_26<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(26, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_27(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(27)
+}
+
+pub fn AudioStreamPlaylist.set_stream_27<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(27, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_28(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(28)
+}
+
+pub fn AudioStreamPlaylist.set_stream_28<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(28, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_29(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(29)
+}
+
+pub fn AudioStreamPlaylist.set_stream_29<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(29, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_30(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(30)
+}
+
+pub fn AudioStreamPlaylist.set_stream_30<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(30, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_31(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(31)
+}
+
+pub fn AudioStreamPlaylist.set_stream_31<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(31, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_32(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(32)
+}
+
+pub fn AudioStreamPlaylist.set_stream_32<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(32, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_33(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(33)
+}
+
+pub fn AudioStreamPlaylist.set_stream_33<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(33, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_34(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(34)
+}
+
+pub fn AudioStreamPlaylist.set_stream_34<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(34, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_35(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(35)
+}
+
+pub fn AudioStreamPlaylist.set_stream_35<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(35, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_36(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(36)
+}
+
+pub fn AudioStreamPlaylist.set_stream_36<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(36, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_37(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(37)
+}
+
+pub fn AudioStreamPlaylist.set_stream_37<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(37, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_38(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(38)
+}
+
+pub fn AudioStreamPlaylist.set_stream_38<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(38, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_39(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(39)
+}
+
+pub fn AudioStreamPlaylist.set_stream_39<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(39, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_40(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(40)
+}
+
+pub fn AudioStreamPlaylist.set_stream_40<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(40, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_41(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(41)
+}
+
+pub fn AudioStreamPlaylist.set_stream_41<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(41, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_42(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(42)
+}
+
+pub fn AudioStreamPlaylist.set_stream_42<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(42, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_43(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(43)
+}
+
+pub fn AudioStreamPlaylist.set_stream_43<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(43, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_44(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(44)
+}
+
+pub fn AudioStreamPlaylist.set_stream_44<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(44, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_45(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(45)
+}
+
+pub fn AudioStreamPlaylist.set_stream_45<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(45, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_46(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(46)
+}
+
+pub fn AudioStreamPlaylist.set_stream_46<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(46, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_47(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(47)
+}
+
+pub fn AudioStreamPlaylist.set_stream_47<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(47, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_48(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(48)
+}
+
+pub fn AudioStreamPlaylist.set_stream_48<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(48, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_49(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(49)
+}
+
+pub fn AudioStreamPlaylist.set_stream_49<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(49, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_50(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(50)
+}
+
+pub fn AudioStreamPlaylist.set_stream_50<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(50, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_51(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(51)
+}
+
+pub fn AudioStreamPlaylist.set_stream_51<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(51, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_52(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(52)
+}
+
+pub fn AudioStreamPlaylist.set_stream_52<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(52, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_53(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(53)
+}
+
+pub fn AudioStreamPlaylist.set_stream_53<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(53, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_54(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(54)
+}
+
+pub fn AudioStreamPlaylist.set_stream_54<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(54, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_55(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(55)
+}
+
+pub fn AudioStreamPlaylist.set_stream_55<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(55, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_56(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(56)
+}
+
+pub fn AudioStreamPlaylist.set_stream_56<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(56, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_57(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(57)
+}
+
+pub fn AudioStreamPlaylist.set_stream_57<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(57, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_58(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(58)
+}
+
+pub fn AudioStreamPlaylist.set_stream_58<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(58, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_59(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(59)
+}
+
+pub fn AudioStreamPlaylist.set_stream_59<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(59, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_60(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(60)
+}
+
+pub fn AudioStreamPlaylist.set_stream_60<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(60, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_61(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(61)
+}
+
+pub fn AudioStreamPlaylist.set_stream_61<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(61, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_62(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(62)
+}
+
+pub fn AudioStreamPlaylist.set_stream_62<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(62, audio_stream)
+}
+
+pub fn AudioStreamPlaylist.get_stream_63(this: godot.AudioStreamPlaylist) -> godot.AudioStream needs { godot.Engine } {
+    this.get_list_stream(63)
+}
+
+pub fn AudioStreamPlaylist.set_stream_63<A: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, audio_stream: A) needs { godot.Engine } {
+    this.set_list_stream(63, audio_stream)
+}

@@ -1,0 +1,106 @@
+namespace bench_binding
+
+pub struct BenchBlood {}
+
+const BENCH: std.hot.BoxKey<BenchBlood> = godot.key<BenchBlood>()
+
+priv fn position(i: i64, frame: i64) -> godot.Vector2 {
+    godot.Vector2 {
+        x: ((i * 31 + frame * 17) % 1920).to_f32()
+        y: ((i * 17 + frame * 31) % 1080).to_f32()
+    }
+}
+
+priv fn fold(acc: i64, p: godot.Vector2) -> i64 {
+    (acc * 31 + p.x.to_i64() * 1080 + p.y.to_i64()) % 2147483647
+}
+
+fn BenchBlood.nearest(mut bench: BenchBlood, ticks: i64) -> i64 {
+    let n: u64 = 1000
+    let x = Vec.filled<i64>(n, 0)
+    let y = Vec.filled<i64>(n, 0)
+    let s: i64 = 42
+    for i in 0..n {
+        s = (s * 1103515245 + 12345) % 2147483648
+        x[i] = s % 10000
+        s = (s * 1103515245 + 12345) % 2147483648
+        y[i] = s % 10000
+    }
+    let acc: i64 = 0
+    for t in 0..ticks {
+        for i in 0..n {
+            let best: i64 = 9000000000000
+            let xi = x[i]
+            let yi = y[i]
+            for j in 0..n {
+                if i != j {
+                    let dx = xi - x[j]
+                    let dy = yi - y[j]
+                    let d = dx * dx + dy * dy
+                    if d < best {
+                        best = d
+                    }
+                }
+            }
+            acc += best
+        }
+        for i in 0..n {
+            x[i] = (x[i] + (i % 7).to_i64() - 3 + 10000) % 10000
+            y[i] = (y[i] + (i % 5).to_i64() - 2 + 10000) % 10000
+        }
+    }
+    acc
+}
+
+fn BenchBlood.nodes(mut bench: BenchBlood, parent: godot.Object, count: i64, frames: i64) -> i64 needs { godot.Engine } {
+    let .Some(root) = parent.cast<godot.Node>() else { return 0 }
+    let children = Vec.with_capacity<godot.Node2D>(count.to_u64())
+    for i in 0..count {
+        let node = godot.Node2D.new()
+        root.add_child(node)
+        children.push(node)
+    }
+    for frame in 0..frames {
+        for i in 0..children.len() {
+            children[i].set_position(position(i.to_i64(), frame))
+        }
+    }
+    let acc: i64 = 0
+    for node in children {
+        acc = fold(acc, node.get_position())
+    }
+    acc
+}
+
+fn BenchBlood.bulk(mut bench: BenchBlood, count: i64, frames: i64) -> i64 needs { godot.Engine } {
+    let polygon = godot.Polygon2D.new()
+    let points = Vec.filled<godot.Vector2>(count.to_u64(), godot.Vector2 { x: 0.0, y: 0.0 })
+    for frame in 0..frames {
+        for i in 0..points.len() {
+            points[i] = position(i.to_i64(), frame)
+        }
+        let packed = godot.PackedVector2Array.from_slice(points)
+        polygon.set_polygon(packed)
+        packed.release()
+    }
+    let packed = polygon.get_polygon()
+    let acc: i64 = 0
+    for p in packed.to_vec() {
+        acc = fold(acc, p)
+    }
+    packed.release()
+    polygon.free()
+    acc
+}
+
+@export("godot_blood_init")
+pub fn init(get_proc_address: u64, handle: u64, initialization: u64) -> u8 needs { godot.Engine } {
+    godot.run(get_proc_address, handle, initialization) { library =>
+        library.class("BenchBlood", "RefCounted", { => BenchBlood {} }) { class =>
+            class.key(BENCH)
+            class.method1("nearest", "ticks", BenchBlood.nearest)
+            class.method3("nodes", "parent", "count", "frames", BenchBlood.nodes)
+            class.method2("bulk", "count", "frames", BenchBlood.bulk)
+        }
+    }
+}

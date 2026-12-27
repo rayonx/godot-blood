@@ -1,0 +1,43 @@
+namespace godot
+
+pub linear struct ImageFormatLoader { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for ImageFormatLoader {
+    fn class_slot() -> u32 { 358 }
+    fn class_name() -> str { "ImageFormatLoader" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ImageFormatLoader { godot.ImageFormatLoader { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for ImageFormatLoader {
+    fn object_address(this: ImageFormatLoader) -> u64 { this.parent.pointer }
+}
+
+pub fn ImageFormatLoader.as_ref_counted(this: godot.ImageFormatLoader) -> view godot.RefCounted { this.parent }
+
+pub fn ImageFormatLoader.as_object(this: godot.ImageFormatLoader) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn ImageFormatLoader.is_null(this: godot.ImageFormatLoader) -> bool { this.parent.pointer == 0 }
+
+pub fn ImageFormatLoader.cast<T: ?Discard + godot.EngineObject>(this: godot.ImageFormatLoader) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ImageFormatLoader.retain(this: godot.ImageFormatLoader) -> godot.ImageFormatLoader needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.ImageFormatLoader.from_address(this.parent.pointer)
+}
+
+pub fn ImageFormatLoader.release(move this: godot.ImageFormatLoader) needs { godot.Engine } {
+    let ImageFormatLoader { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct ImageFormatLoader.LoaderFlags { pub value: i64 }
+
+pub fn ImageFormatLoader.LoaderFlags.with(this: godot.ImageFormatLoader.LoaderFlags, other: godot.ImageFormatLoader.LoaderFlags) -> godot.ImageFormatLoader.LoaderFlags { godot.ImageFormatLoader.LoaderFlags { value: this.value | other.value } }
+
+pub fn ImageFormatLoader.LoaderFlags.has(this: godot.ImageFormatLoader.LoaderFlags, other: godot.ImageFormatLoader.LoaderFlags) -> bool { this.value & other.value == other.value }
+
+pub const ImageFormatLoader.FLAG_NONE: godot.ImageFormatLoader.LoaderFlags = godot.ImageFormatLoader.LoaderFlags { value: 0 }
+pub const ImageFormatLoader.FLAG_FORCE_LINEAR: godot.ImageFormatLoader.LoaderFlags = godot.ImageFormatLoader.LoaderFlags { value: 1 }
+pub const ImageFormatLoader.FLAG_CONVERT_COLORS: godot.ImageFormatLoader.LoaderFlags = godot.ImageFormatLoader.LoaderFlags { value: 2 }

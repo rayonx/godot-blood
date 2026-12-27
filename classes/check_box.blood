@@ -1,0 +1,43 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct CheckBox { priv pointer: u64 }
+
+impl godot.EngineObject for CheckBox {
+    fn class_slot() -> u32 { 155 }
+    fn class_name() -> str { "CheckBox" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> CheckBox { godot.CheckBox { pointer: address } }
+}
+
+impl godot.Handle for CheckBox {
+    fn object_address(this: CheckBox) -> u64 { this.pointer }
+}
+
+impl IsButton for CheckBox {}
+impl IsControl for CheckBox {}
+impl IsNode for CheckBox {}
+
+pub fn CheckBox.as_button(this: godot.CheckBox) -> godot.Button { godot.Button.from_address(this.pointer) }
+
+pub fn CheckBox.as_base_button(this: godot.CheckBox) -> godot.BaseButton { godot.BaseButton.from_address(this.pointer) }
+
+pub fn CheckBox.as_control(this: godot.CheckBox) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn CheckBox.as_canvas_item(this: godot.CheckBox) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn CheckBox.as_node(this: godot.CheckBox) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn CheckBox.as_object(this: godot.CheckBox) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn CheckBox.is_null(this: godot.CheckBox) -> bool { this.pointer == 0 }
+
+pub fn CheckBox.cast<T: ?Discard + godot.EngineObject>(this: godot.CheckBox) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn CheckBox.new() -> godot.CheckBox needs { godot.Engine } {
+    godot.CheckBox.from_address(godot.Classes.create("CheckBox"))
+}
+
+pub fn CheckBox.free(this: godot.CheckBox) needs { godot.Engine } {
+    this.as_object().free()
+}

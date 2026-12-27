@@ -1,0 +1,58 @@
+namespace godot
+
+pub linear struct TextureLayeredRD { priv parent: godot.TextureLayered }
+
+impl godot.EngineObject for TextureLayeredRD {
+    fn class_slot() -> u32 { 829 }
+    fn class_name() -> str { "TextureLayeredRD" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> TextureLayeredRD { godot.TextureLayeredRD { parent: godot.TextureLayered { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for TextureLayeredRD {
+    fn object_address(this: TextureLayeredRD) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsTextureLayered for TextureLayeredRD {}
+impl IsTexture for TextureLayeredRD {}
+impl IsResource for TextureLayeredRD {}
+
+pub fn TextureLayeredRD.as_texture_layered(this: godot.TextureLayeredRD) -> view godot.TextureLayered { this.parent }
+
+pub fn TextureLayeredRD.as_texture(this: godot.TextureLayeredRD) -> view godot.Texture { this.parent.parent }
+
+pub fn TextureLayeredRD.as_resource(this: godot.TextureLayeredRD) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn TextureLayeredRD.as_ref_counted(this: godot.TextureLayeredRD) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn TextureLayeredRD.as_object(this: godot.TextureLayeredRD) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn TextureLayeredRD.is_null(this: godot.TextureLayeredRD) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn TextureLayeredRD.cast<T: ?Discard + godot.EngineObject>(this: godot.TextureLayeredRD) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn TextureLayeredRD.retain(this: godot.TextureLayeredRD) -> godot.TextureLayeredRD needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.TextureLayeredRD.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn TextureLayeredRD.release(move this: godot.TextureLayeredRD) needs { godot.Engine } {
+    let TextureLayeredRD { parent } = move this
+    parent.release()
+}
+
+pub fn TextureLayeredRD.set_texture_rd_rid(this: godot.TextureLayeredRD, texture_rd_rid: godot.RID) needs { godot.Engine } {
+    let texture_rd_rid_words = texture_rd_rid.raw_words()
+    let engine_args: [u64; 1] = [texture_rd_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13438, "TextureLayeredRD", "set_texture_rd_rid", 2722037293, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextureLayeredRD.get_texture_rd_rid(this: godot.TextureLayeredRD) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13439, "TextureLayeredRD", "get_texture_rd_rid", 2944877500, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}

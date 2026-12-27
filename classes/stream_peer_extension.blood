@@ -1,0 +1,44 @@
+namespace godot
+
+pub linear struct StreamPeerExtension { priv parent: godot.StreamPeer }
+
+impl godot.EngineObject for StreamPeerExtension {
+    fn class_slot() -> u32 { 788 }
+    fn class_name() -> str { "StreamPeerExtension" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> StreamPeerExtension { godot.StreamPeerExtension { parent: godot.StreamPeer { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for StreamPeerExtension {
+    fn object_address(this: StreamPeerExtension) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsStreamPeer for StreamPeerExtension {}
+
+pub fn StreamPeerExtension.as_stream_peer(this: godot.StreamPeerExtension) -> view godot.StreamPeer { this.parent }
+
+pub fn StreamPeerExtension.as_ref_counted(this: godot.StreamPeerExtension) -> view godot.RefCounted { this.parent.parent }
+
+pub fn StreamPeerExtension.as_object(this: godot.StreamPeerExtension) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn StreamPeerExtension.is_null(this: godot.StreamPeerExtension) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn StreamPeerExtension.cast<T: ?Discard + godot.EngineObject>(this: godot.StreamPeerExtension) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn StreamPeerExtension.new() -> godot.StreamPeerExtension needs { godot.Engine } {
+    godot.StreamPeerExtension.from_address(godot.Classes.create("StreamPeerExtension"))
+}
+
+pub fn StreamPeerExtension.retain(this: godot.StreamPeerExtension) -> godot.StreamPeerExtension needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.StreamPeerExtension.from_address(this.parent.parent.pointer)
+}
+
+pub fn StreamPeerExtension.release(move this: godot.StreamPeerExtension) needs { godot.Engine } {
+    let StreamPeerExtension { parent } = move this
+    parent.release()
+}
+
+pub fn StreamPeerExtension.on_get_available_bytes<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_available_bytes", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}

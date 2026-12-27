@@ -1,0 +1,781 @@
+namespace godot
+
+pub fn Array.new() -> Array needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(1506, TYPE_ARRAY, 0)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    array_from_words(ret)
+}
+
+pub fn Array.from_array(from: Array) -> Array needs { Engine } {
+    let from_packed: [u64; 1] = array_words(from)
+    let args: [u64; 1] = [from_packed[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(1507, TYPE_ARRAY, 1)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    array_from_words(ret)
+}
+
+pub fn Array.new_typed<C: ?Discard + Text, D: ?Discard + Argument>(base: Array, type: i64, class_name: C, script: D) -> Array needs { Engine } {
+    let base_packed: [u64; 1] = array_words(base)
+    let class_name_held = hold_text(TYPE_STRING_NAME, class_name)
+    defer drop_held(move class_name_held)
+    let script_held = hold_variant(script)
+    defer drop_held(move script_held)
+    let args: [u64; 6] = [base_packed[0], type.to_u64(), class_name_held.words[0], script_held.words[0], script_held.words[1], script_held.words[2]]
+    let offsets: [u32; 4] = [0, 1, 2, 3]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(1508, TYPE_ARRAY, 2)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    array_from_words(ret)
+}
+
+pub fn Array.from_packed_byte_array(from: PackedByteArray) -> Array needs { Engine } {
+    let from_packed: [u64; 2] = packedbytearray_words(from)
+    let args: [u64; 2] = [from_packed[0], from_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(1509, TYPE_ARRAY, 3)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    array_from_words(ret)
+}
+
+pub fn Array.from_packed_int32_array(from: PackedInt32Array) -> Array needs { Engine } {
+    let from_packed: [u64; 2] = packedint32array_words(from)
+    let args: [u64; 2] = [from_packed[0], from_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(1510, TYPE_ARRAY, 4)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    array_from_words(ret)
+}
+
+pub fn Array.from_packed_int64_array(from: PackedInt64Array) -> Array needs { Engine } {
+    let from_packed: [u64; 2] = packedint64array_words(from)
+    let args: [u64; 2] = [from_packed[0], from_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(1511, TYPE_ARRAY, 5)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    array_from_words(ret)
+}
+
+pub fn Array.from_packed_float32_array(from: PackedFloat32Array) -> Array needs { Engine } {
+    let from_packed: [u64; 2] = packedfloat32array_words(from)
+    let args: [u64; 2] = [from_packed[0], from_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(1512, TYPE_ARRAY, 6)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    array_from_words(ret)
+}
+
+pub fn Array.from_packed_float64_array(from: PackedFloat64Array) -> Array needs { Engine } {
+    let from_packed: [u64; 2] = packedfloat64array_words(from)
+    let args: [u64; 2] = [from_packed[0], from_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(1513, TYPE_ARRAY, 7)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    array_from_words(ret)
+}
+
+pub fn Array.from_packed_string_array(from: PackedStringArray) -> Array needs { Engine } {
+    let from_packed: [u64; 2] = packedstringarray_words(from)
+    let args: [u64; 2] = [from_packed[0], from_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(1514, TYPE_ARRAY, 8)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    array_from_words(ret)
+}
+
+pub fn Array.from_packed_vector2_array(from: PackedVector2Array) -> Array needs { Engine } {
+    let from_packed: [u64; 2] = packedvector2array_words(from)
+    let args: [u64; 2] = [from_packed[0], from_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(1515, TYPE_ARRAY, 9)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    array_from_words(ret)
+}
+
+pub fn Array.from_packed_vector3_array(from: PackedVector3Array) -> Array needs { Engine } {
+    let from_packed: [u64; 2] = packedvector3array_words(from)
+    let args: [u64; 2] = [from_packed[0], from_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(1516, TYPE_ARRAY, 10)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    array_from_words(ret)
+}
+
+pub fn Array.from_packed_color_array(from: PackedColorArray) -> Array needs { Engine } {
+    let from_packed: [u64; 2] = packedcolorarray_words(from)
+    let args: [u64; 2] = [from_packed[0], from_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(1517, TYPE_ARRAY, 11)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    array_from_words(ret)
+}
+
+pub fn Array.from_packed_vector4_array(from: PackedVector4Array) -> Array needs { Engine } {
+    let from_packed: [u64; 2] = packedvector4array_words(from)
+    let args: [u64; 2] = [from_packed[0], from_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(1518, TYPE_ARRAY, 12)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    array_from_words(ret)
+}
+
+pub fn Array.get_index(value: Array, index: i64) -> Variant needs { Engine } {
+    let base: [u64; 1] = array_words(value)
+    let ret: [u64; 3] = [0, 0, 0]
+    let function = Builtin.index_getter(1519, TYPE_ARRAY)
+    Builtin.get_index(function, base, index, mut ret)
+    variant_from_words(ret)
+}
+
+pub fn Array.set_index<B: ?Discard + Argument>(mut value: Array, index: i64, to: B) needs { Engine } {
+    let to_held = hold_variant(to)
+    defer drop_held(move to_held)
+    let args: [u64; 3] = [to_held.words[0], to_held.words[1], to_held.words[2]]
+    let function = Builtin.index_setter(1520, TYPE_ARRAY)
+    Builtin.set_index(function, mut value.words, index, args)
+}
+
+pub fn Array.size(value: Array) -> i64 needs { Engine } {
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1521, TYPE_ARRAY, "size", 3173160232)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn Array.is_empty(value: Array) -> bool needs { Engine } {
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1522, TYPE_ARRAY, "is_empty", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn Array.clear(mut value: Array) needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1523, TYPE_ARRAY, "clear", 3218959716)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+}
+
+pub fn Array.hash(value: Array) -> i64 needs { Engine } {
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1524, TYPE_ARRAY, "hash", 3173160232)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn Array.assign(mut value: Array, array: Array) needs { Engine } {
+    let array_packed: [u64; 1] = array_words(array)
+    let args: [u64; 1] = [array_packed[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1525, TYPE_ARRAY, "assign", 2307260970)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+}
+
+pub fn Array.get(value: Array, index: i64) -> Variant needs { Engine } {
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [index.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 3] = [0, 0, 0]
+    let function = Builtin.method(1526, TYPE_ARRAY, "get", 708700221)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    variant_from_words(ret)
+}
+
+pub fn Array.set<B: ?Discard + Argument>(mut target: Array, index: i64, value: B) needs { Engine } {
+    let value_held = hold_variant(value)
+    defer drop_held(move value_held)
+    let args: [u64; 4] = [index.to_u64(), value_held.words[0], value_held.words[1], value_held.words[2]]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1527, TYPE_ARRAY, "set", 3798478031)
+    Builtin.method_call_mut(function, mut target.words, mut ret, args, offsets)
+}
+
+pub fn Array.push_back<A: ?Discard + Argument>(mut target: Array, value: A) needs { Engine } {
+    let value_held = hold_variant(value)
+    defer drop_held(move value_held)
+    let args: [u64; 3] = [value_held.words[0], value_held.words[1], value_held.words[2]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1528, TYPE_ARRAY, "push_back", 3316032543)
+    Builtin.method_call_mut(function, mut target.words, mut ret, args, offsets)
+}
+
+pub fn Array.push_front<A: ?Discard + Argument>(mut target: Array, value: A) needs { Engine } {
+    let value_held = hold_variant(value)
+    defer drop_held(move value_held)
+    let args: [u64; 3] = [value_held.words[0], value_held.words[1], value_held.words[2]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1529, TYPE_ARRAY, "push_front", 3316032543)
+    Builtin.method_call_mut(function, mut target.words, mut ret, args, offsets)
+}
+
+pub fn Array.append<A: ?Discard + Argument>(mut target: Array, value: A) needs { Engine } {
+    let value_held = hold_variant(value)
+    defer drop_held(move value_held)
+    let args: [u64; 3] = [value_held.words[0], value_held.words[1], value_held.words[2]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1530, TYPE_ARRAY, "append", 3316032543)
+    Builtin.method_call_mut(function, mut target.words, mut ret, args, offsets)
+}
+
+pub fn Array.append_array(mut value: Array, array: Array) needs { Engine } {
+    let array_packed: [u64; 1] = array_words(array)
+    let args: [u64; 1] = [array_packed[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1531, TYPE_ARRAY, "append_array", 2307260970)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+}
+
+pub fn Array.resize(mut value: Array, size: i64) -> i64 needs { Engine } {
+    let args: [u64; 1] = [size.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1532, TYPE_ARRAY, "resize", 848867239)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn Array.insert<B: ?Discard + Argument>(mut target: Array, position: i64, value: B) -> i64 needs { Engine } {
+    let value_held = hold_variant(value)
+    defer drop_held(move value_held)
+    let args: [u64; 4] = [position.to_u64(), value_held.words[0], value_held.words[1], value_held.words[2]]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1533, TYPE_ARRAY, "insert", 3176316662)
+    Builtin.method_call_mut(function, mut target.words, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn Array.remove_at(mut value: Array, position: i64) needs { Engine } {
+    let args: [u64; 1] = [position.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1534, TYPE_ARRAY, "remove_at", 2823966027)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+}
+
+pub fn Array.fill<A: ?Discard + Argument>(mut target: Array, value: A) needs { Engine } {
+    let value_held = hold_variant(value)
+    defer drop_held(move value_held)
+    let args: [u64; 3] = [value_held.words[0], value_held.words[1], value_held.words[2]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1535, TYPE_ARRAY, "fill", 3316032543)
+    Builtin.method_call_mut(function, mut target.words, mut ret, args, offsets)
+}
+
+pub fn Array.erase<A: ?Discard + Argument>(mut target: Array, value: A) needs { Engine } {
+    let value_held = hold_variant(value)
+    defer drop_held(move value_held)
+    let args: [u64; 3] = [value_held.words[0], value_held.words[1], value_held.words[2]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1536, TYPE_ARRAY, "erase", 3316032543)
+    Builtin.method_call_mut(function, mut target.words, mut ret, args, offsets)
+}
+
+pub fn Array.front(value: Array) -> Variant needs { Engine } {
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 3] = [0, 0, 0]
+    let function = Builtin.method(1537, TYPE_ARRAY, "front", 1460142086)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    variant_from_words(ret)
+}
+
+pub fn Array.back(value: Array) -> Variant needs { Engine } {
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 3] = [0, 0, 0]
+    let function = Builtin.method(1538, TYPE_ARRAY, "back", 1460142086)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    variant_from_words(ret)
+}
+
+pub fn Array.pick_random(value: Array) -> Variant needs { Engine } {
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 3] = [0, 0, 0]
+    let function = Builtin.method(1539, TYPE_ARRAY, "pick_random", 1460142086)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    variant_from_words(ret)
+}
+
+pub fn Array.find<A: ?Discard + Argument>(value: Array, what: A, from: i64 = 0) -> i64 needs { Engine } {
+    let what_held = hold_variant(what)
+    defer drop_held(move what_held)
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 4] = [what_held.words[0], what_held.words[1], what_held.words[2], from.to_u64()]
+    let offsets: [u32; 2] = [0, 3]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1540, TYPE_ARRAY, "find", 2336346817)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn Array.find_custom(value: Array, method: Callable, from: i64 = 0) -> i64 needs { Engine } {
+    let method_packed: [u64; 2] = callable_words(method)
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 3] = [method_packed[0], method_packed[1], from.to_u64()]
+    let offsets: [u32; 2] = [0, 2]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1541, TYPE_ARRAY, "find_custom", 2145562546)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn Array.rfind<A: ?Discard + Argument>(value: Array, what: A, from: i64 = -1) -> i64 needs { Engine } {
+    let what_held = hold_variant(what)
+    defer drop_held(move what_held)
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 4] = [what_held.words[0], what_held.words[1], what_held.words[2], from.to_u64()]
+    let offsets: [u32; 2] = [0, 3]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1542, TYPE_ARRAY, "rfind", 2336346817)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn Array.rfind_custom(value: Array, method: Callable, from: i64 = -1) -> i64 needs { Engine } {
+    let method_packed: [u64; 2] = callable_words(method)
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 3] = [method_packed[0], method_packed[1], from.to_u64()]
+    let offsets: [u32; 2] = [0, 2]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1543, TYPE_ARRAY, "rfind_custom", 2145562546)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn Array.count<A: ?Discard + Argument>(target: Array, value: A) -> i64 needs { Engine } {
+    let value_held = hold_variant(value)
+    defer drop_held(move value_held)
+    let base: [u64; 1] = array_words(target)
+    let args: [u64; 3] = [value_held.words[0], value_held.words[1], value_held.words[2]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1544, TYPE_ARRAY, "count", 1481661226)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn Array.has<A: ?Discard + Argument>(target: Array, value: A) -> bool needs { Engine } {
+    let value_held = hold_variant(value)
+    defer drop_held(move value_held)
+    let base: [u64; 1] = array_words(target)
+    let args: [u64; 3] = [value_held.words[0], value_held.words[1], value_held.words[2]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1545, TYPE_ARRAY, "has", 3680194679)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn Array.pop_back(mut value: Array) -> Variant needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 3] = [0, 0, 0]
+    let function = Builtin.method(1546, TYPE_ARRAY, "pop_back", 1321915136)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+    variant_from_words(ret)
+}
+
+pub fn Array.pop_front(mut value: Array) -> Variant needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 3] = [0, 0, 0]
+    let function = Builtin.method(1547, TYPE_ARRAY, "pop_front", 1321915136)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+    variant_from_words(ret)
+}
+
+pub fn Array.pop_at(mut value: Array, position: i64) -> Variant needs { Engine } {
+    let args: [u64; 1] = [position.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 3] = [0, 0, 0]
+    let function = Builtin.method(1548, TYPE_ARRAY, "pop_at", 3518259424)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+    variant_from_words(ret)
+}
+
+pub fn Array.sort(mut value: Array) needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1549, TYPE_ARRAY, "sort", 3218959716)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+}
+
+pub fn Array.sort_custom(mut value: Array, func: Callable) needs { Engine } {
+    let func_packed: [u64; 2] = callable_words(func)
+    let args: [u64; 2] = [func_packed[0], func_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1550, TYPE_ARRAY, "sort_custom", 3470848906)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+}
+
+pub fn Array.shuffle(mut value: Array) needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1551, TYPE_ARRAY, "shuffle", 3218959716)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+}
+
+pub fn Array.bsearch<A: ?Discard + Argument>(target: Array, value: A, before: bool = true) -> i64 needs { Engine } {
+    let value_held = hold_variant(value)
+    defer drop_held(move value_held)
+    let base: [u64; 1] = array_words(target)
+    let args: [u64; 4] = [value_held.words[0], value_held.words[1], value_held.words[2], if before { 1 } else { 0 }]
+    let offsets: [u32; 2] = [0, 3]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1552, TYPE_ARRAY, "bsearch", 3372222236)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn Array.bsearch_custom<A: ?Discard + Argument>(target: Array, value: A, func: Callable, before: bool = true) -> i64 needs { Engine } {
+    let value_held = hold_variant(value)
+    defer drop_held(move value_held)
+    let func_packed: [u64; 2] = callable_words(func)
+    let base: [u64; 1] = array_words(target)
+    let args: [u64; 6] = [value_held.words[0], value_held.words[1], value_held.words[2], func_packed[0], func_packed[1], if before { 1 } else { 0 }]
+    let offsets: [u32; 3] = [0, 3, 5]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1553, TYPE_ARRAY, "bsearch_custom", 161317131)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn Array.reverse(mut value: Array) needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1554, TYPE_ARRAY, "reverse", 3218959716)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+}
+
+pub fn Array.duplicate(value: Array, deep: bool = false) -> Array needs { Engine } {
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [if deep { 1 } else { 0 }]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    Builtin.default_value(TYPE_ARRAY, mut ret)
+    let function = Builtin.method(1555, TYPE_ARRAY, "duplicate", 636440122)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    array_from_words(ret)
+}
+
+pub fn Array.duplicate_deep(value: Array, deep_subresources_mode: i64 = 1) -> Array needs { Engine } {
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [deep_subresources_mode.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    Builtin.default_value(TYPE_ARRAY, mut ret)
+    let function = Builtin.method(1556, TYPE_ARRAY, "duplicate_deep", 1949240801)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    array_from_words(ret)
+}
+
+pub fn Array.slice(value: Array, begin: i64, end: i64 = 2147483647, step: i64 = 1, deep: bool = false) -> Array needs { Engine } {
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 4] = [begin.to_u64(), end.to_u64(), step.to_u64(), if deep { 1 } else { 0 }]
+    let offsets: [u32; 4] = [0, 1, 2, 3]
+    let ret: [u64; 1] = [0]
+    Builtin.default_value(TYPE_ARRAY, mut ret)
+    let function = Builtin.method(1557, TYPE_ARRAY, "slice", 1393718243)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    array_from_words(ret)
+}
+
+pub fn Array.filter(value: Array, method: Callable) -> Array needs { Engine } {
+    let method_packed: [u64; 2] = callable_words(method)
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 2] = [method_packed[0], method_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    Builtin.default_value(TYPE_ARRAY, mut ret)
+    let function = Builtin.method(1558, TYPE_ARRAY, "filter", 4075186556)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    array_from_words(ret)
+}
+
+pub fn Array.map(value: Array, method: Callable) -> Array needs { Engine } {
+    let method_packed: [u64; 2] = callable_words(method)
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 2] = [method_packed[0], method_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    Builtin.default_value(TYPE_ARRAY, mut ret)
+    let function = Builtin.method(1559, TYPE_ARRAY, "map", 4075186556)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    array_from_words(ret)
+}
+
+pub fn Array.reduce<B: ?Discard + Argument>(value: Array, method: Callable, accum: B) -> Variant needs { Engine } {
+    let method_packed: [u64; 2] = callable_words(method)
+    let accum_held = hold_variant(accum)
+    defer drop_held(move accum_held)
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 5] = [method_packed[0], method_packed[1], accum_held.words[0], accum_held.words[1], accum_held.words[2]]
+    let offsets: [u32; 2] = [0, 2]
+    let ret: [u64; 3] = [0, 0, 0]
+    let function = Builtin.method(1560, TYPE_ARRAY, "reduce", 4272450342)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    variant_from_words(ret)
+}
+
+pub fn Array.reduce_default(value: Array, method: Callable) -> Variant needs { Engine } {
+    value.reduce(method, Nil {})
+}
+
+pub fn Array.any(value: Array, method: Callable) -> bool needs { Engine } {
+    let method_packed: [u64; 2] = callable_words(method)
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 2] = [method_packed[0], method_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1561, TYPE_ARRAY, "any", 4129521963)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn Array.all(value: Array, method: Callable) -> bool needs { Engine } {
+    let method_packed: [u64; 2] = callable_words(method)
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 2] = [method_packed[0], method_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1562, TYPE_ARRAY, "all", 4129521963)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn Array.max(value: Array) -> Variant needs { Engine } {
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 3] = [0, 0, 0]
+    let function = Builtin.method(1563, TYPE_ARRAY, "max", 1460142086)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    variant_from_words(ret)
+}
+
+pub fn Array.min(value: Array) -> Variant needs { Engine } {
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 3] = [0, 0, 0]
+    let function = Builtin.method(1564, TYPE_ARRAY, "min", 1460142086)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    variant_from_words(ret)
+}
+
+pub fn Array.is_typed(value: Array) -> bool needs { Engine } {
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1565, TYPE_ARRAY, "is_typed", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn Array.is_same_typed(value: Array, array: Array) -> bool needs { Engine } {
+    let array_packed: [u64; 1] = array_words(array)
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [array_packed[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1566, TYPE_ARRAY, "is_same_typed", 2988181878)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn Array.get_typed_builtin(value: Array) -> i64 needs { Engine } {
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1567, TYPE_ARRAY, "get_typed_builtin", 3173160232)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn Array.get_typed_class_name(value: Array) -> StringName needs { Engine } {
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1568, TYPE_ARRAY, "get_typed_class_name", 1825232092)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    stringname_from_words(ret)
+}
+
+pub fn Array.get_typed_script(value: Array) -> Variant needs { Engine } {
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 3] = [0, 0, 0]
+    let function = Builtin.method(1569, TYPE_ARRAY, "get_typed_script", 1460142086)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    variant_from_words(ret)
+}
+
+pub fn Array.make_read_only(mut value: Array) needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1570, TYPE_ARRAY, "make_read_only", 3218959716)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+}
+
+pub fn Array.is_read_only(value: Array) -> bool needs { Engine } {
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1571, TYPE_ARRAY, "is_read_only", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn Array.equal_variant<A: ?Discard + Argument>(value: Array, right: A) -> bool needs { Engine } {
+    evaluate(0, value, right).into<bool>()
+}
+
+pub fn Array.not_equal_variant<A: ?Discard + Argument>(value: Array, right: A) -> bool needs { Engine } {
+    evaluate(1, value, right).into<bool>()
+}
+
+pub fn Array.not(value: Array) -> bool needs { Engine } {
+    let base: [u64; 1] = array_words(value)
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1572, 23, TYPE_ARRAY, TYPE_NIL)
+    Builtin.operator_call(function, base, [0], mut ret)
+    ret[0] != 0
+}
+
+pub fn Array.in_dictionary(value: Array, right: Dictionary) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = dictionary_words(right)
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1573, 24, TYPE_ARRAY, TYPE_DICTIONARY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Array.equal(value: Array, right: Array) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = array_words(right)
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1574, 0, TYPE_ARRAY, TYPE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Array.not_equal(value: Array, right: Array) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = array_words(right)
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1575, 1, TYPE_ARRAY, TYPE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Array.less(value: Array, right: Array) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = array_words(right)
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1576, 2, TYPE_ARRAY, TYPE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Array.less_equal(value: Array, right: Array) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = array_words(right)
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1577, 3, TYPE_ARRAY, TYPE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Array.greater(value: Array, right: Array) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = array_words(right)
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1578, 4, TYPE_ARRAY, TYPE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Array.greater_equal(value: Array, right: Array) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = array_words(right)
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1579, 5, TYPE_ARRAY, TYPE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Array.add(value: Array, right: Array) -> Array needs { Engine } {
+    let right_packed: [u64; 1] = array_words(right)
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    Builtin.default_value(TYPE_ARRAY, mut ret)
+    let function = Builtin.operator(1580, 6, TYPE_ARRAY, TYPE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    array_from_words(ret)
+}
+
+pub fn Array.in_array(value: Array, right: Array) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = array_words(right)
+    let base: [u64; 1] = array_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1581, 24, TYPE_ARRAY, TYPE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}

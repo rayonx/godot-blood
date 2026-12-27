@@ -1,0 +1,97 @@
+namespace godot
+
+pub linear struct PropertyTweener { priv parent: godot.Tweener }
+
+impl godot.EngineObject for PropertyTweener {
+    fn class_slot() -> u32 { 635 }
+    fn class_name() -> str { "PropertyTweener" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> PropertyTweener { godot.PropertyTweener { parent: godot.Tweener { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for PropertyTweener {
+    fn object_address(this: PropertyTweener) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn PropertyTweener.as_tweener(this: godot.PropertyTweener) -> view godot.Tweener { this.parent }
+
+pub fn PropertyTweener.as_ref_counted(this: godot.PropertyTweener) -> view godot.RefCounted { this.parent.parent }
+
+pub fn PropertyTweener.as_object(this: godot.PropertyTweener) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn PropertyTweener.is_null(this: godot.PropertyTweener) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn PropertyTweener.cast<T: ?Discard + godot.EngineObject>(this: godot.PropertyTweener) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn PropertyTweener.new() -> godot.PropertyTweener needs { godot.Engine } {
+    godot.PropertyTweener.from_address(godot.Classes.create("PropertyTweener"))
+}
+
+pub fn PropertyTweener.retain(this: godot.PropertyTweener) -> godot.PropertyTweener needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.PropertyTweener.from_address(this.parent.parent.pointer)
+}
+
+pub fn PropertyTweener.release(move this: godot.PropertyTweener) needs { godot.Engine } {
+    let PropertyTweener { parent } = move this
+    parent.release()
+}
+
+pub fn PropertyTweener.r#from<A: ?Discard + godot.Argument>(this: godot.PropertyTweener, value: A) -> godot.PropertyTweener needs { godot.Engine } {
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let engine_args: [u64; 3] = [value_held.word(0), value_held.word(1), value_held.word(2)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9934, "PropertyTweener", "from", 4190193059, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.PropertyTweener.from_address(engine_ret[0])
+}
+
+pub fn PropertyTweener.from_current(this: godot.PropertyTweener) -> godot.PropertyTweener needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9935, "PropertyTweener", "from_current", 4279177709, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.PropertyTweener.from_address(engine_ret[0])
+}
+
+pub fn PropertyTweener.as_relative(this: godot.PropertyTweener) -> godot.PropertyTweener needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9936, "PropertyTweener", "as_relative", 4279177709, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.PropertyTweener.from_address(engine_ret[0])
+}
+
+pub fn PropertyTweener.set_trans(this: godot.PropertyTweener, trans: godot.Tween.TransitionType) -> godot.PropertyTweener needs { godot.Engine } {
+    let engine_args: [u64; 1] = [trans.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9937, "PropertyTweener", "set_trans", 1899107404, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.PropertyTweener.from_address(engine_ret[0])
+}
+
+pub fn PropertyTweener.set_ease(this: godot.PropertyTweener, ease: godot.Tween.EaseType) -> godot.PropertyTweener needs { godot.Engine } {
+    let engine_args: [u64; 1] = [ease.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9938, "PropertyTweener", "set_ease", 1080455622, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.PropertyTweener.from_address(engine_ret[0])
+}
+
+pub fn PropertyTweener.set_custom_interpolator(this: godot.PropertyTweener, interpolator_method: godot.Callable) -> godot.PropertyTweener needs { godot.Engine } {
+    let interpolator_method_words = interpolator_method.raw_words()
+    let engine_args: [u64; 2] = [interpolator_method_words[0], interpolator_method_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9939, "PropertyTweener", "set_custom_interpolator", 3174170268, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.PropertyTweener.from_address(engine_ret[0])
+}
+
+pub fn PropertyTweener.set_delay(this: godot.PropertyTweener, delay: f64) -> godot.PropertyTweener needs { godot.Engine } {
+    let engine_args: [u64; 1] = [delay.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9940, "PropertyTweener", "set_delay", 2171559331, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.PropertyTweener.from_address(engine_ret[0])
+}

@@ -1,0 +1,40 @@
+namespace godot
+
+pub linear struct AudioEffectInstance { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for AudioEffectInstance {
+    fn class_slot() -> u32 { 63 }
+    fn class_name() -> str { "AudioEffectInstance" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioEffectInstance { godot.AudioEffectInstance { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for AudioEffectInstance {
+    fn object_address(this: AudioEffectInstance) -> u64 { this.parent.pointer }
+}
+
+pub fn AudioEffectInstance.as_ref_counted(this: godot.AudioEffectInstance) -> view godot.RefCounted { this.parent }
+
+pub fn AudioEffectInstance.as_object(this: godot.AudioEffectInstance) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn AudioEffectInstance.is_null(this: godot.AudioEffectInstance) -> bool { this.parent.pointer == 0 }
+
+pub fn AudioEffectInstance.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioEffectInstance) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioEffectInstance.new() -> godot.AudioEffectInstance needs { godot.Engine } {
+    godot.AudioEffectInstance.from_address(godot.Classes.create("AudioEffectInstance"))
+}
+
+pub fn AudioEffectInstance.retain(this: godot.AudioEffectInstance) -> godot.AudioEffectInstance needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.AudioEffectInstance.from_address(this.parent.pointer)
+}
+
+pub fn AudioEffectInstance.release(move this: godot.AudioEffectInstance) needs { godot.Engine } {
+    let AudioEffectInstance { parent } = move this
+    parent.release()
+}
+
+pub fn AudioEffectInstance.on_process_silence<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_process_silence", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}

@@ -1,0 +1,41 @@
+namespace godot
+
+pub linear struct OpenXRHapticBase { priv parent: godot.Resource }
+
+impl godot.EngineObject for OpenXRHapticBase {
+    fn class_slot() -> u32 { 513 }
+    fn class_name() -> str { "OpenXRHapticBase" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> OpenXRHapticBase { godot.OpenXRHapticBase { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for OpenXRHapticBase {
+    fn object_address(this: OpenXRHapticBase) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsOpenXRHapticBase {}
+
+impl IsOpenXRHapticBase for godot.Null {}
+
+impl IsOpenXRHapticBase for OpenXRHapticBase {}
+impl IsResource for OpenXRHapticBase {}
+
+pub fn OpenXRHapticBase.as_resource(this: godot.OpenXRHapticBase) -> view godot.Resource { this.parent }
+
+pub fn OpenXRHapticBase.as_ref_counted(this: godot.OpenXRHapticBase) -> view godot.RefCounted { this.parent.parent }
+
+pub fn OpenXRHapticBase.as_object(this: godot.OpenXRHapticBase) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn OpenXRHapticBase.is_null(this: godot.OpenXRHapticBase) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn OpenXRHapticBase.cast<T: ?Discard + godot.EngineObject>(this: godot.OpenXRHapticBase) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn OpenXRHapticBase.retain(this: godot.OpenXRHapticBase) -> godot.OpenXRHapticBase needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.OpenXRHapticBase.from_address(this.parent.parent.pointer)
+}
+
+pub fn OpenXRHapticBase.release(move this: godot.OpenXRHapticBase) needs { godot.Engine } {
+    let OpenXRHapticBase { parent } = move this
+    parent.release()
+}

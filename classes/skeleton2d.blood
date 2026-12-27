@@ -1,0 +1,99 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct Skeleton2D { priv pointer: u64 }
+
+impl godot.EngineObject for Skeleton2D {
+    fn class_slot() -> u32 { 743 }
+    fn class_name() -> str { "Skeleton2D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> Skeleton2D { godot.Skeleton2D { pointer: address } }
+}
+
+impl godot.Handle for Skeleton2D {
+    fn object_address(this: Skeleton2D) -> u64 { this.pointer }
+}
+
+impl IsNode for Skeleton2D {}
+
+pub fn Skeleton2D.as_node2d(this: godot.Skeleton2D) -> godot.Node2D { godot.Node2D.from_address(this.pointer) }
+
+pub fn Skeleton2D.as_canvas_item(this: godot.Skeleton2D) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn Skeleton2D.as_node(this: godot.Skeleton2D) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn Skeleton2D.as_object(this: godot.Skeleton2D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn Skeleton2D.is_null(this: godot.Skeleton2D) -> bool { this.pointer == 0 }
+
+pub fn Skeleton2D.cast<T: ?Discard + godot.EngineObject>(this: godot.Skeleton2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Skeleton2D.new() -> godot.Skeleton2D needs { godot.Engine } {
+    godot.Skeleton2D.from_address(godot.Classes.create("Skeleton2D"))
+}
+
+pub fn Skeleton2D.free(this: godot.Skeleton2D) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn Skeleton2D.get_bone_count(this: godot.Skeleton2D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11777, "Skeleton2D", "get_bone_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Skeleton2D.get_bone(this: godot.Skeleton2D, idx: i64) -> godot.Bone2D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11778, "Skeleton2D", "get_bone", 2556267111, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Bone2D.from_address(engine_ret[0])
+}
+
+pub fn Skeleton2D.get_skeleton(this: godot.Skeleton2D) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11779, "Skeleton2D", "get_skeleton", 2944877500, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn Skeleton2D.set_modification_stack<A: ?Discard + godot.Handle + godot.IsSkeletonModificationStack2D>(this: godot.Skeleton2D, modification_stack: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [modification_stack.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11780, "Skeleton2D", "set_modification_stack", 3907307132, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton2D.get_modification_stack(this: godot.Skeleton2D) -> godot.SkeletonModificationStack2D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11781, "Skeleton2D", "get_modification_stack", 2107508396, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.SkeletonModificationStack2D.from_address(engine_ret[0])
+}
+
+pub fn Skeleton2D.execute_modifications(this: godot.Skeleton2D, delta: f64, execution_mode: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [delta.to_bits(), execution_mode.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11782, "Skeleton2D", "execute_modifications", 1005356550, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton2D.set_bone_local_pose_override(this: godot.Skeleton2D, bone_idx: i64, override_pose: godot.Transform2D, strength: f64, persistent: bool) needs { godot.Engine } {
+    let override_pose_words = override_pose.raw_words()
+    let engine_args: [u64; 6] = [bone_idx.to_u64(), override_pose_words[0], override_pose_words[1], override_pose_words[2], strength.to_bits(), if persistent { 1 } else { 0 }]
+    let engine_offsets: [u32; 4] = [0, 1, 4, 5]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11783, "Skeleton2D", "set_bone_local_pose_override", 555457532, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton2D.get_bone_local_pose_override(this: godot.Skeleton2D, bone_idx: i64) -> godot.Transform2D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bone_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(11784, "Skeleton2D", "get_bone_local_pose_override", 2995540667, this.pointer, engine_args, engine_offsets, 11, mut engine_ret)
+    godot.Transform2D.from_raw_words(engine_ret)
+}

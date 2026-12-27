@@ -1,0 +1,242 @@
+namespace godot
+
+pub linear struct AStar3D { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for AStar3D {
+    fn class_slot() -> u32 { 2 }
+    fn class_name() -> str { "AStar3D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AStar3D { godot.AStar3D { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for AStar3D {
+    fn object_address(this: AStar3D) -> u64 { this.parent.pointer }
+}
+
+pub fn AStar3D.as_ref_counted(this: godot.AStar3D) -> view godot.RefCounted { this.parent }
+
+pub fn AStar3D.as_object(this: godot.AStar3D) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn AStar3D.is_null(this: godot.AStar3D) -> bool { this.parent.pointer == 0 }
+
+pub fn AStar3D.cast<T: ?Discard + godot.EngineObject>(this: godot.AStar3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AStar3D.new() -> godot.AStar3D needs { godot.Engine } {
+    godot.AStar3D.from_address(godot.Classes.create("AStar3D"))
+}
+
+pub fn AStar3D.retain(this: godot.AStar3D) -> godot.AStar3D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.AStar3D.from_address(this.parent.pointer)
+}
+
+pub fn AStar3D.release(move this: godot.AStar3D) needs { godot.Engine } {
+    let AStar3D { parent } = move this
+    parent.release()
+}
+
+pub fn AStar3D.get_available_point_id(this: godot.AStar3D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(29, "AStar3D", "get_available_point_id", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AStar3D.add_point(this: godot.AStar3D, id: i64, position: godot.Vector3, weight_scale: f64 = 1.0) needs { godot.Engine } {
+    let position_words = position.raw_words()
+    let engine_args: [u64; 4] = [id.to_u64(), position_words[0], position_words[1], weight_scale.to_bits()]
+    let engine_offsets: [u32; 3] = [0, 1, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(30, "AStar3D", "add_point", 1038703438, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AStar3D.get_point_position(this: godot.AStar3D, id: i64) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(31, "AStar3D", "get_point_position", 711720468, this.parent.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn AStar3D.set_point_position(this: godot.AStar3D, id: i64, position: godot.Vector3) needs { godot.Engine } {
+    let position_words = position.raw_words()
+    let engine_args: [u64; 3] = [id.to_u64(), position_words[0], position_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(32, "AStar3D", "set_point_position", 1530502735, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AStar3D.get_point_weight_scale(this: godot.AStar3D, id: i64) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(33, "AStar3D", "get_point_weight_scale", 2339986948, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn AStar3D.set_point_weight_scale(this: godot.AStar3D, id: i64, weight_scale: f64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [id.to_u64(), weight_scale.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(34, "AStar3D", "set_point_weight_scale", 1602489585, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AStar3D.remove_point(this: godot.AStar3D, id: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(35, "AStar3D", "remove_point", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AStar3D.has_point(this: godot.AStar3D, id: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(36, "AStar3D", "has_point", 1116898809, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AStar3D.get_point_connections(this: godot.AStar3D, id: i64) -> godot.PackedInt64Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(37, "AStar3D", "get_point_connections", 2865087369, this.parent.pointer, engine_args, engine_offsets, 31, mut engine_ret)
+    godot.PackedInt64Array.from_raw_words(engine_ret)
+}
+
+pub fn AStar3D.get_point_ids(this: godot.AStar3D) -> godot.PackedInt64Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(38, "AStar3D", "get_point_ids", 3851388692, this.parent.pointer, engine_args, engine_offsets, 31, mut engine_ret)
+    godot.PackedInt64Array.from_raw_words(engine_ret)
+}
+
+pub fn AStar3D.set_point_disabled(this: godot.AStar3D, id: i64, disabled: bool = true) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [id.to_u64(), if disabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(39, "AStar3D", "set_point_disabled", 972357352, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AStar3D.is_point_disabled(this: godot.AStar3D, id: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(40, "AStar3D", "is_point_disabled", 1116898809, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AStar3D.set_neighbor_filter_enabled(this: godot.AStar3D, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(41, "AStar3D", "set_neighbor_filter_enabled", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AStar3D.is_neighbor_filter_enabled(this: godot.AStar3D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(42, "AStar3D", "is_neighbor_filter_enabled", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AStar3D.connect_points(this: godot.AStar3D, id: i64, to_id: i64, bidirectional: bool = true) needs { godot.Engine } {
+    let engine_args: [u64; 3] = [id.to_u64(), to_id.to_u64(), if bidirectional { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(43, "AStar3D", "connect_points", 3710494224, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AStar3D.disconnect_points(this: godot.AStar3D, id: i64, to_id: i64, bidirectional: bool = true) needs { godot.Engine } {
+    let engine_args: [u64; 3] = [id.to_u64(), to_id.to_u64(), if bidirectional { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(44, "AStar3D", "disconnect_points", 3710494224, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AStar3D.are_points_connected(this: godot.AStar3D, id: i64, to_id: i64, bidirectional: bool = true) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 3] = [id.to_u64(), to_id.to_u64(), if bidirectional { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(45, "AStar3D", "are_points_connected", 2288175859, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AStar3D.get_point_count(this: godot.AStar3D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(46, "AStar3D", "get_point_count", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AStar3D.get_point_capacity(this: godot.AStar3D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(47, "AStar3D", "get_point_capacity", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AStar3D.reserve_space(this: godot.AStar3D, num_nodes: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [num_nodes.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(48, "AStar3D", "reserve_space", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AStar3D.clear(this: godot.AStar3D) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(49, "AStar3D", "clear", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AStar3D.get_closest_point(this: godot.AStar3D, to_position: godot.Vector3, include_disabled: bool = false) -> i64 needs { godot.Engine } {
+    let to_position_words = to_position.raw_words()
+    let engine_args: [u64; 3] = [to_position_words[0], to_position_words[1], if include_disabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(50, "AStar3D", "get_closest_point", 3241074317, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AStar3D.get_closest_position_in_segment(this: godot.AStar3D, to_position: godot.Vector3) -> godot.Vector3 needs { godot.Engine } {
+    let to_position_words = to_position.raw_words()
+    let engine_args: [u64; 2] = [to_position_words[0], to_position_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(51, "AStar3D", "get_closest_position_in_segment", 192990374, this.parent.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn AStar3D.get_point_path(this: godot.AStar3D, from_id: i64, to_id: i64, allow_partial_path: bool = false) -> godot.PackedVector3Array needs { godot.Engine } {
+    let engine_args: [u64; 3] = [from_id.to_u64(), to_id.to_u64(), if allow_partial_path { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(52, "AStar3D", "get_point_path", 1562654675, this.parent.pointer, engine_args, engine_offsets, 36, mut engine_ret)
+    godot.PackedVector3Array.from_raw_words(engine_ret)
+}
+
+pub fn AStar3D.get_id_path(this: godot.AStar3D, from_id: i64, to_id: i64, allow_partial_path: bool = false) -> godot.PackedInt64Array needs { godot.Engine } {
+    let engine_args: [u64; 3] = [from_id.to_u64(), to_id.to_u64(), if allow_partial_path { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(53, "AStar3D", "get_id_path", 3136199648, this.parent.pointer, engine_args, engine_offsets, 31, mut engine_ret)
+    godot.PackedInt64Array.from_raw_words(engine_ret)
+}
+
+pub fn AStar3D.on_filter_neighbor<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64, i64) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_filter_neighbor", 2522259332, 1, 0) { instance, call => call.write(body(mut instance, call.read<i64>(0), call.read<i64>(1))) }
+}
+
+pub fn AStar3D.on_estimate_cost<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64, i64) -> f64) needs { godot.Engine } {
+    class.bind_virtual("_estimate_cost", 3085491603, 3, 0) { instance, call => call.write(body(mut instance, call.read<i64>(0), call.read<i64>(1))) }
+}
+
+pub fn AStar3D.on_compute_cost<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64, i64) -> f64) needs { godot.Engine } {
+    class.bind_virtual("_compute_cost", 3085491603, 3, 0) { instance, call => call.write(body(mut instance, call.read<i64>(0), call.read<i64>(1))) }
+}

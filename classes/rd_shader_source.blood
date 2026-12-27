@@ -1,0 +1,154 @@
+namespace godot
+
+pub linear struct RDShaderSource { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for RDShaderSource {
+    fn class_slot() -> u32 { 653 }
+    fn class_name() -> str { "RDShaderSource" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> RDShaderSource { godot.RDShaderSource { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for RDShaderSource {
+    fn object_address(this: RDShaderSource) -> u64 { this.parent.pointer }
+}
+
+pub trait IsRDShaderSource {}
+
+impl IsRDShaderSource for godot.Null {}
+
+impl IsRDShaderSource for RDShaderSource {}
+
+pub fn RDShaderSource.as_ref_counted(this: godot.RDShaderSource) -> view godot.RefCounted { this.parent }
+
+pub fn RDShaderSource.as_object(this: godot.RDShaderSource) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn RDShaderSource.is_null(this: godot.RDShaderSource) -> bool { this.parent.pointer == 0 }
+
+pub fn RDShaderSource.cast<T: ?Discard + godot.EngineObject>(this: godot.RDShaderSource) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn RDShaderSource.new() -> godot.RDShaderSource needs { godot.Engine } {
+    godot.RDShaderSource.from_address(godot.Classes.create("RDShaderSource"))
+}
+
+pub fn RDShaderSource.retain(this: godot.RDShaderSource) -> godot.RDShaderSource needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.RDShaderSource.from_address(this.parent.pointer)
+}
+
+pub fn RDShaderSource.release(move this: godot.RDShaderSource) needs { godot.Engine } {
+    let RDShaderSource { parent } = move this
+    parent.release()
+}
+
+pub fn RDShaderSource.set_stage_source<B: ?Discard + godot.Text>(this: godot.RDShaderSource, stage: godot.RenderingDevice.ShaderStage, source: B) needs { godot.Engine } {
+    let source_held = godot.Passed.text(4, source)
+    defer godot.Passed.drop(move source_held)
+    let engine_args: [u64; 2] = [stage.value.to_u64(), source_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10149, "RDShaderSource", "set_stage_source", 620821314, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RDShaderSource.get_stage_source(this: godot.RDShaderSource, stage: godot.RenderingDevice.ShaderStage) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [stage.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10150, "RDShaderSource", "get_stage_source", 3354920045, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn RDShaderSource.set_language(this: godot.RDShaderSource, language: godot.RenderingDevice.ShaderLanguage) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [language.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10151, "RDShaderSource", "set_language", 3422186742, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RDShaderSource.get_language(this: godot.RDShaderSource) -> godot.RenderingDevice.ShaderLanguage needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10152, "RDShaderSource", "get_language", 1063538261, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.RenderingDevice.ShaderLanguage { value: engine_ret[0].to_i64() }
+}
+
+pub fn RDShaderSource.get_source_vertex(this: godot.RDShaderSource) -> godot.GString needs { godot.Engine } {
+    this.get_stage_source(godot.RenderingDevice.SHADER_STAGE_VERTEX)
+}
+
+pub fn RDShaderSource.set_source_vertex<A: ?Discard + godot.Text>(this: godot.RDShaderSource, source: A) needs { godot.Engine } {
+    this.set_stage_source(godot.RenderingDevice.SHADER_STAGE_VERTEX, source)
+}
+
+pub fn RDShaderSource.get_source_fragment(this: godot.RDShaderSource) -> godot.GString needs { godot.Engine } {
+    this.get_stage_source(godot.RenderingDevice.SHADER_STAGE_FRAGMENT)
+}
+
+pub fn RDShaderSource.set_source_fragment<A: ?Discard + godot.Text>(this: godot.RDShaderSource, source: A) needs { godot.Engine } {
+    this.set_stage_source(godot.RenderingDevice.SHADER_STAGE_FRAGMENT, source)
+}
+
+pub fn RDShaderSource.get_source_tesselation_control(this: godot.RDShaderSource) -> godot.GString needs { godot.Engine } {
+    this.get_stage_source(godot.RenderingDevice.SHADER_STAGE_TESSELATION_CONTROL)
+}
+
+pub fn RDShaderSource.set_source_tesselation_control<A: ?Discard + godot.Text>(this: godot.RDShaderSource, source: A) needs { godot.Engine } {
+    this.set_stage_source(godot.RenderingDevice.SHADER_STAGE_TESSELATION_CONTROL, source)
+}
+
+pub fn RDShaderSource.get_source_tesselation_evaluation(this: godot.RDShaderSource) -> godot.GString needs { godot.Engine } {
+    this.get_stage_source(godot.RenderingDevice.SHADER_STAGE_TESSELATION_EVALUATION)
+}
+
+pub fn RDShaderSource.set_source_tesselation_evaluation<A: ?Discard + godot.Text>(this: godot.RDShaderSource, source: A) needs { godot.Engine } {
+    this.set_stage_source(godot.RenderingDevice.SHADER_STAGE_TESSELATION_EVALUATION, source)
+}
+
+pub fn RDShaderSource.get_source_compute(this: godot.RDShaderSource) -> godot.GString needs { godot.Engine } {
+    this.get_stage_source(godot.RenderingDevice.SHADER_STAGE_COMPUTE)
+}
+
+pub fn RDShaderSource.set_source_compute<A: ?Discard + godot.Text>(this: godot.RDShaderSource, source: A) needs { godot.Engine } {
+    this.set_stage_source(godot.RenderingDevice.SHADER_STAGE_COMPUTE, source)
+}
+
+pub fn RDShaderSource.get_source_raygen(this: godot.RDShaderSource) -> godot.GString needs { godot.Engine } {
+    this.get_stage_source(godot.RenderingDevice.SHADER_STAGE_RAYGEN)
+}
+
+pub fn RDShaderSource.set_source_raygen<A: ?Discard + godot.Text>(this: godot.RDShaderSource, source: A) needs { godot.Engine } {
+    this.set_stage_source(godot.RenderingDevice.SHADER_STAGE_RAYGEN, source)
+}
+
+pub fn RDShaderSource.get_source_any_hit(this: godot.RDShaderSource) -> godot.GString needs { godot.Engine } {
+    this.get_stage_source(godot.RenderingDevice.SHADER_STAGE_ANY_HIT)
+}
+
+pub fn RDShaderSource.set_source_any_hit<A: ?Discard + godot.Text>(this: godot.RDShaderSource, source: A) needs { godot.Engine } {
+    this.set_stage_source(godot.RenderingDevice.SHADER_STAGE_ANY_HIT, source)
+}
+
+pub fn RDShaderSource.get_source_closest_hit(this: godot.RDShaderSource) -> godot.GString needs { godot.Engine } {
+    this.get_stage_source(godot.RenderingDevice.SHADER_STAGE_CLOSEST_HIT)
+}
+
+pub fn RDShaderSource.set_source_closest_hit<A: ?Discard + godot.Text>(this: godot.RDShaderSource, source: A) needs { godot.Engine } {
+    this.set_stage_source(godot.RenderingDevice.SHADER_STAGE_CLOSEST_HIT, source)
+}
+
+pub fn RDShaderSource.get_source_miss(this: godot.RDShaderSource) -> godot.GString needs { godot.Engine } {
+    this.get_stage_source(godot.RenderingDevice.SHADER_STAGE_MISS)
+}
+
+pub fn RDShaderSource.set_source_miss<A: ?Discard + godot.Text>(this: godot.RDShaderSource, source: A) needs { godot.Engine } {
+    this.set_stage_source(godot.RenderingDevice.SHADER_STAGE_MISS, source)
+}
+
+pub fn RDShaderSource.get_source_intersection(this: godot.RDShaderSource) -> godot.GString needs { godot.Engine } {
+    this.get_stage_source(godot.RenderingDevice.SHADER_STAGE_INTERSECTION)
+}
+
+pub fn RDShaderSource.set_source_intersection<A: ?Discard + godot.Text>(this: godot.RDShaderSource, source: A) needs { godot.Engine } {
+    this.set_stage_source(godot.RenderingDevice.SHADER_STAGE_INTERSECTION, source)
+}

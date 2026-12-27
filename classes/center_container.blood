@@ -1,0 +1,55 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct CenterContainer { priv pointer: u64 }
+
+impl godot.EngineObject for CenterContainer {
+    fn class_slot() -> u32 { 150 }
+    fn class_name() -> str { "CenterContainer" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> CenterContainer { godot.CenterContainer { pointer: address } }
+}
+
+impl godot.Handle for CenterContainer {
+    fn object_address(this: CenterContainer) -> u64 { this.pointer }
+}
+
+impl IsControl for CenterContainer {}
+impl IsNode for CenterContainer {}
+
+pub fn CenterContainer.as_container(this: godot.CenterContainer) -> godot.Container { godot.Container.from_address(this.pointer) }
+
+pub fn CenterContainer.as_control(this: godot.CenterContainer) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn CenterContainer.as_canvas_item(this: godot.CenterContainer) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn CenterContainer.as_node(this: godot.CenterContainer) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn CenterContainer.as_object(this: godot.CenterContainer) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn CenterContainer.is_null(this: godot.CenterContainer) -> bool { this.pointer == 0 }
+
+pub fn CenterContainer.cast<T: ?Discard + godot.EngineObject>(this: godot.CenterContainer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn CenterContainer.new() -> godot.CenterContainer needs { godot.Engine } {
+    godot.CenterContainer.from_address(godot.Classes.create("CenterContainer"))
+}
+
+pub fn CenterContainer.free(this: godot.CenterContainer) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn CenterContainer.set_use_top_left(this: godot.CenterContainer, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2205, "CenterContainer", "set_use_top_left", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CenterContainer.is_using_top_left(this: godot.CenterContainer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2206, "CenterContainer", "is_using_top_left", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

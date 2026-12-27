@@ -1,0 +1,39 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct FramebufferCacheRD { priv pointer: u64 }
+
+impl godot.EngineObject for FramebufferCacheRD {
+    fn class_slot() -> u32 { 289 }
+    fn class_name() -> str { "FramebufferCacheRD" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> FramebufferCacheRD { godot.FramebufferCacheRD { pointer: address } }
+}
+
+impl godot.Handle for FramebufferCacheRD {
+    fn object_address(this: FramebufferCacheRD) -> u64 { this.pointer }
+}
+
+pub fn FramebufferCacheRD.as_object(this: godot.FramebufferCacheRD) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn FramebufferCacheRD.is_null(this: godot.FramebufferCacheRD) -> bool { this.pointer == 0 }
+
+pub fn FramebufferCacheRD.cast<T: ?Discard + godot.EngineObject>(this: godot.FramebufferCacheRD) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn FramebufferCacheRD.new() -> godot.FramebufferCacheRD needs { godot.Engine } {
+    godot.FramebufferCacheRD.from_address(godot.Classes.create("FramebufferCacheRD"))
+}
+
+pub fn FramebufferCacheRD.free(this: godot.FramebufferCacheRD) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn FramebufferCacheRD.get_cache_multipass(textures: godot.Array, passes: godot.Array, views: i64) -> godot.RID needs { godot.Engine } {
+    let textures_words = textures.raw_words()
+    let passes_words = passes.raw_words()
+    let engine_args: [u64; 3] = [textures_words[0], passes_words[0], views.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(4615, "FramebufferCacheRD", "get_cache_multipass", 3437881813, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}

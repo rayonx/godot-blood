@@ -1,0 +1,82 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct CanvasGroup { priv pointer: u64 }
+
+impl godot.EngineObject for CanvasGroup {
+    fn class_slot() -> u32 { 141 }
+    fn class_name() -> str { "CanvasGroup" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> CanvasGroup { godot.CanvasGroup { pointer: address } }
+}
+
+impl godot.Handle for CanvasGroup {
+    fn object_address(this: CanvasGroup) -> u64 { this.pointer }
+}
+
+impl IsNode for CanvasGroup {}
+
+pub fn CanvasGroup.as_node2d(this: godot.CanvasGroup) -> godot.Node2D { godot.Node2D.from_address(this.pointer) }
+
+pub fn CanvasGroup.as_canvas_item(this: godot.CanvasGroup) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn CanvasGroup.as_node(this: godot.CanvasGroup) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn CanvasGroup.as_object(this: godot.CanvasGroup) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn CanvasGroup.is_null(this: godot.CanvasGroup) -> bool { this.pointer == 0 }
+
+pub fn CanvasGroup.cast<T: ?Discard + godot.EngineObject>(this: godot.CanvasGroup) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn CanvasGroup.new() -> godot.CanvasGroup needs { godot.Engine } {
+    godot.CanvasGroup.from_address(godot.Classes.create("CanvasGroup"))
+}
+
+pub fn CanvasGroup.free(this: godot.CanvasGroup) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn CanvasGroup.set_fit_margin(this: godot.CanvasGroup, fit_margin: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [fit_margin.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2036, "CanvasGroup", "set_fit_margin", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CanvasGroup.get_fit_margin(this: godot.CanvasGroup) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2037, "CanvasGroup", "get_fit_margin", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn CanvasGroup.set_clear_margin(this: godot.CanvasGroup, clear_margin: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [clear_margin.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2038, "CanvasGroup", "set_clear_margin", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CanvasGroup.get_clear_margin(this: godot.CanvasGroup) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2039, "CanvasGroup", "get_clear_margin", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn CanvasGroup.set_use_mipmaps(this: godot.CanvasGroup, use_mipmaps: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if use_mipmaps { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2040, "CanvasGroup", "set_use_mipmaps", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CanvasGroup.is_using_mipmaps(this: godot.CanvasGroup) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2041, "CanvasGroup", "is_using_mipmaps", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

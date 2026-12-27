@@ -1,0 +1,79 @@
+namespace godot
+
+pub linear struct AESContext { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for AESContext {
+    fn class_slot() -> u32 { 0 }
+    fn class_name() -> str { "AESContext" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AESContext { godot.AESContext { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for AESContext {
+    fn object_address(this: AESContext) -> u64 { this.parent.pointer }
+}
+
+pub fn AESContext.as_ref_counted(this: godot.AESContext) -> view godot.RefCounted { this.parent }
+
+pub fn AESContext.as_object(this: godot.AESContext) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn AESContext.is_null(this: godot.AESContext) -> bool { this.parent.pointer == 0 }
+
+pub fn AESContext.cast<T: ?Discard + godot.EngineObject>(this: godot.AESContext) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AESContext.new() -> godot.AESContext needs { godot.Engine } {
+    godot.AESContext.from_address(godot.Classes.create("AESContext"))
+}
+
+pub fn AESContext.retain(this: godot.AESContext) -> godot.AESContext needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.AESContext.from_address(this.parent.pointer)
+}
+
+pub fn AESContext.release(move this: godot.AESContext) needs { godot.Engine } {
+    let AESContext { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct AESContext.Mode { pub value: i64 }
+
+pub const AESContext.MODE_ECB_ENCRYPT: godot.AESContext.Mode = godot.AESContext.Mode { value: 0 }
+pub const AESContext.MODE_ECB_DECRYPT: godot.AESContext.Mode = godot.AESContext.Mode { value: 1 }
+pub const AESContext.MODE_CBC_ENCRYPT: godot.AESContext.Mode = godot.AESContext.Mode { value: 2 }
+pub const AESContext.MODE_CBC_DECRYPT: godot.AESContext.Mode = godot.AESContext.Mode { value: 3 }
+pub const AESContext.MODE_MAX: godot.AESContext.Mode = godot.AESContext.Mode { value: 4 }
+
+pub fn AESContext.start(this: godot.AESContext, mode: godot.AESContext.Mode, key: godot.PackedByteArray, iv: Option<view godot.PackedByteArray> = .None) -> godot.Error needs { godot.Engine } {
+    let key_words = key.raw_words()
+    let iv_words: [u64; 2] = if iv is .Some(given) { given.raw_words() } else { [0, 0] }
+    let engine_args: [u64; 5] = [mode.value.to_u64(), key_words[0], key_words[1], iv_words[0], iv_words[1]]
+    let engine_offsets: [u32; 3] = [0, 1, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(0, "AESContext", "start", 3122411423, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn AESContext.update(this: godot.AESContext, src: godot.PackedByteArray) -> godot.PackedByteArray needs { godot.Engine } {
+    let src_words = src.raw_words()
+    let engine_args: [u64; 2] = [src_words[0], src_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(1, "AESContext", "update", 527836100, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    godot.PackedByteArray.from_raw_words(engine_ret)
+}
+
+pub fn AESContext.get_iv_state(this: godot.AESContext) -> godot.PackedByteArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(2, "AESContext", "get_iv_state", 2115431945, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    godot.PackedByteArray.from_raw_words(engine_ret)
+}
+
+pub fn AESContext.finish(this: godot.AESContext) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3, "AESContext", "finish", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

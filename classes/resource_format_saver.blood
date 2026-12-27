@@ -1,0 +1,86 @@
+namespace godot
+
+pub linear struct ResourceFormatSaver { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for ResourceFormatSaver {
+    fn class_slot() -> u32 { 684 }
+    fn class_name() -> str { "ResourceFormatSaver" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ResourceFormatSaver { godot.ResourceFormatSaver { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for ResourceFormatSaver {
+    fn object_address(this: ResourceFormatSaver) -> u64 { this.parent.pointer }
+}
+
+pub trait IsResourceFormatSaver {}
+
+impl IsResourceFormatSaver for godot.Null {}
+
+impl IsResourceFormatSaver for ResourceFormatSaver {}
+
+pub fn ResourceFormatSaver.as_ref_counted(this: godot.ResourceFormatSaver) -> view godot.RefCounted { this.parent }
+
+pub fn ResourceFormatSaver.as_object(this: godot.ResourceFormatSaver) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn ResourceFormatSaver.is_null(this: godot.ResourceFormatSaver) -> bool { this.parent.pointer == 0 }
+
+pub fn ResourceFormatSaver.cast<T: ?Discard + godot.EngineObject>(this: godot.ResourceFormatSaver) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ResourceFormatSaver.new() -> godot.ResourceFormatSaver needs { godot.Engine } {
+    godot.ResourceFormatSaver.from_address(godot.Classes.create("ResourceFormatSaver"))
+}
+
+pub fn ResourceFormatSaver.retain(this: godot.ResourceFormatSaver) -> godot.ResourceFormatSaver needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.ResourceFormatSaver.from_address(this.parent.pointer)
+}
+
+pub fn ResourceFormatSaver.release(move this: godot.ResourceFormatSaver) needs { godot.Engine } {
+    let ResourceFormatSaver { parent } = move this
+    parent.release()
+}
+
+pub fn ResourceFormatSaver.on_save<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Resource, godot.GString, i64) -> godot.Error) needs { godot.Engine } {
+    class.bind_virtual("_save", 2794699034, 2, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.Resource>(0)
+        defer arg0.release()
+        let arg1 = call.read<godot.GString>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        call.write(body(mut instance, arg0, arg1, call.read<i64>(2)).value)
+    }
+}
+
+pub fn ResourceFormatSaver.on_set_uid<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, i64) -> godot.Error) needs { godot.Engine } {
+    class.bind_virtual("_set_uid", 993915709, 2, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0, call.read<i64>(1)).value)
+    }
+}
+
+pub fn ResourceFormatSaver.on_recognize<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Resource) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_recognize", 3190994482, 1, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.Resource>(0)
+        defer arg0.release()
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn ResourceFormatSaver.on_get_recognized_extensions<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Resource) -> godot.PackedStringArray) needs { godot.Engine } {
+    class.bind_virtual("_get_recognized_extensions", 1567505034, 34, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.Resource>(0)
+        defer arg0.release()
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn ResourceFormatSaver.on_recognize_path<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Resource, godot.GString) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_recognize_path", 710996192, 1, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.Resource>(0)
+        defer arg0.release()
+        let arg1 = call.read<godot.GString>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        call.write(body(mut instance, arg0, arg1))
+    }
+}

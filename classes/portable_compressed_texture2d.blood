@@ -1,0 +1,125 @@
+namespace godot
+
+pub linear struct PortableCompressedTexture2D { priv parent: godot.Texture2D }
+
+impl godot.EngineObject for PortableCompressedTexture2D {
+    fn class_slot() -> u32 { 629 }
+    fn class_name() -> str { "PortableCompressedTexture2D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> PortableCompressedTexture2D { godot.PortableCompressedTexture2D { parent: godot.Texture2D { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for PortableCompressedTexture2D {
+    fn object_address(this: PortableCompressedTexture2D) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsTexture2D for PortableCompressedTexture2D {}
+impl IsTexture for PortableCompressedTexture2D {}
+impl IsResource for PortableCompressedTexture2D {}
+
+pub fn PortableCompressedTexture2D.as_texture2d(this: godot.PortableCompressedTexture2D) -> view godot.Texture2D { this.parent }
+
+pub fn PortableCompressedTexture2D.as_texture(this: godot.PortableCompressedTexture2D) -> view godot.Texture { this.parent.parent }
+
+pub fn PortableCompressedTexture2D.as_resource(this: godot.PortableCompressedTexture2D) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn PortableCompressedTexture2D.as_ref_counted(this: godot.PortableCompressedTexture2D) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn PortableCompressedTexture2D.as_object(this: godot.PortableCompressedTexture2D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn PortableCompressedTexture2D.is_null(this: godot.PortableCompressedTexture2D) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn PortableCompressedTexture2D.cast<T: ?Discard + godot.EngineObject>(this: godot.PortableCompressedTexture2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn PortableCompressedTexture2D.new() -> godot.PortableCompressedTexture2D needs { godot.Engine } {
+    godot.PortableCompressedTexture2D.from_address(godot.Classes.create("PortableCompressedTexture2D"))
+}
+
+pub fn PortableCompressedTexture2D.retain(this: godot.PortableCompressedTexture2D) -> godot.PortableCompressedTexture2D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.PortableCompressedTexture2D.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn PortableCompressedTexture2D.release(move this: godot.PortableCompressedTexture2D) needs { godot.Engine } {
+    let PortableCompressedTexture2D { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct PortableCompressedTexture2D.CompressionMode { pub value: i64 }
+
+pub const PortableCompressedTexture2D.COMPRESSION_MODE_LOSSLESS: godot.PortableCompressedTexture2D.CompressionMode = godot.PortableCompressedTexture2D.CompressionMode { value: 0 }
+pub const PortableCompressedTexture2D.COMPRESSION_MODE_LOSSY: godot.PortableCompressedTexture2D.CompressionMode = godot.PortableCompressedTexture2D.CompressionMode { value: 1 }
+pub const PortableCompressedTexture2D.COMPRESSION_MODE_BASIS_UNIVERSAL: godot.PortableCompressedTexture2D.CompressionMode = godot.PortableCompressedTexture2D.CompressionMode { value: 2 }
+pub const PortableCompressedTexture2D.COMPRESSION_MODE_S3TC: godot.PortableCompressedTexture2D.CompressionMode = godot.PortableCompressedTexture2D.CompressionMode { value: 3 }
+pub const PortableCompressedTexture2D.COMPRESSION_MODE_ETC2: godot.PortableCompressedTexture2D.CompressionMode = godot.PortableCompressedTexture2D.CompressionMode { value: 4 }
+pub const PortableCompressedTexture2D.COMPRESSION_MODE_BPTC: godot.PortableCompressedTexture2D.CompressionMode = godot.PortableCompressedTexture2D.CompressionMode { value: 5 }
+pub const PortableCompressedTexture2D.COMPRESSION_MODE_ASTC: godot.PortableCompressedTexture2D.CompressionMode = godot.PortableCompressedTexture2D.CompressionMode { value: 6 }
+
+pub fn PortableCompressedTexture2D.create_from_image<A: ?Discard + godot.Handle + godot.IsImage>(this: godot.PortableCompressedTexture2D, image: A, compression_mode: godot.PortableCompressedTexture2D.CompressionMode, normal_map: bool = false, lossy_quality: f64 = 0.8) needs { godot.Engine } {
+    let engine_args: [u64; 4] = [image.object_address(), compression_mode.value.to_u64(), if normal_map { 1 } else { 0 }, lossy_quality.to_bits()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9846, "PortableCompressedTexture2D", "create_from_image", 3679243433, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PortableCompressedTexture2D.get_compression_mode(this: godot.PortableCompressedTexture2D) -> godot.PortableCompressedTexture2D.CompressionMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9847, "PortableCompressedTexture2D", "get_compression_mode", 3265612739, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.PortableCompressedTexture2D.CompressionMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn PortableCompressedTexture2D.set_size_override(this: godot.PortableCompressedTexture2D, size: godot.Vector2) needs { godot.Engine } {
+    let size_words = size.raw_words()
+    let engine_args: [u64; 1] = [size_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9848, "PortableCompressedTexture2D", "set_size_override", 743155724, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PortableCompressedTexture2D.get_size_override(this: godot.PortableCompressedTexture2D) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9849, "PortableCompressedTexture2D", "get_size_override", 3341600327, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn PortableCompressedTexture2D.set_keep_compressed_buffer(this: godot.PortableCompressedTexture2D, keep: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if keep { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9850, "PortableCompressedTexture2D", "set_keep_compressed_buffer", 2586408642, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PortableCompressedTexture2D.is_keeping_compressed_buffer(this: godot.PortableCompressedTexture2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9851, "PortableCompressedTexture2D", "is_keeping_compressed_buffer", 36873697, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PortableCompressedTexture2D.set_basisu_compressor_params(this: godot.PortableCompressedTexture2D, uastc_level: i64, rdo_quality_loss: f64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [uastc_level.to_u64(), rdo_quality_loss.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9852, "PortableCompressedTexture2D", "set_basisu_compressor_params", 1602489585, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PortableCompressedTexture2D.set_keep_all_compressed_buffers(keep: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if keep { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(9853, "PortableCompressedTexture2D", "set_keep_all_compressed_buffers", 2586408642, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PortableCompressedTexture2D.is_keeping_all_compressed_buffers() -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(9854, "PortableCompressedTexture2D", "is_keeping_all_compressed_buffers", 2240911060, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

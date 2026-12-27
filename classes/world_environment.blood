@@ -1,0 +1,78 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct WorldEnvironment { priv pointer: u64 }
+
+impl godot.EngineObject for WorldEnvironment {
+    fn class_slot() -> u32 { 1012 }
+    fn class_name() -> str { "WorldEnvironment" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> WorldEnvironment { godot.WorldEnvironment { pointer: address } }
+}
+
+impl godot.Handle for WorldEnvironment {
+    fn object_address(this: WorldEnvironment) -> u64 { this.pointer }
+}
+
+impl IsNode for WorldEnvironment {}
+
+pub fn WorldEnvironment.as_node(this: godot.WorldEnvironment) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn WorldEnvironment.as_object(this: godot.WorldEnvironment) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn WorldEnvironment.is_null(this: godot.WorldEnvironment) -> bool { this.pointer == 0 }
+
+pub fn WorldEnvironment.cast<T: ?Discard + godot.EngineObject>(this: godot.WorldEnvironment) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn WorldEnvironment.new() -> godot.WorldEnvironment needs { godot.Engine } {
+    godot.WorldEnvironment.from_address(godot.Classes.create("WorldEnvironment"))
+}
+
+pub fn WorldEnvironment.free(this: godot.WorldEnvironment) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn WorldEnvironment.set_environment<A: ?Discard + godot.Handle + godot.IsEnvironment>(this: godot.WorldEnvironment, env: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [env.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15192, "WorldEnvironment", "set_environment", 4143518816, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn WorldEnvironment.get_environment(this: godot.WorldEnvironment) -> godot.Environment needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15193, "WorldEnvironment", "get_environment", 3082064660, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Environment.from_address(engine_ret[0])
+}
+
+pub fn WorldEnvironment.set_camera_attributes<A: ?Discard + godot.Handle + godot.IsCameraAttributes>(this: godot.WorldEnvironment, camera_attributes: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [camera_attributes.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15194, "WorldEnvironment", "set_camera_attributes", 2817810567, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn WorldEnvironment.get_camera_attributes(this: godot.WorldEnvironment) -> godot.CameraAttributes needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15195, "WorldEnvironment", "get_camera_attributes", 3921283215, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.CameraAttributes.from_address(engine_ret[0])
+}
+
+pub fn WorldEnvironment.set_compositor<A: ?Discard + godot.Handle + godot.IsCompositor>(this: godot.WorldEnvironment, compositor: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [compositor.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15196, "WorldEnvironment", "set_compositor", 1586754307, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn WorldEnvironment.get_compositor(this: godot.WorldEnvironment) -> godot.Compositor needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15197, "WorldEnvironment", "get_compositor", 3647707413, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Compositor.from_address(engine_ret[0])
+}

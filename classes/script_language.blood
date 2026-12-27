@@ -1,0 +1,40 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct ScriptLanguage { priv pointer: u64 }
+
+impl godot.EngineObject for ScriptLanguage {
+    fn class_slot() -> u32 { 724 }
+    fn class_name() -> str { "ScriptLanguage" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> ScriptLanguage { godot.ScriptLanguage { pointer: address } }
+}
+
+impl godot.Handle for ScriptLanguage {
+    fn object_address(this: ScriptLanguage) -> u64 { this.pointer }
+}
+
+pub trait IsScriptLanguage {}
+
+impl IsScriptLanguage for godot.Null {}
+
+impl IsScriptLanguage for ScriptLanguage {}
+
+pub fn ScriptLanguage.as_object(this: godot.ScriptLanguage) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn ScriptLanguage.is_null(this: godot.ScriptLanguage) -> bool { this.pointer == 0 }
+
+pub fn ScriptLanguage.cast<T: ?Discard + godot.EngineObject>(this: godot.ScriptLanguage) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ScriptLanguage.free(this: godot.ScriptLanguage) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct ScriptLanguage.ScriptNameCasing { pub value: i64 }
+
+pub const ScriptLanguage.SCRIPT_NAME_CASING_AUTO: godot.ScriptLanguage.ScriptNameCasing = godot.ScriptLanguage.ScriptNameCasing { value: 0 }
+pub const ScriptLanguage.SCRIPT_NAME_CASING_PASCAL_CASE: godot.ScriptLanguage.ScriptNameCasing = godot.ScriptLanguage.ScriptNameCasing { value: 1 }
+pub const ScriptLanguage.SCRIPT_NAME_CASING_SNAKE_CASE: godot.ScriptLanguage.ScriptNameCasing = godot.ScriptLanguage.ScriptNameCasing { value: 2 }
+pub const ScriptLanguage.SCRIPT_NAME_CASING_KEBAB_CASE: godot.ScriptLanguage.ScriptNameCasing = godot.ScriptLanguage.ScriptNameCasing { value: 3 }
+pub const ScriptLanguage.SCRIPT_NAME_CASING_CAMEL_CASE: godot.ScriptLanguage.ScriptNameCasing = godot.ScriptLanguage.ScriptNameCasing { value: 4 }

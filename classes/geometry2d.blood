@@ -1,0 +1,292 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct Geometry2D { priv pointer: u64 }
+
+impl godot.EngineObject for Geometry2D {
+    fn class_slot() -> u32 { 328 }
+    fn class_name() -> str { "Geometry2D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> Geometry2D { godot.Geometry2D { pointer: address } }
+}
+
+impl godot.Handle for Geometry2D {
+    fn object_address(this: Geometry2D) -> u64 { this.pointer }
+}
+
+pub fn Geometry2D.as_object(this: godot.Geometry2D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn Geometry2D.is_null(this: godot.Geometry2D) -> bool { this.pointer == 0 }
+
+pub fn Geometry2D.cast<T: ?Discard + godot.EngineObject>(this: godot.Geometry2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Geometry2D.singleton() -> godot.Geometry2D needs { godot.Engine } {
+    godot.Geometry2D.from_address(godot.Classes.singleton(328, "Geometry2D"))
+}
+
+@derive(Copy, Eq)
+pub struct Geometry2D.PolyBooleanOperation { pub value: i64 }
+
+pub const Geometry2D.OPERATION_UNION: godot.Geometry2D.PolyBooleanOperation = godot.Geometry2D.PolyBooleanOperation { value: 0 }
+pub const Geometry2D.OPERATION_DIFFERENCE: godot.Geometry2D.PolyBooleanOperation = godot.Geometry2D.PolyBooleanOperation { value: 1 }
+pub const Geometry2D.OPERATION_INTERSECTION: godot.Geometry2D.PolyBooleanOperation = godot.Geometry2D.PolyBooleanOperation { value: 2 }
+pub const Geometry2D.OPERATION_XOR: godot.Geometry2D.PolyBooleanOperation = godot.Geometry2D.PolyBooleanOperation { value: 3 }
+
+@derive(Copy, Eq)
+pub struct Geometry2D.PolyJoinType { pub value: i64 }
+
+pub const Geometry2D.JOIN_SQUARE: godot.Geometry2D.PolyJoinType = godot.Geometry2D.PolyJoinType { value: 0 }
+pub const Geometry2D.JOIN_ROUND: godot.Geometry2D.PolyJoinType = godot.Geometry2D.PolyJoinType { value: 1 }
+pub const Geometry2D.JOIN_MITER: godot.Geometry2D.PolyJoinType = godot.Geometry2D.PolyJoinType { value: 2 }
+
+@derive(Copy, Eq)
+pub struct Geometry2D.PolyEndType { pub value: i64 }
+
+pub const Geometry2D.END_POLYGON: godot.Geometry2D.PolyEndType = godot.Geometry2D.PolyEndType { value: 0 }
+pub const Geometry2D.END_JOINED: godot.Geometry2D.PolyEndType = godot.Geometry2D.PolyEndType { value: 1 }
+pub const Geometry2D.END_BUTT: godot.Geometry2D.PolyEndType = godot.Geometry2D.PolyEndType { value: 2 }
+pub const Geometry2D.END_SQUARE: godot.Geometry2D.PolyEndType = godot.Geometry2D.PolyEndType { value: 3 }
+pub const Geometry2D.END_ROUND: godot.Geometry2D.PolyEndType = godot.Geometry2D.PolyEndType { value: 4 }
+
+pub fn Geometry2D.is_point_in_circle(this: godot.Geometry2D, point: godot.Vector2, circle_position: godot.Vector2, circle_radius: f64) -> bool needs { godot.Engine } {
+    let point_words = point.raw_words()
+    let circle_position_words = circle_position.raw_words()
+    let engine_args: [u64; 3] = [point_words[0], circle_position_words[0], circle_radius.to_bits()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5176, "Geometry2D", "is_point_in_circle", 2929491703, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Geometry2D.segment_intersects_circle(this: godot.Geometry2D, segment_from: godot.Vector2, segment_to: godot.Vector2, circle_position: godot.Vector2, circle_radius: f64) -> f64 needs { godot.Engine } {
+    let segment_from_words = segment_from.raw_words()
+    let segment_to_words = segment_to.raw_words()
+    let circle_position_words = circle_position.raw_words()
+    let engine_args: [u64; 4] = [segment_from_words[0], segment_to_words[0], circle_position_words[0], circle_radius.to_bits()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5177, "Geometry2D", "segment_intersects_circle", 1356928167, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Geometry2D.segment_intersects_segment(this: godot.Geometry2D, from_a: godot.Vector2, to_a: godot.Vector2, from_b: godot.Vector2, to_b: godot.Vector2) -> godot.Variant needs { godot.Engine } {
+    let from_a_words = from_a.raw_words()
+    let to_a_words = to_a.raw_words()
+    let from_b_words = from_b.raw_words()
+    let to_b_words = to_b.raw_words()
+    let engine_args: [u64; 4] = [from_a_words[0], to_a_words[0], from_b_words[0], to_b_words[0]]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(5178, "Geometry2D", "segment_intersects_segment", 2058025344, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn Geometry2D.line_intersects_line(this: godot.Geometry2D, from_a: godot.Vector2, dir_a: godot.Vector2, from_b: godot.Vector2, dir_b: godot.Vector2) -> godot.Variant needs { godot.Engine } {
+    let from_a_words = from_a.raw_words()
+    let dir_a_words = dir_a.raw_words()
+    let from_b_words = from_b.raw_words()
+    let dir_b_words = dir_b.raw_words()
+    let engine_args: [u64; 4] = [from_a_words[0], dir_a_words[0], from_b_words[0], dir_b_words[0]]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(5179, "Geometry2D", "line_intersects_line", 2058025344, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn Geometry2D.get_closest_points_between_segments(this: godot.Geometry2D, p1: godot.Vector2, q1: godot.Vector2, p2: godot.Vector2, q2: godot.Vector2) -> godot.PackedVector2Array needs { godot.Engine } {
+    let p1_words = p1.raw_words()
+    let q1_words = q1.raw_words()
+    let p2_words = p2.raw_words()
+    let q2_words = q2.raw_words()
+    let engine_args: [u64; 4] = [p1_words[0], q1_words[0], p2_words[0], q2_words[0]]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(5180, "Geometry2D", "get_closest_points_between_segments", 3344690961, this.pointer, engine_args, engine_offsets, 35, mut engine_ret)
+    godot.PackedVector2Array.from_raw_words(engine_ret)
+}
+
+pub fn Geometry2D.get_closest_point_to_segment(this: godot.Geometry2D, point: godot.Vector2, s1: godot.Vector2, s2: godot.Vector2) -> godot.Vector2 needs { godot.Engine } {
+    let point_words = point.raw_words()
+    let s1_words = s1.raw_words()
+    let s2_words = s2.raw_words()
+    let engine_args: [u64; 3] = [point_words[0], s1_words[0], s2_words[0]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5181, "Geometry2D", "get_closest_point_to_segment", 4172901909, this.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn Geometry2D.get_closest_point_to_segment_uncapped(this: godot.Geometry2D, point: godot.Vector2, s1: godot.Vector2, s2: godot.Vector2) -> godot.Vector2 needs { godot.Engine } {
+    let point_words = point.raw_words()
+    let s1_words = s1.raw_words()
+    let s2_words = s2.raw_words()
+    let engine_args: [u64; 3] = [point_words[0], s1_words[0], s2_words[0]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5182, "Geometry2D", "get_closest_point_to_segment_uncapped", 4172901909, this.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn Geometry2D.point_is_inside_triangle(this: godot.Geometry2D, point: godot.Vector2, a: godot.Vector2, b: godot.Vector2, c: godot.Vector2) -> bool needs { godot.Engine } {
+    let point_words = point.raw_words()
+    let a_words = a.raw_words()
+    let b_words = b.raw_words()
+    let c_words = c.raw_words()
+    let engine_args: [u64; 4] = [point_words[0], a_words[0], b_words[0], c_words[0]]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5183, "Geometry2D", "point_is_inside_triangle", 1025948137, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Geometry2D.is_polygon_clockwise(this: godot.Geometry2D, polygon: godot.PackedVector2Array) -> bool needs { godot.Engine } {
+    let polygon_words = polygon.raw_words()
+    let engine_args: [u64; 2] = [polygon_words[0], polygon_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5184, "Geometry2D", "is_polygon_clockwise", 1361156557, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Geometry2D.is_point_in_polygon(this: godot.Geometry2D, point: godot.Vector2, polygon: godot.PackedVector2Array) -> bool needs { godot.Engine } {
+    let point_words = point.raw_words()
+    let polygon_words = polygon.raw_words()
+    let engine_args: [u64; 3] = [point_words[0], polygon_words[0], polygon_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5185, "Geometry2D", "is_point_in_polygon", 738277916, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Geometry2D.triangulate_polygon(this: godot.Geometry2D, polygon: godot.PackedVector2Array) -> godot.PackedInt32Array needs { godot.Engine } {
+    let polygon_words = polygon.raw_words()
+    let engine_args: [u64; 2] = [polygon_words[0], polygon_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(5186, "Geometry2D", "triangulate_polygon", 1389921771, this.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    godot.PackedInt32Array.from_raw_words(engine_ret)
+}
+
+pub fn Geometry2D.triangulate_delaunay(this: godot.Geometry2D, points: godot.PackedVector2Array) -> godot.PackedInt32Array needs { godot.Engine } {
+    let points_words = points.raw_words()
+    let engine_args: [u64; 2] = [points_words[0], points_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(5187, "Geometry2D", "triangulate_delaunay", 1389921771, this.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    godot.PackedInt32Array.from_raw_words(engine_ret)
+}
+
+pub fn Geometry2D.convex_hull(this: godot.Geometry2D, points: godot.PackedVector2Array) -> godot.PackedVector2Array needs { godot.Engine } {
+    let points_words = points.raw_words()
+    let engine_args: [u64; 2] = [points_words[0], points_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(5188, "Geometry2D", "convex_hull", 2004331998, this.pointer, engine_args, engine_offsets, 35, mut engine_ret)
+    godot.PackedVector2Array.from_raw_words(engine_ret)
+}
+
+pub fn Geometry2D.decompose_polygon_in_convex(this: godot.Geometry2D, polygon: godot.PackedVector2Array) -> godot.Array needs { godot.Engine } {
+    let polygon_words = polygon.raw_words()
+    let engine_args: [u64; 2] = [polygon_words[0], polygon_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5189, "Geometry2D", "decompose_polygon_in_convex", 3982393695, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Geometry2D.merge_polygons(this: godot.Geometry2D, polygon_a: godot.PackedVector2Array, polygon_b: godot.PackedVector2Array) -> godot.Array needs { godot.Engine } {
+    let polygon_a_words = polygon_a.raw_words()
+    let polygon_b_words = polygon_b.raw_words()
+    let engine_args: [u64; 4] = [polygon_a_words[0], polygon_a_words[1], polygon_b_words[0], polygon_b_words[1]]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5190, "Geometry2D", "merge_polygons", 3637387053, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Geometry2D.clip_polygons(this: godot.Geometry2D, polygon_a: godot.PackedVector2Array, polygon_b: godot.PackedVector2Array) -> godot.Array needs { godot.Engine } {
+    let polygon_a_words = polygon_a.raw_words()
+    let polygon_b_words = polygon_b.raw_words()
+    let engine_args: [u64; 4] = [polygon_a_words[0], polygon_a_words[1], polygon_b_words[0], polygon_b_words[1]]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5191, "Geometry2D", "clip_polygons", 3637387053, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Geometry2D.intersect_polygons(this: godot.Geometry2D, polygon_a: godot.PackedVector2Array, polygon_b: godot.PackedVector2Array) -> godot.Array needs { godot.Engine } {
+    let polygon_a_words = polygon_a.raw_words()
+    let polygon_b_words = polygon_b.raw_words()
+    let engine_args: [u64; 4] = [polygon_a_words[0], polygon_a_words[1], polygon_b_words[0], polygon_b_words[1]]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5192, "Geometry2D", "intersect_polygons", 3637387053, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Geometry2D.exclude_polygons(this: godot.Geometry2D, polygon_a: godot.PackedVector2Array, polygon_b: godot.PackedVector2Array) -> godot.Array needs { godot.Engine } {
+    let polygon_a_words = polygon_a.raw_words()
+    let polygon_b_words = polygon_b.raw_words()
+    let engine_args: [u64; 4] = [polygon_a_words[0], polygon_a_words[1], polygon_b_words[0], polygon_b_words[1]]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5193, "Geometry2D", "exclude_polygons", 3637387053, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Geometry2D.clip_polyline_with_polygon(this: godot.Geometry2D, polyline: godot.PackedVector2Array, polygon: godot.PackedVector2Array) -> godot.Array needs { godot.Engine } {
+    let polyline_words = polyline.raw_words()
+    let polygon_words = polygon.raw_words()
+    let engine_args: [u64; 4] = [polyline_words[0], polyline_words[1], polygon_words[0], polygon_words[1]]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5194, "Geometry2D", "clip_polyline_with_polygon", 3637387053, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Geometry2D.intersect_polyline_with_polygon(this: godot.Geometry2D, polyline: godot.PackedVector2Array, polygon: godot.PackedVector2Array) -> godot.Array needs { godot.Engine } {
+    let polyline_words = polyline.raw_words()
+    let polygon_words = polygon.raw_words()
+    let engine_args: [u64; 4] = [polyline_words[0], polyline_words[1], polygon_words[0], polygon_words[1]]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5195, "Geometry2D", "intersect_polyline_with_polygon", 3637387053, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Geometry2D.offset_polygon(this: godot.Geometry2D, polygon: godot.PackedVector2Array, delta: f64, join_type: godot.Geometry2D.PolyJoinType = godot.Geometry2D.JOIN_SQUARE) -> godot.Array needs { godot.Engine } {
+    let polygon_words = polygon.raw_words()
+    let engine_args: [u64; 4] = [polygon_words[0], polygon_words[1], delta.to_bits(), join_type.value.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5196, "Geometry2D", "offset_polygon", 1275354010, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Geometry2D.offset_polyline(this: godot.Geometry2D, polyline: godot.PackedVector2Array, delta: f64, join_type: godot.Geometry2D.PolyJoinType = godot.Geometry2D.JOIN_SQUARE, end_type: godot.Geometry2D.PolyEndType = godot.Geometry2D.END_SQUARE) -> godot.Array needs { godot.Engine } {
+    let polyline_words = polyline.raw_words()
+    let engine_args: [u64; 5] = [polyline_words[0], polyline_words[1], delta.to_bits(), join_type.value.to_u64(), end_type.value.to_u64()]
+    let engine_offsets: [u32; 4] = [0, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5197, "Geometry2D", "offset_polyline", 2328231778, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Geometry2D.make_atlas(this: godot.Geometry2D, sizes: godot.PackedVector2Array) -> godot.Dictionary needs { godot.Engine } {
+    let sizes_words = sizes.raw_words()
+    let engine_args: [u64; 2] = [sizes_words[0], sizes_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5198, "Geometry2D", "make_atlas", 1337682371, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn Geometry2D.bresenham_line(this: godot.Geometry2D, r#from: godot.Vector2i, to: godot.Vector2i) -> godot.Array needs { godot.Engine } {
+    let from_words = r#from.raw_words()
+    let to_words = to.raw_words()
+    let engine_args: [u64; 2] = [from_words[0], to_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5199, "Geometry2D", "bresenham_line", 1989391000, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}

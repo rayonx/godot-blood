@@ -1,0 +1,111 @@
+namespace godot
+
+pub linear struct AudioEffectFilter { priv parent: godot.AudioEffect }
+
+impl godot.EngineObject for AudioEffectFilter {
+    fn class_slot() -> u32 { 59 }
+    fn class_name() -> str { "AudioEffectFilter" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioEffectFilter { godot.AudioEffectFilter { parent: godot.AudioEffect { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for AudioEffectFilter {
+    fn object_address(this: AudioEffectFilter) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsAudioEffect for AudioEffectFilter {}
+impl IsResource for AudioEffectFilter {}
+
+pub fn AudioEffectFilter.as_audio_effect(this: godot.AudioEffectFilter) -> view godot.AudioEffect { this.parent }
+
+pub fn AudioEffectFilter.as_resource(this: godot.AudioEffectFilter) -> view godot.Resource { this.parent.parent }
+
+pub fn AudioEffectFilter.as_ref_counted(this: godot.AudioEffectFilter) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn AudioEffectFilter.as_object(this: godot.AudioEffectFilter) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn AudioEffectFilter.is_null(this: godot.AudioEffectFilter) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn AudioEffectFilter.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioEffectFilter) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioEffectFilter.new() -> godot.AudioEffectFilter needs { godot.Engine } {
+    godot.AudioEffectFilter.from_address(godot.Classes.create("AudioEffectFilter"))
+}
+
+pub fn AudioEffectFilter.retain(this: godot.AudioEffectFilter) -> godot.AudioEffectFilter needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.AudioEffectFilter.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn AudioEffectFilter.release(move this: godot.AudioEffectFilter) needs { godot.Engine } {
+    let AudioEffectFilter { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct AudioEffectFilter.FilterDB { pub value: i64 }
+
+pub const AudioEffectFilter.FILTER_6DB: godot.AudioEffectFilter.FilterDB = godot.AudioEffectFilter.FilterDB { value: 0 }
+pub const AudioEffectFilter.FILTER_12DB: godot.AudioEffectFilter.FilterDB = godot.AudioEffectFilter.FilterDB { value: 1 }
+pub const AudioEffectFilter.FILTER_18DB: godot.AudioEffectFilter.FilterDB = godot.AudioEffectFilter.FilterDB { value: 2 }
+pub const AudioEffectFilter.FILTER_24DB: godot.AudioEffectFilter.FilterDB = godot.AudioEffectFilter.FilterDB { value: 3 }
+
+pub fn AudioEffectFilter.set_cutoff(this: godot.AudioEffectFilter, freq: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [freq.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(871, "AudioEffectFilter", "set_cutoff", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioEffectFilter.get_cutoff(this: godot.AudioEffectFilter) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(872, "AudioEffectFilter", "get_cutoff", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn AudioEffectFilter.set_resonance(this: godot.AudioEffectFilter, amount: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [amount.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(873, "AudioEffectFilter", "set_resonance", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioEffectFilter.get_resonance(this: godot.AudioEffectFilter) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(874, "AudioEffectFilter", "get_resonance", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn AudioEffectFilter.set_gain(this: godot.AudioEffectFilter, amount: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [amount.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(875, "AudioEffectFilter", "set_gain", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioEffectFilter.get_gain(this: godot.AudioEffectFilter) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(876, "AudioEffectFilter", "get_gain", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn AudioEffectFilter.set_db(this: godot.AudioEffectFilter, amount: godot.AudioEffectFilter.FilterDB) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [amount.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(877, "AudioEffectFilter", "set_db", 771740901, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioEffectFilter.get_db(this: godot.AudioEffectFilter) -> godot.AudioEffectFilter.FilterDB needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(878, "AudioEffectFilter", "get_db", 3981721890, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.AudioEffectFilter.FilterDB { value: engine_ret[0].to_i64() }
+}

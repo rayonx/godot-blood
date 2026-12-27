@@ -1,0 +1,94 @@
+namespace godot
+
+pub linear struct CurveTexture { priv parent: godot.Texture2D }
+
+impl godot.EngineObject for CurveTexture {
+    fn class_slot() -> u32 { 197 }
+    fn class_name() -> str { "CurveTexture" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> CurveTexture { godot.CurveTexture { parent: godot.Texture2D { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for CurveTexture {
+    fn object_address(this: CurveTexture) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+pub trait IsCurveTexture {}
+
+impl IsCurveTexture for godot.Null {}
+
+impl IsCurveTexture for CurveTexture {}
+impl IsTexture2D for CurveTexture {}
+impl IsTexture for CurveTexture {}
+impl IsResource for CurveTexture {}
+
+pub fn CurveTexture.as_texture2d(this: godot.CurveTexture) -> view godot.Texture2D { this.parent }
+
+pub fn CurveTexture.as_texture(this: godot.CurveTexture) -> view godot.Texture { this.parent.parent }
+
+pub fn CurveTexture.as_resource(this: godot.CurveTexture) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn CurveTexture.as_ref_counted(this: godot.CurveTexture) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn CurveTexture.as_object(this: godot.CurveTexture) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn CurveTexture.is_null(this: godot.CurveTexture) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn CurveTexture.cast<T: ?Discard + godot.EngineObject>(this: godot.CurveTexture) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn CurveTexture.new() -> godot.CurveTexture needs { godot.Engine } {
+    godot.CurveTexture.from_address(godot.Classes.create("CurveTexture"))
+}
+
+pub fn CurveTexture.retain(this: godot.CurveTexture) -> godot.CurveTexture needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.CurveTexture.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn CurveTexture.release(move this: godot.CurveTexture) needs { godot.Engine } {
+    let CurveTexture { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct CurveTexture.TextureMode { pub value: i64 }
+
+pub const CurveTexture.TEXTURE_MODE_RGB: godot.CurveTexture.TextureMode = godot.CurveTexture.TextureMode { value: 0 }
+pub const CurveTexture.TEXTURE_MODE_RED: godot.CurveTexture.TextureMode = godot.CurveTexture.TextureMode { value: 1 }
+
+pub fn CurveTexture.set_width(this: godot.CurveTexture, width: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [width.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3068, "CurveTexture", "set_width", 1286410249, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CurveTexture.set_curve<A: ?Discard + godot.Handle + godot.IsCurve>(this: godot.CurveTexture, curve: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [curve.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3069, "CurveTexture", "set_curve", 270443179, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CurveTexture.get_curve(this: godot.CurveTexture) -> godot.Curve needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3070, "CurveTexture", "get_curve", 2460114913, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Curve.from_address(engine_ret[0])
+}
+
+pub fn CurveTexture.set_texture_mode(this: godot.CurveTexture, texture_mode: godot.CurveTexture.TextureMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [texture_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3071, "CurveTexture", "set_texture_mode", 1321955367, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CurveTexture.get_texture_mode(this: godot.CurveTexture) -> godot.CurveTexture.TextureMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3072, "CurveTexture", "get_texture_mode", 715756376, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.CurveTexture.TextureMode { value: engine_ret[0].to_i64() }
+}

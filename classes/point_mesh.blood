@@ -1,0 +1,45 @@
+namespace godot
+
+pub linear struct PointMesh { priv parent: godot.PrimitiveMesh }
+
+impl godot.EngineObject for PointMesh {
+    fn class_slot() -> u32 { 622 }
+    fn class_name() -> str { "PointMesh" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> PointMesh { godot.PointMesh { parent: godot.PrimitiveMesh { parent: godot.Mesh { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for PointMesh {
+    fn object_address(this: PointMesh) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsMesh for PointMesh {}
+impl IsResource for PointMesh {}
+
+pub fn PointMesh.as_primitive_mesh(this: godot.PointMesh) -> view godot.PrimitiveMesh { this.parent }
+
+pub fn PointMesh.as_mesh(this: godot.PointMesh) -> view godot.Mesh { this.parent.parent }
+
+pub fn PointMesh.as_resource(this: godot.PointMesh) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn PointMesh.as_ref_counted(this: godot.PointMesh) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn PointMesh.as_object(this: godot.PointMesh) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn PointMesh.is_null(this: godot.PointMesh) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn PointMesh.cast<T: ?Discard + godot.EngineObject>(this: godot.PointMesh) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn PointMesh.new() -> godot.PointMesh needs { godot.Engine } {
+    godot.PointMesh.from_address(godot.Classes.create("PointMesh"))
+}
+
+pub fn PointMesh.retain(this: godot.PointMesh) -> godot.PointMesh needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.PointMesh.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn PointMesh.release(move this: godot.PointMesh) needs { godot.Engine } {
+    let PointMesh { parent } = move this
+    parent.release()
+}

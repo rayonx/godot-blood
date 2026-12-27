@@ -1,0 +1,470 @@
+namespace godot
+
+pub const Projection.IDENTITY: Projection = Projection { x: Vector4 { x: 1.0, y: 0.0, z: 0.0, w: 0.0 }, y: Vector4 { x: 0.0, y: 1.0, z: 0.0, w: 0.0 }, z: Vector4 { x: 0.0, y: 0.0, z: 1.0, w: 0.0 }, w: Vector4 { x: 0.0, y: 0.0, z: 0.0, w: 1.0 } }
+pub const Projection.ZERO: Projection = Projection { x: Vector4 { x: 0.0, y: 0.0, z: 0.0, w: 0.0 }, y: Vector4 { x: 0.0, y: 0.0, z: 0.0, w: 0.0 }, z: Vector4 { x: 0.0, y: 0.0, z: 0.0, w: 0.0 }, w: Vector4 { x: 0.0, y: 0.0, z: 0.0, w: 0.0 } }
+
+@derive(Copy, Eq)
+pub struct Projection.Planes { pub value: i64 }
+
+pub const Projection.PLANE_NEAR: godot.Projection.Planes = godot.Projection.Planes { value: 0 }
+pub const Projection.PLANE_FAR: godot.Projection.Planes = godot.Projection.Planes { value: 1 }
+pub const Projection.PLANE_LEFT: godot.Projection.Planes = godot.Projection.Planes { value: 2 }
+pub const Projection.PLANE_TOP: godot.Projection.Planes = godot.Projection.Planes { value: 3 }
+pub const Projection.PLANE_RIGHT: godot.Projection.Planes = godot.Projection.Planes { value: 4 }
+pub const Projection.PLANE_BOTTOM: godot.Projection.Planes = godot.Projection.Planes { value: 5 }
+
+pub fn Projection.default() -> Projection needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 8] = [0, 0, 0, 0, 0, 0, 0, 0]
+    let function = Builtin.constructor(1091, TYPE_PROJECTION, 0)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    projection_from_words(ret)
+}
+
+pub fn Projection.from_projection(from: Projection) -> Projection needs { Engine } {
+    let from_packed: [u64; 8] = projection_words(from)
+    let args: [u64; 8] = [from_packed[0], from_packed[1], from_packed[2], from_packed[3], from_packed[4], from_packed[5], from_packed[6], from_packed[7]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 8] = [0, 0, 0, 0, 0, 0, 0, 0]
+    let function = Builtin.constructor(1092, TYPE_PROJECTION, 1)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    projection_from_words(ret)
+}
+
+pub fn Projection.from_transform3d(from: Transform3D) -> Projection needs { Engine } {
+    let from_packed: [u64; 6] = transform3d_words(from)
+    let args: [u64; 6] = [from_packed[0], from_packed[1], from_packed[2], from_packed[3], from_packed[4], from_packed[5]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 8] = [0, 0, 0, 0, 0, 0, 0, 0]
+    let function = Builtin.constructor(1093, TYPE_PROJECTION, 2)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    projection_from_words(ret)
+}
+
+pub fn Projection.new(x_axis: Vector4, y_axis: Vector4, z_axis: Vector4, w_axis: Vector4) -> Projection needs { Engine } {
+    let x_axis_packed: [u64; 2] = vector4_words(x_axis)
+    let y_axis_packed: [u64; 2] = vector4_words(y_axis)
+    let z_axis_packed: [u64; 2] = vector4_words(z_axis)
+    let w_axis_packed: [u64; 2] = vector4_words(w_axis)
+    let args: [u64; 8] = [x_axis_packed[0], x_axis_packed[1], y_axis_packed[0], y_axis_packed[1], z_axis_packed[0], z_axis_packed[1], w_axis_packed[0], w_axis_packed[1]]
+    let offsets: [u32; 4] = [0, 2, 4, 6]
+    let ret: [u64; 8] = [0, 0, 0, 0, 0, 0, 0, 0]
+    let function = Builtin.constructor(1094, TYPE_PROJECTION, 3)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    projection_from_words(ret)
+}
+
+pub fn Projection.x(value: Projection) -> Vector4 needs { Engine } {
+    let base: [u64; 8] = projection_words(value)
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.getter(1095, TYPE_PROJECTION, "x")
+    Builtin.get(function, base, mut ret)
+    vector4_from_words(ret)
+}
+
+pub fn Projection.set_x(mut value: Projection, to: Vector4) needs { Engine } {
+    let to_packed: [u64; 2] = vector4_words(to)
+    let args: [u64; 2] = [to_packed[0], to_packed[1]]
+    let base: [u64; 8] = projection_words(value)
+    let function = Builtin.setter(1096, TYPE_PROJECTION, "x")
+    Builtin.set(function, mut base, args)
+    value = projection_from_words(base)
+}
+
+pub fn Projection.y(value: Projection) -> Vector4 needs { Engine } {
+    let base: [u64; 8] = projection_words(value)
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.getter(1097, TYPE_PROJECTION, "y")
+    Builtin.get(function, base, mut ret)
+    vector4_from_words(ret)
+}
+
+pub fn Projection.set_y(mut value: Projection, to: Vector4) needs { Engine } {
+    let to_packed: [u64; 2] = vector4_words(to)
+    let args: [u64; 2] = [to_packed[0], to_packed[1]]
+    let base: [u64; 8] = projection_words(value)
+    let function = Builtin.setter(1098, TYPE_PROJECTION, "y")
+    Builtin.set(function, mut base, args)
+    value = projection_from_words(base)
+}
+
+pub fn Projection.z(value: Projection) -> Vector4 needs { Engine } {
+    let base: [u64; 8] = projection_words(value)
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.getter(1099, TYPE_PROJECTION, "z")
+    Builtin.get(function, base, mut ret)
+    vector4_from_words(ret)
+}
+
+pub fn Projection.set_z(mut value: Projection, to: Vector4) needs { Engine } {
+    let to_packed: [u64; 2] = vector4_words(to)
+    let args: [u64; 2] = [to_packed[0], to_packed[1]]
+    let base: [u64; 8] = projection_words(value)
+    let function = Builtin.setter(1100, TYPE_PROJECTION, "z")
+    Builtin.set(function, mut base, args)
+    value = projection_from_words(base)
+}
+
+pub fn Projection.w(value: Projection) -> Vector4 needs { Engine } {
+    let base: [u64; 8] = projection_words(value)
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.getter(1101, TYPE_PROJECTION, "w")
+    Builtin.get(function, base, mut ret)
+    vector4_from_words(ret)
+}
+
+pub fn Projection.set_w(mut value: Projection, to: Vector4) needs { Engine } {
+    let to_packed: [u64; 2] = vector4_words(to)
+    let args: [u64; 2] = [to_packed[0], to_packed[1]]
+    let base: [u64; 8] = projection_words(value)
+    let function = Builtin.setter(1102, TYPE_PROJECTION, "w")
+    Builtin.set(function, mut base, args)
+    value = projection_from_words(base)
+}
+
+pub fn Projection.get_index(value: Projection, index: i64) -> Vector4 needs { Engine } {
+    let base: [u64; 8] = projection_words(value)
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.index_getter(1103, TYPE_PROJECTION)
+    Builtin.get_index(function, base, index, mut ret)
+    vector4_from_words(ret)
+}
+
+pub fn Projection.set_index(mut value: Projection, index: i64, to: Vector4) needs { Engine } {
+    let to_packed: [u64; 2] = vector4_words(to)
+    let args: [u64; 2] = [to_packed[0], to_packed[1]]
+    let base: [u64; 8] = projection_words(value)
+    let function = Builtin.index_setter(1104, TYPE_PROJECTION)
+    Builtin.set_index(function, mut base, index, args)
+    value = projection_from_words(base)
+}
+
+pub fn Projection.create_depth_correction(flip_y: bool) -> Projection needs { Engine } {
+    let args: [u64; 1] = [if flip_y { 1 } else { 0 }]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 8] = [0, 0, 0, 0, 0, 0, 0, 0]
+    let function = Builtin.method(1105, TYPE_PROJECTION, "create_depth_correction", 1228516048)
+    Builtin.method_call(function, [0], mut ret, args, offsets)
+    projection_from_words(ret)
+}
+
+pub fn Projection.create_light_atlas_rect(rect: Rect2) -> Projection needs { Engine } {
+    let rect_packed: [u64; 2] = rect2_words(rect)
+    let args: [u64; 2] = [rect_packed[0], rect_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 8] = [0, 0, 0, 0, 0, 0, 0, 0]
+    let function = Builtin.method(1106, TYPE_PROJECTION, "create_light_atlas_rect", 2654950662)
+    Builtin.method_call(function, [0], mut ret, args, offsets)
+    projection_from_words(ret)
+}
+
+pub fn Projection.create_perspective(fovy: f64, aspect: f64, z_near: f64, z_far: f64, flip_fov: bool = false) -> Projection needs { Engine } {
+    let args: [u64; 5] = [fovy.to_bits(), aspect.to_bits(), z_near.to_bits(), z_far.to_bits(), if flip_fov { 1 } else { 0 }]
+    let offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let ret: [u64; 8] = [0, 0, 0, 0, 0, 0, 0, 0]
+    let function = Builtin.method(1107, TYPE_PROJECTION, "create_perspective", 390915442)
+    Builtin.method_call(function, [0], mut ret, args, offsets)
+    projection_from_words(ret)
+}
+
+pub fn Projection.create_perspective_hmd(fovy: f64, aspect: f64, z_near: f64, z_far: f64, flip_fov: bool, eye: i64, intraocular_dist: f64, convergence_dist: f64) -> Projection needs { Engine } {
+    let args: [u64; 8] = [fovy.to_bits(), aspect.to_bits(), z_near.to_bits(), z_far.to_bits(), if flip_fov { 1 } else { 0 }, eye.to_u64(), intraocular_dist.to_bits(), convergence_dist.to_bits()]
+    let offsets: [u32; 8] = [0, 1, 2, 3, 4, 5, 6, 7]
+    let ret: [u64; 8] = [0, 0, 0, 0, 0, 0, 0, 0]
+    let function = Builtin.method(1108, TYPE_PROJECTION, "create_perspective_hmd", 2857674800)
+    Builtin.method_call(function, [0], mut ret, args, offsets)
+    projection_from_words(ret)
+}
+
+pub fn Projection.create_for_hmd(eye: i64, aspect: f64, intraocular_dist: f64, display_width: f64, display_to_lens: f64, oversample: f64, z_near: f64, z_far: f64) -> Projection needs { Engine } {
+    let args: [u64; 8] = [eye.to_u64(), aspect.to_bits(), intraocular_dist.to_bits(), display_width.to_bits(), display_to_lens.to_bits(), oversample.to_bits(), z_near.to_bits(), z_far.to_bits()]
+    let offsets: [u32; 8] = [0, 1, 2, 3, 4, 5, 6, 7]
+    let ret: [u64; 8] = [0, 0, 0, 0, 0, 0, 0, 0]
+    let function = Builtin.method(1109, TYPE_PROJECTION, "create_for_hmd", 4184144994)
+    Builtin.method_call(function, [0], mut ret, args, offsets)
+    projection_from_words(ret)
+}
+
+pub fn Projection.create_orthogonal(left: f64, right: f64, bottom: f64, top: f64, z_near: f64, z_far: f64) -> Projection needs { Engine } {
+    let args: [u64; 6] = [left.to_bits(), right.to_bits(), bottom.to_bits(), top.to_bits(), z_near.to_bits(), z_far.to_bits()]
+    let offsets: [u32; 6] = [0, 1, 2, 3, 4, 5]
+    let ret: [u64; 8] = [0, 0, 0, 0, 0, 0, 0, 0]
+    let function = Builtin.method(1110, TYPE_PROJECTION, "create_orthogonal", 3707929169)
+    Builtin.method_call(function, [0], mut ret, args, offsets)
+    projection_from_words(ret)
+}
+
+pub fn Projection.create_orthogonal_aspect(size: f64, aspect: f64, z_near: f64, z_far: f64, flip_fov: bool = false) -> Projection needs { Engine } {
+    let args: [u64; 5] = [size.to_bits(), aspect.to_bits(), z_near.to_bits(), z_far.to_bits(), if flip_fov { 1 } else { 0 }]
+    let offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let ret: [u64; 8] = [0, 0, 0, 0, 0, 0, 0, 0]
+    let function = Builtin.method(1111, TYPE_PROJECTION, "create_orthogonal_aspect", 390915442)
+    Builtin.method_call(function, [0], mut ret, args, offsets)
+    projection_from_words(ret)
+}
+
+pub fn Projection.create_frustum(left: f64, right: f64, bottom: f64, top: f64, z_near: f64, z_far: f64) -> Projection needs { Engine } {
+    let args: [u64; 6] = [left.to_bits(), right.to_bits(), bottom.to_bits(), top.to_bits(), z_near.to_bits(), z_far.to_bits()]
+    let offsets: [u32; 6] = [0, 1, 2, 3, 4, 5]
+    let ret: [u64; 8] = [0, 0, 0, 0, 0, 0, 0, 0]
+    let function = Builtin.method(1112, TYPE_PROJECTION, "create_frustum", 3707929169)
+    Builtin.method_call(function, [0], mut ret, args, offsets)
+    projection_from_words(ret)
+}
+
+pub fn Projection.create_frustum_aspect(size: f64, aspect: f64, offset: Vector2, z_near: f64, z_far: f64, flip_fov: bool = false) -> Projection needs { Engine } {
+    let offset_packed: [u64; 1] = vector2_words(offset)
+    let args: [u64; 6] = [size.to_bits(), aspect.to_bits(), offset_packed[0], z_near.to_bits(), z_far.to_bits(), if flip_fov { 1 } else { 0 }]
+    let offsets: [u32; 6] = [0, 1, 2, 3, 4, 5]
+    let ret: [u64; 8] = [0, 0, 0, 0, 0, 0, 0, 0]
+    let function = Builtin.method(1113, TYPE_PROJECTION, "create_frustum_aspect", 1535076251)
+    Builtin.method_call(function, [0], mut ret, args, offsets)
+    projection_from_words(ret)
+}
+
+pub fn Projection.create_fit_aabb(aabb: AABB) -> Projection needs { Engine } {
+    let aabb_packed: [u64; 3] = aabb_words(aabb)
+    let args: [u64; 3] = [aabb_packed[0], aabb_packed[1], aabb_packed[2]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 8] = [0, 0, 0, 0, 0, 0, 0, 0]
+    let function = Builtin.method(1114, TYPE_PROJECTION, "create_fit_aabb", 2264694907)
+    Builtin.method_call(function, [0], mut ret, args, offsets)
+    projection_from_words(ret)
+}
+
+pub fn Projection.determinant(value: Projection) -> f64 needs { Engine } {
+    let base: [u64; 8] = projection_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1115, TYPE_PROJECTION, "determinant", 466405837)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Projection.perspective_znear_adjusted(value: Projection, new_znear: f64) -> Projection needs { Engine } {
+    let base: [u64; 8] = projection_words(value)
+    let args: [u64; 1] = [new_znear.to_bits()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 8] = [0, 0, 0, 0, 0, 0, 0, 0]
+    let function = Builtin.method(1116, TYPE_PROJECTION, "perspective_znear_adjusted", 3584785443)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    projection_from_words(ret)
+}
+
+pub fn Projection.get_projection_plane(value: Projection, plane: i64) -> Plane needs { Engine } {
+    let base: [u64; 8] = projection_words(value)
+    let args: [u64; 1] = [plane.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(1117, TYPE_PROJECTION, "get_projection_plane", 1551184160)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    plane_from_words(ret)
+}
+
+pub fn Projection.flipped_y(value: Projection) -> Projection needs { Engine } {
+    let base: [u64; 8] = projection_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 8] = [0, 0, 0, 0, 0, 0, 0, 0]
+    let function = Builtin.method(1118, TYPE_PROJECTION, "flipped_y", 4212530932)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    projection_from_words(ret)
+}
+
+pub fn Projection.jitter_offseted(value: Projection, offset: Vector2) -> Projection needs { Engine } {
+    let offset_packed: [u64; 1] = vector2_words(offset)
+    let base: [u64; 8] = projection_words(value)
+    let args: [u64; 1] = [offset_packed[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 8] = [0, 0, 0, 0, 0, 0, 0, 0]
+    let function = Builtin.method(1119, TYPE_PROJECTION, "jitter_offseted", 2448438599)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    projection_from_words(ret)
+}
+
+pub fn Projection.get_fovy(fovx: f64, aspect: f64) -> f64 needs { Engine } {
+    let args: [u64; 2] = [fovx.to_bits(), aspect.to_bits()]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1120, TYPE_PROJECTION, "get_fovy", 3514207532)
+    Builtin.method_call(function, [0], mut ret, args, offsets)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Projection.get_z_far(value: Projection) -> f64 needs { Engine } {
+    let base: [u64; 8] = projection_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1121, TYPE_PROJECTION, "get_z_far", 466405837)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Projection.get_z_near(value: Projection) -> f64 needs { Engine } {
+    let base: [u64; 8] = projection_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1122, TYPE_PROJECTION, "get_z_near", 466405837)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Projection.get_aspect(value: Projection) -> f64 needs { Engine } {
+    let base: [u64; 8] = projection_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1123, TYPE_PROJECTION, "get_aspect", 466405837)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Projection.get_fov(value: Projection) -> f64 needs { Engine } {
+    let base: [u64; 8] = projection_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1124, TYPE_PROJECTION, "get_fov", 466405837)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Projection.is_orthogonal(value: Projection) -> bool needs { Engine } {
+    let base: [u64; 8] = projection_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1125, TYPE_PROJECTION, "is_orthogonal", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn Projection.get_viewport_half_extents(value: Projection) -> Vector2 needs { Engine } {
+    let base: [u64; 8] = projection_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1126, TYPE_PROJECTION, "get_viewport_half_extents", 2428350749)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector2_from_words(ret)
+}
+
+pub fn Projection.get_far_plane_half_extents(value: Projection) -> Vector2 needs { Engine } {
+    let base: [u64; 8] = projection_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1127, TYPE_PROJECTION, "get_far_plane_half_extents", 2428350749)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector2_from_words(ret)
+}
+
+pub fn Projection.inverse(value: Projection) -> Projection needs { Engine } {
+    let base: [u64; 8] = projection_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 8] = [0, 0, 0, 0, 0, 0, 0, 0]
+    let function = Builtin.method(1128, TYPE_PROJECTION, "inverse", 4212530932)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    projection_from_words(ret)
+}
+
+pub fn Projection.get_pixels_per_meter(value: Projection, for_pixel_width: i64) -> i64 needs { Engine } {
+    let base: [u64; 8] = projection_words(value)
+    let args: [u64; 1] = [for_pixel_width.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1129, TYPE_PROJECTION, "get_pixels_per_meter", 4103005248)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn Projection.get_lod_multiplier(value: Projection) -> f64 needs { Engine } {
+    let base: [u64; 8] = projection_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1130, TYPE_PROJECTION, "get_lod_multiplier", 466405837)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Projection.equal_variant<A: ?Discard + Argument>(value: Projection, right: A) -> bool needs { Engine } {
+    evaluate(0, value, right).into<bool>()
+}
+
+pub fn Projection.not_equal_variant<A: ?Discard + Argument>(value: Projection, right: A) -> bool needs { Engine } {
+    evaluate(1, value, right).into<bool>()
+}
+
+pub fn Projection.not(value: Projection) -> bool needs { Engine } {
+    let base: [u64; 8] = projection_words(value)
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1131, 23, TYPE_PROJECTION, TYPE_NIL)
+    Builtin.operator_call(function, base, [0], mut ret)
+    ret[0] != 0
+}
+
+pub fn Projection.multiply_vector4(value: Projection, right: Vector4) -> Vector4 needs { Engine } {
+    let right_packed: [u64; 2] = vector4_words(right)
+    let base: [u64; 8] = projection_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.operator(1132, 8, TYPE_PROJECTION, TYPE_VECTOR4)
+    Builtin.operator_call(function, base, args, mut ret)
+    vector4_from_words(ret)
+}
+
+pub fn Projection.equal(value: Projection, right: Projection) -> bool needs { Engine } {
+    let right_packed: [u64; 8] = projection_words(right)
+    let base: [u64; 8] = projection_words(value)
+    let args: [u64; 8] = [right_packed[0], right_packed[1], right_packed[2], right_packed[3], right_packed[4], right_packed[5], right_packed[6], right_packed[7]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1133, 0, TYPE_PROJECTION, TYPE_PROJECTION)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Projection.not_equal(value: Projection, right: Projection) -> bool needs { Engine } {
+    let right_packed: [u64; 8] = projection_words(right)
+    let base: [u64; 8] = projection_words(value)
+    let args: [u64; 8] = [right_packed[0], right_packed[1], right_packed[2], right_packed[3], right_packed[4], right_packed[5], right_packed[6], right_packed[7]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1134, 1, TYPE_PROJECTION, TYPE_PROJECTION)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Projection.multiply(value: Projection, right: Projection) -> Projection needs { Engine } {
+    let right_packed: [u64; 8] = projection_words(right)
+    let base: [u64; 8] = projection_words(value)
+    let args: [u64; 8] = [right_packed[0], right_packed[1], right_packed[2], right_packed[3], right_packed[4], right_packed[5], right_packed[6], right_packed[7]]
+    let ret: [u64; 8] = [0, 0, 0, 0, 0, 0, 0, 0]
+    let function = Builtin.operator(1135, 8, TYPE_PROJECTION, TYPE_PROJECTION)
+    Builtin.operator_call(function, base, args, mut ret)
+    projection_from_words(ret)
+}
+
+pub fn Projection.in_dictionary(value: Projection, right: Dictionary) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = dictionary_words(right)
+    let base: [u64; 8] = projection_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1136, 24, TYPE_PROJECTION, TYPE_DICTIONARY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Projection.in_array(value: Projection, right: Array) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = array_words(right)
+    let base: [u64; 8] = projection_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1137, 24, TYPE_PROJECTION, TYPE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}

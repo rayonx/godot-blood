@@ -1,0 +1,66 @@
+namespace godot
+
+pub linear struct ImageFormatLoaderExtension { priv parent: godot.ImageFormatLoader }
+
+impl godot.EngineObject for ImageFormatLoaderExtension {
+    fn class_slot() -> u32 { 359 }
+    fn class_name() -> str { "ImageFormatLoaderExtension" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ImageFormatLoaderExtension { godot.ImageFormatLoaderExtension { parent: godot.ImageFormatLoader { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for ImageFormatLoaderExtension {
+    fn object_address(this: ImageFormatLoaderExtension) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn ImageFormatLoaderExtension.as_image_format_loader(this: godot.ImageFormatLoaderExtension) -> view godot.ImageFormatLoader { this.parent }
+
+pub fn ImageFormatLoaderExtension.as_ref_counted(this: godot.ImageFormatLoaderExtension) -> view godot.RefCounted { this.parent.parent }
+
+pub fn ImageFormatLoaderExtension.as_object(this: godot.ImageFormatLoaderExtension) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn ImageFormatLoaderExtension.is_null(this: godot.ImageFormatLoaderExtension) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn ImageFormatLoaderExtension.cast<T: ?Discard + godot.EngineObject>(this: godot.ImageFormatLoaderExtension) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ImageFormatLoaderExtension.new() -> godot.ImageFormatLoaderExtension needs { godot.Engine } {
+    godot.ImageFormatLoaderExtension.from_address(godot.Classes.create("ImageFormatLoaderExtension"))
+}
+
+pub fn ImageFormatLoaderExtension.retain(this: godot.ImageFormatLoaderExtension) -> godot.ImageFormatLoaderExtension needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.ImageFormatLoaderExtension.from_address(this.parent.parent.pointer)
+}
+
+pub fn ImageFormatLoaderExtension.release(move this: godot.ImageFormatLoaderExtension) needs { godot.Engine } {
+    let ImageFormatLoaderExtension { parent } = move this
+    parent.release()
+}
+
+pub fn ImageFormatLoaderExtension.add_format_loader(this: godot.ImageFormatLoaderExtension) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5660, "ImageFormatLoaderExtension", "add_format_loader", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ImageFormatLoaderExtension.remove_format_loader(this: godot.ImageFormatLoaderExtension) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5661, "ImageFormatLoaderExtension", "remove_format_loader", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ImageFormatLoaderExtension.on_get_recognized_extensions<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.PackedStringArray) needs { godot.Engine } {
+    class.bind_virtual("_get_recognized_extensions", 1139954409, 34, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn ImageFormatLoaderExtension.on_load_image<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Image, godot.FileAccess, godot.ImageFormatLoader.LoaderFlags, f64) -> godot.Error) needs { godot.Engine } {
+    class.bind_virtual("_load_image", 3760540541, 2, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.Image>(0)
+        defer arg0.release()
+        let arg1 = call.read_ref<godot.FileAccess>(1)
+        defer arg1.release()
+        call.write(body(mut instance, arg0, arg1, godot.ImageFormatLoader.LoaderFlags { value: call.read<i64>(2) }, call.read<f64>(3)).value)
+    }
+}

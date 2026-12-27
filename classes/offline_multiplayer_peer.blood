@@ -1,0 +1,42 @@
+namespace godot
+
+pub linear struct OfflineMultiplayerPeer { priv parent: godot.MultiplayerPeer }
+
+impl godot.EngineObject for OfflineMultiplayerPeer {
+    fn class_slot() -> u32 { 488 }
+    fn class_name() -> str { "OfflineMultiplayerPeer" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> OfflineMultiplayerPeer { godot.OfflineMultiplayerPeer { parent: godot.MultiplayerPeer { parent: godot.PacketPeer { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for OfflineMultiplayerPeer {
+    fn object_address(this: OfflineMultiplayerPeer) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsMultiplayerPeer for OfflineMultiplayerPeer {}
+
+pub fn OfflineMultiplayerPeer.as_multiplayer_peer(this: godot.OfflineMultiplayerPeer) -> view godot.MultiplayerPeer { this.parent }
+
+pub fn OfflineMultiplayerPeer.as_packet_peer(this: godot.OfflineMultiplayerPeer) -> view godot.PacketPeer { this.parent.parent }
+
+pub fn OfflineMultiplayerPeer.as_ref_counted(this: godot.OfflineMultiplayerPeer) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn OfflineMultiplayerPeer.as_object(this: godot.OfflineMultiplayerPeer) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn OfflineMultiplayerPeer.is_null(this: godot.OfflineMultiplayerPeer) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn OfflineMultiplayerPeer.cast<T: ?Discard + godot.EngineObject>(this: godot.OfflineMultiplayerPeer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn OfflineMultiplayerPeer.new() -> godot.OfflineMultiplayerPeer needs { godot.Engine } {
+    godot.OfflineMultiplayerPeer.from_address(godot.Classes.create("OfflineMultiplayerPeer"))
+}
+
+pub fn OfflineMultiplayerPeer.retain(this: godot.OfflineMultiplayerPeer) -> godot.OfflineMultiplayerPeer needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.OfflineMultiplayerPeer.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn OfflineMultiplayerPeer.release(move this: godot.OfflineMultiplayerPeer) needs { godot.Engine } {
+    let OfflineMultiplayerPeer { parent } = move this
+    parent.release()
+}

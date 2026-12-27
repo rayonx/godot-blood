@@ -1,0 +1,89 @@
+namespace godot
+
+pub linear struct PCKPacker { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for PCKPacker {
+    fn class_slot() -> u32 { 557 }
+    fn class_name() -> str { "PCKPacker" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> PCKPacker { godot.PCKPacker { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for PCKPacker {
+    fn object_address(this: PCKPacker) -> u64 { this.parent.pointer }
+}
+
+pub fn PCKPacker.as_ref_counted(this: godot.PCKPacker) -> view godot.RefCounted { this.parent }
+
+pub fn PCKPacker.as_object(this: godot.PCKPacker) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn PCKPacker.is_null(this: godot.PCKPacker) -> bool { this.parent.pointer == 0 }
+
+pub fn PCKPacker.cast<T: ?Discard + godot.EngineObject>(this: godot.PCKPacker) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn PCKPacker.new() -> godot.PCKPacker needs { godot.Engine } {
+    godot.PCKPacker.from_address(godot.Classes.create("PCKPacker"))
+}
+
+pub fn PCKPacker.retain(this: godot.PCKPacker) -> godot.PCKPacker needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.PCKPacker.from_address(this.parent.pointer)
+}
+
+pub fn PCKPacker.release(move this: godot.PCKPacker) needs { godot.Engine } {
+    let PCKPacker { parent } = move this
+    parent.release()
+}
+
+pub fn PCKPacker.pck_start<A: ?Discard + godot.Text>(this: godot.PCKPacker, pck_path: A, alignment: i64 = 32, key: str = "0000000000000000000000000000000000000000000000000000000000000000", encrypt_directory: bool = false) -> godot.Error needs { godot.Engine } {
+    let pck_path_held = godot.Passed.text(4, pck_path)
+    defer godot.Passed.drop(move pck_path_held)
+    let key_held = godot.Passed.text(4, key)
+    defer godot.Passed.drop(move key_held)
+    let engine_args: [u64; 4] = [pck_path_held.word(0), alignment.to_u64(), key_held.word(0), if encrypt_directory { 1 } else { 0 }]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8747, "PCKPacker", "pck_start", 508410629, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn PCKPacker.add_file<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.PCKPacker, target_path: A, source_path: B, encrypt: bool = false) -> godot.Error needs { godot.Engine } {
+    let target_path_held = godot.Passed.text(4, target_path)
+    defer godot.Passed.drop(move target_path_held)
+    let source_path_held = godot.Passed.text(4, source_path)
+    defer godot.Passed.drop(move source_path_held)
+    let engine_args: [u64; 3] = [target_path_held.word(0), source_path_held.word(0), if encrypt { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8748, "PCKPacker", "add_file", 2215643711, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn PCKPacker.add_file_from_buffer<A: ?Discard + godot.Text>(this: godot.PCKPacker, target_path: A, data: godot.PackedByteArray, encrypt: bool = false) -> godot.Error needs { godot.Engine } {
+    let target_path_held = godot.Passed.text(4, target_path)
+    defer godot.Passed.drop(move target_path_held)
+    let data_words = data.raw_words()
+    let engine_args: [u64; 4] = [target_path_held.word(0), data_words[0], data_words[1], if encrypt { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8749, "PCKPacker", "add_file_from_buffer", 1131482346, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn PCKPacker.add_file_removal<A: ?Discard + godot.Text>(this: godot.PCKPacker, target_path: A) -> godot.Error needs { godot.Engine } {
+    let target_path_held = godot.Passed.text(4, target_path)
+    defer godot.Passed.drop(move target_path_held)
+    let engine_args: [u64; 1] = [target_path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8750, "PCKPacker", "add_file_removal", 166001499, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn PCKPacker.flush(this: godot.PCKPacker, verbose: bool = false) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if verbose { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8751, "PCKPacker", "flush", 1633102583, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}

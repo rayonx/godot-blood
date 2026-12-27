@@ -1,0 +1,602 @@
+namespace godot
+
+pub struct Int {}
+
+pub fn Int.new() -> i64 needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(116, TYPE_INT, 0)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn Int.from_int(from: i64) -> i64 needs { Engine } {
+    let args: [u64; 1] = [from.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(117, TYPE_INT, 1)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn Int.from_float(from: f64) -> i64 needs { Engine } {
+    let args: [u64; 1] = [from.to_bits()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(118, TYPE_INT, 2)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn Int.from_bool(from: bool) -> i64 needs { Engine } {
+    let args: [u64; 1] = [if from { 1 } else { 0 }]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(119, TYPE_INT, 3)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn Int.from_string<A: ?Discard + Text>(from: A) -> i64 needs { Engine } {
+    let from_held = hold_text(TYPE_STRING, from)
+    defer drop_held(move from_held)
+    let args: [u64; 1] = [from_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(120, TYPE_INT, 4)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn Int.equal_variant<A: ?Discard + Argument>(value: i64, right: A) -> bool needs { Engine } {
+    evaluate(0, value, right).into<bool>()
+}
+
+pub fn Int.not_equal_variant<A: ?Discard + Argument>(value: i64, right: A) -> bool needs { Engine } {
+    evaluate(1, value, right).into<bool>()
+}
+
+pub fn Int.negate(value: i64) -> i64 needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(121, 10, TYPE_INT, TYPE_NIL)
+    Builtin.operator_call(function, base, [0], mut ret)
+    ret[0].to_i64()
+}
+
+pub fn Int.positive(value: i64) -> i64 needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(122, 11, TYPE_INT, TYPE_NIL)
+    Builtin.operator_call(function, base, [0], mut ret)
+    ret[0].to_i64()
+}
+
+pub fn Int.bit_negate(value: i64) -> i64 needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(123, 19, TYPE_INT, TYPE_NIL)
+    Builtin.operator_call(function, base, [0], mut ret)
+    ret[0].to_i64()
+}
+
+pub fn Int.and_variant<A: ?Discard + Argument>(value: i64, right: A) -> bool needs { Engine } {
+    evaluate(20, value, right).into<bool>()
+}
+
+pub fn Int.or_variant<A: ?Discard + Argument>(value: i64, right: A) -> bool needs { Engine } {
+    evaluate(21, value, right).into<bool>()
+}
+
+pub fn Int.xor_variant<A: ?Discard + Argument>(value: i64, right: A) -> bool needs { Engine } {
+    evaluate(22, value, right).into<bool>()
+}
+
+pub fn Int.not(value: i64) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(124, 23, TYPE_INT, TYPE_NIL)
+    Builtin.operator_call(function, base, [0], mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.and_bool(value: i64, right: bool) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [if right { 1 } else { 0 }]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(125, 20, TYPE_INT, TYPE_BOOL)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.or_bool(value: i64, right: bool) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [if right { 1 } else { 0 }]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(126, 21, TYPE_INT, TYPE_BOOL)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.xor_bool(value: i64, right: bool) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [if right { 1 } else { 0 }]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(127, 22, TYPE_INT, TYPE_BOOL)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.equal(value: i64, right: i64) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(128, 0, TYPE_INT, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.not_equal(value: i64, right: i64) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(129, 1, TYPE_INT, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.less(value: i64, right: i64) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(130, 2, TYPE_INT, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.less_equal(value: i64, right: i64) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(131, 3, TYPE_INT, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.greater(value: i64, right: i64) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(132, 4, TYPE_INT, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.greater_equal(value: i64, right: i64) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(133, 5, TYPE_INT, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.add(value: i64, right: i64) -> i64 needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(134, 6, TYPE_INT, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0].to_i64()
+}
+
+pub fn Int.subtract(value: i64, right: i64) -> i64 needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(135, 7, TYPE_INT, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0].to_i64()
+}
+
+pub fn Int.multiply(value: i64, right: i64) -> i64 needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(136, 8, TYPE_INT, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0].to_i64()
+}
+
+pub fn Int.divide(value: i64, right: i64) -> i64 needs { Engine } {
+    evaluate(9, value, right).into<i64>()
+}
+
+pub fn Int.modulo(value: i64, right: i64) -> i64 needs { Engine } {
+    evaluate(12, value, right).into<i64>()
+}
+
+pub fn Int.power(value: i64, right: i64) -> i64 needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(137, 13, TYPE_INT, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0].to_i64()
+}
+
+pub fn Int.shift_left(value: i64, right: i64) -> i64 needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(138, 14, TYPE_INT, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0].to_i64()
+}
+
+pub fn Int.shift_right(value: i64, right: i64) -> i64 needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(139, 15, TYPE_INT, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0].to_i64()
+}
+
+pub fn Int.bit_and(value: i64, right: i64) -> i64 needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(140, 16, TYPE_INT, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0].to_i64()
+}
+
+pub fn Int.bit_or(value: i64, right: i64) -> i64 needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(141, 17, TYPE_INT, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0].to_i64()
+}
+
+pub fn Int.bit_xor(value: i64, right: i64) -> i64 needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(142, 18, TYPE_INT, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0].to_i64()
+}
+
+pub fn Int.and(value: i64, right: i64) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(143, 20, TYPE_INT, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.or(value: i64, right: i64) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(144, 21, TYPE_INT, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.xor(value: i64, right: i64) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(145, 22, TYPE_INT, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.equal_float(value: i64, right: f64) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(146, 0, TYPE_INT, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.not_equal_float(value: i64, right: f64) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(147, 1, TYPE_INT, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.less_float(value: i64, right: f64) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(148, 2, TYPE_INT, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.less_equal_float(value: i64, right: f64) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(149, 3, TYPE_INT, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.greater_float(value: i64, right: f64) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(150, 4, TYPE_INT, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.greater_equal_float(value: i64, right: f64) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(151, 5, TYPE_INT, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.add_float(value: i64, right: f64) -> f64 needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(152, 6, TYPE_INT, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Int.subtract_float(value: i64, right: f64) -> f64 needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(153, 7, TYPE_INT, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Int.multiply_float(value: i64, right: f64) -> f64 needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(154, 8, TYPE_INT, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Int.divide_float(value: i64, right: f64) -> f64 needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(155, 9, TYPE_INT, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Int.power_float(value: i64, right: f64) -> f64 needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(156, 13, TYPE_INT, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Int.and_float(value: i64, right: f64) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(157, 20, TYPE_INT, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.or_float(value: i64, right: f64) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(158, 21, TYPE_INT, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.xor_float(value: i64, right: f64) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(159, 22, TYPE_INT, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.multiply_vector2(value: i64, right: Vector2) -> Vector2 needs { Engine } {
+    let right_packed: [u64; 1] = vector2_words(right)
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(160, 8, TYPE_INT, TYPE_VECTOR2)
+    Builtin.operator_call(function, base, args, mut ret)
+    vector2_from_words(ret)
+}
+
+pub fn Int.multiply_vector2i(value: i64, right: Vector2i) -> Vector2i needs { Engine } {
+    let right_packed: [u64; 1] = vector2i_words(right)
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(161, 8, TYPE_INT, TYPE_VECTOR2I)
+    Builtin.operator_call(function, base, args, mut ret)
+    vector2i_from_words(ret)
+}
+
+pub fn Int.multiply_vector3(value: i64, right: Vector3) -> Vector3 needs { Engine } {
+    let right_packed: [u64; 2] = vector3_words(right)
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.operator(162, 8, TYPE_INT, TYPE_VECTOR3)
+    Builtin.operator_call(function, base, args, mut ret)
+    vector3_from_words(ret)
+}
+
+pub fn Int.multiply_vector3i(value: i64, right: Vector3i) -> Vector3i needs { Engine } {
+    let right_packed: [u64; 2] = vector3i_words(right)
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.operator(163, 8, TYPE_INT, TYPE_VECTOR3I)
+    Builtin.operator_call(function, base, args, mut ret)
+    vector3i_from_words(ret)
+}
+
+pub fn Int.multiply_vector4(value: i64, right: Vector4) -> Vector4 needs { Engine } {
+    let right_packed: [u64; 2] = vector4_words(right)
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.operator(164, 8, TYPE_INT, TYPE_VECTOR4)
+    Builtin.operator_call(function, base, args, mut ret)
+    vector4_from_words(ret)
+}
+
+pub fn Int.multiply_vector4i(value: i64, right: Vector4i) -> Vector4i needs { Engine } {
+    let right_packed: [u64; 2] = vector4i_words(right)
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.operator(165, 8, TYPE_INT, TYPE_VECTOR4I)
+    Builtin.operator_call(function, base, args, mut ret)
+    vector4i_from_words(ret)
+}
+
+pub fn Int.multiply_quaternion(value: i64, right: Quaternion) -> Quaternion needs { Engine } {
+    let right_packed: [u64; 2] = quaternion_words(right)
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.operator(166, 8, TYPE_INT, TYPE_QUATERNION)
+    Builtin.operator_call(function, base, args, mut ret)
+    quaternion_from_words(ret)
+}
+
+pub fn Int.multiply_color(value: i64, right: Color) -> Color needs { Engine } {
+    let right_packed: [u64; 2] = color_words(right)
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.operator(167, 8, TYPE_INT, TYPE_COLOR)
+    Builtin.operator_call(function, base, args, mut ret)
+    color_from_words(ret)
+}
+
+pub fn Int.and_object(value: i64, right: Object) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.pointer()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(168, 20, TYPE_INT, TYPE_OBJECT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.or_object(value: i64, right: Object) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.pointer()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(169, 21, TYPE_INT, TYPE_OBJECT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.xor_object(value: i64, right: Object) -> bool needs { Engine } {
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right.pointer()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(170, 22, TYPE_INT, TYPE_OBJECT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.in_dictionary(value: i64, right: Dictionary) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = dictionary_words(right)
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(171, 24, TYPE_INT, TYPE_DICTIONARY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.in_array(value: i64, right: Array) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = array_words(right)
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(172, 24, TYPE_INT, TYPE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.in_packed_byte_array(value: i64, right: PackedByteArray) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedbytearray_words(right)
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(173, 24, TYPE_INT, TYPE_PACKED_BYTE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.in_packed_int32_array(value: i64, right: PackedInt32Array) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedint32array_words(right)
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(174, 24, TYPE_INT, TYPE_PACKED_INT32_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.in_packed_int64_array(value: i64, right: PackedInt64Array) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedint64array_words(right)
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(175, 24, TYPE_INT, TYPE_PACKED_INT64_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.in_packed_float32_array(value: i64, right: PackedFloat32Array) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedfloat32array_words(right)
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(176, 24, TYPE_INT, TYPE_PACKED_FLOAT32_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Int.in_packed_float64_array(value: i64, right: PackedFloat64Array) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedfloat64array_words(right)
+    let base: [u64; 1] = [value.to_u64()]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(177, 24, TYPE_INT, TYPE_PACKED_FLOAT64_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}

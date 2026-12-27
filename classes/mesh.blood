@@ -1,0 +1,305 @@
+namespace godot
+
+pub linear struct Mesh { priv parent: godot.Resource }
+
+impl godot.EngineObject for Mesh {
+    fn class_slot() -> u32 { 429 }
+    fn class_name() -> str { "Mesh" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> Mesh { godot.Mesh { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for Mesh {
+    fn object_address(this: Mesh) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsMesh {}
+
+impl IsMesh for godot.Null {}
+
+impl IsMesh for Mesh {}
+impl IsResource for Mesh {}
+
+pub fn Mesh.as_resource(this: godot.Mesh) -> view godot.Resource { this.parent }
+
+pub fn Mesh.as_ref_counted(this: godot.Mesh) -> view godot.RefCounted { this.parent.parent }
+
+pub fn Mesh.as_object(this: godot.Mesh) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn Mesh.is_null(this: godot.Mesh) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn Mesh.cast<T: ?Discard + godot.EngineObject>(this: godot.Mesh) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Mesh.new() -> godot.Mesh needs { godot.Engine } {
+    godot.Mesh.from_address(godot.Classes.create("Mesh"))
+}
+
+pub fn Mesh.retain(this: godot.Mesh) -> godot.Mesh needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.Mesh.from_address(this.parent.parent.pointer)
+}
+
+pub fn Mesh.release(move this: godot.Mesh) needs { godot.Engine } {
+    let Mesh { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct Mesh.PrimitiveType { pub value: i64 }
+
+pub const Mesh.PRIMITIVE_POINTS: godot.Mesh.PrimitiveType = godot.Mesh.PrimitiveType { value: 0 }
+pub const Mesh.PRIMITIVE_LINES: godot.Mesh.PrimitiveType = godot.Mesh.PrimitiveType { value: 1 }
+pub const Mesh.PRIMITIVE_LINE_STRIP: godot.Mesh.PrimitiveType = godot.Mesh.PrimitiveType { value: 2 }
+pub const Mesh.PRIMITIVE_TRIANGLES: godot.Mesh.PrimitiveType = godot.Mesh.PrimitiveType { value: 3 }
+pub const Mesh.PRIMITIVE_TRIANGLE_STRIP: godot.Mesh.PrimitiveType = godot.Mesh.PrimitiveType { value: 4 }
+
+@derive(Copy, Eq)
+pub struct Mesh.ArrayType { pub value: i64 }
+
+pub const Mesh.ARRAY_VERTEX: godot.Mesh.ArrayType = godot.Mesh.ArrayType { value: 0 }
+pub const Mesh.ARRAY_NORMAL: godot.Mesh.ArrayType = godot.Mesh.ArrayType { value: 1 }
+pub const Mesh.ARRAY_TANGENT: godot.Mesh.ArrayType = godot.Mesh.ArrayType { value: 2 }
+pub const Mesh.ARRAY_COLOR: godot.Mesh.ArrayType = godot.Mesh.ArrayType { value: 3 }
+pub const Mesh.ARRAY_TEX_UV: godot.Mesh.ArrayType = godot.Mesh.ArrayType { value: 4 }
+pub const Mesh.ARRAY_TEX_UV2: godot.Mesh.ArrayType = godot.Mesh.ArrayType { value: 5 }
+pub const Mesh.ARRAY_CUSTOM0: godot.Mesh.ArrayType = godot.Mesh.ArrayType { value: 6 }
+pub const Mesh.ARRAY_CUSTOM1: godot.Mesh.ArrayType = godot.Mesh.ArrayType { value: 7 }
+pub const Mesh.ARRAY_CUSTOM2: godot.Mesh.ArrayType = godot.Mesh.ArrayType { value: 8 }
+pub const Mesh.ARRAY_CUSTOM3: godot.Mesh.ArrayType = godot.Mesh.ArrayType { value: 9 }
+pub const Mesh.ARRAY_BONES: godot.Mesh.ArrayType = godot.Mesh.ArrayType { value: 10 }
+pub const Mesh.ARRAY_WEIGHTS: godot.Mesh.ArrayType = godot.Mesh.ArrayType { value: 11 }
+pub const Mesh.ARRAY_INDEX: godot.Mesh.ArrayType = godot.Mesh.ArrayType { value: 12 }
+pub const Mesh.ARRAY_MAX: godot.Mesh.ArrayType = godot.Mesh.ArrayType { value: 13 }
+
+@derive(Copy, Eq)
+pub struct Mesh.ArrayCustomFormat { pub value: i64 }
+
+pub const Mesh.ARRAY_CUSTOM_RGBA8_UNORM: godot.Mesh.ArrayCustomFormat = godot.Mesh.ArrayCustomFormat { value: 0 }
+pub const Mesh.ARRAY_CUSTOM_RGBA8_SNORM: godot.Mesh.ArrayCustomFormat = godot.Mesh.ArrayCustomFormat { value: 1 }
+pub const Mesh.ARRAY_CUSTOM_RG_HALF: godot.Mesh.ArrayCustomFormat = godot.Mesh.ArrayCustomFormat { value: 2 }
+pub const Mesh.ARRAY_CUSTOM_RGBA_HALF: godot.Mesh.ArrayCustomFormat = godot.Mesh.ArrayCustomFormat { value: 3 }
+pub const Mesh.ARRAY_CUSTOM_R_FLOAT: godot.Mesh.ArrayCustomFormat = godot.Mesh.ArrayCustomFormat { value: 4 }
+pub const Mesh.ARRAY_CUSTOM_RG_FLOAT: godot.Mesh.ArrayCustomFormat = godot.Mesh.ArrayCustomFormat { value: 5 }
+pub const Mesh.ARRAY_CUSTOM_RGB_FLOAT: godot.Mesh.ArrayCustomFormat = godot.Mesh.ArrayCustomFormat { value: 6 }
+pub const Mesh.ARRAY_CUSTOM_RGBA_FLOAT: godot.Mesh.ArrayCustomFormat = godot.Mesh.ArrayCustomFormat { value: 7 }
+pub const Mesh.ARRAY_CUSTOM_MAX: godot.Mesh.ArrayCustomFormat = godot.Mesh.ArrayCustomFormat { value: 8 }
+
+@derive(Copy, Eq)
+pub struct Mesh.ArrayFormat { pub value: i64 }
+
+pub fn Mesh.ArrayFormat.with(this: godot.Mesh.ArrayFormat, other: godot.Mesh.ArrayFormat) -> godot.Mesh.ArrayFormat { godot.Mesh.ArrayFormat { value: this.value | other.value } }
+
+pub fn Mesh.ArrayFormat.has(this: godot.Mesh.ArrayFormat, other: godot.Mesh.ArrayFormat) -> bool { this.value & other.value == other.value }
+
+pub const Mesh.ARRAY_FORMAT_VERTEX: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 1 }
+pub const Mesh.ARRAY_FORMAT_NORMAL: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 2 }
+pub const Mesh.ARRAY_FORMAT_TANGENT: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 4 }
+pub const Mesh.ARRAY_FORMAT_COLOR: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 8 }
+pub const Mesh.ARRAY_FORMAT_TEX_UV: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 16 }
+pub const Mesh.ARRAY_FORMAT_TEX_UV2: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 32 }
+pub const Mesh.ARRAY_FORMAT_CUSTOM0: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 64 }
+pub const Mesh.ARRAY_FORMAT_CUSTOM1: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 128 }
+pub const Mesh.ARRAY_FORMAT_CUSTOM2: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 256 }
+pub const Mesh.ARRAY_FORMAT_CUSTOM3: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 512 }
+pub const Mesh.ARRAY_FORMAT_BONES: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 1024 }
+pub const Mesh.ARRAY_FORMAT_WEIGHTS: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 2048 }
+pub const Mesh.ARRAY_FORMAT_INDEX: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 4096 }
+pub const Mesh.ARRAY_FORMAT_BLEND_SHAPE_MASK: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 7 }
+pub const Mesh.ARRAY_FORMAT_CUSTOM_BASE: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 13 }
+pub const Mesh.ARRAY_FORMAT_CUSTOM_BITS: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 3 }
+pub const Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 13 }
+pub const Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 16 }
+pub const Mesh.ARRAY_FORMAT_CUSTOM2_SHIFT: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 19 }
+pub const Mesh.ARRAY_FORMAT_CUSTOM3_SHIFT: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 22 }
+pub const Mesh.ARRAY_FORMAT_CUSTOM_MASK: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 7 }
+pub const Mesh.ARRAY_COMPRESS_FLAGS_BASE: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 25 }
+pub const Mesh.ARRAY_FLAG_USE_2D_VERTICES: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 33554432 }
+pub const Mesh.ARRAY_FLAG_USE_DYNAMIC_UPDATE: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 67108864 }
+pub const Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 134217728 }
+pub const Mesh.ARRAY_FLAG_USES_EMPTY_VERTEX_ARRAY: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 268435456 }
+pub const Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES: godot.Mesh.ArrayFormat = godot.Mesh.ArrayFormat { value: 536870912 }
+
+@derive(Copy, Eq)
+pub struct Mesh.BlendShapeMode { pub value: i64 }
+
+pub const Mesh.BLEND_SHAPE_MODE_NORMALIZED: godot.Mesh.BlendShapeMode = godot.Mesh.BlendShapeMode { value: 0 }
+pub const Mesh.BLEND_SHAPE_MODE_RELATIVE: godot.Mesh.BlendShapeMode = godot.Mesh.BlendShapeMode { value: 1 }
+
+pub fn Mesh.set_lightmap_size_hint(this: godot.Mesh, size: godot.Vector2i) needs { godot.Engine } {
+    let size_words = size.raw_words()
+    let engine_args: [u64; 1] = [size_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6703, "Mesh", "set_lightmap_size_hint", 1130785943, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Mesh.get_lightmap_size_hint(this: godot.Mesh) -> godot.Vector2i needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6704, "Mesh", "get_lightmap_size_hint", 3690982128, this.parent.parent.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    godot.Vector2i.from_raw_words(engine_ret)
+}
+
+pub fn Mesh.get_aabb(this: godot.Mesh) -> godot.AABB needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(6705, "Mesh", "get_aabb", 1068685055, this.parent.parent.pointer, engine_args, engine_offsets, 16, mut engine_ret)
+    godot.AABB.from_raw_words(engine_ret)
+}
+
+pub fn Mesh.get_faces(this: godot.Mesh) -> godot.PackedVector3Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(6706, "Mesh", "get_faces", 497664490, this.parent.parent.pointer, engine_args, engine_offsets, 36, mut engine_ret)
+    godot.PackedVector3Array.from_raw_words(engine_ret)
+}
+
+pub fn Mesh.get_surface_count(this: godot.Mesh) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6707, "Mesh", "get_surface_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Mesh.surface_get_arrays(this: godot.Mesh, surf_idx: i64) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [surf_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6708, "Mesh", "surface_get_arrays", 663333327, this.parent.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Mesh.surface_get_blend_shape_arrays(this: godot.Mesh, surf_idx: i64) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [surf_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6709, "Mesh", "surface_get_blend_shape_arrays", 663333327, this.parent.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Mesh.surface_set_material<B: ?Discard + godot.Handle + godot.IsMaterial>(this: godot.Mesh, surf_idx: i64, material: B) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [surf_idx.to_u64(), material.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6710, "Mesh", "surface_set_material", 3671737478, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Mesh.surface_get_material(this: godot.Mesh, surf_idx: i64) -> godot.Material needs { godot.Engine } {
+    let engine_args: [u64; 1] = [surf_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6711, "Mesh", "surface_get_material", 2897466400, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Material.from_address(engine_ret[0])
+}
+
+pub fn Mesh.create_placeholder(this: godot.Mesh) -> godot.Resource needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6712, "Mesh", "create_placeholder", 121922552, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Resource.from_address(engine_ret[0])
+}
+
+pub fn Mesh.create_trimesh_shape(this: godot.Mesh) -> godot.ConcavePolygonShape3D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6713, "Mesh", "create_trimesh_shape", 4160111210, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.ConcavePolygonShape3D.from_address(engine_ret[0])
+}
+
+pub fn Mesh.create_convex_shape(this: godot.Mesh, clean: bool = true, simplify: bool = false) -> godot.ConvexPolygonShape3D needs { godot.Engine } {
+    let engine_args: [u64; 2] = [if clean { 1 } else { 0 }, if simplify { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6714, "Mesh", "create_convex_shape", 2529984628, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.ConvexPolygonShape3D.from_address(engine_ret[0])
+}
+
+pub fn Mesh.create_outline(this: godot.Mesh, margin: f64) -> godot.Mesh needs { godot.Engine } {
+    let engine_args: [u64; 1] = [margin.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6715, "Mesh", "create_outline", 1208642001, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Mesh.from_address(engine_ret[0])
+}
+
+pub fn Mesh.generate_triangle_mesh(this: godot.Mesh) -> godot.TriangleMesh needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6716, "Mesh", "generate_triangle_mesh", 3476533166, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.TriangleMesh.from_address(engine_ret[0])
+}
+
+pub fn Mesh.on_get_surface_count<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_surface_count", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn Mesh.on_surface_get_array_len<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_surface_get_array_len", 923996154, 2, 0) { instance, call => call.write(body(mut instance, call.read<i64>(0))) }
+}
+
+pub fn Mesh.on_surface_get_array_index_len<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_surface_get_array_index_len", 923996154, 2, 0) { instance, call => call.write(body(mut instance, call.read<i64>(0))) }
+}
+
+pub fn Mesh.on_surface_get_arrays<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64) -> godot.Array) needs { godot.Engine } {
+    class.bind_virtual("_surface_get_arrays", 663333327, 28, 0) { instance, call => call.write(body(mut instance, call.read<i64>(0))) }
+}
+
+pub fn Mesh.on_surface_get_blend_shape_arrays<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64) -> godot.Array) needs { godot.Engine } {
+    class.bind_virtual("_surface_get_blend_shape_arrays", 663333327, 28, 0) { instance, call => call.write(body(mut instance, call.read<i64>(0))) }
+}
+
+pub fn Mesh.on_surface_get_lods<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64) -> godot.Dictionary) needs { godot.Engine } {
+    class.bind_virtual("_surface_get_lods", 3485342025, 27, 0) { instance, call => call.write(body(mut instance, call.read<i64>(0))) }
+}
+
+pub fn Mesh.on_surface_get_format<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_surface_get_format", 923996154, 2, 0) { instance, call => call.write(body(mut instance, call.read<i64>(0))) }
+}
+
+pub fn Mesh.on_surface_get_primitive_type<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_surface_get_primitive_type", 923996154, 2, 0) { instance, call => call.write(body(mut instance, call.read<i64>(0))) }
+}
+
+pub fn Mesh.on_surface_set_material<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64, godot.Material) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_surface_set_material", 3671737478, 40, 0) { instance, call =>
+        let arg1 = call.read_ref<godot.Material>(1)
+        defer arg1.release()
+        body(mut instance, call.read<i64>(0), arg1)
+    }
+}
+
+pub fn Mesh.on_surface_get_material<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64) -> godot.Material) needs { godot.Engine } {
+    class.bind_virtual("_surface_get_material", 2897466400, 24, 1) { instance, call =>
+        let result = body(mut instance, call.read<i64>(0))
+        call.write_ref(result)
+        result.release()
+    }
+}
+
+pub fn Mesh.on_get_blend_shape_count<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_blend_shape_count", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn Mesh.on_get_blend_shape_name<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64) -> godot.StringName) needs { godot.Engine } {
+    class.bind_virtual("_get_blend_shape_name", 659327637, 21, 0) { instance, call => call.write(body(mut instance, call.read<i64>(0))) }
+}
+
+pub fn Mesh.on_set_blend_shape_name<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64, godot.StringName) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_set_blend_shape_name", 3780747571, 40, 0) { instance, call =>
+        let arg1 = call.read<godot.StringName>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        body(mut instance, call.read<i64>(0), arg1)
+    }
+}
+
+pub fn Mesh.on_get_aabb<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.AABB) needs { godot.Engine } {
+    class.bind_virtual("_get_aabb", 1068685055, 16, 0) { instance, call => call.write(body(mut instance)) }
+}

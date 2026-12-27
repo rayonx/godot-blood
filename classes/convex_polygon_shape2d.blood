@@ -1,0 +1,67 @@
+namespace godot
+
+pub linear struct ConvexPolygonShape2D { priv parent: godot.Shape2D }
+
+impl godot.EngineObject for ConvexPolygonShape2D {
+    fn class_slot() -> u32 { 187 }
+    fn class_name() -> str { "ConvexPolygonShape2D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ConvexPolygonShape2D { godot.ConvexPolygonShape2D { parent: godot.Shape2D { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for ConvexPolygonShape2D {
+    fn object_address(this: ConvexPolygonShape2D) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsShape2D for ConvexPolygonShape2D {}
+impl IsResource for ConvexPolygonShape2D {}
+
+pub fn ConvexPolygonShape2D.as_shape2d(this: godot.ConvexPolygonShape2D) -> view godot.Shape2D { this.parent }
+
+pub fn ConvexPolygonShape2D.as_resource(this: godot.ConvexPolygonShape2D) -> view godot.Resource { this.parent.parent }
+
+pub fn ConvexPolygonShape2D.as_ref_counted(this: godot.ConvexPolygonShape2D) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn ConvexPolygonShape2D.as_object(this: godot.ConvexPolygonShape2D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn ConvexPolygonShape2D.is_null(this: godot.ConvexPolygonShape2D) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn ConvexPolygonShape2D.cast<T: ?Discard + godot.EngineObject>(this: godot.ConvexPolygonShape2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ConvexPolygonShape2D.new() -> godot.ConvexPolygonShape2D needs { godot.Engine } {
+    godot.ConvexPolygonShape2D.from_address(godot.Classes.create("ConvexPolygonShape2D"))
+}
+
+pub fn ConvexPolygonShape2D.retain(this: godot.ConvexPolygonShape2D) -> godot.ConvexPolygonShape2D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.ConvexPolygonShape2D.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn ConvexPolygonShape2D.release(move this: godot.ConvexPolygonShape2D) needs { godot.Engine } {
+    let ConvexPolygonShape2D { parent } = move this
+    parent.release()
+}
+
+pub fn ConvexPolygonShape2D.set_point_cloud(this: godot.ConvexPolygonShape2D, point_cloud: godot.PackedVector2Array) needs { godot.Engine } {
+    let point_cloud_words = point_cloud.raw_words()
+    let engine_args: [u64; 2] = [point_cloud_words[0], point_cloud_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2932, "ConvexPolygonShape2D", "set_point_cloud", 1509147220, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ConvexPolygonShape2D.set_points(this: godot.ConvexPolygonShape2D, points: godot.PackedVector2Array) needs { godot.Engine } {
+    let points_words = points.raw_words()
+    let engine_args: [u64; 2] = [points_words[0], points_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2933, "ConvexPolygonShape2D", "set_points", 1509147220, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ConvexPolygonShape2D.get_points(this: godot.ConvexPolygonShape2D) -> godot.PackedVector2Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(2934, "ConvexPolygonShape2D", "get_points", 2961356807, this.parent.parent.parent.pointer, engine_args, engine_offsets, 35, mut engine_ret)
+    godot.PackedVector2Array.from_raw_words(engine_ret)
+}

@@ -1,0 +1,54 @@
+namespace godot
+
+pub linear struct InputEventFromWindow { priv parent: godot.InputEvent }
+
+impl godot.EngineObject for InputEventFromWindow {
+    fn class_slot() -> u32 { 369 }
+    fn class_name() -> str { "InputEventFromWindow" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> InputEventFromWindow { godot.InputEventFromWindow { parent: godot.InputEvent { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for InputEventFromWindow {
+    fn object_address(this: InputEventFromWindow) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsInputEvent for InputEventFromWindow {}
+impl IsResource for InputEventFromWindow {}
+
+pub fn InputEventFromWindow.as_input_event(this: godot.InputEventFromWindow) -> view godot.InputEvent { this.parent }
+
+pub fn InputEventFromWindow.as_resource(this: godot.InputEventFromWindow) -> view godot.Resource { this.parent.parent }
+
+pub fn InputEventFromWindow.as_ref_counted(this: godot.InputEventFromWindow) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn InputEventFromWindow.as_object(this: godot.InputEventFromWindow) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn InputEventFromWindow.is_null(this: godot.InputEventFromWindow) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn InputEventFromWindow.cast<T: ?Discard + godot.EngineObject>(this: godot.InputEventFromWindow) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn InputEventFromWindow.retain(this: godot.InputEventFromWindow) -> godot.InputEventFromWindow needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.InputEventFromWindow.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn InputEventFromWindow.release(move this: godot.InputEventFromWindow) needs { godot.Engine } {
+    let InputEventFromWindow { parent } = move this
+    parent.release()
+}
+
+pub fn InputEventFromWindow.set_window_id(this: godot.InputEventFromWindow, id: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5824, "InputEventFromWindow", "set_window_id", 1286410249, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn InputEventFromWindow.get_window_id(this: godot.InputEventFromWindow) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5825, "InputEventFromWindow", "get_window_id", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

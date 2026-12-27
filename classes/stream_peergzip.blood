@@ -1,0 +1,71 @@
+namespace godot
+
+pub linear struct StreamPeerGZIP { priv parent: godot.StreamPeer }
+
+impl godot.EngineObject for StreamPeerGZIP {
+    fn class_slot() -> u32 { 789 }
+    fn class_name() -> str { "StreamPeerGZIP" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> StreamPeerGZIP { godot.StreamPeerGZIP { parent: godot.StreamPeer { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for StreamPeerGZIP {
+    fn object_address(this: StreamPeerGZIP) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsStreamPeer for StreamPeerGZIP {}
+
+pub fn StreamPeerGZIP.as_stream_peer(this: godot.StreamPeerGZIP) -> view godot.StreamPeer { this.parent }
+
+pub fn StreamPeerGZIP.as_ref_counted(this: godot.StreamPeerGZIP) -> view godot.RefCounted { this.parent.parent }
+
+pub fn StreamPeerGZIP.as_object(this: godot.StreamPeerGZIP) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn StreamPeerGZIP.is_null(this: godot.StreamPeerGZIP) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn StreamPeerGZIP.cast<T: ?Discard + godot.EngineObject>(this: godot.StreamPeerGZIP) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn StreamPeerGZIP.new() -> godot.StreamPeerGZIP needs { godot.Engine } {
+    godot.StreamPeerGZIP.from_address(godot.Classes.create("StreamPeerGZIP"))
+}
+
+pub fn StreamPeerGZIP.retain(this: godot.StreamPeerGZIP) -> godot.StreamPeerGZIP needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.StreamPeerGZIP.from_address(this.parent.parent.pointer)
+}
+
+pub fn StreamPeerGZIP.release(move this: godot.StreamPeerGZIP) needs { godot.Engine } {
+    let StreamPeerGZIP { parent } = move this
+    parent.release()
+}
+
+pub fn StreamPeerGZIP.start_compression(this: godot.StreamPeerGZIP, use_deflate: bool = false, buffer_size: i64 = 65535) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 2] = [if use_deflate { 1 } else { 0 }, buffer_size.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12447, "StreamPeerGZIP", "start_compression", 781582770, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn StreamPeerGZIP.start_decompression(this: godot.StreamPeerGZIP, use_deflate: bool = false, buffer_size: i64 = 65535) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 2] = [if use_deflate { 1 } else { 0 }, buffer_size.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12448, "StreamPeerGZIP", "start_decompression", 781582770, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn StreamPeerGZIP.finish(this: godot.StreamPeerGZIP) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12449, "StreamPeerGZIP", "finish", 166280745, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn StreamPeerGZIP.clear(this: godot.StreamPeerGZIP) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12450, "StreamPeerGZIP", "clear", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

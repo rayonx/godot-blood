@@ -1,0 +1,115 @@
+namespace godot
+
+pub linear struct GDScriptWorkspace { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for GDScriptWorkspace {
+    fn class_slot() -> u32 { 296 }
+    fn class_name() -> str { "GDScriptWorkspace" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> GDScriptWorkspace { godot.GDScriptWorkspace { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for GDScriptWorkspace {
+    fn object_address(this: GDScriptWorkspace) -> u64 { this.parent.pointer }
+}
+
+pub fn GDScriptWorkspace.as_ref_counted(this: godot.GDScriptWorkspace) -> view godot.RefCounted { this.parent }
+
+pub fn GDScriptWorkspace.as_object(this: godot.GDScriptWorkspace) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn GDScriptWorkspace.is_null(this: godot.GDScriptWorkspace) -> bool { this.parent.pointer == 0 }
+
+pub fn GDScriptWorkspace.cast<T: ?Discard + godot.EngineObject>(this: godot.GDScriptWorkspace) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn GDScriptWorkspace.new() -> godot.GDScriptWorkspace needs { godot.Engine } {
+    godot.GDScriptWorkspace.from_address(godot.Classes.create("GDScriptWorkspace"))
+}
+
+pub fn GDScriptWorkspace.retain(this: godot.GDScriptWorkspace) -> godot.GDScriptWorkspace needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.GDScriptWorkspace.from_address(this.parent.pointer)
+}
+
+pub fn GDScriptWorkspace.release(move this: godot.GDScriptWorkspace) needs { godot.Engine } {
+    let GDScriptWorkspace { parent } = move this
+    parent.release()
+}
+
+pub fn GDScriptWorkspace.apply_new_signal<A: ?Discard + godot.Handle, B: ?Discard + godot.Text>(this: godot.GDScriptWorkspace, obj: A, function: B, args: godot.PackedStringArray) needs { godot.Engine } {
+    let function_held = godot.Passed.text(4, function)
+    defer godot.Passed.drop(move function_held)
+    let args_words = args.raw_words()
+    let engine_args: [u64; 4] = [obj.object_address(), function_held.word(0), args_words[0], args_words[1]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4656, "GDScriptWorkspace", "apply_new_signal", 3682583557, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GDScriptWorkspace.get_file_path<A: ?Discard + godot.Text>(this: godot.GDScriptWorkspace, uri: A) -> godot.GString needs { godot.Engine } {
+    let uri_held = godot.Passed.text(4, uri)
+    defer godot.Passed.drop(move uri_held)
+    let engine_args: [u64; 1] = [uri_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4657, "GDScriptWorkspace", "get_file_path", 1703090593, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn GDScriptWorkspace.get_file_uri<A: ?Discard + godot.Text>(this: godot.GDScriptWorkspace, path: A) -> godot.GString needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4658, "GDScriptWorkspace", "get_file_uri", 3135753539, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn GDScriptWorkspace.generate_script_api<A: ?Discard + godot.Text>(this: godot.GDScriptWorkspace, path: A) -> godot.Dictionary needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4659, "GDScriptWorkspace", "generate_script_api", 2786125124, this.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn GDScriptWorkspace.didDeleteFiles(this: godot.GDScriptWorkspace, params: godot.Dictionary) needs { godot.Engine } {
+    let params_words = params.raw_words()
+    let engine_args: [u64; 1] = [params_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4660, "GDScriptWorkspace", "didDeleteFiles", 4155329257, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GDScriptWorkspace.parse_script<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.GDScriptWorkspace, path: A, content: B) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let content_held = godot.Passed.text(4, content)
+    defer godot.Passed.drop(move content_held)
+    let engine_args: [u64; 2] = [path_held.word(0), content_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4661, "GDScriptWorkspace", "parse_script", 852856452, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn GDScriptWorkspace.parse_local_script<A: ?Discard + godot.Text>(this: godot.GDScriptWorkspace, path: A) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4662, "GDScriptWorkspace", "parse_local_script", 166001499, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn GDScriptWorkspace.publish_diagnostics<A: ?Discard + godot.Text>(this: godot.GDScriptWorkspace, path: A) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4663, "GDScriptWorkspace", "publish_diagnostics", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

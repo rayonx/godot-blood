@@ -1,0 +1,223 @@
+namespace godot
+
+pub linear struct ScriptExtension { priv parent: godot.Script }
+
+impl godot.EngineObject for ScriptExtension {
+    fn class_slot() -> u32 { 723 }
+    fn class_name() -> str { "ScriptExtension" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ScriptExtension { godot.ScriptExtension { parent: godot.Script { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for ScriptExtension {
+    fn object_address(this: ScriptExtension) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsScript for ScriptExtension {}
+impl IsResource for ScriptExtension {}
+
+pub fn ScriptExtension.as_script(this: godot.ScriptExtension) -> view godot.Script { this.parent }
+
+pub fn ScriptExtension.as_resource(this: godot.ScriptExtension) -> view godot.Resource { this.parent.parent }
+
+pub fn ScriptExtension.as_ref_counted(this: godot.ScriptExtension) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn ScriptExtension.as_object(this: godot.ScriptExtension) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn ScriptExtension.is_null(this: godot.ScriptExtension) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn ScriptExtension.cast<T: ?Discard + godot.EngineObject>(this: godot.ScriptExtension) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ScriptExtension.new() -> godot.ScriptExtension needs { godot.Engine } {
+    godot.ScriptExtension.from_address(godot.Classes.create("ScriptExtension"))
+}
+
+pub fn ScriptExtension.retain(this: godot.ScriptExtension) -> godot.ScriptExtension needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.ScriptExtension.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn ScriptExtension.release(move this: godot.ScriptExtension) needs { godot.Engine } {
+    let ScriptExtension { parent } = move this
+    parent.release()
+}
+
+pub fn ScriptExtension.on_editor_can_reload_from_file<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_editor_can_reload_from_file", 2240911060, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn ScriptExtension.on_can_instantiate<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_can_instantiate", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn ScriptExtension.on_get_base_script<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Script) needs { godot.Engine } {
+    class.bind_virtual("_get_base_script", 278624046, 24, 1) { instance, call =>
+        let result = body(mut instance)
+        call.write_ref(result)
+        result.release()
+    }
+}
+
+pub fn ScriptExtension.on_get_global_name<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.StringName) needs { godot.Engine } {
+    class.bind_virtual("_get_global_name", 2002593661, 21, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn ScriptExtension.on_inherits_script<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Script) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_inherits_script", 3669307804, 1, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.Script>(0)
+        defer arg0.release()
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn ScriptExtension.on_get_instance_base_type<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.StringName) needs { godot.Engine } {
+    class.bind_virtual("_get_instance_base_type", 2002593661, 21, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn ScriptExtension.on_has_source_code<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_has_source_code", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn ScriptExtension.on_get_source_code<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_source_code", 201670096, 4, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn ScriptExtension.on_set_source_code<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_set_source_code", 83702148, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        body(mut instance, arg0)
+    }
+}
+
+pub fn ScriptExtension.on_reload<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, bool) -> godot.Error) needs { godot.Engine } {
+    class.bind_virtual("_reload", 1413768114, 2, 0) { instance, call => call.write(body(mut instance, call.read<bool>(0)).value) }
+}
+
+pub fn ScriptExtension.on_get_doc_class_name<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.StringName) needs { godot.Engine } {
+    class.bind_virtual("_get_doc_class_name", 2002593661, 21, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn ScriptExtension.on_get_documentation<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Array) needs { godot.Engine } {
+    class.bind_virtual("_get_documentation", 3995934104, 28, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn ScriptExtension.on_get_class_icon_path<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_class_icon_path", 201670096, 4, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn ScriptExtension.on_has_method<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.StringName) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_has_method", 2619796661, 1, 0) { instance, call =>
+        let arg0 = call.read<godot.StringName>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn ScriptExtension.on_has_static_method<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.StringName) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_has_static_method", 2619796661, 1, 0) { instance, call =>
+        let arg0 = call.read<godot.StringName>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn ScriptExtension.on_get_script_method_argument_count<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.StringName) -> godot.Variant) needs { godot.Engine } {
+    class.bind_virtual("_get_script_method_argument_count", 2760726917, 39, 0) { instance, call =>
+        let arg0 = call.read<godot.StringName>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn ScriptExtension.on_get_method_info<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.StringName) -> godot.Dictionary) needs { godot.Engine } {
+    class.bind_virtual("_get_method_info", 4028089122, 27, 0) { instance, call =>
+        let arg0 = call.read<godot.StringName>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn ScriptExtension.on_is_tool<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_is_tool", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn ScriptExtension.on_is_valid<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_is_valid", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn ScriptExtension.on_is_abstract<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_is_abstract", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn ScriptExtension.on_get_language<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.ScriptLanguage) needs { godot.Engine } {
+    class.bind_virtual("_get_language", 3096237657, 24, 0) { instance, call => call.write_object(body(mut instance)) }
+}
+
+pub fn ScriptExtension.on_has_script_signal<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.StringName) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_has_script_signal", 2619796661, 1, 0) { instance, call =>
+        let arg0 = call.read<godot.StringName>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn ScriptExtension.on_get_script_signal_list<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Array) needs { godot.Engine } {
+    class.bind_virtual("_get_script_signal_list", 3995934104, 28, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn ScriptExtension.on_has_property_default_value<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.StringName) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_has_property_default_value", 2619796661, 1, 0) { instance, call =>
+        let arg0 = call.read<godot.StringName>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn ScriptExtension.on_get_property_default_value<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.StringName) -> godot.Variant) needs { godot.Engine } {
+    class.bind_virtual("_get_property_default_value", 2760726917, 39, 0) { instance, call =>
+        let arg0 = call.read<godot.StringName>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn ScriptExtension.on_update_exports<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_update_exports", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn ScriptExtension.on_get_script_method_list<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Array) needs { godot.Engine } {
+    class.bind_virtual("_get_script_method_list", 3995934104, 28, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn ScriptExtension.on_get_script_property_list<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Array) needs { godot.Engine } {
+    class.bind_virtual("_get_script_property_list", 3995934104, 28, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn ScriptExtension.on_get_member_line<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.StringName) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_member_line", 2458036349, 2, 0) { instance, call =>
+        let arg0 = call.read<godot.StringName>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn ScriptExtension.on_get_constants<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Dictionary) needs { godot.Engine } {
+    class.bind_virtual("_get_constants", 3102165223, 27, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn ScriptExtension.on_get_members<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Array) needs { godot.Engine } {
+    class.bind_virtual("_get_members", 3995934104, 28, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn ScriptExtension.on_is_placeholder_fallback_enabled<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_is_placeholder_fallback_enabled", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn ScriptExtension.on_get_rpc_config<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Variant) needs { godot.Engine } {
+    class.bind_virtual("_get_rpc_config", 1214101251, 39, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn ScriptExtension.on_instance_has<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Object) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_instance_has", 397768994, 1, 0) { instance, call => call.write(body(mut instance, call.read<godot.Object>(0))) }
+}

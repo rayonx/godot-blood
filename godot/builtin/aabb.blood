@@ -1,0 +1,411 @@
+namespace godot
+
+pub fn AABB.default() -> AABB needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 3] = [0, 0, 0]
+    let function = Builtin.constructor(970, TYPE_AABB, 0)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    aabb_from_words(ret)
+}
+
+pub fn AABB.from_aabb(from: AABB) -> AABB needs { Engine } {
+    let from_packed: [u64; 3] = aabb_words(from)
+    let args: [u64; 3] = [from_packed[0], from_packed[1], from_packed[2]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 3] = [0, 0, 0]
+    let function = Builtin.constructor(971, TYPE_AABB, 1)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    aabb_from_words(ret)
+}
+
+pub fn AABB.new(position: Vector3, size: Vector3) -> AABB needs { Engine } {
+    let position_packed: [u64; 2] = vector3_words(position)
+    let size_packed: [u64; 2] = vector3_words(size)
+    let args: [u64; 4] = [position_packed[0], position_packed[1], size_packed[0], size_packed[1]]
+    let offsets: [u32; 2] = [0, 2]
+    let ret: [u64; 3] = [0, 0, 0]
+    let function = Builtin.constructor(972, TYPE_AABB, 2)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    aabb_from_words(ret)
+}
+
+pub fn AABB.position(value: AABB) -> Vector3 needs { Engine } {
+    let base: [u64; 3] = aabb_words(value)
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.getter(973, TYPE_AABB, "position")
+    Builtin.get(function, base, mut ret)
+    vector3_from_words(ret)
+}
+
+pub fn AABB.set_position(mut value: AABB, to: Vector3) needs { Engine } {
+    let to_packed: [u64; 2] = vector3_words(to)
+    let args: [u64; 2] = [to_packed[0], to_packed[1]]
+    let base: [u64; 3] = aabb_words(value)
+    let function = Builtin.setter(974, TYPE_AABB, "position")
+    Builtin.set(function, mut base, args)
+    value = aabb_from_words(base)
+}
+
+pub fn AABB.size(value: AABB) -> Vector3 needs { Engine } {
+    let base: [u64; 3] = aabb_words(value)
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.getter(975, TYPE_AABB, "size")
+    Builtin.get(function, base, mut ret)
+    vector3_from_words(ret)
+}
+
+pub fn AABB.set_size(mut value: AABB, to: Vector3) needs { Engine } {
+    let to_packed: [u64; 2] = vector3_words(to)
+    let args: [u64; 2] = [to_packed[0], to_packed[1]]
+    let base: [u64; 3] = aabb_words(value)
+    let function = Builtin.setter(976, TYPE_AABB, "size")
+    Builtin.set(function, mut base, args)
+    value = aabb_from_words(base)
+}
+
+pub fn AABB.end(value: AABB) -> Vector3 needs { Engine } {
+    let base: [u64; 3] = aabb_words(value)
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.getter(977, TYPE_AABB, "end")
+    Builtin.get(function, base, mut ret)
+    vector3_from_words(ret)
+}
+
+pub fn AABB.set_end(mut value: AABB, to: Vector3) needs { Engine } {
+    let to_packed: [u64; 2] = vector3_words(to)
+    let args: [u64; 2] = [to_packed[0], to_packed[1]]
+    let base: [u64; 3] = aabb_words(value)
+    let function = Builtin.setter(978, TYPE_AABB, "end")
+    Builtin.set(function, mut base, args)
+    value = aabb_from_words(base)
+}
+
+pub fn AABB.abs(value: AABB) -> AABB needs { Engine } {
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 3] = [0, 0, 0]
+    let function = Builtin.method(979, TYPE_AABB, "abs", 1576868580)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    aabb_from_words(ret)
+}
+
+pub fn AABB.get_center(value: AABB) -> Vector3 needs { Engine } {
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(980, TYPE_AABB, "get_center", 1776574132)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector3_from_words(ret)
+}
+
+pub fn AABB.get_volume(value: AABB) -> f64 needs { Engine } {
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(981, TYPE_AABB, "get_volume", 466405837)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn AABB.has_volume(value: AABB) -> bool needs { Engine } {
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(982, TYPE_AABB, "has_volume", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn AABB.has_surface(value: AABB) -> bool needs { Engine } {
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(983, TYPE_AABB, "has_surface", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn AABB.has_point(value: AABB, point: Vector3) -> bool needs { Engine } {
+    let point_packed: [u64; 2] = vector3_words(point)
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 2] = [point_packed[0], point_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(984, TYPE_AABB, "has_point", 1749054343)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn AABB.is_equal_approx(value: AABB, aabb: AABB) -> bool needs { Engine } {
+    let aabb_packed: [u64; 3] = aabb_words(aabb)
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 3] = [aabb_packed[0], aabb_packed[1], aabb_packed[2]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(985, TYPE_AABB, "is_equal_approx", 299946684)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn AABB.is_finite(value: AABB) -> bool needs { Engine } {
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(986, TYPE_AABB, "is_finite", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn AABB.intersects(value: AABB, with: AABB) -> bool needs { Engine } {
+    let with_packed: [u64; 3] = aabb_words(with)
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 3] = [with_packed[0], with_packed[1], with_packed[2]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(987, TYPE_AABB, "intersects", 299946684)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn AABB.encloses(value: AABB, with: AABB) -> bool needs { Engine } {
+    let with_packed: [u64; 3] = aabb_words(with)
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 3] = [with_packed[0], with_packed[1], with_packed[2]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(988, TYPE_AABB, "encloses", 299946684)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn AABB.intersects_plane(value: AABB, plane: Plane) -> bool needs { Engine } {
+    let plane_packed: [u64; 2] = plane_words(plane)
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 2] = [plane_packed[0], plane_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(989, TYPE_AABB, "intersects_plane", 1150170233)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn AABB.intersection(value: AABB, with: AABB) -> AABB needs { Engine } {
+    let with_packed: [u64; 3] = aabb_words(with)
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 3] = [with_packed[0], with_packed[1], with_packed[2]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 3] = [0, 0, 0]
+    let function = Builtin.method(990, TYPE_AABB, "intersection", 1271470306)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    aabb_from_words(ret)
+}
+
+pub fn AABB.merge(value: AABB, with: AABB) -> AABB needs { Engine } {
+    let with_packed: [u64; 3] = aabb_words(with)
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 3] = [with_packed[0], with_packed[1], with_packed[2]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 3] = [0, 0, 0]
+    let function = Builtin.method(991, TYPE_AABB, "merge", 1271470306)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    aabb_from_words(ret)
+}
+
+pub fn AABB.expand(value: AABB, to_point: Vector3) -> AABB needs { Engine } {
+    let to_point_packed: [u64; 2] = vector3_words(to_point)
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 2] = [to_point_packed[0], to_point_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 3] = [0, 0, 0]
+    let function = Builtin.method(992, TYPE_AABB, "expand", 2851643018)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    aabb_from_words(ret)
+}
+
+pub fn AABB.grow(value: AABB, by: f64) -> AABB needs { Engine } {
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 1] = [by.to_bits()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 3] = [0, 0, 0]
+    let function = Builtin.method(993, TYPE_AABB, "grow", 239217291)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    aabb_from_words(ret)
+}
+
+pub fn AABB.get_support(value: AABB, direction: Vector3) -> Vector3 needs { Engine } {
+    let direction_packed: [u64; 2] = vector3_words(direction)
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 2] = [direction_packed[0], direction_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(994, TYPE_AABB, "get_support", 2923479887)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector3_from_words(ret)
+}
+
+pub fn AABB.get_longest_axis(value: AABB) -> Vector3 needs { Engine } {
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(995, TYPE_AABB, "get_longest_axis", 1776574132)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector3_from_words(ret)
+}
+
+pub fn AABB.get_longest_axis_index(value: AABB) -> i64 needs { Engine } {
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(996, TYPE_AABB, "get_longest_axis_index", 3173160232)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn AABB.get_longest_axis_size(value: AABB) -> f64 needs { Engine } {
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(997, TYPE_AABB, "get_longest_axis_size", 466405837)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn AABB.get_shortest_axis(value: AABB) -> Vector3 needs { Engine } {
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(998, TYPE_AABB, "get_shortest_axis", 1776574132)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector3_from_words(ret)
+}
+
+pub fn AABB.get_shortest_axis_index(value: AABB) -> i64 needs { Engine } {
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(999, TYPE_AABB, "get_shortest_axis_index", 3173160232)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn AABB.get_shortest_axis_size(value: AABB) -> f64 needs { Engine } {
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1000, TYPE_AABB, "get_shortest_axis_size", 466405837)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn AABB.get_endpoint(value: AABB, idx: i64) -> Vector3 needs { Engine } {
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 1] = [idx.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(1001, TYPE_AABB, "get_endpoint", 1394941017)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector3_from_words(ret)
+}
+
+pub fn AABB.intersects_segment(value: AABB, from: Vector3, to: Vector3) -> Variant needs { Engine } {
+    let from_packed: [u64; 2] = vector3_words(from)
+    let to_packed: [u64; 2] = vector3_words(to)
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 4] = [from_packed[0], from_packed[1], to_packed[0], to_packed[1]]
+    let offsets: [u32; 2] = [0, 2]
+    let ret: [u64; 3] = [0, 0, 0]
+    let function = Builtin.method(1002, TYPE_AABB, "intersects_segment", 2048133369)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    variant_from_words(ret)
+}
+
+pub fn AABB.intersects_ray(value: AABB, from: Vector3, dir: Vector3) -> Variant needs { Engine } {
+    let from_packed: [u64; 2] = vector3_words(from)
+    let dir_packed: [u64; 2] = vector3_words(dir)
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 4] = [from_packed[0], from_packed[1], dir_packed[0], dir_packed[1]]
+    let offsets: [u32; 2] = [0, 2]
+    let ret: [u64; 3] = [0, 0, 0]
+    let function = Builtin.method(1003, TYPE_AABB, "intersects_ray", 2048133369)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    variant_from_words(ret)
+}
+
+pub fn AABB.equal_variant<A: ?Discard + Argument>(value: AABB, right: A) -> bool needs { Engine } {
+    evaluate(0, value, right).into<bool>()
+}
+
+pub fn AABB.not_equal_variant<A: ?Discard + Argument>(value: AABB, right: A) -> bool needs { Engine } {
+    evaluate(1, value, right).into<bool>()
+}
+
+pub fn AABB.not(value: AABB) -> bool needs { Engine } {
+    let base: [u64; 3] = aabb_words(value)
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1004, 23, TYPE_AABB, TYPE_NIL)
+    Builtin.operator_call(function, base, [0], mut ret)
+    ret[0] != 0
+}
+
+pub fn AABB.equal(value: AABB, right: AABB) -> bool needs { Engine } {
+    let right_packed: [u64; 3] = aabb_words(right)
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 3] = [right_packed[0], right_packed[1], right_packed[2]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1005, 0, TYPE_AABB, TYPE_AABB)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn AABB.not_equal(value: AABB, right: AABB) -> bool needs { Engine } {
+    let right_packed: [u64; 3] = aabb_words(right)
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 3] = [right_packed[0], right_packed[1], right_packed[2]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1006, 1, TYPE_AABB, TYPE_AABB)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn AABB.multiply_transform3d(value: AABB, right: Transform3D) -> AABB needs { Engine } {
+    let right_packed: [u64; 6] = transform3d_words(right)
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 6] = [right_packed[0], right_packed[1], right_packed[2], right_packed[3], right_packed[4], right_packed[5]]
+    let ret: [u64; 3] = [0, 0, 0]
+    let function = Builtin.operator(1007, 8, TYPE_AABB, TYPE_TRANSFORM3D)
+    Builtin.operator_call(function, base, args, mut ret)
+    aabb_from_words(ret)
+}
+
+pub fn AABB.in_dictionary(value: AABB, right: Dictionary) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = dictionary_words(right)
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1008, 24, TYPE_AABB, TYPE_DICTIONARY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn AABB.in_array(value: AABB, right: Array) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = array_words(right)
+    let base: [u64; 3] = aabb_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1009, 24, TYPE_AABB, TYPE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}

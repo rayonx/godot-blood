@@ -1,0 +1,51 @@
+namespace godot
+
+pub linear struct OptimizedTranslation { priv parent: godot.Translation }
+
+impl godot.EngineObject for OptimizedTranslation {
+    fn class_slot() -> u32 { 555 }
+    fn class_name() -> str { "OptimizedTranslation" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> OptimizedTranslation { godot.OptimizedTranslation { parent: godot.Translation { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for OptimizedTranslation {
+    fn object_address(this: OptimizedTranslation) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsTranslation for OptimizedTranslation {}
+impl IsResource for OptimizedTranslation {}
+
+pub fn OptimizedTranslation.as_translation(this: godot.OptimizedTranslation) -> view godot.Translation { this.parent }
+
+pub fn OptimizedTranslation.as_resource(this: godot.OptimizedTranslation) -> view godot.Resource { this.parent.parent }
+
+pub fn OptimizedTranslation.as_ref_counted(this: godot.OptimizedTranslation) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn OptimizedTranslation.as_object(this: godot.OptimizedTranslation) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn OptimizedTranslation.is_null(this: godot.OptimizedTranslation) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn OptimizedTranslation.cast<T: ?Discard + godot.EngineObject>(this: godot.OptimizedTranslation) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn OptimizedTranslation.new() -> godot.OptimizedTranslation needs { godot.Engine } {
+    godot.OptimizedTranslation.from_address(godot.Classes.create("OptimizedTranslation"))
+}
+
+pub fn OptimizedTranslation.retain(this: godot.OptimizedTranslation) -> godot.OptimizedTranslation needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.OptimizedTranslation.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn OptimizedTranslation.release(move this: godot.OptimizedTranslation) needs { godot.Engine } {
+    let OptimizedTranslation { parent } = move this
+    parent.release()
+}
+
+pub fn OptimizedTranslation.generate<A: ?Discard + godot.Handle + godot.IsTranslation>(this: godot.OptimizedTranslation, r#from: A) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#from.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8702, "OptimizedTranslation", "generate", 2141509306, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

@@ -1,0 +1,1172 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct RichTextLabel { priv pointer: u64 }
+
+impl godot.EngineObject for RichTextLabel {
+    fn class_slot() -> u32 { 709 }
+    fn class_name() -> str { "RichTextLabel" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> RichTextLabel { godot.RichTextLabel { pointer: address } }
+}
+
+impl godot.Handle for RichTextLabel {
+    fn object_address(this: RichTextLabel) -> u64 { this.pointer }
+}
+
+impl IsControl for RichTextLabel {}
+impl IsNode for RichTextLabel {}
+
+pub fn RichTextLabel.as_control(this: godot.RichTextLabel) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn RichTextLabel.as_canvas_item(this: godot.RichTextLabel) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn RichTextLabel.as_node(this: godot.RichTextLabel) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn RichTextLabel.as_object(this: godot.RichTextLabel) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn RichTextLabel.is_null(this: godot.RichTextLabel) -> bool { this.pointer == 0 }
+
+pub fn RichTextLabel.cast<T: ?Discard + godot.EngineObject>(this: godot.RichTextLabel) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn RichTextLabel.new() -> godot.RichTextLabel needs { godot.Engine } {
+    godot.RichTextLabel.from_address(godot.Classes.create("RichTextLabel"))
+}
+
+pub fn RichTextLabel.free(this: godot.RichTextLabel) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct RichTextLabel.ListType { pub value: i64 }
+
+pub const RichTextLabel.LIST_NUMBERS: godot.RichTextLabel.ListType = godot.RichTextLabel.ListType { value: 0 }
+pub const RichTextLabel.LIST_LETTERS: godot.RichTextLabel.ListType = godot.RichTextLabel.ListType { value: 1 }
+pub const RichTextLabel.LIST_ROMAN: godot.RichTextLabel.ListType = godot.RichTextLabel.ListType { value: 2 }
+pub const RichTextLabel.LIST_DOTS: godot.RichTextLabel.ListType = godot.RichTextLabel.ListType { value: 3 }
+
+@derive(Copy, Eq)
+pub struct RichTextLabel.MenuItems { pub value: i64 }
+
+pub const RichTextLabel.MENU_COPY: godot.RichTextLabel.MenuItems = godot.RichTextLabel.MenuItems { value: 0 }
+pub const RichTextLabel.MENU_SELECT_ALL: godot.RichTextLabel.MenuItems = godot.RichTextLabel.MenuItems { value: 1 }
+pub const RichTextLabel.MENU_MAX: godot.RichTextLabel.MenuItems = godot.RichTextLabel.MenuItems { value: 2 }
+
+@derive(Copy, Eq)
+pub struct RichTextLabel.MetaUnderline { pub value: i64 }
+
+pub const RichTextLabel.META_UNDERLINE_NEVER: godot.RichTextLabel.MetaUnderline = godot.RichTextLabel.MetaUnderline { value: 0 }
+pub const RichTextLabel.META_UNDERLINE_ALWAYS: godot.RichTextLabel.MetaUnderline = godot.RichTextLabel.MetaUnderline { value: 1 }
+pub const RichTextLabel.META_UNDERLINE_ON_HOVER: godot.RichTextLabel.MetaUnderline = godot.RichTextLabel.MetaUnderline { value: 2 }
+
+@derive(Copy, Eq)
+pub struct RichTextLabel.ImageUpdateMask { pub value: i64 }
+
+pub fn RichTextLabel.ImageUpdateMask.with(this: godot.RichTextLabel.ImageUpdateMask, other: godot.RichTextLabel.ImageUpdateMask) -> godot.RichTextLabel.ImageUpdateMask { godot.RichTextLabel.ImageUpdateMask { value: this.value | other.value } }
+
+pub fn RichTextLabel.ImageUpdateMask.has(this: godot.RichTextLabel.ImageUpdateMask, other: godot.RichTextLabel.ImageUpdateMask) -> bool { this.value & other.value == other.value }
+
+pub const RichTextLabel.UPDATE_TEXTURE: godot.RichTextLabel.ImageUpdateMask = godot.RichTextLabel.ImageUpdateMask { value: 1 }
+pub const RichTextLabel.UPDATE_SIZE: godot.RichTextLabel.ImageUpdateMask = godot.RichTextLabel.ImageUpdateMask { value: 2 }
+pub const RichTextLabel.UPDATE_COLOR: godot.RichTextLabel.ImageUpdateMask = godot.RichTextLabel.ImageUpdateMask { value: 4 }
+pub const RichTextLabel.UPDATE_ALIGNMENT: godot.RichTextLabel.ImageUpdateMask = godot.RichTextLabel.ImageUpdateMask { value: 8 }
+pub const RichTextLabel.UPDATE_REGION: godot.RichTextLabel.ImageUpdateMask = godot.RichTextLabel.ImageUpdateMask { value: 16 }
+pub const RichTextLabel.UPDATE_PAD: godot.RichTextLabel.ImageUpdateMask = godot.RichTextLabel.ImageUpdateMask { value: 32 }
+pub const RichTextLabel.UPDATE_TOOLTIP: godot.RichTextLabel.ImageUpdateMask = godot.RichTextLabel.ImageUpdateMask { value: 64 }
+pub const RichTextLabel.UPDATE_WIDTH_UNIT: godot.RichTextLabel.ImageUpdateMask = godot.RichTextLabel.ImageUpdateMask { value: 128 }
+
+@derive(Copy, Eq)
+pub struct RichTextLabel.ImageUnit { pub value: i64 }
+
+pub const RichTextLabel.IMAGE_UNIT_PIXEL: godot.RichTextLabel.ImageUnit = godot.RichTextLabel.ImageUnit { value: 0 }
+pub const RichTextLabel.IMAGE_UNIT_PERCENT: godot.RichTextLabel.ImageUnit = godot.RichTextLabel.ImageUnit { value: 1 }
+pub const RichTextLabel.IMAGE_UNIT_EM: godot.RichTextLabel.ImageUnit = godot.RichTextLabel.ImageUnit { value: 2 }
+
+pub fn RichTextLabel.get_parsed_text(this: godot.RichTextLabel) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11198, "RichTextLabel", "get_parsed_text", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn RichTextLabel.add_text<A: ?Discard + godot.Text>(this: godot.RichTextLabel, text: A) needs { godot.Engine } {
+    let text_held = godot.Passed.text(4, text)
+    defer godot.Passed.drop(move text_held)
+    let engine_args: [u64; 1] = [text_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11199, "RichTextLabel", "add_text", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.set_text<A: ?Discard + godot.Text>(this: godot.RichTextLabel, text: A) needs { godot.Engine } {
+    let text_held = godot.Passed.text(4, text)
+    defer godot.Passed.drop(move text_held)
+    let engine_args: [u64; 1] = [text_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11200, "RichTextLabel", "set_text", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.add_hr(this: godot.RichTextLabel, width: i64 = 90, height: i64 = 2, color: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, alignment: godot.HorizontalAlignment = godot.HORIZONTAL_ALIGNMENT_CENTER, width_in_percent: bool = true, height_in_percent: bool = false) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 7] = [width.to_u64(), height.to_u64(), color_words[0], color_words[1], alignment.value.to_u64(), if width_in_percent { 1 } else { 0 }, if height_in_percent { 1 } else { 0 }]
+    let engine_offsets: [u32; 6] = [0, 1, 2, 4, 5, 6]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11201, "RichTextLabel", "add_hr", 16816895, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.add_image<A: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.RichTextLabel, image: A, width: f64 = 0.0, height: f64 = 0.0, color: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, inline_align: godot.InlineAlignment = godot.INLINE_ALIGNMENT_CENTER, r#region: godot.Rect2 = godot.Rect2 { position: godot.Vector2 { x: 0.0, y: 0.0 }, size: godot.Vector2 { x: 0.0, y: 0.0 } }, key: Option<view godot.Variant> = .None, pad: bool = false, tooltip: str = "", width_unit: godot.RichTextLabel.ImageUnit = godot.RichTextLabel.IMAGE_UNIT_PIXEL, height_unit: godot.RichTextLabel.ImageUnit = godot.RichTextLabel.IMAGE_UNIT_PIXEL, alt_text: str = "") needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let region_words = r#region.raw_words()
+    let key_words: [u64; 3] = if key is .Some(given) { given.raw_words() } else { [0, 0, 0] }
+    let tooltip_held = godot.Passed.text(4, tooltip)
+    defer godot.Passed.drop(move tooltip_held)
+    let alt_text_held = godot.Passed.text(4, alt_text)
+    defer godot.Passed.drop(move alt_text_held)
+    let engine_args: [u64; 16] = [image.object_address(), width.to_bits(), height.to_bits(), color_words[0], color_words[1], inline_align.value.to_u64(), region_words[0], region_words[1], key_words[0], key_words[1], key_words[2], if pad { 1 } else { 0 }, tooltip_held.word(0), width_unit.value.to_u64(), height_unit.value.to_u64(), alt_text_held.word(0)]
+    let engine_offsets: [u32; 12] = [0, 1, 2, 3, 5, 6, 8, 11, 12, 13, 14, 15]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11202, "RichTextLabel", "add_image", 1980227702, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.update_image<A: ?Discard + godot.Argument, C: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.RichTextLabel, key: A, mask: godot.RichTextLabel.ImageUpdateMask, image: C, width: f64 = 0.0, height: f64 = 0.0, color: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, inline_align: godot.InlineAlignment = godot.INLINE_ALIGNMENT_CENTER, r#region: godot.Rect2 = godot.Rect2 { position: godot.Vector2 { x: 0.0, y: 0.0 }, size: godot.Vector2 { x: 0.0, y: 0.0 } }, pad: bool = false, tooltip: str = "", width_unit: godot.RichTextLabel.ImageUnit = godot.RichTextLabel.IMAGE_UNIT_PIXEL, height_unit: godot.RichTextLabel.ImageUnit = godot.RichTextLabel.IMAGE_UNIT_PIXEL) needs { godot.Engine } {
+    let key_held = godot.Passed.variant(key)
+    defer godot.Passed.drop(move key_held)
+    let color_words = color.raw_words()
+    let region_words = r#region.raw_words()
+    let tooltip_held = godot.Passed.text(4, tooltip)
+    defer godot.Passed.drop(move tooltip_held)
+    let engine_args: [u64; 16] = [key_held.word(0), key_held.word(1), key_held.word(2), mask.value.to_u64(), image.object_address(), width.to_bits(), height.to_bits(), color_words[0], color_words[1], inline_align.value.to_u64(), region_words[0], region_words[1], if pad { 1 } else { 0 }, tooltip_held.word(0), width_unit.value.to_u64(), height_unit.value.to_u64()]
+    let engine_offsets: [u32; 12] = [0, 3, 4, 5, 6, 7, 9, 10, 12, 13, 14, 15]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11203, "RichTextLabel", "update_image", 202998225, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.newline(this: godot.RichTextLabel) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11204, "RichTextLabel", "newline", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.remove_paragraph(this: godot.RichTextLabel, paragraph: i64, no_invalidate: bool = false) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 2] = [paragraph.to_u64(), if no_invalidate { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11205, "RichTextLabel", "remove_paragraph", 3262369265, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RichTextLabel.invalidate_paragraph(this: godot.RichTextLabel, paragraph: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [paragraph.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11206, "RichTextLabel", "invalidate_paragraph", 3067735520, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RichTextLabel.push_font<A: ?Discard + godot.Handle + godot.IsFont>(this: godot.RichTextLabel, font: A, font_size: i64 = 0) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [font.object_address(), font_size.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11207, "RichTextLabel", "push_font", 2347424842, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_font_size(this: godot.RichTextLabel, font_size: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [font_size.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11208, "RichTextLabel", "push_font_size", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_normal(this: godot.RichTextLabel) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11209, "RichTextLabel", "push_normal", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_bold(this: godot.RichTextLabel) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11210, "RichTextLabel", "push_bold", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_bold_italics(this: godot.RichTextLabel) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11211, "RichTextLabel", "push_bold_italics", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_italics(this: godot.RichTextLabel) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11212, "RichTextLabel", "push_italics", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_mono(this: godot.RichTextLabel) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11213, "RichTextLabel", "push_mono", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_color(this: godot.RichTextLabel, color: godot.Color) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 2] = [color_words[0], color_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11214, "RichTextLabel", "push_color", 2920490490, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_outline_size(this: godot.RichTextLabel, outline_size: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [outline_size.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11215, "RichTextLabel", "push_outline_size", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_outline_color(this: godot.RichTextLabel, color: godot.Color) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 2] = [color_words[0], color_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11216, "RichTextLabel", "push_outline_color", 2920490490, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_paragraph(this: godot.RichTextLabel, alignment: godot.HorizontalAlignment, base_direction: godot.Control.TextDirection = godot.Control.TEXT_DIRECTION_AUTO, language: str = "", st_parser: godot.TextServer.StructuredTextParser = godot.TextServer.STRUCTURED_TEXT_DEFAULT, justification_flags: godot.TextServer.JustificationFlag = godot.TextServer.JustificationFlag { value: 163 }, tab_stops: Option<view godot.PackedFloat32Array> = .None) needs { godot.Engine } {
+    let language_held = godot.Passed.text(4, language)
+    defer godot.Passed.drop(move language_held)
+    let tab_stops_words: [u64; 2] = if tab_stops is .Some(given) { given.raw_words() } else { [0, 0] }
+    let engine_args: [u64; 7] = [alignment.value.to_u64(), base_direction.value.to_u64(), language_held.word(0), st_parser.value.to_u64(), justification_flags.value.to_u64(), tab_stops_words[0], tab_stops_words[1]]
+    let engine_offsets: [u32; 6] = [0, 1, 2, 3, 4, 5]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11217, "RichTextLabel", "push_paragraph", 3089306873, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_indent(this: godot.RichTextLabel, level: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [level.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11218, "RichTextLabel", "push_indent", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_list(this: godot.RichTextLabel, level: i64, r#type: godot.RichTextLabel.ListType, capitalize: bool, bullet: str = "•") needs { godot.Engine } {
+    let bullet_held = godot.Passed.text(4, bullet)
+    defer godot.Passed.drop(move bullet_held)
+    let engine_args: [u64; 4] = [level.to_u64(), r#type.value.to_u64(), if capitalize { 1 } else { 0 }, bullet_held.word(0)]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11219, "RichTextLabel", "push_list", 3017143144, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_meta<A: ?Discard + godot.Argument>(this: godot.RichTextLabel, data: A, underline_mode: godot.RichTextLabel.MetaUnderline = godot.RichTextLabel.META_UNDERLINE_ALWAYS, tooltip: str = "") needs { godot.Engine } {
+    let data_held = godot.Passed.variant(data)
+    defer godot.Passed.drop(move data_held)
+    let tooltip_held = godot.Passed.text(4, tooltip)
+    defer godot.Passed.drop(move tooltip_held)
+    let engine_args: [u64; 5] = [data_held.word(0), data_held.word(1), data_held.word(2), underline_mode.value.to_u64(), tooltip_held.word(0)]
+    let engine_offsets: [u32; 3] = [0, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11220, "RichTextLabel", "push_meta", 3765356747, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_hint<A: ?Discard + godot.Text>(this: godot.RichTextLabel, description: A) needs { godot.Engine } {
+    let description_held = godot.Passed.text(4, description)
+    defer godot.Passed.drop(move description_held)
+    let engine_args: [u64; 1] = [description_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11221, "RichTextLabel", "push_hint", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_language<A: ?Discard + godot.Text>(this: godot.RichTextLabel, language: A) needs { godot.Engine } {
+    let language_held = godot.Passed.text(4, language)
+    defer godot.Passed.drop(move language_held)
+    let engine_args: [u64; 1] = [language_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11222, "RichTextLabel", "push_language", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_underline(this: godot.RichTextLabel, color: godot.Color = godot.Color { r: 0.0, g: 0.0, b: 0.0, a: 0.0 }) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 2] = [color_words[0], color_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11223, "RichTextLabel", "push_underline", 1458098034, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_strikethrough(this: godot.RichTextLabel, color: godot.Color = godot.Color { r: 0.0, g: 0.0, b: 0.0, a: 0.0 }) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 2] = [color_words[0], color_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11224, "RichTextLabel", "push_strikethrough", 1458098034, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_table(this: godot.RichTextLabel, columns: i64, inline_align: godot.InlineAlignment = godot.INLINE_ALIGNMENT_TOP_TO, align_to_row: i64 = -1, name: str = "") needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 4] = [columns.to_u64(), inline_align.value.to_u64(), align_to_row.to_u64(), name_held.word(0)]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11225, "RichTextLabel", "push_table", 3426862026, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_dropcap<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsFont>(this: godot.RichTextLabel, string: A, font: B, size: i64, dropcap_margins: godot.Rect2 = godot.Rect2 { position: godot.Vector2 { x: 0.0, y: 0.0 }, size: godot.Vector2 { x: 0.0, y: 0.0 } }, color: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, outline_size: i64 = 0, outline_color: godot.Color = godot.Color { r: 0.0, g: 0.0, b: 0.0, a: 0.0 }) needs { godot.Engine } {
+    let string_held = godot.Passed.text(4, string)
+    defer godot.Passed.drop(move string_held)
+    let dropcap_margins_words = dropcap_margins.raw_words()
+    let color_words = color.raw_words()
+    let outline_color_words = outline_color.raw_words()
+    let engine_args: [u64; 10] = [string_held.word(0), font.object_address(), size.to_u64(), dropcap_margins_words[0], dropcap_margins_words[1], color_words[0], color_words[1], outline_size.to_u64(), outline_color_words[0], outline_color_words[1]]
+    let engine_offsets: [u32; 7] = [0, 1, 2, 3, 5, 7, 8]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11226, "RichTextLabel", "push_dropcap", 4061635501, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.set_table_column_expand(this: godot.RichTextLabel, column: i64, expand: bool, ratio: i64 = 1, shrink: bool = true) needs { godot.Engine } {
+    let engine_args: [u64; 4] = [column.to_u64(), if expand { 1 } else { 0 }, ratio.to_u64(), if shrink { 1 } else { 0 }]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11227, "RichTextLabel", "set_table_column_expand", 117236061, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.set_table_column_name<B: ?Discard + godot.Text>(this: godot.RichTextLabel, column: i64, name: B) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [column.to_u64(), name_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11228, "RichTextLabel", "set_table_column_name", 501894301, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.set_cell_row_background_color(this: godot.RichTextLabel, odd_row_bg: godot.Color, even_row_bg: godot.Color) needs { godot.Engine } {
+    let odd_row_bg_words = odd_row_bg.raw_words()
+    let even_row_bg_words = even_row_bg.raw_words()
+    let engine_args: [u64; 4] = [odd_row_bg_words[0], odd_row_bg_words[1], even_row_bg_words[0], even_row_bg_words[1]]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11229, "RichTextLabel", "set_cell_row_background_color", 3465483165, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.set_cell_border_color(this: godot.RichTextLabel, color: godot.Color) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 2] = [color_words[0], color_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11230, "RichTextLabel", "set_cell_border_color", 2920490490, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.set_cell_size_override(this: godot.RichTextLabel, min_size: godot.Vector2, max_size: godot.Vector2) needs { godot.Engine } {
+    let min_size_words = min_size.raw_words()
+    let max_size_words = max_size.raw_words()
+    let engine_args: [u64; 2] = [min_size_words[0], max_size_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11231, "RichTextLabel", "set_cell_size_override", 3108078480, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.set_cell_padding(this: godot.RichTextLabel, padding: godot.Rect2) needs { godot.Engine } {
+    let padding_words = padding.raw_words()
+    let engine_args: [u64; 2] = [padding_words[0], padding_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11232, "RichTextLabel", "set_cell_padding", 2046264180, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_cell(this: godot.RichTextLabel) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11233, "RichTextLabel", "push_cell", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_fgcolor(this: godot.RichTextLabel, fgcolor: godot.Color) needs { godot.Engine } {
+    let fgcolor_words = fgcolor.raw_words()
+    let engine_args: [u64; 2] = [fgcolor_words[0], fgcolor_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11234, "RichTextLabel", "push_fgcolor", 2920490490, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_bgcolor(this: godot.RichTextLabel, bgcolor: godot.Color) needs { godot.Engine } {
+    let bgcolor_words = bgcolor.raw_words()
+    let engine_args: [u64; 2] = [bgcolor_words[0], bgcolor_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11235, "RichTextLabel", "push_bgcolor", 2920490490, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_customfx<A: ?Discard + godot.Handle + godot.IsRichTextEffect>(this: godot.RichTextLabel, effect: A, env: godot.Dictionary) needs { godot.Engine } {
+    let env_words = env.raw_words()
+    let engine_args: [u64; 2] = [effect.object_address(), env_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11236, "RichTextLabel", "push_customfx", 2337942958, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.push_context(this: godot.RichTextLabel) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11237, "RichTextLabel", "push_context", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.pop_context(this: godot.RichTextLabel) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11238, "RichTextLabel", "pop_context", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.pop(this: godot.RichTextLabel) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11239, "RichTextLabel", "pop", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.pop_all(this: godot.RichTextLabel) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11240, "RichTextLabel", "pop_all", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.clear(this: godot.RichTextLabel) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11241, "RichTextLabel", "clear", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.set_structured_text_bidi_override(this: godot.RichTextLabel, parser: godot.TextServer.StructuredTextParser) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [parser.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11242, "RichTextLabel", "set_structured_text_bidi_override", 55961453, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.get_structured_text_bidi_override(this: godot.RichTextLabel) -> godot.TextServer.StructuredTextParser needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11243, "RichTextLabel", "get_structured_text_bidi_override", 3385126229, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.StructuredTextParser { value: engine_ret[0].to_i64() }
+}
+
+pub fn RichTextLabel.set_structured_text_bidi_override_options(this: godot.RichTextLabel, args: godot.Array) needs { godot.Engine } {
+    let args_words = args.raw_words()
+    let engine_args: [u64; 1] = [args_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11244, "RichTextLabel", "set_structured_text_bidi_override_options", 381264803, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.get_structured_text_bidi_override_options(this: godot.RichTextLabel) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11245, "RichTextLabel", "get_structured_text_bidi_override_options", 3995934104, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn RichTextLabel.set_text_direction(this: godot.RichTextLabel, direction: godot.Control.TextDirection) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [direction.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11246, "RichTextLabel", "set_text_direction", 119160795, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.get_text_direction(this: godot.RichTextLabel) -> godot.Control.TextDirection needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11247, "RichTextLabel", "get_text_direction", 797257663, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Control.TextDirection { value: engine_ret[0].to_i64() }
+}
+
+pub fn RichTextLabel.set_language<A: ?Discard + godot.Text>(this: godot.RichTextLabel, language: A) needs { godot.Engine } {
+    let language_held = godot.Passed.text(4, language)
+    defer godot.Passed.drop(move language_held)
+    let engine_args: [u64; 1] = [language_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11248, "RichTextLabel", "set_language", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.get_language(this: godot.RichTextLabel) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11249, "RichTextLabel", "get_language", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn RichTextLabel.set_horizontal_alignment(this: godot.RichTextLabel, alignment: godot.HorizontalAlignment) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [alignment.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11250, "RichTextLabel", "set_horizontal_alignment", 2312603777, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.get_horizontal_alignment(this: godot.RichTextLabel) -> godot.HorizontalAlignment needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11251, "RichTextLabel", "get_horizontal_alignment", 341400642, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.HorizontalAlignment { value: engine_ret[0].to_i64() }
+}
+
+pub fn RichTextLabel.set_vertical_alignment(this: godot.RichTextLabel, alignment: godot.VerticalAlignment) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [alignment.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11252, "RichTextLabel", "set_vertical_alignment", 1796458609, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.get_vertical_alignment(this: godot.RichTextLabel) -> godot.VerticalAlignment needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11253, "RichTextLabel", "get_vertical_alignment", 3274884059, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.VerticalAlignment { value: engine_ret[0].to_i64() }
+}
+
+pub fn RichTextLabel.set_justification_flags(this: godot.RichTextLabel, justification_flags: godot.TextServer.JustificationFlag) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [justification_flags.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11254, "RichTextLabel", "set_justification_flags", 2877345813, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.get_justification_flags(this: godot.RichTextLabel) -> godot.TextServer.JustificationFlag needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11255, "RichTextLabel", "get_justification_flags", 1583363614, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.JustificationFlag { value: engine_ret[0].to_i64() }
+}
+
+pub fn RichTextLabel.set_tab_stops(this: godot.RichTextLabel, tab_stops: godot.PackedFloat32Array) needs { godot.Engine } {
+    let tab_stops_words = tab_stops.raw_words()
+    let engine_args: [u64; 2] = [tab_stops_words[0], tab_stops_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11256, "RichTextLabel", "set_tab_stops", 2899603908, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.get_tab_stops(this: godot.RichTextLabel) -> godot.PackedFloat32Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(11257, "RichTextLabel", "get_tab_stops", 675695659, this.pointer, engine_args, engine_offsets, 32, mut engine_ret)
+    godot.PackedFloat32Array.from_raw_words(engine_ret)
+}
+
+pub fn RichTextLabel.set_autowrap_mode(this: godot.RichTextLabel, autowrap_mode: godot.TextServer.AutowrapMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [autowrap_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11258, "RichTextLabel", "set_autowrap_mode", 3289138044, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.get_autowrap_mode(this: godot.RichTextLabel) -> godot.TextServer.AutowrapMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11259, "RichTextLabel", "get_autowrap_mode", 1549071663, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.AutowrapMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn RichTextLabel.set_autowrap_trim_flags(this: godot.RichTextLabel, autowrap_trim_flags: godot.TextServer.LineBreakFlag) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [autowrap_trim_flags.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11260, "RichTextLabel", "set_autowrap_trim_flags", 2809697122, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.get_autowrap_trim_flags(this: godot.RichTextLabel) -> godot.TextServer.LineBreakFlag needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11261, "RichTextLabel", "get_autowrap_trim_flags", 2340632602, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.LineBreakFlag { value: engine_ret[0].to_i64() }
+}
+
+pub fn RichTextLabel.set_meta_underline(this: godot.RichTextLabel, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11262, "RichTextLabel", "set_meta_underline", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.is_meta_underlined(this: godot.RichTextLabel) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11263, "RichTextLabel", "is_meta_underlined", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RichTextLabel.set_hint_underline(this: godot.RichTextLabel, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11264, "RichTextLabel", "set_hint_underline", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.is_hint_underlined(this: godot.RichTextLabel) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11265, "RichTextLabel", "is_hint_underlined", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RichTextLabel.set_scroll_active(this: godot.RichTextLabel, active: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if active { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11266, "RichTextLabel", "set_scroll_active", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.is_scroll_active(this: godot.RichTextLabel) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11267, "RichTextLabel", "is_scroll_active", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RichTextLabel.set_scroll_follow_visible_characters(this: godot.RichTextLabel, follow: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if follow { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11268, "RichTextLabel", "set_scroll_follow_visible_characters", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.is_scroll_following_visible_characters(this: godot.RichTextLabel) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11269, "RichTextLabel", "is_scroll_following_visible_characters", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RichTextLabel.set_scroll_follow(this: godot.RichTextLabel, follow: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if follow { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11270, "RichTextLabel", "set_scroll_follow", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.is_scroll_following(this: godot.RichTextLabel) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11271, "RichTextLabel", "is_scroll_following", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RichTextLabel.get_v_scroll_bar(this: godot.RichTextLabel) -> godot.VScrollBar needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11272, "RichTextLabel", "get_v_scroll_bar", 2630340773, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.VScrollBar.from_address(engine_ret[0])
+}
+
+pub fn RichTextLabel.scroll_to_line(this: godot.RichTextLabel, line: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [line.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11273, "RichTextLabel", "scroll_to_line", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.scroll_to_paragraph(this: godot.RichTextLabel, paragraph: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [paragraph.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11274, "RichTextLabel", "scroll_to_paragraph", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.scroll_to_selection(this: godot.RichTextLabel) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11275, "RichTextLabel", "scroll_to_selection", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.set_tab_size(this: godot.RichTextLabel, spaces: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [spaces.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11276, "RichTextLabel", "set_tab_size", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.get_tab_size(this: godot.RichTextLabel) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11277, "RichTextLabel", "get_tab_size", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn RichTextLabel.set_fit_content(this: godot.RichTextLabel, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11278, "RichTextLabel", "set_fit_content", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.is_fit_content_enabled(this: godot.RichTextLabel) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11279, "RichTextLabel", "is_fit_content_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RichTextLabel.set_selection_enabled(this: godot.RichTextLabel, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11280, "RichTextLabel", "set_selection_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.is_selection_enabled(this: godot.RichTextLabel) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11281, "RichTextLabel", "is_selection_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RichTextLabel.set_context_menu_enabled(this: godot.RichTextLabel, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11282, "RichTextLabel", "set_context_menu_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.is_context_menu_enabled(this: godot.RichTextLabel) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11283, "RichTextLabel", "is_context_menu_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RichTextLabel.set_shortcut_keys_enabled(this: godot.RichTextLabel, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11284, "RichTextLabel", "set_shortcut_keys_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.is_shortcut_keys_enabled(this: godot.RichTextLabel) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11285, "RichTextLabel", "is_shortcut_keys_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RichTextLabel.set_deselect_on_focus_loss_enabled(this: godot.RichTextLabel, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11286, "RichTextLabel", "set_deselect_on_focus_loss_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.is_deselect_on_focus_loss_enabled(this: godot.RichTextLabel) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11287, "RichTextLabel", "is_deselect_on_focus_loss_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RichTextLabel.set_drag_and_drop_selection_enabled(this: godot.RichTextLabel, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11288, "RichTextLabel", "set_drag_and_drop_selection_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.is_drag_and_drop_selection_enabled(this: godot.RichTextLabel) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11289, "RichTextLabel", "is_drag_and_drop_selection_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RichTextLabel.get_selection_from(this: godot.RichTextLabel) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11290, "RichTextLabel", "get_selection_from", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn RichTextLabel.get_selection_to(this: godot.RichTextLabel) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11291, "RichTextLabel", "get_selection_to", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn RichTextLabel.get_selection_line_offset(this: godot.RichTextLabel) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11292, "RichTextLabel", "get_selection_line_offset", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn RichTextLabel.select_all(this: godot.RichTextLabel) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11293, "RichTextLabel", "select_all", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.get_selected_text(this: godot.RichTextLabel) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11294, "RichTextLabel", "get_selected_text", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn RichTextLabel.deselect(this: godot.RichTextLabel) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11295, "RichTextLabel", "deselect", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.parse_bbcode<A: ?Discard + godot.Text>(this: godot.RichTextLabel, bbcode: A) needs { godot.Engine } {
+    let bbcode_held = godot.Passed.text(4, bbcode)
+    defer godot.Passed.drop(move bbcode_held)
+    let engine_args: [u64; 1] = [bbcode_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11296, "RichTextLabel", "parse_bbcode", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.append_text<A: ?Discard + godot.Text>(this: godot.RichTextLabel, bbcode: A) needs { godot.Engine } {
+    let bbcode_held = godot.Passed.text(4, bbcode)
+    defer godot.Passed.drop(move bbcode_held)
+    let engine_args: [u64; 1] = [bbcode_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11297, "RichTextLabel", "append_text", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.get_text(this: godot.RichTextLabel) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11298, "RichTextLabel", "get_text", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn RichTextLabel.is_ready(this: godot.RichTextLabel) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11299, "RichTextLabel", "is_ready", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RichTextLabel.is_finished(this: godot.RichTextLabel) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11300, "RichTextLabel", "is_finished", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RichTextLabel.set_threaded(this: godot.RichTextLabel, threaded: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if threaded { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11301, "RichTextLabel", "set_threaded", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.is_threaded(this: godot.RichTextLabel) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11302, "RichTextLabel", "is_threaded", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RichTextLabel.set_progress_bar_delay(this: godot.RichTextLabel, delay_ms: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [delay_ms.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11303, "RichTextLabel", "set_progress_bar_delay", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.get_progress_bar_delay(this: godot.RichTextLabel) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11304, "RichTextLabel", "get_progress_bar_delay", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn RichTextLabel.set_visible_characters(this: godot.RichTextLabel, amount: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [amount.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11305, "RichTextLabel", "set_visible_characters", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.get_visible_characters(this: godot.RichTextLabel) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11306, "RichTextLabel", "get_visible_characters", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn RichTextLabel.get_visible_characters_behavior(this: godot.RichTextLabel) -> godot.TextServer.VisibleCharactersBehavior needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11307, "RichTextLabel", "get_visible_characters_behavior", 258789322, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.VisibleCharactersBehavior { value: engine_ret[0].to_i64() }
+}
+
+pub fn RichTextLabel.set_visible_characters_behavior(this: godot.RichTextLabel, behavior: godot.TextServer.VisibleCharactersBehavior) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [behavior.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11308, "RichTextLabel", "set_visible_characters_behavior", 3383839701, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.set_visible_ratio(this: godot.RichTextLabel, ratio: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [ratio.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11309, "RichTextLabel", "set_visible_ratio", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.get_visible_ratio(this: godot.RichTextLabel) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11310, "RichTextLabel", "get_visible_ratio", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn RichTextLabel.get_character_line(this: godot.RichTextLabel, character: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [character.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11311, "RichTextLabel", "get_character_line", 3744713108, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn RichTextLabel.get_character_paragraph(this: godot.RichTextLabel, character: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [character.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11312, "RichTextLabel", "get_character_paragraph", 3744713108, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn RichTextLabel.get_total_character_count(this: godot.RichTextLabel) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11313, "RichTextLabel", "get_total_character_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn RichTextLabel.set_use_bbcode(this: godot.RichTextLabel, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11314, "RichTextLabel", "set_use_bbcode", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.is_using_bbcode(this: godot.RichTextLabel) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11315, "RichTextLabel", "is_using_bbcode", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RichTextLabel.get_line_count(this: godot.RichTextLabel) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11316, "RichTextLabel", "get_line_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn RichTextLabel.get_line_range(this: godot.RichTextLabel, line: i64) -> godot.Vector2i needs { godot.Engine } {
+    let engine_args: [u64; 1] = [line.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11317, "RichTextLabel", "get_line_range", 3665014314, this.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    godot.Vector2i.from_raw_words(engine_ret)
+}
+
+pub fn RichTextLabel.get_visible_line_count(this: godot.RichTextLabel) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11318, "RichTextLabel", "get_visible_line_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn RichTextLabel.get_paragraph_count(this: godot.RichTextLabel) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11319, "RichTextLabel", "get_paragraph_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn RichTextLabel.get_visible_paragraph_count(this: godot.RichTextLabel) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11320, "RichTextLabel", "get_visible_paragraph_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn RichTextLabel.get_content_height(this: godot.RichTextLabel) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11321, "RichTextLabel", "get_content_height", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn RichTextLabel.get_content_width(this: godot.RichTextLabel) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11322, "RichTextLabel", "get_content_width", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn RichTextLabel.get_line_height(this: godot.RichTextLabel, line: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [line.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11323, "RichTextLabel", "get_line_height", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn RichTextLabel.get_line_width(this: godot.RichTextLabel, line: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [line.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11324, "RichTextLabel", "get_line_width", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn RichTextLabel.get_visible_content_rect(this: godot.RichTextLabel) -> godot.Rect2i needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(11325, "RichTextLabel", "get_visible_content_rect", 410525958, this.pointer, engine_args, engine_offsets, 8, mut engine_ret)
+    godot.Rect2i.from_raw_words(engine_ret)
+}
+
+pub fn RichTextLabel.get_line_offset(this: godot.RichTextLabel, line: i64) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [line.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11326, "RichTextLabel", "get_line_offset", 4025615559, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn RichTextLabel.get_paragraph_offset(this: godot.RichTextLabel, paragraph: i64) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [paragraph.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11327, "RichTextLabel", "get_paragraph_offset", 4025615559, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn RichTextLabel.parse_expressions_for_values(this: godot.RichTextLabel, expressions: godot.PackedStringArray) -> godot.Dictionary needs { godot.Engine } {
+    let expressions_words = expressions.raw_words()
+    let engine_args: [u64; 2] = [expressions_words[0], expressions_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11328, "RichTextLabel", "parse_expressions_for_values", 1522900837, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn RichTextLabel.set_effects(this: godot.RichTextLabel, effects: godot.Array) needs { godot.Engine } {
+    let effects_words = effects.raw_words()
+    let engine_args: [u64; 1] = [effects_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11329, "RichTextLabel", "set_effects", 381264803, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.get_effects(this: godot.RichTextLabel) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11330, "RichTextLabel", "get_effects", 2915620761, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn RichTextLabel.install_effect<A: ?Discard + godot.Argument>(this: godot.RichTextLabel, effect: A) needs { godot.Engine } {
+    let effect_held = godot.Passed.variant(effect)
+    defer godot.Passed.drop(move effect_held)
+    let engine_args: [u64; 3] = [effect_held.word(0), effect_held.word(1), effect_held.word(2)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11331, "RichTextLabel", "install_effect", 1114965689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.reload_effects(this: godot.RichTextLabel) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11332, "RichTextLabel", "reload_effects", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RichTextLabel.get_menu(this: godot.RichTextLabel) -> godot.PopupMenu needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11333, "RichTextLabel", "get_menu", 229722558, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.PopupMenu.from_address(engine_ret[0])
+}
+
+pub fn RichTextLabel.is_menu_visible(this: godot.RichTextLabel) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11334, "RichTextLabel", "is_menu_visible", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RichTextLabel.menu_option(this: godot.RichTextLabel, option: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [option.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11335, "RichTextLabel", "menu_option", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

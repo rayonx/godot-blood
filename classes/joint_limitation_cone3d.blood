@@ -1,0 +1,58 @@
+namespace godot
+
+pub linear struct JointLimitationCone3D { priv parent: godot.JointLimitation3D }
+
+impl godot.EngineObject for JointLimitationCone3D {
+    fn class_slot() -> u32 { 401 }
+    fn class_name() -> str { "JointLimitationCone3D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> JointLimitationCone3D { godot.JointLimitationCone3D { parent: godot.JointLimitation3D { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for JointLimitationCone3D {
+    fn object_address(this: JointLimitationCone3D) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsJointLimitation3D for JointLimitationCone3D {}
+impl IsResource for JointLimitationCone3D {}
+
+pub fn JointLimitationCone3D.as_joint_limitation3d(this: godot.JointLimitationCone3D) -> view godot.JointLimitation3D { this.parent }
+
+pub fn JointLimitationCone3D.as_resource(this: godot.JointLimitationCone3D) -> view godot.Resource { this.parent.parent }
+
+pub fn JointLimitationCone3D.as_ref_counted(this: godot.JointLimitationCone3D) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn JointLimitationCone3D.as_object(this: godot.JointLimitationCone3D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn JointLimitationCone3D.is_null(this: godot.JointLimitationCone3D) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn JointLimitationCone3D.cast<T: ?Discard + godot.EngineObject>(this: godot.JointLimitationCone3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn JointLimitationCone3D.new() -> godot.JointLimitationCone3D needs { godot.Engine } {
+    godot.JointLimitationCone3D.from_address(godot.Classes.create("JointLimitationCone3D"))
+}
+
+pub fn JointLimitationCone3D.retain(this: godot.JointLimitationCone3D) -> godot.JointLimitationCone3D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.JointLimitationCone3D.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn JointLimitationCone3D.release(move this: godot.JointLimitationCone3D) needs { godot.Engine } {
+    let JointLimitationCone3D { parent } = move this
+    parent.release()
+}
+
+pub fn JointLimitationCone3D.set_angle(this: godot.JointLimitationCone3D, angle: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [angle.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6124, "JointLimitationCone3D", "set_angle", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn JointLimitationCone3D.get_angle(this: godot.JointLimitationCone3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6125, "JointLimitationCone3D", "get_angle", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}

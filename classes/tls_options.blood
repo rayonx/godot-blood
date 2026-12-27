@@ -1,0 +1,114 @@
+namespace godot
+
+pub linear struct TLSOptions { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for TLSOptions {
+    fn class_slot() -> u32 { 806 }
+    fn class_name() -> str { "TLSOptions" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> TLSOptions { godot.TLSOptions { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for TLSOptions {
+    fn object_address(this: TLSOptions) -> u64 { this.parent.pointer }
+}
+
+pub trait IsTLSOptions {}
+
+impl IsTLSOptions for godot.Null {}
+
+impl IsTLSOptions for TLSOptions {}
+
+pub fn TLSOptions.as_ref_counted(this: godot.TLSOptions) -> view godot.RefCounted { this.parent }
+
+pub fn TLSOptions.as_object(this: godot.TLSOptions) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn TLSOptions.is_null(this: godot.TLSOptions) -> bool { this.parent.pointer == 0 }
+
+pub fn TLSOptions.cast<T: ?Discard + godot.EngineObject>(this: godot.TLSOptions) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn TLSOptions.retain(this: godot.TLSOptions) -> godot.TLSOptions needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.TLSOptions.from_address(this.parent.pointer)
+}
+
+pub fn TLSOptions.release(move this: godot.TLSOptions) needs { godot.Engine } {
+    let TLSOptions { parent } = move this
+    parent.release()
+}
+
+pub fn TLSOptions.client(trusted_chain: Option<view godot.X509Certificate> = .None, common_name_override: str = "") -> godot.TLSOptions needs { godot.Engine } {
+    let trusted_chain_address: u64 = if trusted_chain is .Some(given) { given.object_address() } else { 0 }
+    let common_name_override_held = godot.Passed.text(4, common_name_override)
+    defer godot.Passed.drop(move common_name_override_held)
+    let engine_args: [u64; 2] = [trusted_chain_address, common_name_override_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(12629, "TLSOptions", "client", 3565000357, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.TLSOptions.from_address(engine_ret[0])
+}
+
+pub fn TLSOptions.client_unsafe(trusted_chain: Option<view godot.X509Certificate> = .None) -> godot.TLSOptions needs { godot.Engine } {
+    let trusted_chain_address: u64 = if trusted_chain is .Some(given) { given.object_address() } else { 0 }
+    let engine_args: [u64; 1] = [trusted_chain_address]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(12630, "TLSOptions", "client_unsafe", 2090251749, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.TLSOptions.from_address(engine_ret[0])
+}
+
+pub fn TLSOptions.server<A: ?Discard + godot.Handle + godot.IsCryptoKey, B: ?Discard + godot.Handle + godot.IsX509Certificate>(key: A, certificate: B) -> godot.TLSOptions needs { godot.Engine } {
+    let engine_args: [u64; 2] = [key.object_address(), certificate.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(12631, "TLSOptions", "server", 36969539, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.TLSOptions.from_address(engine_ret[0])
+}
+
+pub fn TLSOptions.is_server(this: godot.TLSOptions) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12632, "TLSOptions", "is_server", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TLSOptions.is_unsafe_client(this: godot.TLSOptions) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12633, "TLSOptions", "is_unsafe_client", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TLSOptions.get_common_name_override(this: godot.TLSOptions) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12634, "TLSOptions", "get_common_name_override", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TLSOptions.get_trusted_ca_chain(this: godot.TLSOptions) -> godot.X509Certificate needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12635, "TLSOptions", "get_trusted_ca_chain", 1120709175, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.X509Certificate.from_address(engine_ret[0])
+}
+
+pub fn TLSOptions.get_private_key(this: godot.TLSOptions) -> godot.CryptoKey needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12636, "TLSOptions", "get_private_key", 2119971811, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.CryptoKey.from_address(engine_ret[0])
+}
+
+pub fn TLSOptions.get_own_certificate(this: godot.TLSOptions) -> godot.X509Certificate needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12637, "TLSOptions", "get_own_certificate", 1120709175, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.X509Certificate.from_address(engine_ret[0])
+}

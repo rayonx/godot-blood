@@ -1,0 +1,1210 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct PhysicsServer2D { priv pointer: u64 }
+
+impl godot.EngineObject for PhysicsServer2D {
+    fn class_slot() -> u32 { 597 }
+    fn class_name() -> str { "PhysicsServer2D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> PhysicsServer2D { godot.PhysicsServer2D { pointer: address } }
+}
+
+impl godot.Handle for PhysicsServer2D {
+    fn object_address(this: PhysicsServer2D) -> u64 { this.pointer }
+}
+
+pub fn PhysicsServer2D.as_object(this: godot.PhysicsServer2D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn PhysicsServer2D.is_null(this: godot.PhysicsServer2D) -> bool { this.pointer == 0 }
+
+pub fn PhysicsServer2D.cast<T: ?Discard + godot.EngineObject>(this: godot.PhysicsServer2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn PhysicsServer2D.singleton() -> godot.PhysicsServer2D needs { godot.Engine } {
+    godot.PhysicsServer2D.from_address(godot.Classes.singleton(597, "PhysicsServer2D"))
+}
+
+@derive(Copy, Eq)
+pub struct PhysicsServer2D.SpaceParameter { pub value: i64 }
+
+pub const PhysicsServer2D.SPACE_PARAM_CONTACT_RECYCLE_RADIUS: godot.PhysicsServer2D.SpaceParameter = godot.PhysicsServer2D.SpaceParameter { value: 0 }
+pub const PhysicsServer2D.SPACE_PARAM_CONTACT_MAX_SEPARATION: godot.PhysicsServer2D.SpaceParameter = godot.PhysicsServer2D.SpaceParameter { value: 1 }
+pub const PhysicsServer2D.SPACE_PARAM_CONTACT_MAX_ALLOWED_PENETRATION: godot.PhysicsServer2D.SpaceParameter = godot.PhysicsServer2D.SpaceParameter { value: 2 }
+pub const PhysicsServer2D.SPACE_PARAM_CONTACT_DEFAULT_BIAS: godot.PhysicsServer2D.SpaceParameter = godot.PhysicsServer2D.SpaceParameter { value: 3 }
+pub const PhysicsServer2D.SPACE_PARAM_BODY_LINEAR_VELOCITY_SLEEP_THRESHOLD: godot.PhysicsServer2D.SpaceParameter = godot.PhysicsServer2D.SpaceParameter { value: 4 }
+pub const PhysicsServer2D.SPACE_PARAM_BODY_ANGULAR_VELOCITY_SLEEP_THRESHOLD: godot.PhysicsServer2D.SpaceParameter = godot.PhysicsServer2D.SpaceParameter { value: 5 }
+pub const PhysicsServer2D.SPACE_PARAM_BODY_TIME_TO_SLEEP: godot.PhysicsServer2D.SpaceParameter = godot.PhysicsServer2D.SpaceParameter { value: 6 }
+pub const PhysicsServer2D.SPACE_PARAM_CONSTRAINT_DEFAULT_BIAS: godot.PhysicsServer2D.SpaceParameter = godot.PhysicsServer2D.SpaceParameter { value: 7 }
+pub const PhysicsServer2D.SPACE_PARAM_SOLVER_ITERATIONS: godot.PhysicsServer2D.SpaceParameter = godot.PhysicsServer2D.SpaceParameter { value: 8 }
+
+@derive(Copy, Eq)
+pub struct PhysicsServer2D.ShapeType { pub value: i64 }
+
+pub const PhysicsServer2D.SHAPE_WORLD_BOUNDARY: godot.PhysicsServer2D.ShapeType = godot.PhysicsServer2D.ShapeType { value: 0 }
+pub const PhysicsServer2D.SHAPE_SEPARATION_RAY: godot.PhysicsServer2D.ShapeType = godot.PhysicsServer2D.ShapeType { value: 1 }
+pub const PhysicsServer2D.SHAPE_SEGMENT: godot.PhysicsServer2D.ShapeType = godot.PhysicsServer2D.ShapeType { value: 2 }
+pub const PhysicsServer2D.SHAPE_CIRCLE: godot.PhysicsServer2D.ShapeType = godot.PhysicsServer2D.ShapeType { value: 3 }
+pub const PhysicsServer2D.SHAPE_RECTANGLE: godot.PhysicsServer2D.ShapeType = godot.PhysicsServer2D.ShapeType { value: 4 }
+pub const PhysicsServer2D.SHAPE_CAPSULE: godot.PhysicsServer2D.ShapeType = godot.PhysicsServer2D.ShapeType { value: 5 }
+pub const PhysicsServer2D.SHAPE_CONVEX_POLYGON: godot.PhysicsServer2D.ShapeType = godot.PhysicsServer2D.ShapeType { value: 6 }
+pub const PhysicsServer2D.SHAPE_CONCAVE_POLYGON: godot.PhysicsServer2D.ShapeType = godot.PhysicsServer2D.ShapeType { value: 7 }
+pub const PhysicsServer2D.SHAPE_CUSTOM: godot.PhysicsServer2D.ShapeType = godot.PhysicsServer2D.ShapeType { value: 8 }
+
+@derive(Copy, Eq)
+pub struct PhysicsServer2D.AreaParameter { pub value: i64 }
+
+pub const PhysicsServer2D.AREA_PARAM_GRAVITY_OVERRIDE_MODE: godot.PhysicsServer2D.AreaParameter = godot.PhysicsServer2D.AreaParameter { value: 0 }
+pub const PhysicsServer2D.AREA_PARAM_GRAVITY: godot.PhysicsServer2D.AreaParameter = godot.PhysicsServer2D.AreaParameter { value: 1 }
+pub const PhysicsServer2D.AREA_PARAM_GRAVITY_VECTOR: godot.PhysicsServer2D.AreaParameter = godot.PhysicsServer2D.AreaParameter { value: 2 }
+pub const PhysicsServer2D.AREA_PARAM_GRAVITY_IS_POINT: godot.PhysicsServer2D.AreaParameter = godot.PhysicsServer2D.AreaParameter { value: 3 }
+pub const PhysicsServer2D.AREA_PARAM_GRAVITY_POINT_UNIT_DISTANCE: godot.PhysicsServer2D.AreaParameter = godot.PhysicsServer2D.AreaParameter { value: 4 }
+pub const PhysicsServer2D.AREA_PARAM_LINEAR_DAMP_OVERRIDE_MODE: godot.PhysicsServer2D.AreaParameter = godot.PhysicsServer2D.AreaParameter { value: 5 }
+pub const PhysicsServer2D.AREA_PARAM_LINEAR_DAMP: godot.PhysicsServer2D.AreaParameter = godot.PhysicsServer2D.AreaParameter { value: 6 }
+pub const PhysicsServer2D.AREA_PARAM_ANGULAR_DAMP_OVERRIDE_MODE: godot.PhysicsServer2D.AreaParameter = godot.PhysicsServer2D.AreaParameter { value: 7 }
+pub const PhysicsServer2D.AREA_PARAM_ANGULAR_DAMP: godot.PhysicsServer2D.AreaParameter = godot.PhysicsServer2D.AreaParameter { value: 8 }
+pub const PhysicsServer2D.AREA_PARAM_PRIORITY: godot.PhysicsServer2D.AreaParameter = godot.PhysicsServer2D.AreaParameter { value: 9 }
+
+@derive(Copy, Eq)
+pub struct PhysicsServer2D.AreaSpaceOverrideMode { pub value: i64 }
+
+pub const PhysicsServer2D.AREA_SPACE_OVERRIDE_DISABLED: godot.PhysicsServer2D.AreaSpaceOverrideMode = godot.PhysicsServer2D.AreaSpaceOverrideMode { value: 0 }
+pub const PhysicsServer2D.AREA_SPACE_OVERRIDE_COMBINE: godot.PhysicsServer2D.AreaSpaceOverrideMode = godot.PhysicsServer2D.AreaSpaceOverrideMode { value: 1 }
+pub const PhysicsServer2D.AREA_SPACE_OVERRIDE_COMBINE_REPLACE: godot.PhysicsServer2D.AreaSpaceOverrideMode = godot.PhysicsServer2D.AreaSpaceOverrideMode { value: 2 }
+pub const PhysicsServer2D.AREA_SPACE_OVERRIDE_REPLACE: godot.PhysicsServer2D.AreaSpaceOverrideMode = godot.PhysicsServer2D.AreaSpaceOverrideMode { value: 3 }
+pub const PhysicsServer2D.AREA_SPACE_OVERRIDE_REPLACE_COMBINE: godot.PhysicsServer2D.AreaSpaceOverrideMode = godot.PhysicsServer2D.AreaSpaceOverrideMode { value: 4 }
+
+@derive(Copy, Eq)
+pub struct PhysicsServer2D.BodyMode { pub value: i64 }
+
+pub const PhysicsServer2D.BODY_MODE_STATIC: godot.PhysicsServer2D.BodyMode = godot.PhysicsServer2D.BodyMode { value: 0 }
+pub const PhysicsServer2D.BODY_MODE_KINEMATIC: godot.PhysicsServer2D.BodyMode = godot.PhysicsServer2D.BodyMode { value: 1 }
+pub const PhysicsServer2D.BODY_MODE_RIGID: godot.PhysicsServer2D.BodyMode = godot.PhysicsServer2D.BodyMode { value: 2 }
+pub const PhysicsServer2D.BODY_MODE_RIGID_LINEAR: godot.PhysicsServer2D.BodyMode = godot.PhysicsServer2D.BodyMode { value: 3 }
+
+@derive(Copy, Eq)
+pub struct PhysicsServer2D.BodyParameter { pub value: i64 }
+
+pub const PhysicsServer2D.BODY_PARAM_BOUNCE: godot.PhysicsServer2D.BodyParameter = godot.PhysicsServer2D.BodyParameter { value: 0 }
+pub const PhysicsServer2D.BODY_PARAM_FRICTION: godot.PhysicsServer2D.BodyParameter = godot.PhysicsServer2D.BodyParameter { value: 1 }
+pub const PhysicsServer2D.BODY_PARAM_MASS: godot.PhysicsServer2D.BodyParameter = godot.PhysicsServer2D.BodyParameter { value: 2 }
+pub const PhysicsServer2D.BODY_PARAM_INERTIA: godot.PhysicsServer2D.BodyParameter = godot.PhysicsServer2D.BodyParameter { value: 3 }
+pub const PhysicsServer2D.BODY_PARAM_CENTER_OF_MASS: godot.PhysicsServer2D.BodyParameter = godot.PhysicsServer2D.BodyParameter { value: 4 }
+pub const PhysicsServer2D.BODY_PARAM_GRAVITY_SCALE: godot.PhysicsServer2D.BodyParameter = godot.PhysicsServer2D.BodyParameter { value: 5 }
+pub const PhysicsServer2D.BODY_PARAM_LINEAR_DAMP_MODE: godot.PhysicsServer2D.BodyParameter = godot.PhysicsServer2D.BodyParameter { value: 6 }
+pub const PhysicsServer2D.BODY_PARAM_ANGULAR_DAMP_MODE: godot.PhysicsServer2D.BodyParameter = godot.PhysicsServer2D.BodyParameter { value: 7 }
+pub const PhysicsServer2D.BODY_PARAM_LINEAR_DAMP: godot.PhysicsServer2D.BodyParameter = godot.PhysicsServer2D.BodyParameter { value: 8 }
+pub const PhysicsServer2D.BODY_PARAM_ANGULAR_DAMP: godot.PhysicsServer2D.BodyParameter = godot.PhysicsServer2D.BodyParameter { value: 9 }
+pub const PhysicsServer2D.BODY_PARAM_MAX: godot.PhysicsServer2D.BodyParameter = godot.PhysicsServer2D.BodyParameter { value: 10 }
+
+@derive(Copy, Eq)
+pub struct PhysicsServer2D.BodyDampMode { pub value: i64 }
+
+pub const PhysicsServer2D.BODY_DAMP_MODE_COMBINE: godot.PhysicsServer2D.BodyDampMode = godot.PhysicsServer2D.BodyDampMode { value: 0 }
+pub const PhysicsServer2D.BODY_DAMP_MODE_REPLACE: godot.PhysicsServer2D.BodyDampMode = godot.PhysicsServer2D.BodyDampMode { value: 1 }
+
+@derive(Copy, Eq)
+pub struct PhysicsServer2D.BodyState { pub value: i64 }
+
+pub const PhysicsServer2D.BODY_STATE_TRANSFORM: godot.PhysicsServer2D.BodyState = godot.PhysicsServer2D.BodyState { value: 0 }
+pub const PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY: godot.PhysicsServer2D.BodyState = godot.PhysicsServer2D.BodyState { value: 1 }
+pub const PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY: godot.PhysicsServer2D.BodyState = godot.PhysicsServer2D.BodyState { value: 2 }
+pub const PhysicsServer2D.BODY_STATE_SLEEPING: godot.PhysicsServer2D.BodyState = godot.PhysicsServer2D.BodyState { value: 3 }
+pub const PhysicsServer2D.BODY_STATE_CAN_SLEEP: godot.PhysicsServer2D.BodyState = godot.PhysicsServer2D.BodyState { value: 4 }
+
+@derive(Copy, Eq)
+pub struct PhysicsServer2D.JointType { pub value: i64 }
+
+pub const PhysicsServer2D.JOINT_TYPE_PIN: godot.PhysicsServer2D.JointType = godot.PhysicsServer2D.JointType { value: 0 }
+pub const PhysicsServer2D.JOINT_TYPE_GROOVE: godot.PhysicsServer2D.JointType = godot.PhysicsServer2D.JointType { value: 1 }
+pub const PhysicsServer2D.JOINT_TYPE_DAMPED_SPRING: godot.PhysicsServer2D.JointType = godot.PhysicsServer2D.JointType { value: 2 }
+pub const PhysicsServer2D.JOINT_TYPE_MAX: godot.PhysicsServer2D.JointType = godot.PhysicsServer2D.JointType { value: 3 }
+
+@derive(Copy, Eq)
+pub struct PhysicsServer2D.JointParam { pub value: i64 }
+
+pub const PhysicsServer2D.JOINT_PARAM_BIAS: godot.PhysicsServer2D.JointParam = godot.PhysicsServer2D.JointParam { value: 0 }
+pub const PhysicsServer2D.JOINT_PARAM_MAX_BIAS: godot.PhysicsServer2D.JointParam = godot.PhysicsServer2D.JointParam { value: 1 }
+pub const PhysicsServer2D.JOINT_PARAM_MAX_FORCE: godot.PhysicsServer2D.JointParam = godot.PhysicsServer2D.JointParam { value: 2 }
+
+@derive(Copy, Eq)
+pub struct PhysicsServer2D.PinJointParam { pub value: i64 }
+
+pub const PhysicsServer2D.PIN_JOINT_SOFTNESS: godot.PhysicsServer2D.PinJointParam = godot.PhysicsServer2D.PinJointParam { value: 0 }
+pub const PhysicsServer2D.PIN_JOINT_LIMIT_UPPER: godot.PhysicsServer2D.PinJointParam = godot.PhysicsServer2D.PinJointParam { value: 1 }
+pub const PhysicsServer2D.PIN_JOINT_LIMIT_LOWER: godot.PhysicsServer2D.PinJointParam = godot.PhysicsServer2D.PinJointParam { value: 2 }
+pub const PhysicsServer2D.PIN_JOINT_MOTOR_TARGET_VELOCITY: godot.PhysicsServer2D.PinJointParam = godot.PhysicsServer2D.PinJointParam { value: 3 }
+
+@derive(Copy, Eq)
+pub struct PhysicsServer2D.PinJointFlag { pub value: i64 }
+
+pub const PhysicsServer2D.PIN_JOINT_FLAG_ANGULAR_LIMIT_ENABLED: godot.PhysicsServer2D.PinJointFlag = godot.PhysicsServer2D.PinJointFlag { value: 0 }
+pub const PhysicsServer2D.PIN_JOINT_FLAG_MOTOR_ENABLED: godot.PhysicsServer2D.PinJointFlag = godot.PhysicsServer2D.PinJointFlag { value: 1 }
+
+@derive(Copy, Eq)
+pub struct PhysicsServer2D.DampedSpringParam { pub value: i64 }
+
+pub const PhysicsServer2D.DAMPED_SPRING_REST_LENGTH: godot.PhysicsServer2D.DampedSpringParam = godot.PhysicsServer2D.DampedSpringParam { value: 0 }
+pub const PhysicsServer2D.DAMPED_SPRING_STIFFNESS: godot.PhysicsServer2D.DampedSpringParam = godot.PhysicsServer2D.DampedSpringParam { value: 1 }
+pub const PhysicsServer2D.DAMPED_SPRING_DAMPING: godot.PhysicsServer2D.DampedSpringParam = godot.PhysicsServer2D.DampedSpringParam { value: 2 }
+
+@derive(Copy, Eq)
+pub struct PhysicsServer2D.CCDMode { pub value: i64 }
+
+pub const PhysicsServer2D.CCD_MODE_DISABLED: godot.PhysicsServer2D.CCDMode = godot.PhysicsServer2D.CCDMode { value: 0 }
+pub const PhysicsServer2D.CCD_MODE_CAST_RAY: godot.PhysicsServer2D.CCDMode = godot.PhysicsServer2D.CCDMode { value: 1 }
+pub const PhysicsServer2D.CCD_MODE_CAST_SHAPE: godot.PhysicsServer2D.CCDMode = godot.PhysicsServer2D.CCDMode { value: 2 }
+
+@derive(Copy, Eq)
+pub struct PhysicsServer2D.AreaBodyStatus { pub value: i64 }
+
+pub const PhysicsServer2D.AREA_BODY_ADDED: godot.PhysicsServer2D.AreaBodyStatus = godot.PhysicsServer2D.AreaBodyStatus { value: 0 }
+pub const PhysicsServer2D.AREA_BODY_REMOVED: godot.PhysicsServer2D.AreaBodyStatus = godot.PhysicsServer2D.AreaBodyStatus { value: 1 }
+
+@derive(Copy, Eq)
+pub struct PhysicsServer2D.ProcessInfo { pub value: i64 }
+
+pub const PhysicsServer2D.INFO_ACTIVE_OBJECTS: godot.PhysicsServer2D.ProcessInfo = godot.PhysicsServer2D.ProcessInfo { value: 0 }
+pub const PhysicsServer2D.INFO_COLLISION_PAIRS: godot.PhysicsServer2D.ProcessInfo = godot.PhysicsServer2D.ProcessInfo { value: 1 }
+pub const PhysicsServer2D.INFO_ISLAND_COUNT: godot.PhysicsServer2D.ProcessInfo = godot.PhysicsServer2D.ProcessInfo { value: 2 }
+
+pub fn PhysicsServer2D.world_boundary_shape_create(this: godot.PhysicsServer2D) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9261, "PhysicsServer2D", "world_boundary_shape_create", 529393457, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.separation_ray_shape_create(this: godot.PhysicsServer2D) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9262, "PhysicsServer2D", "separation_ray_shape_create", 529393457, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.segment_shape_create(this: godot.PhysicsServer2D) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9263, "PhysicsServer2D", "segment_shape_create", 529393457, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.circle_shape_create(this: godot.PhysicsServer2D) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9264, "PhysicsServer2D", "circle_shape_create", 529393457, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.rectangle_shape_create(this: godot.PhysicsServer2D) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9265, "PhysicsServer2D", "rectangle_shape_create", 529393457, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.capsule_shape_create(this: godot.PhysicsServer2D) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9266, "PhysicsServer2D", "capsule_shape_create", 529393457, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.convex_polygon_shape_create(this: godot.PhysicsServer2D) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9267, "PhysicsServer2D", "convex_polygon_shape_create", 529393457, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.concave_polygon_shape_create(this: godot.PhysicsServer2D) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9268, "PhysicsServer2D", "concave_polygon_shape_create", 529393457, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.shape_set_data<B: ?Discard + godot.Argument>(this: godot.PhysicsServer2D, shape: godot.RID, data: B) needs { godot.Engine } {
+    let shape_words = shape.raw_words()
+    let data_held = godot.Passed.variant(data)
+    defer godot.Passed.drop(move data_held)
+    let engine_args: [u64; 4] = [shape_words[0], data_held.word(0), data_held.word(1), data_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9269, "PhysicsServer2D", "shape_set_data", 3175752987, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.shape_get_type(this: godot.PhysicsServer2D, shape: godot.RID) -> godot.PhysicsServer2D.ShapeType needs { godot.Engine } {
+    let shape_words = shape.raw_words()
+    let engine_args: [u64; 1] = [shape_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9270, "PhysicsServer2D", "shape_get_type", 1240598777, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.PhysicsServer2D.ShapeType { value: engine_ret[0].to_i64() }
+}
+
+pub fn PhysicsServer2D.shape_get_data(this: godot.PhysicsServer2D, shape: godot.RID) -> godot.Variant needs { godot.Engine } {
+    let shape_words = shape.raw_words()
+    let engine_args: [u64; 1] = [shape_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(9271, "PhysicsServer2D", "shape_get_data", 4171304767, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.space_create(this: godot.PhysicsServer2D) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9272, "PhysicsServer2D", "space_create", 529393457, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.space_set_active(this: godot.PhysicsServer2D, space: godot.RID, active: bool) needs { godot.Engine } {
+    let space_words = space.raw_words()
+    let engine_args: [u64; 2] = [space_words[0], if active { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9273, "PhysicsServer2D", "space_set_active", 1265174801, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.space_is_active(this: godot.PhysicsServer2D, space: godot.RID) -> bool needs { godot.Engine } {
+    let space_words = space.raw_words()
+    let engine_args: [u64; 1] = [space_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9274, "PhysicsServer2D", "space_is_active", 4155700596, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PhysicsServer2D.space_set_param(this: godot.PhysicsServer2D, space: godot.RID, param: godot.PhysicsServer2D.SpaceParameter, value: f64) needs { godot.Engine } {
+    let space_words = space.raw_words()
+    let engine_args: [u64; 3] = [space_words[0], param.value.to_u64(), value.to_bits()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9275, "PhysicsServer2D", "space_set_param", 949194586, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.space_get_param(this: godot.PhysicsServer2D, space: godot.RID, param: godot.PhysicsServer2D.SpaceParameter) -> f64 needs { godot.Engine } {
+    let space_words = space.raw_words()
+    let engine_args: [u64; 2] = [space_words[0], param.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9276, "PhysicsServer2D", "space_get_param", 874111783, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn PhysicsServer2D.space_get_direct_state(this: godot.PhysicsServer2D, space: godot.RID) -> godot.PhysicsDirectSpaceState2D needs { godot.Engine } {
+    let space_words = space.raw_words()
+    let engine_args: [u64; 1] = [space_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9277, "PhysicsServer2D", "space_get_direct_state", 3160173886, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.PhysicsDirectSpaceState2D.from_address(engine_ret[0])
+}
+
+pub fn PhysicsServer2D.area_create(this: godot.PhysicsServer2D) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9278, "PhysicsServer2D", "area_create", 529393457, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.area_set_space(this: godot.PhysicsServer2D, area: godot.RID, space: godot.RID) needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let space_words = space.raw_words()
+    let engine_args: [u64; 2] = [area_words[0], space_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9279, "PhysicsServer2D", "area_set_space", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.area_get_space(this: godot.PhysicsServer2D, area: godot.RID) -> godot.RID needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let engine_args: [u64; 1] = [area_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9280, "PhysicsServer2D", "area_get_space", 3814569979, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.area_add_shape(this: godot.PhysicsServer2D, area: godot.RID, shape: godot.RID, transform: godot.Transform2D = godot.Transform2D { x: godot.Vector2 { x: 1.0, y: 0.0 }, y: godot.Vector2 { x: 0.0, y: 1.0 }, origin: godot.Vector2 { x: 0.0, y: 0.0 } }, disabled: bool = false) needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let shape_words = shape.raw_words()
+    let transform_words = transform.raw_words()
+    let engine_args: [u64; 6] = [area_words[0], shape_words[0], transform_words[0], transform_words[1], transform_words[2], if disabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 5]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9281, "PhysicsServer2D", "area_add_shape", 339056240, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.area_set_shape(this: godot.PhysicsServer2D, area: godot.RID, shape_idx: i64, shape: godot.RID) needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let shape_words = shape.raw_words()
+    let engine_args: [u64; 3] = [area_words[0], shape_idx.to_u64(), shape_words[0]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9282, "PhysicsServer2D", "area_set_shape", 2310537182, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.area_set_shape_transform(this: godot.PhysicsServer2D, area: godot.RID, shape_idx: i64, transform: godot.Transform2D) needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let transform_words = transform.raw_words()
+    let engine_args: [u64; 5] = [area_words[0], shape_idx.to_u64(), transform_words[0], transform_words[1], transform_words[2]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9283, "PhysicsServer2D", "area_set_shape_transform", 736082694, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.area_set_shape_disabled(this: godot.PhysicsServer2D, area: godot.RID, shape_idx: i64, disabled: bool) needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let engine_args: [u64; 3] = [area_words[0], shape_idx.to_u64(), if disabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9284, "PhysicsServer2D", "area_set_shape_disabled", 2658558584, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.area_get_shape_count(this: godot.PhysicsServer2D, area: godot.RID) -> i64 needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let engine_args: [u64; 1] = [area_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9285, "PhysicsServer2D", "area_get_shape_count", 2198884583, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PhysicsServer2D.area_get_shape(this: godot.PhysicsServer2D, area: godot.RID, shape_idx: i64) -> godot.RID needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let engine_args: [u64; 2] = [area_words[0], shape_idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9286, "PhysicsServer2D", "area_get_shape", 1066463050, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.area_get_shape_transform(this: godot.PhysicsServer2D, area: godot.RID, shape_idx: i64) -> godot.Transform2D needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let engine_args: [u64; 2] = [area_words[0], shape_idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(9287, "PhysicsServer2D", "area_get_shape_transform", 1324854622, this.pointer, engine_args, engine_offsets, 11, mut engine_ret)
+    godot.Transform2D.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.area_remove_shape(this: godot.PhysicsServer2D, area: godot.RID, shape_idx: i64) needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let engine_args: [u64; 2] = [area_words[0], shape_idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9288, "PhysicsServer2D", "area_remove_shape", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.area_clear_shapes(this: godot.PhysicsServer2D, area: godot.RID) needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let engine_args: [u64; 1] = [area_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9289, "PhysicsServer2D", "area_clear_shapes", 2722037293, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.area_set_collision_layer(this: godot.PhysicsServer2D, area: godot.RID, r#layer: i64) needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let engine_args: [u64; 2] = [area_words[0], r#layer.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9290, "PhysicsServer2D", "area_set_collision_layer", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.area_get_collision_layer(this: godot.PhysicsServer2D, area: godot.RID) -> i64 needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let engine_args: [u64; 1] = [area_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9291, "PhysicsServer2D", "area_get_collision_layer", 2198884583, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PhysicsServer2D.area_set_collision_mask(this: godot.PhysicsServer2D, area: godot.RID, mask: i64) needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let engine_args: [u64; 2] = [area_words[0], mask.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9292, "PhysicsServer2D", "area_set_collision_mask", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.area_get_collision_mask(this: godot.PhysicsServer2D, area: godot.RID) -> i64 needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let engine_args: [u64; 1] = [area_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9293, "PhysicsServer2D", "area_get_collision_mask", 2198884583, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PhysicsServer2D.area_set_param<C: ?Discard + godot.Argument>(this: godot.PhysicsServer2D, area: godot.RID, param: godot.PhysicsServer2D.AreaParameter, value: C) needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let engine_args: [u64; 5] = [area_words[0], param.value.to_u64(), value_held.word(0), value_held.word(1), value_held.word(2)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9294, "PhysicsServer2D", "area_set_param", 1257146028, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.area_set_transform(this: godot.PhysicsServer2D, area: godot.RID, transform: godot.Transform2D) needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let transform_words = transform.raw_words()
+    let engine_args: [u64; 4] = [area_words[0], transform_words[0], transform_words[1], transform_words[2]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9295, "PhysicsServer2D", "area_set_transform", 1246044741, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.area_get_param(this: godot.PhysicsServer2D, area: godot.RID, param: godot.PhysicsServer2D.AreaParameter) -> godot.Variant needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let engine_args: [u64; 2] = [area_words[0], param.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(9296, "PhysicsServer2D", "area_get_param", 3047435120, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.area_get_transform(this: godot.PhysicsServer2D, area: godot.RID) -> godot.Transform2D needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let engine_args: [u64; 1] = [area_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(9297, "PhysicsServer2D", "area_get_transform", 213527486, this.pointer, engine_args, engine_offsets, 11, mut engine_ret)
+    godot.Transform2D.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.area_attach_object_instance_id(this: godot.PhysicsServer2D, area: godot.RID, id: i64) needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let engine_args: [u64; 2] = [area_words[0], id.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9298, "PhysicsServer2D", "area_attach_object_instance_id", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.area_get_object_instance_id(this: godot.PhysicsServer2D, area: godot.RID) -> i64 needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let engine_args: [u64; 1] = [area_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9299, "PhysicsServer2D", "area_get_object_instance_id", 2198884583, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PhysicsServer2D.area_attach_canvas_instance_id(this: godot.PhysicsServer2D, area: godot.RID, id: i64) needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let engine_args: [u64; 2] = [area_words[0], id.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9300, "PhysicsServer2D", "area_attach_canvas_instance_id", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.area_get_canvas_instance_id(this: godot.PhysicsServer2D, area: godot.RID) -> i64 needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let engine_args: [u64; 1] = [area_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9301, "PhysicsServer2D", "area_get_canvas_instance_id", 2198884583, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PhysicsServer2D.area_set_monitor_callback(this: godot.PhysicsServer2D, area: godot.RID, callback: godot.Callable) needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let callback_words = callback.raw_words()
+    let engine_args: [u64; 3] = [area_words[0], callback_words[0], callback_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9302, "PhysicsServer2D", "area_set_monitor_callback", 3379118538, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.area_set_area_monitor_callback(this: godot.PhysicsServer2D, area: godot.RID, callback: godot.Callable) needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let callback_words = callback.raw_words()
+    let engine_args: [u64; 3] = [area_words[0], callback_words[0], callback_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9303, "PhysicsServer2D", "area_set_area_monitor_callback", 3379118538, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.area_set_monitorable(this: godot.PhysicsServer2D, area: godot.RID, monitorable: bool) needs { godot.Engine } {
+    let area_words = area.raw_words()
+    let engine_args: [u64; 2] = [area_words[0], if monitorable { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9304, "PhysicsServer2D", "area_set_monitorable", 1265174801, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_create(this: godot.PhysicsServer2D) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9305, "PhysicsServer2D", "body_create", 529393457, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.body_set_space(this: godot.PhysicsServer2D, body: godot.RID, space: godot.RID) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let space_words = space.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], space_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9306, "PhysicsServer2D", "body_set_space", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_get_space(this: godot.PhysicsServer2D, body: godot.RID) -> godot.RID needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 1] = [body_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9307, "PhysicsServer2D", "body_get_space", 3814569979, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.body_set_mode(this: godot.PhysicsServer2D, body: godot.RID, mode: godot.PhysicsServer2D.BodyMode) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], mode.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9308, "PhysicsServer2D", "body_set_mode", 1658067650, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_get_mode(this: godot.PhysicsServer2D, body: godot.RID) -> godot.PhysicsServer2D.BodyMode needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 1] = [body_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9309, "PhysicsServer2D", "body_get_mode", 3261702585, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.PhysicsServer2D.BodyMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn PhysicsServer2D.body_add_shape(this: godot.PhysicsServer2D, body: godot.RID, shape: godot.RID, transform: godot.Transform2D = godot.Transform2D { x: godot.Vector2 { x: 1.0, y: 0.0 }, y: godot.Vector2 { x: 0.0, y: 1.0 }, origin: godot.Vector2 { x: 0.0, y: 0.0 } }, disabled: bool = false) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let shape_words = shape.raw_words()
+    let transform_words = transform.raw_words()
+    let engine_args: [u64; 6] = [body_words[0], shape_words[0], transform_words[0], transform_words[1], transform_words[2], if disabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 5]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9310, "PhysicsServer2D", "body_add_shape", 339056240, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_set_shape(this: godot.PhysicsServer2D, body: godot.RID, shape_idx: i64, shape: godot.RID) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let shape_words = shape.raw_words()
+    let engine_args: [u64; 3] = [body_words[0], shape_idx.to_u64(), shape_words[0]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9311, "PhysicsServer2D", "body_set_shape", 2310537182, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_set_shape_transform(this: godot.PhysicsServer2D, body: godot.RID, shape_idx: i64, transform: godot.Transform2D) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let transform_words = transform.raw_words()
+    let engine_args: [u64; 5] = [body_words[0], shape_idx.to_u64(), transform_words[0], transform_words[1], transform_words[2]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9312, "PhysicsServer2D", "body_set_shape_transform", 736082694, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_get_shape_count(this: godot.PhysicsServer2D, body: godot.RID) -> i64 needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 1] = [body_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9313, "PhysicsServer2D", "body_get_shape_count", 2198884583, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PhysicsServer2D.body_get_shape(this: godot.PhysicsServer2D, body: godot.RID, shape_idx: i64) -> godot.RID needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], shape_idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9314, "PhysicsServer2D", "body_get_shape", 1066463050, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.body_get_shape_transform(this: godot.PhysicsServer2D, body: godot.RID, shape_idx: i64) -> godot.Transform2D needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], shape_idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(9315, "PhysicsServer2D", "body_get_shape_transform", 1324854622, this.pointer, engine_args, engine_offsets, 11, mut engine_ret)
+    godot.Transform2D.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.body_remove_shape(this: godot.PhysicsServer2D, body: godot.RID, shape_idx: i64) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], shape_idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9316, "PhysicsServer2D", "body_remove_shape", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_clear_shapes(this: godot.PhysicsServer2D, body: godot.RID) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 1] = [body_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9317, "PhysicsServer2D", "body_clear_shapes", 2722037293, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_set_shape_disabled(this: godot.PhysicsServer2D, body: godot.RID, shape_idx: i64, disabled: bool) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 3] = [body_words[0], shape_idx.to_u64(), if disabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9318, "PhysicsServer2D", "body_set_shape_disabled", 2658558584, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_set_shape_as_one_way_collision(this: godot.PhysicsServer2D, body: godot.RID, shape_idx: i64, enable: bool, margin: f64, direction: godot.Vector2 = godot.Vector2 { x: 0.0, y: 1.0 }) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let direction_words = direction.raw_words()
+    let engine_args: [u64; 5] = [body_words[0], shape_idx.to_u64(), if enable { 1 } else { 0 }, margin.to_bits(), direction_words[0]]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9319, "PhysicsServer2D", "body_set_shape_as_one_way_collision", 2389283141, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_attach_object_instance_id(this: godot.PhysicsServer2D, body: godot.RID, id: i64) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], id.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9320, "PhysicsServer2D", "body_attach_object_instance_id", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_get_object_instance_id(this: godot.PhysicsServer2D, body: godot.RID) -> i64 needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 1] = [body_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9321, "PhysicsServer2D", "body_get_object_instance_id", 2198884583, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PhysicsServer2D.body_attach_canvas_instance_id(this: godot.PhysicsServer2D, body: godot.RID, id: i64) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], id.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9322, "PhysicsServer2D", "body_attach_canvas_instance_id", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_get_canvas_instance_id(this: godot.PhysicsServer2D, body: godot.RID) -> i64 needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 1] = [body_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9323, "PhysicsServer2D", "body_get_canvas_instance_id", 2198884583, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PhysicsServer2D.body_set_continuous_collision_detection_mode(this: godot.PhysicsServer2D, body: godot.RID, mode: godot.PhysicsServer2D.CCDMode) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], mode.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9324, "PhysicsServer2D", "body_set_continuous_collision_detection_mode", 1882257015, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_get_continuous_collision_detection_mode(this: godot.PhysicsServer2D, body: godot.RID) -> godot.PhysicsServer2D.CCDMode needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 1] = [body_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9325, "PhysicsServer2D", "body_get_continuous_collision_detection_mode", 2661282217, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.PhysicsServer2D.CCDMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn PhysicsServer2D.body_set_collision_layer(this: godot.PhysicsServer2D, body: godot.RID, r#layer: i64) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], r#layer.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9326, "PhysicsServer2D", "body_set_collision_layer", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_get_collision_layer(this: godot.PhysicsServer2D, body: godot.RID) -> i64 needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 1] = [body_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9327, "PhysicsServer2D", "body_get_collision_layer", 2198884583, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PhysicsServer2D.body_set_collision_mask(this: godot.PhysicsServer2D, body: godot.RID, mask: i64) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], mask.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9328, "PhysicsServer2D", "body_set_collision_mask", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_get_collision_mask(this: godot.PhysicsServer2D, body: godot.RID) -> i64 needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 1] = [body_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9329, "PhysicsServer2D", "body_get_collision_mask", 2198884583, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PhysicsServer2D.body_set_collision_priority(this: godot.PhysicsServer2D, body: godot.RID, priority: f64) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], priority.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9330, "PhysicsServer2D", "body_set_collision_priority", 1794382983, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_get_collision_priority(this: godot.PhysicsServer2D, body: godot.RID) -> f64 needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 1] = [body_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9331, "PhysicsServer2D", "body_get_collision_priority", 866169185, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn PhysicsServer2D.body_set_param<C: ?Discard + godot.Argument>(this: godot.PhysicsServer2D, body: godot.RID, param: godot.PhysicsServer2D.BodyParameter, value: C) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let engine_args: [u64; 5] = [body_words[0], param.value.to_u64(), value_held.word(0), value_held.word(1), value_held.word(2)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9332, "PhysicsServer2D", "body_set_param", 2715630609, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_get_param(this: godot.PhysicsServer2D, body: godot.RID, param: godot.PhysicsServer2D.BodyParameter) -> godot.Variant needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], param.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(9333, "PhysicsServer2D", "body_get_param", 3208033526, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.body_reset_mass_properties(this: godot.PhysicsServer2D, body: godot.RID) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 1] = [body_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9334, "PhysicsServer2D", "body_reset_mass_properties", 2722037293, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_set_state<C: ?Discard + godot.Argument>(this: godot.PhysicsServer2D, body: godot.RID, state: godot.PhysicsServer2D.BodyState, value: C) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let engine_args: [u64; 5] = [body_words[0], state.value.to_u64(), value_held.word(0), value_held.word(1), value_held.word(2)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9335, "PhysicsServer2D", "body_set_state", 1706355209, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_get_state(this: godot.PhysicsServer2D, body: godot.RID, state: godot.PhysicsServer2D.BodyState) -> godot.Variant needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], state.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(9336, "PhysicsServer2D", "body_get_state", 4036367961, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.body_apply_central_impulse(this: godot.PhysicsServer2D, body: godot.RID, impulse: godot.Vector2) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let impulse_words = impulse.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], impulse_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9337, "PhysicsServer2D", "body_apply_central_impulse", 3201125042, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_apply_torque_impulse(this: godot.PhysicsServer2D, body: godot.RID, impulse: f64) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], impulse.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9338, "PhysicsServer2D", "body_apply_torque_impulse", 1794382983, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_apply_impulse(this: godot.PhysicsServer2D, body: godot.RID, impulse: godot.Vector2, position: godot.Vector2 = godot.Vector2 { x: 0.0, y: 0.0 }) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let impulse_words = impulse.raw_words()
+    let position_words = position.raw_words()
+    let engine_args: [u64; 3] = [body_words[0], impulse_words[0], position_words[0]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9339, "PhysicsServer2D", "body_apply_impulse", 205485391, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_apply_central_force(this: godot.PhysicsServer2D, body: godot.RID, force: godot.Vector2) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let force_words = force.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], force_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9340, "PhysicsServer2D", "body_apply_central_force", 3201125042, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_apply_force(this: godot.PhysicsServer2D, body: godot.RID, force: godot.Vector2, position: godot.Vector2 = godot.Vector2 { x: 0.0, y: 0.0 }) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let force_words = force.raw_words()
+    let position_words = position.raw_words()
+    let engine_args: [u64; 3] = [body_words[0], force_words[0], position_words[0]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9341, "PhysicsServer2D", "body_apply_force", 205485391, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_apply_torque(this: godot.PhysicsServer2D, body: godot.RID, torque: f64) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], torque.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9342, "PhysicsServer2D", "body_apply_torque", 1794382983, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_add_constant_central_force(this: godot.PhysicsServer2D, body: godot.RID, force: godot.Vector2) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let force_words = force.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], force_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9343, "PhysicsServer2D", "body_add_constant_central_force", 3201125042, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_add_constant_force(this: godot.PhysicsServer2D, body: godot.RID, force: godot.Vector2, position: godot.Vector2 = godot.Vector2 { x: 0.0, y: 0.0 }) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let force_words = force.raw_words()
+    let position_words = position.raw_words()
+    let engine_args: [u64; 3] = [body_words[0], force_words[0], position_words[0]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9344, "PhysicsServer2D", "body_add_constant_force", 205485391, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_add_constant_torque(this: godot.PhysicsServer2D, body: godot.RID, torque: f64) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], torque.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9345, "PhysicsServer2D", "body_add_constant_torque", 1794382983, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_set_constant_force(this: godot.PhysicsServer2D, body: godot.RID, force: godot.Vector2) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let force_words = force.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], force_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9346, "PhysicsServer2D", "body_set_constant_force", 3201125042, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_get_constant_force(this: godot.PhysicsServer2D, body: godot.RID) -> godot.Vector2 needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 1] = [body_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9347, "PhysicsServer2D", "body_get_constant_force", 2440833711, this.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.body_set_constant_torque(this: godot.PhysicsServer2D, body: godot.RID, torque: f64) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], torque.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9348, "PhysicsServer2D", "body_set_constant_torque", 1794382983, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_get_constant_torque(this: godot.PhysicsServer2D, body: godot.RID) -> f64 needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 1] = [body_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9349, "PhysicsServer2D", "body_get_constant_torque", 866169185, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn PhysicsServer2D.body_set_axis_velocity(this: godot.PhysicsServer2D, body: godot.RID, axis_velocity: godot.Vector2) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let axis_velocity_words = axis_velocity.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], axis_velocity_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9350, "PhysicsServer2D", "body_set_axis_velocity", 3201125042, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_add_collision_exception(this: godot.PhysicsServer2D, body: godot.RID, excepted_body: godot.RID) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let excepted_body_words = excepted_body.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], excepted_body_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9351, "PhysicsServer2D", "body_add_collision_exception", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_remove_collision_exception(this: godot.PhysicsServer2D, body: godot.RID, excepted_body: godot.RID) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let excepted_body_words = excepted_body.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], excepted_body_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9352, "PhysicsServer2D", "body_remove_collision_exception", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_set_max_contacts_reported(this: godot.PhysicsServer2D, body: godot.RID, amount: i64) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], amount.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9353, "PhysicsServer2D", "body_set_max_contacts_reported", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_get_max_contacts_reported(this: godot.PhysicsServer2D, body: godot.RID) -> i64 needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 1] = [body_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9354, "PhysicsServer2D", "body_get_max_contacts_reported", 2198884583, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PhysicsServer2D.body_set_omit_force_integration(this: godot.PhysicsServer2D, body: godot.RID, enable: bool) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 2] = [body_words[0], if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9355, "PhysicsServer2D", "body_set_omit_force_integration", 1265174801, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_is_omitting_force_integration(this: godot.PhysicsServer2D, body: godot.RID) -> bool needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 1] = [body_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9356, "PhysicsServer2D", "body_is_omitting_force_integration", 4155700596, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PhysicsServer2D.body_set_state_sync_callback(this: godot.PhysicsServer2D, body: godot.RID, callable: godot.Callable) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let callable_words = callable.raw_words()
+    let engine_args: [u64; 3] = [body_words[0], callable_words[0], callable_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9357, "PhysicsServer2D", "body_set_state_sync_callback", 3379118538, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_set_force_integration_callback(this: godot.PhysicsServer2D, body: godot.RID, callable: godot.Callable, userdata: Option<view godot.Variant> = .None) needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let callable_words = callable.raw_words()
+    let userdata_words: [u64; 3] = if userdata is .Some(given) { given.raw_words() } else { [0, 0, 0] }
+    let engine_args: [u64; 6] = [body_words[0], callable_words[0], callable_words[1], userdata_words[0], userdata_words[1], userdata_words[2]]
+    let engine_offsets: [u32; 3] = [0, 1, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9358, "PhysicsServer2D", "body_set_force_integration_callback", 3059434249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.body_test_motion<B: ?Discard + godot.Handle + godot.IsPhysicsTestMotionParameters2D>(this: godot.PhysicsServer2D, body: godot.RID, parameters: B, result: Option<view godot.PhysicsTestMotionResult2D> = .None) -> bool needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let result_address: u64 = if result is .Some(given) { given.object_address() } else { 0 }
+    let engine_args: [u64; 3] = [body_words[0], parameters.object_address(), result_address]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9359, "PhysicsServer2D", "body_test_motion", 1699844009, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PhysicsServer2D.body_get_direct_state(this: godot.PhysicsServer2D, body: godot.RID) -> godot.PhysicsDirectBodyState2D needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 1] = [body_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9360, "PhysicsServer2D", "body_get_direct_state", 1191931871, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.PhysicsDirectBodyState2D.from_address(engine_ret[0])
+}
+
+pub fn PhysicsServer2D.joint_create(this: godot.PhysicsServer2D) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9361, "PhysicsServer2D", "joint_create", 529393457, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn PhysicsServer2D.joint_clear(this: godot.PhysicsServer2D, joint: godot.RID) needs { godot.Engine } {
+    let joint_words = joint.raw_words()
+    let engine_args: [u64; 1] = [joint_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9362, "PhysicsServer2D", "joint_clear", 2722037293, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.joint_set_param(this: godot.PhysicsServer2D, joint: godot.RID, param: godot.PhysicsServer2D.JointParam, value: f64) needs { godot.Engine } {
+    let joint_words = joint.raw_words()
+    let engine_args: [u64; 3] = [joint_words[0], param.value.to_u64(), value.to_bits()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9363, "PhysicsServer2D", "joint_set_param", 3972556514, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.joint_get_param(this: godot.PhysicsServer2D, joint: godot.RID, param: godot.PhysicsServer2D.JointParam) -> f64 needs { godot.Engine } {
+    let joint_words = joint.raw_words()
+    let engine_args: [u64; 2] = [joint_words[0], param.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9364, "PhysicsServer2D", "joint_get_param", 4016448949, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn PhysicsServer2D.joint_disable_collisions_between_bodies(this: godot.PhysicsServer2D, joint: godot.RID, disable: bool) needs { godot.Engine } {
+    let joint_words = joint.raw_words()
+    let engine_args: [u64; 2] = [joint_words[0], if disable { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9365, "PhysicsServer2D", "joint_disable_collisions_between_bodies", 1265174801, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.joint_is_disabled_collisions_between_bodies(this: godot.PhysicsServer2D, joint: godot.RID) -> bool needs { godot.Engine } {
+    let joint_words = joint.raw_words()
+    let engine_args: [u64; 1] = [joint_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9366, "PhysicsServer2D", "joint_is_disabled_collisions_between_bodies", 4155700596, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PhysicsServer2D.joint_make_pin(this: godot.PhysicsServer2D, joint: godot.RID, anchor: godot.Vector2, body_a: godot.RID, body_b: Option<view godot.RID> = .None) needs { godot.Engine } {
+    let joint_words = joint.raw_words()
+    let anchor_words = anchor.raw_words()
+    let body_a_words = body_a.raw_words()
+    let body_b_words: [u64; 1] = if body_b is .Some(given) { given.raw_words() } else { [0] }
+    let engine_args: [u64; 4] = [joint_words[0], anchor_words[0], body_a_words[0], body_b_words[0]]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9367, "PhysicsServer2D", "joint_make_pin", 1612646186, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.joint_make_groove(this: godot.PhysicsServer2D, joint: godot.RID, groove1_a: godot.Vector2, groove2_a: godot.Vector2, anchor_b: godot.Vector2, body_a: Option<view godot.RID> = .None, body_b: Option<view godot.RID> = .None) needs { godot.Engine } {
+    let joint_words = joint.raw_words()
+    let groove1_a_words = groove1_a.raw_words()
+    let groove2_a_words = groove2_a.raw_words()
+    let anchor_b_words = anchor_b.raw_words()
+    let body_a_words: [u64; 1] = if body_a is .Some(given) { given.raw_words() } else { [0] }
+    let body_b_words: [u64; 1] = if body_b is .Some(given) { given.raw_words() } else { [0] }
+    let engine_args: [u64; 6] = [joint_words[0], groove1_a_words[0], groove2_a_words[0], anchor_b_words[0], body_a_words[0], body_b_words[0]]
+    let engine_offsets: [u32; 6] = [0, 1, 2, 3, 4, 5]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9368, "PhysicsServer2D", "joint_make_groove", 481430435, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.joint_make_damped_spring(this: godot.PhysicsServer2D, joint: godot.RID, anchor_a: godot.Vector2, anchor_b: godot.Vector2, body_a: godot.RID, body_b: Option<view godot.RID> = .None) needs { godot.Engine } {
+    let joint_words = joint.raw_words()
+    let anchor_a_words = anchor_a.raw_words()
+    let anchor_b_words = anchor_b.raw_words()
+    let body_a_words = body_a.raw_words()
+    let body_b_words: [u64; 1] = if body_b is .Some(given) { given.raw_words() } else { [0] }
+    let engine_args: [u64; 5] = [joint_words[0], anchor_a_words[0], anchor_b_words[0], body_a_words[0], body_b_words[0]]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9369, "PhysicsServer2D", "joint_make_damped_spring", 1994657646, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.pin_joint_set_flag(this: godot.PhysicsServer2D, joint: godot.RID, flag: godot.PhysicsServer2D.PinJointFlag, enabled: bool) needs { godot.Engine } {
+    let joint_words = joint.raw_words()
+    let engine_args: [u64; 3] = [joint_words[0], flag.value.to_u64(), if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9370, "PhysicsServer2D", "pin_joint_set_flag", 3520002352, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.pin_joint_get_flag(this: godot.PhysicsServer2D, joint: godot.RID, flag: godot.PhysicsServer2D.PinJointFlag) -> bool needs { godot.Engine } {
+    let joint_words = joint.raw_words()
+    let engine_args: [u64; 2] = [joint_words[0], flag.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9371, "PhysicsServer2D", "pin_joint_get_flag", 2647867364, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PhysicsServer2D.pin_joint_set_param(this: godot.PhysicsServer2D, joint: godot.RID, param: godot.PhysicsServer2D.PinJointParam, value: f64) needs { godot.Engine } {
+    let joint_words = joint.raw_words()
+    let engine_args: [u64; 3] = [joint_words[0], param.value.to_u64(), value.to_bits()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9372, "PhysicsServer2D", "pin_joint_set_param", 550574241, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.pin_joint_get_param(this: godot.PhysicsServer2D, joint: godot.RID, param: godot.PhysicsServer2D.PinJointParam) -> f64 needs { godot.Engine } {
+    let joint_words = joint.raw_words()
+    let engine_args: [u64; 2] = [joint_words[0], param.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9373, "PhysicsServer2D", "pin_joint_get_param", 348281383, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn PhysicsServer2D.damped_spring_joint_set_param(this: godot.PhysicsServer2D, joint: godot.RID, param: godot.PhysicsServer2D.DampedSpringParam, value: f64) needs { godot.Engine } {
+    let joint_words = joint.raw_words()
+    let engine_args: [u64; 3] = [joint_words[0], param.value.to_u64(), value.to_bits()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9374, "PhysicsServer2D", "damped_spring_joint_set_param", 220564071, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.damped_spring_joint_get_param(this: godot.PhysicsServer2D, joint: godot.RID, param: godot.PhysicsServer2D.DampedSpringParam) -> f64 needs { godot.Engine } {
+    let joint_words = joint.raw_words()
+    let engine_args: [u64; 2] = [joint_words[0], param.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9375, "PhysicsServer2D", "damped_spring_joint_get_param", 2075871277, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn PhysicsServer2D.joint_get_type(this: godot.PhysicsServer2D, joint: godot.RID) -> godot.PhysicsServer2D.JointType needs { godot.Engine } {
+    let joint_words = joint.raw_words()
+    let engine_args: [u64; 1] = [joint_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9376, "PhysicsServer2D", "joint_get_type", 4262502231, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.PhysicsServer2D.JointType { value: engine_ret[0].to_i64() }
+}
+
+pub fn PhysicsServer2D.free_rid(this: godot.PhysicsServer2D, rid: godot.RID) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 1] = [rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9377, "PhysicsServer2D", "free_rid", 2722037293, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.set_active(this: godot.PhysicsServer2D, active: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if active { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9378, "PhysicsServer2D", "set_active", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2D.get_process_info(this: godot.PhysicsServer2D, process_info: godot.PhysicsServer2D.ProcessInfo) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [process_info.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9379, "PhysicsServer2D", "get_process_info", 576496006, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

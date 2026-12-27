@@ -1,0 +1,168 @@
+namespace godot
+
+pub linear struct DPITexture { priv parent: godot.Texture2D }
+
+impl godot.EngineObject for DPITexture {
+    fn class_slot() -> u32 { 201 }
+    fn class_name() -> str { "DPITexture" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> DPITexture { godot.DPITexture { parent: godot.Texture2D { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for DPITexture {
+    fn object_address(this: DPITexture) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsTexture2D for DPITexture {}
+impl IsTexture for DPITexture {}
+impl IsResource for DPITexture {}
+
+pub fn DPITexture.as_texture2d(this: godot.DPITexture) -> view godot.Texture2D { this.parent }
+
+pub fn DPITexture.as_texture(this: godot.DPITexture) -> view godot.Texture { this.parent.parent }
+
+pub fn DPITexture.as_resource(this: godot.DPITexture) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn DPITexture.as_ref_counted(this: godot.DPITexture) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn DPITexture.as_object(this: godot.DPITexture) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn DPITexture.is_null(this: godot.DPITexture) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn DPITexture.cast<T: ?Discard + godot.EngineObject>(this: godot.DPITexture) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn DPITexture.new() -> godot.DPITexture needs { godot.Engine } {
+    godot.DPITexture.from_address(godot.Classes.create("DPITexture"))
+}
+
+pub fn DPITexture.retain(this: godot.DPITexture) -> godot.DPITexture needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.DPITexture.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn DPITexture.release(move this: godot.DPITexture) needs { godot.Engine } {
+    let DPITexture { parent } = move this
+    parent.release()
+}
+
+pub fn DPITexture.create_from_string<A: ?Discard + godot.Text>(source: A, scale: f64 = 1.0, saturation: f64 = 1.0, color_map: Option<view godot.Dictionary> = .None) -> godot.DPITexture needs { godot.Engine } {
+    let source_held = godot.Passed.text(4, source)
+    defer godot.Passed.drop(move source_held)
+    let color_map_held = godot.Passed.empty(27)
+    defer godot.Passed.drop(move color_map_held)
+    let color_map_words: [u64; 1] = if color_map is .Some(given) { given.raw_words() } else { [color_map_held.word(0)] }
+    let engine_args: [u64; 4] = [source_held.word(0), scale.to_bits(), saturation.to_bits(), color_map_words[0]]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(3098, "DPITexture", "create_from_string", 755140520, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.DPITexture.from_address(engine_ret[0])
+}
+
+pub fn DPITexture.set_source<A: ?Discard + godot.Text>(this: godot.DPITexture, source: A) needs { godot.Engine } {
+    let source_held = godot.Passed.text(4, source)
+    defer godot.Passed.drop(move source_held)
+    let engine_args: [u64; 1] = [source_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3099, "DPITexture", "set_source", 83702148, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn DPITexture.get_source(this: godot.DPITexture) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3100, "DPITexture", "get_source", 201670096, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn DPITexture.set_fix_alpha_border(this: godot.DPITexture, fix_alpha_border: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if fix_alpha_border { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3101, "DPITexture", "set_fix_alpha_border", 2586408642, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn DPITexture.get_fix_alpha_border(this: godot.DPITexture) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3102, "DPITexture", "get_fix_alpha_border", 36873697, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn DPITexture.set_premult_alpha(this: godot.DPITexture, premult_alpha: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if premult_alpha { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3103, "DPITexture", "set_premult_alpha", 2586408642, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn DPITexture.get_premult_alpha(this: godot.DPITexture) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3104, "DPITexture", "get_premult_alpha", 36873697, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn DPITexture.set_base_scale(this: godot.DPITexture, base_scale: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [base_scale.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3105, "DPITexture", "set_base_scale", 373806689, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn DPITexture.get_base_scale(this: godot.DPITexture) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3106, "DPITexture", "get_base_scale", 1740695150, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn DPITexture.set_saturation(this: godot.DPITexture, saturation: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [saturation.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3107, "DPITexture", "set_saturation", 373806689, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn DPITexture.get_saturation(this: godot.DPITexture) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3108, "DPITexture", "get_saturation", 1740695150, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn DPITexture.set_color_map(this: godot.DPITexture, color_map: godot.Dictionary) needs { godot.Engine } {
+    let color_map_words = color_map.raw_words()
+    let engine_args: [u64; 1] = [color_map_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3109, "DPITexture", "set_color_map", 4155329257, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn DPITexture.get_color_map(this: godot.DPITexture) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3110, "DPITexture", "get_color_map", 3102165223, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn DPITexture.set_size_override(this: godot.DPITexture, size: godot.Vector2i) needs { godot.Engine } {
+    let size_words = size.raw_words()
+    let engine_args: [u64; 1] = [size_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3111, "DPITexture", "set_size_override", 1130785943, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn DPITexture.get_scaled_rid(this: godot.DPITexture) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3112, "DPITexture", "get_scaled_rid", 2944877500, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}

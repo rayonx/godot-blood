@@ -1,0 +1,57 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct OpenXRFutureExtension { priv pointer: u64 }
+
+impl godot.EngineObject for OpenXRFutureExtension {
+    fn class_slot() -> u32 { 510 }
+    fn class_name() -> str { "OpenXRFutureExtension" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> OpenXRFutureExtension { godot.OpenXRFutureExtension { pointer: address } }
+}
+
+impl godot.Handle for OpenXRFutureExtension {
+    fn object_address(this: OpenXRFutureExtension) -> u64 { this.pointer }
+}
+
+impl IsOpenXRExtensionWrapper for OpenXRFutureExtension {}
+
+pub fn OpenXRFutureExtension.as_openxr_extension_wrapper(this: godot.OpenXRFutureExtension) -> godot.OpenXRExtensionWrapper { godot.OpenXRExtensionWrapper.from_address(this.pointer) }
+
+pub fn OpenXRFutureExtension.as_object(this: godot.OpenXRFutureExtension) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn OpenXRFutureExtension.is_null(this: godot.OpenXRFutureExtension) -> bool { this.pointer == 0 }
+
+pub fn OpenXRFutureExtension.cast<T: ?Discard + godot.EngineObject>(this: godot.OpenXRFutureExtension) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn OpenXRFutureExtension.new() -> godot.OpenXRFutureExtension needs { godot.Engine } {
+    godot.OpenXRFutureExtension.from_address(godot.Classes.create("OpenXRFutureExtension"))
+}
+
+pub fn OpenXRFutureExtension.free(this: godot.OpenXRFutureExtension) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn OpenXRFutureExtension.is_active(this: godot.OpenXRFutureExtension) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8471, "OpenXRFutureExtension", "is_active", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn OpenXRFutureExtension.register_future(this: godot.OpenXRFutureExtension, future: i64, on_success: Option<view godot.Callable> = .None) -> godot.OpenXRFutureResult needs { godot.Engine } {
+    let on_success_words: [u64; 2] = if on_success is .Some(given) { given.raw_words() } else { [0, 0] }
+    let engine_args: [u64; 3] = [future.to_u64(), on_success_words[0], on_success_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8472, "OpenXRFutureExtension", "register_future", 1038012256, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.OpenXRFutureResult.from_address(engine_ret[0])
+}
+
+pub fn OpenXRFutureExtension.cancel_future(this: godot.OpenXRFutureExtension, future: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [future.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8473, "OpenXRFutureExtension", "cancel_future", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

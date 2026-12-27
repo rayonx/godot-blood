@@ -1,0 +1,101 @@
+namespace godot
+
+pub linear struct StreamPeerBuffer { priv parent: godot.StreamPeer }
+
+impl godot.EngineObject for StreamPeerBuffer {
+    fn class_slot() -> u32 { 787 }
+    fn class_name() -> str { "StreamPeerBuffer" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> StreamPeerBuffer { godot.StreamPeerBuffer { parent: godot.StreamPeer { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for StreamPeerBuffer {
+    fn object_address(this: StreamPeerBuffer) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsStreamPeer for StreamPeerBuffer {}
+
+pub fn StreamPeerBuffer.as_stream_peer(this: godot.StreamPeerBuffer) -> view godot.StreamPeer { this.parent }
+
+pub fn StreamPeerBuffer.as_ref_counted(this: godot.StreamPeerBuffer) -> view godot.RefCounted { this.parent.parent }
+
+pub fn StreamPeerBuffer.as_object(this: godot.StreamPeerBuffer) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn StreamPeerBuffer.is_null(this: godot.StreamPeerBuffer) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn StreamPeerBuffer.cast<T: ?Discard + godot.EngineObject>(this: godot.StreamPeerBuffer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn StreamPeerBuffer.new() -> godot.StreamPeerBuffer needs { godot.Engine } {
+    godot.StreamPeerBuffer.from_address(godot.Classes.create("StreamPeerBuffer"))
+}
+
+pub fn StreamPeerBuffer.retain(this: godot.StreamPeerBuffer) -> godot.StreamPeerBuffer needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.StreamPeerBuffer.from_address(this.parent.parent.pointer)
+}
+
+pub fn StreamPeerBuffer.release(move this: godot.StreamPeerBuffer) needs { godot.Engine } {
+    let StreamPeerBuffer { parent } = move this
+    parent.release()
+}
+
+pub fn StreamPeerBuffer.seek(this: godot.StreamPeerBuffer, position: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [position.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12439, "StreamPeerBuffer", "seek", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn StreamPeerBuffer.get_size(this: godot.StreamPeerBuffer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12440, "StreamPeerBuffer", "get_size", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn StreamPeerBuffer.get_position(this: godot.StreamPeerBuffer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12441, "StreamPeerBuffer", "get_position", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn StreamPeerBuffer.resize(this: godot.StreamPeerBuffer, size: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [size.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12442, "StreamPeerBuffer", "resize", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn StreamPeerBuffer.set_data_array(this: godot.StreamPeerBuffer, data: godot.PackedByteArray) needs { godot.Engine } {
+    let data_words = data.raw_words()
+    let engine_args: [u64; 2] = [data_words[0], data_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12443, "StreamPeerBuffer", "set_data_array", 2971499966, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn StreamPeerBuffer.get_data_array(this: godot.StreamPeerBuffer) -> godot.PackedByteArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(12444, "StreamPeerBuffer", "get_data_array", 2362200018, this.parent.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    godot.PackedByteArray.from_raw_words(engine_ret)
+}
+
+pub fn StreamPeerBuffer.clear(this: godot.StreamPeerBuffer) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12445, "StreamPeerBuffer", "clear", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn StreamPeerBuffer.duplicate(this: godot.StreamPeerBuffer) -> godot.StreamPeerBuffer needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12446, "StreamPeerBuffer", "duplicate", 2474064677, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.StreamPeerBuffer.from_address(engine_ret[0])
+}

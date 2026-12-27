@@ -1,0 +1,63 @@
+namespace godot
+
+pub linear struct ImageTexture3D { priv parent: godot.Texture3D }
+
+impl godot.EngineObject for ImageTexture3D {
+    fn class_slot() -> u32 { 361 }
+    fn class_name() -> str { "ImageTexture3D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ImageTexture3D { godot.ImageTexture3D { parent: godot.Texture3D { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for ImageTexture3D {
+    fn object_address(this: ImageTexture3D) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsTexture3D for ImageTexture3D {}
+impl IsTexture for ImageTexture3D {}
+impl IsResource for ImageTexture3D {}
+
+pub fn ImageTexture3D.as_texture3d(this: godot.ImageTexture3D) -> view godot.Texture3D { this.parent }
+
+pub fn ImageTexture3D.as_texture(this: godot.ImageTexture3D) -> view godot.Texture { this.parent.parent }
+
+pub fn ImageTexture3D.as_resource(this: godot.ImageTexture3D) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn ImageTexture3D.as_ref_counted(this: godot.ImageTexture3D) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn ImageTexture3D.as_object(this: godot.ImageTexture3D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn ImageTexture3D.is_null(this: godot.ImageTexture3D) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn ImageTexture3D.cast<T: ?Discard + godot.EngineObject>(this: godot.ImageTexture3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ImageTexture3D.new() -> godot.ImageTexture3D needs { godot.Engine } {
+    godot.ImageTexture3D.from_address(godot.Classes.create("ImageTexture3D"))
+}
+
+pub fn ImageTexture3D.retain(this: godot.ImageTexture3D) -> godot.ImageTexture3D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.ImageTexture3D.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn ImageTexture3D.release(move this: godot.ImageTexture3D) needs { godot.Engine } {
+    let ImageTexture3D { parent } = move this
+    parent.release()
+}
+
+pub fn ImageTexture3D.create(this: godot.ImageTexture3D, format: godot.Image.Format, width: i64, height: i64, depth: i64, use_mipmaps: bool, data: godot.Array) -> godot.Error needs { godot.Engine } {
+    let data_words = data.raw_words()
+    let engine_args: [u64; 6] = [format.value.to_u64(), width.to_u64(), height.to_u64(), depth.to_u64(), if use_mipmaps { 1 } else { 0 }, data_words[0]]
+    let engine_offsets: [u32; 6] = [0, 1, 2, 3, 4, 5]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5666, "ImageTexture3D", "create", 1130379827, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn ImageTexture3D.update(this: godot.ImageTexture3D, data: godot.Array) needs { godot.Engine } {
+    let data_words = data.raw_words()
+    let engine_args: [u64; 1] = [data_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5667, "ImageTexture3D", "update", 381264803, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

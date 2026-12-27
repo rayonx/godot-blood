@@ -1,0 +1,86 @@
+namespace godot
+
+pub linear struct BoneMap { priv parent: godot.Resource }
+
+impl godot.EngineObject for BoneMap {
+    fn class_slot() -> u32 { 112 }
+    fn class_name() -> str { "BoneMap" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> BoneMap { godot.BoneMap { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for BoneMap {
+    fn object_address(this: BoneMap) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsResource for BoneMap {}
+
+pub fn BoneMap.as_resource(this: godot.BoneMap) -> view godot.Resource { this.parent }
+
+pub fn BoneMap.as_ref_counted(this: godot.BoneMap) -> view godot.RefCounted { this.parent.parent }
+
+pub fn BoneMap.as_object(this: godot.BoneMap) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn BoneMap.is_null(this: godot.BoneMap) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn BoneMap.cast<T: ?Discard + godot.EngineObject>(this: godot.BoneMap) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn BoneMap.new() -> godot.BoneMap needs { godot.Engine } {
+    godot.BoneMap.from_address(godot.Classes.create("BoneMap"))
+}
+
+pub fn BoneMap.retain(this: godot.BoneMap) -> godot.BoneMap needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.BoneMap.from_address(this.parent.parent.pointer)
+}
+
+pub fn BoneMap.release(move this: godot.BoneMap) needs { godot.Engine } {
+    let BoneMap { parent } = move this
+    parent.release()
+}
+
+pub fn BoneMap.get_profile(this: godot.BoneMap) -> godot.SkeletonProfile needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1502, "BoneMap", "get_profile", 4291782652, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.SkeletonProfile.from_address(engine_ret[0])
+}
+
+pub fn BoneMap.set_profile<A: ?Discard + godot.Handle + godot.IsSkeletonProfile>(this: godot.BoneMap, profile: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [profile.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1503, "BoneMap", "set_profile", 3870374136, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BoneMap.get_skeleton_bone_name<A: ?Discard + godot.Text>(this: godot.BoneMap, profile_bone_name: A) -> godot.StringName needs { godot.Engine } {
+    let profile_bone_name_held = godot.Passed.text(21, profile_bone_name)
+    defer godot.Passed.drop(move profile_bone_name_held)
+    let engine_args: [u64; 1] = [profile_bone_name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1504, "BoneMap", "get_skeleton_bone_name", 1965194235, this.parent.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn BoneMap.set_skeleton_bone_name<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.BoneMap, profile_bone_name: A, skeleton_bone_name: B) needs { godot.Engine } {
+    let profile_bone_name_held = godot.Passed.text(21, profile_bone_name)
+    defer godot.Passed.drop(move profile_bone_name_held)
+    let skeleton_bone_name_held = godot.Passed.text(21, skeleton_bone_name)
+    defer godot.Passed.drop(move skeleton_bone_name_held)
+    let engine_args: [u64; 2] = [profile_bone_name_held.word(0), skeleton_bone_name_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1505, "BoneMap", "set_skeleton_bone_name", 3740211285, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BoneMap.find_profile_bone_name<A: ?Discard + godot.Text>(this: godot.BoneMap, skeleton_bone_name: A) -> godot.StringName needs { godot.Engine } {
+    let skeleton_bone_name_held = godot.Passed.text(21, skeleton_bone_name)
+    defer godot.Passed.drop(move skeleton_bone_name_held)
+    let engine_args: [u64; 1] = [skeleton_bone_name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1506, "BoneMap", "find_profile_bone_name", 1965194235, this.parent.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}

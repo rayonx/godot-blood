@@ -1,0 +1,34 @@
+namespace godot
+
+pub linear struct AudioStreamPlaybackSynchronized { priv parent: godot.AudioStreamPlayback }
+
+impl godot.EngineObject for AudioStreamPlaybackSynchronized {
+    fn class_slot() -> u32 { 94 }
+    fn class_name() -> str { "AudioStreamPlaybackSynchronized" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioStreamPlaybackSynchronized { godot.AudioStreamPlaybackSynchronized { parent: godot.AudioStreamPlayback { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for AudioStreamPlaybackSynchronized {
+    fn object_address(this: AudioStreamPlaybackSynchronized) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn AudioStreamPlaybackSynchronized.as_audio_stream_playback(this: godot.AudioStreamPlaybackSynchronized) -> view godot.AudioStreamPlayback { this.parent }
+
+pub fn AudioStreamPlaybackSynchronized.as_ref_counted(this: godot.AudioStreamPlaybackSynchronized) -> view godot.RefCounted { this.parent.parent }
+
+pub fn AudioStreamPlaybackSynchronized.as_object(this: godot.AudioStreamPlaybackSynchronized) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn AudioStreamPlaybackSynchronized.is_null(this: godot.AudioStreamPlaybackSynchronized) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn AudioStreamPlaybackSynchronized.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioStreamPlaybackSynchronized) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioStreamPlaybackSynchronized.retain(this: godot.AudioStreamPlaybackSynchronized) -> godot.AudioStreamPlaybackSynchronized needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.AudioStreamPlaybackSynchronized.from_address(this.parent.parent.pointer)
+}
+
+pub fn AudioStreamPlaybackSynchronized.release(move this: godot.AudioStreamPlaybackSynchronized) needs { godot.Engine } {
+    let AudioStreamPlaybackSynchronized { parent } = move this
+    parent.release()
+}

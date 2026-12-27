@@ -1,0 +1,60 @@
+namespace godot
+
+pub linear struct CompressedTextureLayered { priv parent: godot.TextureLayered }
+
+impl godot.EngineObject for CompressedTextureLayered {
+    fn class_slot() -> u32 { 178 }
+    fn class_name() -> str { "CompressedTextureLayered" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> CompressedTextureLayered { godot.CompressedTextureLayered { parent: godot.TextureLayered { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for CompressedTextureLayered {
+    fn object_address(this: CompressedTextureLayered) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsTextureLayered for CompressedTextureLayered {}
+impl IsTexture for CompressedTextureLayered {}
+impl IsResource for CompressedTextureLayered {}
+
+pub fn CompressedTextureLayered.as_texture_layered(this: godot.CompressedTextureLayered) -> view godot.TextureLayered { this.parent }
+
+pub fn CompressedTextureLayered.as_texture(this: godot.CompressedTextureLayered) -> view godot.Texture { this.parent.parent }
+
+pub fn CompressedTextureLayered.as_resource(this: godot.CompressedTextureLayered) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn CompressedTextureLayered.as_ref_counted(this: godot.CompressedTextureLayered) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn CompressedTextureLayered.as_object(this: godot.CompressedTextureLayered) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn CompressedTextureLayered.is_null(this: godot.CompressedTextureLayered) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn CompressedTextureLayered.cast<T: ?Discard + godot.EngineObject>(this: godot.CompressedTextureLayered) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn CompressedTextureLayered.retain(this: godot.CompressedTextureLayered) -> godot.CompressedTextureLayered needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.CompressedTextureLayered.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn CompressedTextureLayered.release(move this: godot.CompressedTextureLayered) needs { godot.Engine } {
+    let CompressedTextureLayered { parent } = move this
+    parent.release()
+}
+
+pub fn CompressedTextureLayered.load<A: ?Discard + godot.Text>(this: godot.CompressedTextureLayered, path: A) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2697, "CompressedTextureLayered", "load", 166001499, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn CompressedTextureLayered.get_load_path(this: godot.CompressedTextureLayered) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2698, "CompressedTextureLayered", "get_load_path", 201670096, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}

@@ -1,0 +1,54 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct MultiMeshInstance3D { priv pointer: u64 }
+
+impl godot.EngineObject for MultiMeshInstance3D {
+    fn class_slot() -> u32 { 444 }
+    fn class_name() -> str { "MultiMeshInstance3D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> MultiMeshInstance3D { godot.MultiMeshInstance3D { pointer: address } }
+}
+
+impl godot.Handle for MultiMeshInstance3D {
+    fn object_address(this: MultiMeshInstance3D) -> u64 { this.pointer }
+}
+
+impl IsNode for MultiMeshInstance3D {}
+
+pub fn MultiMeshInstance3D.as_geometry_instance3d(this: godot.MultiMeshInstance3D) -> godot.GeometryInstance3D { godot.GeometryInstance3D.from_address(this.pointer) }
+
+pub fn MultiMeshInstance3D.as_visual_instance3d(this: godot.MultiMeshInstance3D) -> godot.VisualInstance3D { godot.VisualInstance3D.from_address(this.pointer) }
+
+pub fn MultiMeshInstance3D.as_node3d(this: godot.MultiMeshInstance3D) -> godot.Node3D { godot.Node3D.from_address(this.pointer) }
+
+pub fn MultiMeshInstance3D.as_node(this: godot.MultiMeshInstance3D) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn MultiMeshInstance3D.as_object(this: godot.MultiMeshInstance3D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn MultiMeshInstance3D.is_null(this: godot.MultiMeshInstance3D) -> bool { this.pointer == 0 }
+
+pub fn MultiMeshInstance3D.cast<T: ?Discard + godot.EngineObject>(this: godot.MultiMeshInstance3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn MultiMeshInstance3D.new() -> godot.MultiMeshInstance3D needs { godot.Engine } {
+    godot.MultiMeshInstance3D.from_address(godot.Classes.create("MultiMeshInstance3D"))
+}
+
+pub fn MultiMeshInstance3D.free(this: godot.MultiMeshInstance3D) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn MultiMeshInstance3D.set_multimesh<A: ?Discard + godot.Handle + godot.IsMultiMesh>(this: godot.MultiMeshInstance3D, multimesh: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [multimesh.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6911, "MultiMeshInstance3D", "set_multimesh", 2246127404, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiMeshInstance3D.get_multimesh(this: godot.MultiMeshInstance3D) -> godot.MultiMesh needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6912, "MultiMeshInstance3D", "get_multimesh", 1385450523, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.MultiMesh.from_address(engine_ret[0])
+}

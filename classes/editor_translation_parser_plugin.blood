@@ -1,0 +1,62 @@
+namespace godot
+
+pub linear struct EditorTranslationParserPlugin { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for EditorTranslationParserPlugin {
+    fn class_slot() -> u32 { 264 }
+    fn class_name() -> str { "EditorTranslationParserPlugin" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> EditorTranslationParserPlugin { godot.EditorTranslationParserPlugin { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for EditorTranslationParserPlugin {
+    fn object_address(this: EditorTranslationParserPlugin) -> u64 { this.parent.pointer }
+}
+
+pub trait IsEditorTranslationParserPlugin {}
+
+impl IsEditorTranslationParserPlugin for godot.Null {}
+
+impl IsEditorTranslationParserPlugin for EditorTranslationParserPlugin {}
+
+pub fn EditorTranslationParserPlugin.as_ref_counted(this: godot.EditorTranslationParserPlugin) -> view godot.RefCounted { this.parent }
+
+pub fn EditorTranslationParserPlugin.as_object(this: godot.EditorTranslationParserPlugin) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn EditorTranslationParserPlugin.is_null(this: godot.EditorTranslationParserPlugin) -> bool { this.parent.pointer == 0 }
+
+pub fn EditorTranslationParserPlugin.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorTranslationParserPlugin) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorTranslationParserPlugin.new() -> godot.EditorTranslationParserPlugin needs { godot.Engine } {
+    godot.EditorTranslationParserPlugin.from_address(godot.Classes.create("EditorTranslationParserPlugin"))
+}
+
+pub fn EditorTranslationParserPlugin.retain(this: godot.EditorTranslationParserPlugin) -> godot.EditorTranslationParserPlugin needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.EditorTranslationParserPlugin.from_address(this.parent.pointer)
+}
+
+pub fn EditorTranslationParserPlugin.release(move this: godot.EditorTranslationParserPlugin) needs { godot.Engine } {
+    let EditorTranslationParserPlugin { parent } = move this
+    parent.release()
+}
+
+pub fn EditorTranslationParserPlugin.on_parse_file<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> godot.Array) needs { godot.Engine } {
+    class.bind_virtual("_parse_file", 1576865988, 28, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn EditorTranslationParserPlugin.on_get_recognized_extensions<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.PackedStringArray) needs { godot.Engine } {
+    class.bind_virtual("_get_recognized_extensions", 1139954409, 34, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorTranslationParserPlugin.on_customize_strings<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Array) -> godot.Array) needs { godot.Engine } {
+    class.bind_virtual("_customize_strings", 2560709669, 28, 0) { instance, call =>
+        let arg0 = call.read<godot.Array>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}

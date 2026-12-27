@@ -1,0 +1,257 @@
+namespace godot
+
+pub linear struct VisualShader { priv parent: godot.Shader }
+
+impl godot.EngineObject for VisualShader {
+    fn class_slot() -> u32 { 883 }
+    fn class_name() -> str { "VisualShader" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> VisualShader { godot.VisualShader { parent: godot.Shader { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for VisualShader {
+    fn object_address(this: VisualShader) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsShader for VisualShader {}
+impl IsResource for VisualShader {}
+
+pub fn VisualShader.as_shader(this: godot.VisualShader) -> view godot.Shader { this.parent }
+
+pub fn VisualShader.as_resource(this: godot.VisualShader) -> view godot.Resource { this.parent.parent }
+
+pub fn VisualShader.as_ref_counted(this: godot.VisualShader) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn VisualShader.as_object(this: godot.VisualShader) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn VisualShader.is_null(this: godot.VisualShader) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn VisualShader.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShader) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn VisualShader.new() -> godot.VisualShader needs { godot.Engine } {
+    godot.VisualShader.from_address(godot.Classes.create("VisualShader"))
+}
+
+pub fn VisualShader.retain(this: godot.VisualShader) -> godot.VisualShader needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.VisualShader.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn VisualShader.release(move this: godot.VisualShader) needs { godot.Engine } {
+    let VisualShader { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct VisualShader.Type { pub value: i64 }
+
+pub const VisualShader.TYPE_VERTEX: godot.VisualShader.Type = godot.VisualShader.Type { value: 0 }
+pub const VisualShader.TYPE_FRAGMENT: godot.VisualShader.Type = godot.VisualShader.Type { value: 1 }
+pub const VisualShader.TYPE_LIGHT: godot.VisualShader.Type = godot.VisualShader.Type { value: 2 }
+pub const VisualShader.TYPE_START: godot.VisualShader.Type = godot.VisualShader.Type { value: 3 }
+pub const VisualShader.TYPE_PROCESS: godot.VisualShader.Type = godot.VisualShader.Type { value: 4 }
+pub const VisualShader.TYPE_COLLIDE: godot.VisualShader.Type = godot.VisualShader.Type { value: 5 }
+pub const VisualShader.TYPE_START_CUSTOM: godot.VisualShader.Type = godot.VisualShader.Type { value: 6 }
+pub const VisualShader.TYPE_PROCESS_CUSTOM: godot.VisualShader.Type = godot.VisualShader.Type { value: 7 }
+pub const VisualShader.TYPE_SKY: godot.VisualShader.Type = godot.VisualShader.Type { value: 8 }
+pub const VisualShader.TYPE_FOG: godot.VisualShader.Type = godot.VisualShader.Type { value: 9 }
+pub const VisualShader.TYPE_TEXTURE_BLIT: godot.VisualShader.Type = godot.VisualShader.Type { value: 10 }
+pub const VisualShader.TYPE_MAX: godot.VisualShader.Type = godot.VisualShader.Type { value: 11 }
+
+@derive(Copy, Eq)
+pub struct VisualShader.VaryingMode { pub value: i64 }
+
+pub const VisualShader.VARYING_MODE_VERTEX_TO_FRAG_LIGHT: godot.VisualShader.VaryingMode = godot.VisualShader.VaryingMode { value: 0 }
+pub const VisualShader.VARYING_MODE_FRAG_TO_LIGHT: godot.VisualShader.VaryingMode = godot.VisualShader.VaryingMode { value: 1 }
+pub const VisualShader.VARYING_MODE_MAX: godot.VisualShader.VaryingMode = godot.VisualShader.VaryingMode { value: 2 }
+
+@derive(Copy, Eq)
+pub struct VisualShader.VaryingType { pub value: i64 }
+
+pub const VisualShader.VARYING_TYPE_FLOAT: godot.VisualShader.VaryingType = godot.VisualShader.VaryingType { value: 0 }
+pub const VisualShader.VARYING_TYPE_INT: godot.VisualShader.VaryingType = godot.VisualShader.VaryingType { value: 1 }
+pub const VisualShader.VARYING_TYPE_UINT: godot.VisualShader.VaryingType = godot.VisualShader.VaryingType { value: 2 }
+pub const VisualShader.VARYING_TYPE_VECTOR_2D: godot.VisualShader.VaryingType = godot.VisualShader.VaryingType { value: 3 }
+pub const VisualShader.VARYING_TYPE_VECTOR_3D: godot.VisualShader.VaryingType = godot.VisualShader.VaryingType { value: 4 }
+pub const VisualShader.VARYING_TYPE_VECTOR_4D: godot.VisualShader.VaryingType = godot.VisualShader.VaryingType { value: 5 }
+pub const VisualShader.VARYING_TYPE_BOOLEAN: godot.VisualShader.VaryingType = godot.VisualShader.VaryingType { value: 6 }
+pub const VisualShader.VARYING_TYPE_TRANSFORM: godot.VisualShader.VaryingType = godot.VisualShader.VaryingType { value: 7 }
+pub const VisualShader.VARYING_TYPE_MAX: godot.VisualShader.VaryingType = godot.VisualShader.VaryingType { value: 8 }
+
+pub const VisualShader.NODE_ID_INVALID: i64 = -1
+pub const VisualShader.NODE_ID_OUTPUT: i64 = 0
+
+pub fn VisualShader.set_mode(this: godot.VisualShader, mode: godot.Shader.Mode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14630, "VisualShader", "set_mode", 3978014962, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShader.add_node<B: ?Discard + godot.Handle + godot.IsVisualShaderNode>(this: godot.VisualShader, r#type: godot.VisualShader.Type, node: B, position: godot.Vector2, id: i64) needs { godot.Engine } {
+    let position_words = position.raw_words()
+    let engine_args: [u64; 4] = [r#type.value.to_u64(), node.object_address(), position_words[0], id.to_u64()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14631, "VisualShader", "add_node", 1560769431, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShader.get_node(this: godot.VisualShader, r#type: godot.VisualShader.Type, id: i64) -> godot.VisualShaderNode needs { godot.Engine } {
+    let engine_args: [u64; 2] = [r#type.value.to_u64(), id.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14632, "VisualShader", "get_node", 3784670312, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.VisualShaderNode.from_address(engine_ret[0])
+}
+
+pub fn VisualShader.set_node_position(this: godot.VisualShader, r#type: godot.VisualShader.Type, id: i64, position: godot.Vector2) needs { godot.Engine } {
+    let position_words = position.raw_words()
+    let engine_args: [u64; 3] = [r#type.value.to_u64(), id.to_u64(), position_words[0]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14633, "VisualShader", "set_node_position", 2726660721, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShader.get_node_position(this: godot.VisualShader, r#type: godot.VisualShader.Type, id: i64) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 2] = [r#type.value.to_u64(), id.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14634, "VisualShader", "get_node_position", 2175036082, this.parent.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn VisualShader.get_node_list(this: godot.VisualShader, r#type: godot.VisualShader.Type) -> godot.PackedInt32Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#type.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(14635, "VisualShader", "get_node_list", 2370592410, this.parent.parent.parent.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    godot.PackedInt32Array.from_raw_words(engine_ret)
+}
+
+pub fn VisualShader.get_valid_node_id(this: godot.VisualShader, r#type: godot.VisualShader.Type) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#type.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14636, "VisualShader", "get_valid_node_id", 629467342, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn VisualShader.remove_node(this: godot.VisualShader, r#type: godot.VisualShader.Type, id: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [r#type.value.to_u64(), id.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14637, "VisualShader", "remove_node", 844050912, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShader.replace_node<C: ?Discard + godot.Text>(this: godot.VisualShader, r#type: godot.VisualShader.Type, id: i64, new_class: C) needs { godot.Engine } {
+    let new_class_held = godot.Passed.text(21, new_class)
+    defer godot.Passed.drop(move new_class_held)
+    let engine_args: [u64; 3] = [r#type.value.to_u64(), id.to_u64(), new_class_held.word(0)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14638, "VisualShader", "replace_node", 3144735253, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShader.is_node_connection(this: godot.VisualShader, r#type: godot.VisualShader.Type, from_node: i64, from_port: i64, to_node: i64, to_port: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 5] = [r#type.value.to_u64(), from_node.to_u64(), from_port.to_u64(), to_node.to_u64(), to_port.to_u64()]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14639, "VisualShader", "is_node_connection", 3922381898, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn VisualShader.can_connect_nodes(this: godot.VisualShader, r#type: godot.VisualShader.Type, from_node: i64, from_port: i64, to_node: i64, to_port: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 5] = [r#type.value.to_u64(), from_node.to_u64(), from_port.to_u64(), to_node.to_u64(), to_port.to_u64()]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14640, "VisualShader", "can_connect_nodes", 3922381898, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn VisualShader.connect_nodes(this: godot.VisualShader, r#type: godot.VisualShader.Type, from_node: i64, from_port: i64, to_node: i64, to_port: i64) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 5] = [r#type.value.to_u64(), from_node.to_u64(), from_port.to_u64(), to_node.to_u64(), to_port.to_u64()]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14641, "VisualShader", "connect_nodes", 3081049573, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn VisualShader.disconnect_nodes(this: godot.VisualShader, r#type: godot.VisualShader.Type, from_node: i64, from_port: i64, to_node: i64, to_port: i64) needs { godot.Engine } {
+    let engine_args: [u64; 5] = [r#type.value.to_u64(), from_node.to_u64(), from_port.to_u64(), to_node.to_u64(), to_port.to_u64()]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14642, "VisualShader", "disconnect_nodes", 2268060358, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShader.connect_nodes_forced(this: godot.VisualShader, r#type: godot.VisualShader.Type, from_node: i64, from_port: i64, to_node: i64, to_port: i64) needs { godot.Engine } {
+    let engine_args: [u64; 5] = [r#type.value.to_u64(), from_node.to_u64(), from_port.to_u64(), to_node.to_u64(), to_port.to_u64()]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14643, "VisualShader", "connect_nodes_forced", 2268060358, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShader.get_node_connections(this: godot.VisualShader, r#type: godot.VisualShader.Type) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#type.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14644, "VisualShader", "get_node_connections", 1441964831, this.parent.parent.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn VisualShader.attach_node_to_frame(this: godot.VisualShader, r#type: godot.VisualShader.Type, id: i64, frame: i64) needs { godot.Engine } {
+    let engine_args: [u64; 3] = [r#type.value.to_u64(), id.to_u64(), frame.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14645, "VisualShader", "attach_node_to_frame", 2479945279, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShader.detach_node_from_frame(this: godot.VisualShader, r#type: godot.VisualShader.Type, id: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [r#type.value.to_u64(), id.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14646, "VisualShader", "detach_node_from_frame", 844050912, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShader.add_varying<A: ?Discard + godot.Text>(this: godot.VisualShader, name: A, mode: godot.VisualShader.VaryingMode, r#type: godot.VisualShader.VaryingType) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 3] = [name_held.word(0), mode.value.to_u64(), r#type.value.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14647, "VisualShader", "add_varying", 2084110726, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShader.remove_varying<A: ?Discard + godot.Text>(this: godot.VisualShader, name: A) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14648, "VisualShader", "remove_varying", 83702148, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShader.has_varying<A: ?Discard + godot.Text>(this: godot.VisualShader, name: A) -> bool needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14649, "VisualShader", "has_varying", 3927539163, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn VisualShader.set_graph_offset(this: godot.VisualShader, offset: godot.Vector2) needs { godot.Engine } {
+    let offset_words = offset.raw_words()
+    let engine_args: [u64; 1] = [offset_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14650, "VisualShader", "set_graph_offset", 743155724, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShader.get_graph_offset(this: godot.VisualShader) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14651, "VisualShader", "get_graph_offset", 3341600327, this.parent.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}

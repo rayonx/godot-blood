@@ -1,0 +1,50 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct Marker3D { priv pointer: u64 }
+
+impl godot.EngineObject for Marker3D {
+    fn class_slot() -> u32 { 424 }
+    fn class_name() -> str { "Marker3D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> Marker3D { godot.Marker3D { pointer: address } }
+}
+
+impl godot.Handle for Marker3D {
+    fn object_address(this: Marker3D) -> u64 { this.pointer }
+}
+
+impl IsNode for Marker3D {}
+
+pub fn Marker3D.as_node3d(this: godot.Marker3D) -> godot.Node3D { godot.Node3D.from_address(this.pointer) }
+
+pub fn Marker3D.as_node(this: godot.Marker3D) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn Marker3D.as_object(this: godot.Marker3D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn Marker3D.is_null(this: godot.Marker3D) -> bool { this.pointer == 0 }
+
+pub fn Marker3D.cast<T: ?Discard + godot.EngineObject>(this: godot.Marker3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Marker3D.new() -> godot.Marker3D needs { godot.Engine } {
+    godot.Marker3D.from_address(godot.Classes.create("Marker3D"))
+}
+
+pub fn Marker3D.free(this: godot.Marker3D) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn Marker3D.set_gizmo_extents(this: godot.Marker3D, extents: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [extents.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6658, "Marker3D", "set_gizmo_extents", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Marker3D.get_gizmo_extents(this: godot.Marker3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6659, "Marker3D", "get_gizmo_extents", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}

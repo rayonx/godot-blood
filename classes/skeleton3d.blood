@@ -1,0 +1,490 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct Skeleton3D { priv pointer: u64 }
+
+impl godot.EngineObject for Skeleton3D {
+    fn class_slot() -> u32 { 744 }
+    fn class_name() -> str { "Skeleton3D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> Skeleton3D { godot.Skeleton3D { pointer: address } }
+}
+
+impl godot.Handle for Skeleton3D {
+    fn object_address(this: Skeleton3D) -> u64 { this.pointer }
+}
+
+impl IsNode for Skeleton3D {}
+
+pub fn Skeleton3D.as_node3d(this: godot.Skeleton3D) -> godot.Node3D { godot.Node3D.from_address(this.pointer) }
+
+pub fn Skeleton3D.as_node(this: godot.Skeleton3D) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn Skeleton3D.as_object(this: godot.Skeleton3D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn Skeleton3D.is_null(this: godot.Skeleton3D) -> bool { this.pointer == 0 }
+
+pub fn Skeleton3D.cast<T: ?Discard + godot.EngineObject>(this: godot.Skeleton3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Skeleton3D.new() -> godot.Skeleton3D needs { godot.Engine } {
+    godot.Skeleton3D.from_address(godot.Classes.create("Skeleton3D"))
+}
+
+pub fn Skeleton3D.free(this: godot.Skeleton3D) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct Skeleton3D.ModifierCallbackModeProcess { pub value: i64 }
+
+pub const Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_PHYSICS: godot.Skeleton3D.ModifierCallbackModeProcess = godot.Skeleton3D.ModifierCallbackModeProcess { value: 0 }
+pub const Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_IDLE: godot.Skeleton3D.ModifierCallbackModeProcess = godot.Skeleton3D.ModifierCallbackModeProcess { value: 1 }
+pub const Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_MANUAL: godot.Skeleton3D.ModifierCallbackModeProcess = godot.Skeleton3D.ModifierCallbackModeProcess { value: 2 }
+
+pub const Skeleton3D.NOTIFICATION_UPDATE_SKELETON: i64 = 50
+
+pub fn Skeleton3D.add_bone<A: ?Discard + godot.Text>(this: godot.Skeleton3D, name: A) -> i64 needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11785, "Skeleton3D", "add_bone", 1597066294, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Skeleton3D.find_bone<A: ?Discard + godot.Text>(this: godot.Skeleton3D, name: A) -> i64 needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11786, "Skeleton3D", "find_bone", 1321353865, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Skeleton3D.get_bone_name(this: godot.Skeleton3D, bone_idx: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bone_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11787, "Skeleton3D", "get_bone_name", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Skeleton3D.set_bone_name<B: ?Discard + godot.Text>(this: godot.Skeleton3D, bone_idx: i64, name: B) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [bone_idx.to_u64(), name_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11788, "Skeleton3D", "set_bone_name", 501894301, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.get_bone_meta<B: ?Discard + godot.Text>(this: godot.Skeleton3D, bone_idx: i64, key: B) -> godot.Variant needs { godot.Engine } {
+    let key_held = godot.Passed.text(21, key)
+    defer godot.Passed.drop(move key_held)
+    let engine_args: [u64; 2] = [bone_idx.to_u64(), key_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(11789, "Skeleton3D", "get_bone_meta", 203112058, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn Skeleton3D.get_bone_meta_list(this: godot.Skeleton3D, bone_idx: i64) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bone_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11790, "Skeleton3D", "get_bone_meta_list", 663333327, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Skeleton3D.has_bone_meta<B: ?Discard + godot.Text>(this: godot.Skeleton3D, bone_idx: i64, key: B) -> bool needs { godot.Engine } {
+    let key_held = godot.Passed.text(21, key)
+    defer godot.Passed.drop(move key_held)
+    let engine_args: [u64; 2] = [bone_idx.to_u64(), key_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11791, "Skeleton3D", "has_bone_meta", 921227809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Skeleton3D.set_bone_meta<B: ?Discard + godot.Text, C: ?Discard + godot.Argument>(this: godot.Skeleton3D, bone_idx: i64, key: B, value: C) needs { godot.Engine } {
+    let key_held = godot.Passed.text(21, key)
+    defer godot.Passed.drop(move key_held)
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let engine_args: [u64; 5] = [bone_idx.to_u64(), key_held.word(0), value_held.word(0), value_held.word(1), value_held.word(2)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11792, "Skeleton3D", "set_bone_meta", 702482756, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.get_concatenated_bone_names(this: godot.Skeleton3D) -> godot.StringName needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11793, "Skeleton3D", "get_concatenated_bone_names", 2002593661, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn Skeleton3D.get_bone_parent(this: godot.Skeleton3D, bone_idx: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bone_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11794, "Skeleton3D", "get_bone_parent", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Skeleton3D.set_bone_parent(this: godot.Skeleton3D, bone_idx: i64, parent_idx: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [bone_idx.to_u64(), parent_idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11795, "Skeleton3D", "set_bone_parent", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.get_bone_count(this: godot.Skeleton3D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11796, "Skeleton3D", "get_bone_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Skeleton3D.get_version(this: godot.Skeleton3D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11797, "Skeleton3D", "get_version", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Skeleton3D.unparent_bone_and_rest(this: godot.Skeleton3D, bone_idx: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bone_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11798, "Skeleton3D", "unparent_bone_and_rest", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.get_bone_children(this: godot.Skeleton3D, bone_idx: i64) -> godot.PackedInt32Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bone_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(11799, "Skeleton3D", "get_bone_children", 1706082319, this.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    godot.PackedInt32Array.from_raw_words(engine_ret)
+}
+
+pub fn Skeleton3D.get_parentless_bones(this: godot.Skeleton3D) -> godot.PackedInt32Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(11800, "Skeleton3D", "get_parentless_bones", 1930428628, this.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    godot.PackedInt32Array.from_raw_words(engine_ret)
+}
+
+pub fn Skeleton3D.get_bone_rest(this: godot.Skeleton3D, bone_idx: i64) -> godot.Transform3D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bone_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 6] = [0, 0, 0, 0, 0, 0]
+    godot.Classes.call(11801, "Skeleton3D", "get_bone_rest", 1965739696, this.pointer, engine_args, engine_offsets, 18, mut engine_ret)
+    godot.Transform3D.from_raw_words(engine_ret)
+}
+
+pub fn Skeleton3D.set_bone_rest(this: godot.Skeleton3D, bone_idx: i64, rest: godot.Transform3D) needs { godot.Engine } {
+    let rest_words = rest.raw_words()
+    let engine_args: [u64; 7] = [bone_idx.to_u64(), rest_words[0], rest_words[1], rest_words[2], rest_words[3], rest_words[4], rest_words[5]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11802, "Skeleton3D", "set_bone_rest", 3616898986, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.get_bone_global_rest(this: godot.Skeleton3D, bone_idx: i64) -> godot.Transform3D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bone_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 6] = [0, 0, 0, 0, 0, 0]
+    godot.Classes.call(11803, "Skeleton3D", "get_bone_global_rest", 1965739696, this.pointer, engine_args, engine_offsets, 18, mut engine_ret)
+    godot.Transform3D.from_raw_words(engine_ret)
+}
+
+pub fn Skeleton3D.create_skin_from_rest_transforms(this: godot.Skeleton3D) -> godot.Skin needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11804, "Skeleton3D", "create_skin_from_rest_transforms", 1032037385, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Skin.from_address(engine_ret[0])
+}
+
+pub fn Skeleton3D.register_skin<A: ?Discard + godot.Handle + godot.IsSkin>(this: godot.Skeleton3D, skin: A) -> godot.SkinReference needs { godot.Engine } {
+    let engine_args: [u64; 1] = [skin.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11805, "Skeleton3D", "register_skin", 3405789568, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.SkinReference.from_address(engine_ret[0])
+}
+
+pub fn Skeleton3D.localize_rests(this: godot.Skeleton3D) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11806, "Skeleton3D", "localize_rests", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.clear_bones(this: godot.Skeleton3D) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11807, "Skeleton3D", "clear_bones", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.get_bone_pose(this: godot.Skeleton3D, bone_idx: i64) -> godot.Transform3D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bone_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 6] = [0, 0, 0, 0, 0, 0]
+    godot.Classes.call(11808, "Skeleton3D", "get_bone_pose", 1965739696, this.pointer, engine_args, engine_offsets, 18, mut engine_ret)
+    godot.Transform3D.from_raw_words(engine_ret)
+}
+
+pub fn Skeleton3D.set_bone_pose(this: godot.Skeleton3D, bone_idx: i64, pose: godot.Transform3D) needs { godot.Engine } {
+    let pose_words = pose.raw_words()
+    let engine_args: [u64; 7] = [bone_idx.to_u64(), pose_words[0], pose_words[1], pose_words[2], pose_words[3], pose_words[4], pose_words[5]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11809, "Skeleton3D", "set_bone_pose", 3616898986, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.set_bone_pose_position(this: godot.Skeleton3D, bone_idx: i64, position: godot.Vector3) needs { godot.Engine } {
+    let position_words = position.raw_words()
+    let engine_args: [u64; 3] = [bone_idx.to_u64(), position_words[0], position_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11810, "Skeleton3D", "set_bone_pose_position", 1530502735, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.set_bone_pose_rotation(this: godot.Skeleton3D, bone_idx: i64, rotation: godot.Quaternion) needs { godot.Engine } {
+    let rotation_words = rotation.raw_words()
+    let engine_args: [u64; 3] = [bone_idx.to_u64(), rotation_words[0], rotation_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11811, "Skeleton3D", "set_bone_pose_rotation", 2823819782, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.set_bone_pose_scale(this: godot.Skeleton3D, bone_idx: i64, scale: godot.Vector3) needs { godot.Engine } {
+    let scale_words = scale.raw_words()
+    let engine_args: [u64; 3] = [bone_idx.to_u64(), scale_words[0], scale_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11812, "Skeleton3D", "set_bone_pose_scale", 1530502735, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.get_bone_pose_position(this: godot.Skeleton3D, bone_idx: i64) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bone_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(11813, "Skeleton3D", "get_bone_pose_position", 711720468, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn Skeleton3D.get_bone_pose_rotation(this: godot.Skeleton3D, bone_idx: i64) -> godot.Quaternion needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bone_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(11814, "Skeleton3D", "get_bone_pose_rotation", 476865136, this.pointer, engine_args, engine_offsets, 15, mut engine_ret)
+    godot.Quaternion.from_raw_words(engine_ret)
+}
+
+pub fn Skeleton3D.get_bone_pose_scale(this: godot.Skeleton3D, bone_idx: i64) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bone_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(11815, "Skeleton3D", "get_bone_pose_scale", 711720468, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn Skeleton3D.reset_bone_pose(this: godot.Skeleton3D, bone_idx: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bone_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11816, "Skeleton3D", "reset_bone_pose", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.reset_bone_poses(this: godot.Skeleton3D) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11817, "Skeleton3D", "reset_bone_poses", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.is_bone_enabled(this: godot.Skeleton3D, bone_idx: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bone_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11818, "Skeleton3D", "is_bone_enabled", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Skeleton3D.set_bone_enabled(this: godot.Skeleton3D, bone_idx: i64, enabled: bool = true) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [bone_idx.to_u64(), if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11819, "Skeleton3D", "set_bone_enabled", 972357352, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.get_bone_global_pose(this: godot.Skeleton3D, bone_idx: i64) -> godot.Transform3D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bone_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 6] = [0, 0, 0, 0, 0, 0]
+    godot.Classes.call(11820, "Skeleton3D", "get_bone_global_pose", 1965739696, this.pointer, engine_args, engine_offsets, 18, mut engine_ret)
+    godot.Transform3D.from_raw_words(engine_ret)
+}
+
+pub fn Skeleton3D.set_bone_global_pose(this: godot.Skeleton3D, bone_idx: i64, pose: godot.Transform3D) needs { godot.Engine } {
+    let pose_words = pose.raw_words()
+    let engine_args: [u64; 7] = [bone_idx.to_u64(), pose_words[0], pose_words[1], pose_words[2], pose_words[3], pose_words[4], pose_words[5]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11821, "Skeleton3D", "set_bone_global_pose", 3616898986, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.force_update_all_bone_transforms(this: godot.Skeleton3D) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11822, "Skeleton3D", "force_update_all_bone_transforms", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.force_update_bone_child_transform(this: godot.Skeleton3D, bone_idx: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bone_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11823, "Skeleton3D", "force_update_bone_child_transform", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.set_motion_scale(this: godot.Skeleton3D, motion_scale: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [motion_scale.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11824, "Skeleton3D", "set_motion_scale", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.get_motion_scale(this: godot.Skeleton3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11825, "Skeleton3D", "get_motion_scale", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Skeleton3D.set_show_rest_only(this: godot.Skeleton3D, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11826, "Skeleton3D", "set_show_rest_only", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.is_show_rest_only(this: godot.Skeleton3D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11827, "Skeleton3D", "is_show_rest_only", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Skeleton3D.set_modifier_callback_mode_process(this: godot.Skeleton3D, mode: godot.Skeleton3D.ModifierCallbackModeProcess) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11828, "Skeleton3D", "set_modifier_callback_mode_process", 3916362634, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.get_modifier_callback_mode_process(this: godot.Skeleton3D) -> godot.Skeleton3D.ModifierCallbackModeProcess needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11829, "Skeleton3D", "get_modifier_callback_mode_process", 997182536, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Skeleton3D.ModifierCallbackModeProcess { value: engine_ret[0].to_i64() }
+}
+
+pub fn Skeleton3D.advance(this: godot.Skeleton3D, delta: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [delta.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11830, "Skeleton3D", "advance", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.clear_bones_global_pose_override(this: godot.Skeleton3D) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11831, "Skeleton3D", "clear_bones_global_pose_override", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.set_bone_global_pose_override(this: godot.Skeleton3D, bone_idx: i64, pose: godot.Transform3D, amount: f64, persistent: bool = false) needs { godot.Engine } {
+    let pose_words = pose.raw_words()
+    let engine_args: [u64; 9] = [bone_idx.to_u64(), pose_words[0], pose_words[1], pose_words[2], pose_words[3], pose_words[4], pose_words[5], amount.to_bits(), if persistent { 1 } else { 0 }]
+    let engine_offsets: [u32; 4] = [0, 1, 7, 8]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11832, "Skeleton3D", "set_bone_global_pose_override", 3483398371, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.get_bone_global_pose_override(this: godot.Skeleton3D, bone_idx: i64) -> godot.Transform3D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bone_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 6] = [0, 0, 0, 0, 0, 0]
+    godot.Classes.call(11833, "Skeleton3D", "get_bone_global_pose_override", 1965739696, this.pointer, engine_args, engine_offsets, 18, mut engine_ret)
+    godot.Transform3D.from_raw_words(engine_ret)
+}
+
+pub fn Skeleton3D.get_bone_global_pose_no_override(this: godot.Skeleton3D, bone_idx: i64) -> godot.Transform3D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bone_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 6] = [0, 0, 0, 0, 0, 0]
+    godot.Classes.call(11834, "Skeleton3D", "get_bone_global_pose_no_override", 1965739696, this.pointer, engine_args, engine_offsets, 18, mut engine_ret)
+    godot.Transform3D.from_raw_words(engine_ret)
+}
+
+pub fn Skeleton3D.set_animate_physical_bones(this: godot.Skeleton3D, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11835, "Skeleton3D", "set_animate_physical_bones", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.get_animate_physical_bones(this: godot.Skeleton3D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11836, "Skeleton3D", "get_animate_physical_bones", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Skeleton3D.physical_bones_stop_simulation(this: godot.Skeleton3D) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11837, "Skeleton3D", "physical_bones_stop_simulation", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.physical_bones_start_simulation(this: godot.Skeleton3D, bones: Option<view godot.Array> = .None) needs { godot.Engine } {
+    let bones_held = godot.Passed.empty(28)
+    defer godot.Passed.drop(move bones_held)
+    let bones_words: [u64; 1] = if bones is .Some(given) { given.raw_words() } else { [bones_held.word(0)] }
+    let engine_args: [u64; 1] = [bones_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11838, "Skeleton3D", "physical_bones_start_simulation", 2787316981, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.physical_bones_add_collision_exception(this: godot.Skeleton3D, exception: godot.RID) needs { godot.Engine } {
+    let exception_words = exception.raw_words()
+    let engine_args: [u64; 1] = [exception_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11839, "Skeleton3D", "physical_bones_add_collision_exception", 2722037293, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Skeleton3D.physical_bones_remove_collision_exception(this: godot.Skeleton3D, exception: godot.RID) needs { godot.Engine } {
+    let exception_words = exception.raw_words()
+    let engine_args: [u64; 1] = [exception_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11840, "Skeleton3D", "physical_bones_remove_collision_exception", 2722037293, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

@@ -1,0 +1,43 @@
+namespace godot
+
+pub linear struct VisualShaderNodeIf { priv parent: godot.VisualShaderNode }
+
+impl godot.EngineObject for VisualShaderNodeIf {
+    fn class_slot() -> u32 { 915 }
+    fn class_name() -> str { "VisualShaderNodeIf" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> VisualShaderNodeIf { godot.VisualShaderNodeIf { parent: godot.VisualShaderNode { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for VisualShaderNodeIf {
+    fn object_address(this: VisualShaderNodeIf) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsVisualShaderNode for VisualShaderNodeIf {}
+impl IsResource for VisualShaderNodeIf {}
+
+pub fn VisualShaderNodeIf.as_visual_shader_node(this: godot.VisualShaderNodeIf) -> view godot.VisualShaderNode { this.parent }
+
+pub fn VisualShaderNodeIf.as_resource(this: godot.VisualShaderNodeIf) -> view godot.Resource { this.parent.parent }
+
+pub fn VisualShaderNodeIf.as_ref_counted(this: godot.VisualShaderNodeIf) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn VisualShaderNodeIf.as_object(this: godot.VisualShaderNodeIf) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn VisualShaderNodeIf.is_null(this: godot.VisualShaderNodeIf) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn VisualShaderNodeIf.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeIf) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn VisualShaderNodeIf.new() -> godot.VisualShaderNodeIf needs { godot.Engine } {
+    godot.VisualShaderNodeIf.from_address(godot.Classes.create("VisualShaderNodeIf"))
+}
+
+pub fn VisualShaderNodeIf.retain(this: godot.VisualShaderNodeIf) -> godot.VisualShaderNodeIf needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.VisualShaderNodeIf.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn VisualShaderNodeIf.release(move this: godot.VisualShaderNodeIf) needs { godot.Engine } {
+    let VisualShaderNodeIf { parent } = move this
+    parent.release()
+}

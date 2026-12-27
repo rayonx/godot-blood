@@ -1,0 +1,45 @@
+namespace godot
+
+pub linear struct AudioEffectBandPassFilter { priv parent: godot.AudioEffectFilter }
+
+impl godot.EngineObject for AudioEffectBandPassFilter {
+    fn class_slot() -> u32 { 49 }
+    fn class_name() -> str { "AudioEffectBandPassFilter" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioEffectBandPassFilter { godot.AudioEffectBandPassFilter { parent: godot.AudioEffectFilter { parent: godot.AudioEffect { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for AudioEffectBandPassFilter {
+    fn object_address(this: AudioEffectBandPassFilter) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsAudioEffect for AudioEffectBandPassFilter {}
+impl IsResource for AudioEffectBandPassFilter {}
+
+pub fn AudioEffectBandPassFilter.as_audio_effect_filter(this: godot.AudioEffectBandPassFilter) -> view godot.AudioEffectFilter { this.parent }
+
+pub fn AudioEffectBandPassFilter.as_audio_effect(this: godot.AudioEffectBandPassFilter) -> view godot.AudioEffect { this.parent.parent }
+
+pub fn AudioEffectBandPassFilter.as_resource(this: godot.AudioEffectBandPassFilter) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn AudioEffectBandPassFilter.as_ref_counted(this: godot.AudioEffectBandPassFilter) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn AudioEffectBandPassFilter.as_object(this: godot.AudioEffectBandPassFilter) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn AudioEffectBandPassFilter.is_null(this: godot.AudioEffectBandPassFilter) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn AudioEffectBandPassFilter.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioEffectBandPassFilter) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioEffectBandPassFilter.new() -> godot.AudioEffectBandPassFilter needs { godot.Engine } {
+    godot.AudioEffectBandPassFilter.from_address(godot.Classes.create("AudioEffectBandPassFilter"))
+}
+
+pub fn AudioEffectBandPassFilter.retain(this: godot.AudioEffectBandPassFilter) -> godot.AudioEffectBandPassFilter needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.AudioEffectBandPassFilter.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn AudioEffectBandPassFilter.release(move this: godot.AudioEffectBandPassFilter) needs { godot.Engine } {
+    let AudioEffectBandPassFilter { parent } = move this
+    parent.release()
+}

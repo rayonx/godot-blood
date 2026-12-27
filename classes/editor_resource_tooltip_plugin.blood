@@ -1,0 +1,69 @@
+namespace godot
+
+pub linear struct EditorResourceTooltipPlugin { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for EditorResourceTooltipPlugin {
+    fn class_slot() -> u32 { 249 }
+    fn class_name() -> str { "EditorResourceTooltipPlugin" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> EditorResourceTooltipPlugin { godot.EditorResourceTooltipPlugin { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for EditorResourceTooltipPlugin {
+    fn object_address(this: EditorResourceTooltipPlugin) -> u64 { this.parent.pointer }
+}
+
+pub trait IsEditorResourceTooltipPlugin {}
+
+impl IsEditorResourceTooltipPlugin for godot.Null {}
+
+impl IsEditorResourceTooltipPlugin for EditorResourceTooltipPlugin {}
+
+pub fn EditorResourceTooltipPlugin.as_ref_counted(this: godot.EditorResourceTooltipPlugin) -> view godot.RefCounted { this.parent }
+
+pub fn EditorResourceTooltipPlugin.as_object(this: godot.EditorResourceTooltipPlugin) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn EditorResourceTooltipPlugin.is_null(this: godot.EditorResourceTooltipPlugin) -> bool { this.parent.pointer == 0 }
+
+pub fn EditorResourceTooltipPlugin.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorResourceTooltipPlugin) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorResourceTooltipPlugin.new() -> godot.EditorResourceTooltipPlugin needs { godot.Engine } {
+    godot.EditorResourceTooltipPlugin.from_address(godot.Classes.create("EditorResourceTooltipPlugin"))
+}
+
+pub fn EditorResourceTooltipPlugin.retain(this: godot.EditorResourceTooltipPlugin) -> godot.EditorResourceTooltipPlugin needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.EditorResourceTooltipPlugin.from_address(this.parent.pointer)
+}
+
+pub fn EditorResourceTooltipPlugin.release(move this: godot.EditorResourceTooltipPlugin) needs { godot.Engine } {
+    let EditorResourceTooltipPlugin { parent } = move this
+    parent.release()
+}
+
+pub fn EditorResourceTooltipPlugin.request_thumbnail<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsTextureRect>(this: godot.EditorResourceTooltipPlugin, path: A, control: B) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 2] = [path_held.word(0), control.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3899, "EditorResourceTooltipPlugin", "request_thumbnail", 3245519720, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorResourceTooltipPlugin.on_handles<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_handles", 3927539163, 1, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn EditorResourceTooltipPlugin.on_make_tooltip_for_path<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, godot.Dictionary, godot.Control) -> godot.Control) needs { godot.Engine } {
+    class.bind_virtual("_make_tooltip_for_path", 4100114520, 24, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg1 = call.read<godot.Dictionary>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        call.write_object(body(mut instance, arg0, arg1, call.read_object<godot.Control>(2)))
+    }
+}

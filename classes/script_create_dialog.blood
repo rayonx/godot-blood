@@ -1,0 +1,53 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct ScriptCreateDialog { priv pointer: u64 }
+
+impl godot.EngineObject for ScriptCreateDialog {
+    fn class_slot() -> u32 { 720 }
+    fn class_name() -> str { "ScriptCreateDialog" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> ScriptCreateDialog { godot.ScriptCreateDialog { pointer: address } }
+}
+
+impl godot.Handle for ScriptCreateDialog {
+    fn object_address(this: ScriptCreateDialog) -> u64 { this.pointer }
+}
+
+impl IsWindow for ScriptCreateDialog {}
+impl IsNode for ScriptCreateDialog {}
+
+pub fn ScriptCreateDialog.as_confirmation_dialog(this: godot.ScriptCreateDialog) -> godot.ConfirmationDialog { godot.ConfirmationDialog.from_address(this.pointer) }
+
+pub fn ScriptCreateDialog.as_accept_dialog(this: godot.ScriptCreateDialog) -> godot.AcceptDialog { godot.AcceptDialog.from_address(this.pointer) }
+
+pub fn ScriptCreateDialog.as_window(this: godot.ScriptCreateDialog) -> godot.Window { godot.Window.from_address(this.pointer) }
+
+pub fn ScriptCreateDialog.as_viewport(this: godot.ScriptCreateDialog) -> godot.Viewport { godot.Viewport.from_address(this.pointer) }
+
+pub fn ScriptCreateDialog.as_node(this: godot.ScriptCreateDialog) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn ScriptCreateDialog.as_object(this: godot.ScriptCreateDialog) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn ScriptCreateDialog.is_null(this: godot.ScriptCreateDialog) -> bool { this.pointer == 0 }
+
+pub fn ScriptCreateDialog.cast<T: ?Discard + godot.EngineObject>(this: godot.ScriptCreateDialog) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ScriptCreateDialog.new() -> godot.ScriptCreateDialog needs { godot.Engine } {
+    godot.ScriptCreateDialog.from_address(godot.Classes.create("ScriptCreateDialog"))
+}
+
+pub fn ScriptCreateDialog.free(this: godot.ScriptCreateDialog) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn ScriptCreateDialog.config<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.ScriptCreateDialog, inherits: A, path: B, built_in_enabled: bool = true, load_enabled: bool = true) needs { godot.Engine } {
+    let inherits_held = godot.Passed.text(4, inherits)
+    defer godot.Passed.drop(move inherits_held)
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 4] = [inherits_held.word(0), path_held.word(0), if built_in_enabled { 1 } else { 0 }, if load_enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11605, "ScriptCreateDialog", "config", 869314288, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

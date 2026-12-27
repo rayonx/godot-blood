@@ -1,0 +1,2492 @@
+namespace godot
+
+pub linear struct TextServer { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for TextServer {
+    fn class_slot() -> u32 { 813 }
+    fn class_name() -> str { "TextServer" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> TextServer { godot.TextServer { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for TextServer {
+    fn object_address(this: TextServer) -> u64 { this.parent.pointer }
+}
+
+pub trait IsTextServer {}
+
+impl IsTextServer for godot.Null {}
+
+impl IsTextServer for TextServer {}
+
+pub fn TextServer.as_ref_counted(this: godot.TextServer) -> view godot.RefCounted { this.parent }
+
+pub fn TextServer.as_object(this: godot.TextServer) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn TextServer.is_null(this: godot.TextServer) -> bool { this.parent.pointer == 0 }
+
+pub fn TextServer.cast<T: ?Discard + godot.EngineObject>(this: godot.TextServer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn TextServer.retain(this: godot.TextServer) -> godot.TextServer needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.TextServer.from_address(this.parent.pointer)
+}
+
+pub fn TextServer.release(move this: godot.TextServer) needs { godot.Engine } {
+    let TextServer { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct TextServer.FontAntialiasing { pub value: i64 }
+
+pub const TextServer.FONT_ANTIALIASING_NONE: godot.TextServer.FontAntialiasing = godot.TextServer.FontAntialiasing { value: 0 }
+pub const TextServer.FONT_ANTIALIASING_GRAY: godot.TextServer.FontAntialiasing = godot.TextServer.FontAntialiasing { value: 1 }
+pub const TextServer.FONT_ANTIALIASING_LCD: godot.TextServer.FontAntialiasing = godot.TextServer.FontAntialiasing { value: 2 }
+
+@derive(Copy, Eq)
+pub struct TextServer.FontLCDSubpixelLayout { pub value: i64 }
+
+pub const TextServer.FONT_LCD_SUBPIXEL_LAYOUT_NONE: godot.TextServer.FontLCDSubpixelLayout = godot.TextServer.FontLCDSubpixelLayout { value: 0 }
+pub const TextServer.FONT_LCD_SUBPIXEL_LAYOUT_HRGB: godot.TextServer.FontLCDSubpixelLayout = godot.TextServer.FontLCDSubpixelLayout { value: 1 }
+pub const TextServer.FONT_LCD_SUBPIXEL_LAYOUT_HBGR: godot.TextServer.FontLCDSubpixelLayout = godot.TextServer.FontLCDSubpixelLayout { value: 2 }
+pub const TextServer.FONT_LCD_SUBPIXEL_LAYOUT_VRGB: godot.TextServer.FontLCDSubpixelLayout = godot.TextServer.FontLCDSubpixelLayout { value: 3 }
+pub const TextServer.FONT_LCD_SUBPIXEL_LAYOUT_VBGR: godot.TextServer.FontLCDSubpixelLayout = godot.TextServer.FontLCDSubpixelLayout { value: 4 }
+pub const TextServer.FONT_LCD_SUBPIXEL_LAYOUT_MAX: godot.TextServer.FontLCDSubpixelLayout = godot.TextServer.FontLCDSubpixelLayout { value: 5 }
+
+@derive(Copy, Eq)
+pub struct TextServer.Direction { pub value: i64 }
+
+pub const TextServer.DIRECTION_AUTO: godot.TextServer.Direction = godot.TextServer.Direction { value: 0 }
+pub const TextServer.DIRECTION_LTR: godot.TextServer.Direction = godot.TextServer.Direction { value: 1 }
+pub const TextServer.DIRECTION_RTL: godot.TextServer.Direction = godot.TextServer.Direction { value: 2 }
+pub const TextServer.DIRECTION_INHERITED: godot.TextServer.Direction = godot.TextServer.Direction { value: 3 }
+
+@derive(Copy, Eq)
+pub struct TextServer.Orientation { pub value: i64 }
+
+pub const TextServer.ORIENTATION_HORIZONTAL: godot.TextServer.Orientation = godot.TextServer.Orientation { value: 0 }
+pub const TextServer.ORIENTATION_VERTICAL: godot.TextServer.Orientation = godot.TextServer.Orientation { value: 1 }
+
+@derive(Copy, Eq)
+pub struct TextServer.JustificationFlag { pub value: i64 }
+
+pub fn TextServer.JustificationFlag.with(this: godot.TextServer.JustificationFlag, other: godot.TextServer.JustificationFlag) -> godot.TextServer.JustificationFlag { godot.TextServer.JustificationFlag { value: this.value | other.value } }
+
+pub fn TextServer.JustificationFlag.has(this: godot.TextServer.JustificationFlag, other: godot.TextServer.JustificationFlag) -> bool { this.value & other.value == other.value }
+
+pub const TextServer.JUSTIFICATION_NONE: godot.TextServer.JustificationFlag = godot.TextServer.JustificationFlag { value: 0 }
+pub const TextServer.JUSTIFICATION_KASHIDA: godot.TextServer.JustificationFlag = godot.TextServer.JustificationFlag { value: 1 }
+pub const TextServer.JUSTIFICATION_WORD_BOUND: godot.TextServer.JustificationFlag = godot.TextServer.JustificationFlag { value: 2 }
+pub const TextServer.JUSTIFICATION_TRIM_EDGE_SPACES: godot.TextServer.JustificationFlag = godot.TextServer.JustificationFlag { value: 4 }
+pub const TextServer.JUSTIFICATION_AFTER_LAST_TAB: godot.TextServer.JustificationFlag = godot.TextServer.JustificationFlag { value: 8 }
+pub const TextServer.JUSTIFICATION_CONSTRAIN_ELLIPSIS: godot.TextServer.JustificationFlag = godot.TextServer.JustificationFlag { value: 16 }
+pub const TextServer.JUSTIFICATION_SKIP_LAST_LINE: godot.TextServer.JustificationFlag = godot.TextServer.JustificationFlag { value: 32 }
+pub const TextServer.JUSTIFICATION_SKIP_LAST_LINE_WITH_VISIBLE_CHARS: godot.TextServer.JustificationFlag = godot.TextServer.JustificationFlag { value: 64 }
+pub const TextServer.JUSTIFICATION_DO_NOT_SKIP_SINGLE_LINE: godot.TextServer.JustificationFlag = godot.TextServer.JustificationFlag { value: 128 }
+
+@derive(Copy, Eq)
+pub struct TextServer.AutowrapMode { pub value: i64 }
+
+pub const TextServer.AUTOWRAP_OFF: godot.TextServer.AutowrapMode = godot.TextServer.AutowrapMode { value: 0 }
+pub const TextServer.AUTOWRAP_ARBITRARY: godot.TextServer.AutowrapMode = godot.TextServer.AutowrapMode { value: 1 }
+pub const TextServer.AUTOWRAP_WORD: godot.TextServer.AutowrapMode = godot.TextServer.AutowrapMode { value: 2 }
+pub const TextServer.AUTOWRAP_WORD_SMART: godot.TextServer.AutowrapMode = godot.TextServer.AutowrapMode { value: 3 }
+
+@derive(Copy, Eq)
+pub struct TextServer.LineBreakFlag { pub value: i64 }
+
+pub fn TextServer.LineBreakFlag.with(this: godot.TextServer.LineBreakFlag, other: godot.TextServer.LineBreakFlag) -> godot.TextServer.LineBreakFlag { godot.TextServer.LineBreakFlag { value: this.value | other.value } }
+
+pub fn TextServer.LineBreakFlag.has(this: godot.TextServer.LineBreakFlag, other: godot.TextServer.LineBreakFlag) -> bool { this.value & other.value == other.value }
+
+pub const TextServer.BREAK_NONE: godot.TextServer.LineBreakFlag = godot.TextServer.LineBreakFlag { value: 0 }
+pub const TextServer.BREAK_MANDATORY: godot.TextServer.LineBreakFlag = godot.TextServer.LineBreakFlag { value: 1 }
+pub const TextServer.BREAK_WORD_BOUND: godot.TextServer.LineBreakFlag = godot.TextServer.LineBreakFlag { value: 2 }
+pub const TextServer.BREAK_GRAPHEME_BOUND: godot.TextServer.LineBreakFlag = godot.TextServer.LineBreakFlag { value: 4 }
+pub const TextServer.BREAK_ADAPTIVE: godot.TextServer.LineBreakFlag = godot.TextServer.LineBreakFlag { value: 8 }
+pub const TextServer.BREAK_TRIM_EDGE_SPACES: godot.TextServer.LineBreakFlag = godot.TextServer.LineBreakFlag { value: 16 }
+pub const TextServer.BREAK_TRIM_INDENT: godot.TextServer.LineBreakFlag = godot.TextServer.LineBreakFlag { value: 32 }
+pub const TextServer.BREAK_TRIM_START_EDGE_SPACES: godot.TextServer.LineBreakFlag = godot.TextServer.LineBreakFlag { value: 64 }
+pub const TextServer.BREAK_TRIM_END_EDGE_SPACES: godot.TextServer.LineBreakFlag = godot.TextServer.LineBreakFlag { value: 128 }
+
+@derive(Copy, Eq)
+pub struct TextServer.VisibleCharactersBehavior { pub value: i64 }
+
+pub const TextServer.VC_CHARS_BEFORE_SHAPING: godot.TextServer.VisibleCharactersBehavior = godot.TextServer.VisibleCharactersBehavior { value: 0 }
+pub const TextServer.VC_CHARS_AFTER_SHAPING: godot.TextServer.VisibleCharactersBehavior = godot.TextServer.VisibleCharactersBehavior { value: 1 }
+pub const TextServer.VC_GLYPHS_AUTO: godot.TextServer.VisibleCharactersBehavior = godot.TextServer.VisibleCharactersBehavior { value: 2 }
+pub const TextServer.VC_GLYPHS_LTR: godot.TextServer.VisibleCharactersBehavior = godot.TextServer.VisibleCharactersBehavior { value: 3 }
+pub const TextServer.VC_GLYPHS_RTL: godot.TextServer.VisibleCharactersBehavior = godot.TextServer.VisibleCharactersBehavior { value: 4 }
+
+@derive(Copy, Eq)
+pub struct TextServer.OverrunBehavior { pub value: i64 }
+
+pub const TextServer.OVERRUN_NO_TRIMMING: godot.TextServer.OverrunBehavior = godot.TextServer.OverrunBehavior { value: 0 }
+pub const TextServer.OVERRUN_TRIM_CHAR: godot.TextServer.OverrunBehavior = godot.TextServer.OverrunBehavior { value: 1 }
+pub const TextServer.OVERRUN_TRIM_WORD: godot.TextServer.OverrunBehavior = godot.TextServer.OverrunBehavior { value: 2 }
+pub const TextServer.OVERRUN_TRIM_ELLIPSIS: godot.TextServer.OverrunBehavior = godot.TextServer.OverrunBehavior { value: 3 }
+pub const TextServer.OVERRUN_TRIM_WORD_ELLIPSIS: godot.TextServer.OverrunBehavior = godot.TextServer.OverrunBehavior { value: 4 }
+pub const TextServer.OVERRUN_TRIM_ELLIPSIS_FORCE: godot.TextServer.OverrunBehavior = godot.TextServer.OverrunBehavior { value: 5 }
+pub const TextServer.OVERRUN_TRIM_WORD_ELLIPSIS_FORCE: godot.TextServer.OverrunBehavior = godot.TextServer.OverrunBehavior { value: 6 }
+
+@derive(Copy, Eq)
+pub struct TextServer.TextOverrunFlag { pub value: i64 }
+
+pub fn TextServer.TextOverrunFlag.with(this: godot.TextServer.TextOverrunFlag, other: godot.TextServer.TextOverrunFlag) -> godot.TextServer.TextOverrunFlag { godot.TextServer.TextOverrunFlag { value: this.value | other.value } }
+
+pub fn TextServer.TextOverrunFlag.has(this: godot.TextServer.TextOverrunFlag, other: godot.TextServer.TextOverrunFlag) -> bool { this.value & other.value == other.value }
+
+pub const TextServer.OVERRUN_NO_TRIM: godot.TextServer.TextOverrunFlag = godot.TextServer.TextOverrunFlag { value: 0 }
+pub const TextServer.OVERRUN_TRIM: godot.TextServer.TextOverrunFlag = godot.TextServer.TextOverrunFlag { value: 1 }
+pub const TextServer.OVERRUN_TRIM_WORD_ONLY: godot.TextServer.TextOverrunFlag = godot.TextServer.TextOverrunFlag { value: 2 }
+pub const TextServer.OVERRUN_ADD_ELLIPSIS: godot.TextServer.TextOverrunFlag = godot.TextServer.TextOverrunFlag { value: 4 }
+pub const TextServer.OVERRUN_ENFORCE_ELLIPSIS: godot.TextServer.TextOverrunFlag = godot.TextServer.TextOverrunFlag { value: 8 }
+pub const TextServer.OVERRUN_JUSTIFICATION_AWARE: godot.TextServer.TextOverrunFlag = godot.TextServer.TextOverrunFlag { value: 16 }
+pub const TextServer.OVERRUN_SHORT_STRING_ELLIPSIS: godot.TextServer.TextOverrunFlag = godot.TextServer.TextOverrunFlag { value: 32 }
+
+@derive(Copy, Eq)
+pub struct TextServer.GraphemeFlag { pub value: i64 }
+
+pub fn TextServer.GraphemeFlag.with(this: godot.TextServer.GraphemeFlag, other: godot.TextServer.GraphemeFlag) -> godot.TextServer.GraphemeFlag { godot.TextServer.GraphemeFlag { value: this.value | other.value } }
+
+pub fn TextServer.GraphemeFlag.has(this: godot.TextServer.GraphemeFlag, other: godot.TextServer.GraphemeFlag) -> bool { this.value & other.value == other.value }
+
+pub const TextServer.GRAPHEME_IS_VALID: godot.TextServer.GraphemeFlag = godot.TextServer.GraphemeFlag { value: 1 }
+pub const TextServer.GRAPHEME_IS_RTL: godot.TextServer.GraphemeFlag = godot.TextServer.GraphemeFlag { value: 2 }
+pub const TextServer.GRAPHEME_IS_VIRTUAL: godot.TextServer.GraphemeFlag = godot.TextServer.GraphemeFlag { value: 4 }
+pub const TextServer.GRAPHEME_IS_SPACE: godot.TextServer.GraphemeFlag = godot.TextServer.GraphemeFlag { value: 8 }
+pub const TextServer.GRAPHEME_IS_BREAK_HARD: godot.TextServer.GraphemeFlag = godot.TextServer.GraphemeFlag { value: 16 }
+pub const TextServer.GRAPHEME_IS_BREAK_SOFT: godot.TextServer.GraphemeFlag = godot.TextServer.GraphemeFlag { value: 32 }
+pub const TextServer.GRAPHEME_IS_TAB: godot.TextServer.GraphemeFlag = godot.TextServer.GraphemeFlag { value: 64 }
+pub const TextServer.GRAPHEME_IS_ELONGATION: godot.TextServer.GraphemeFlag = godot.TextServer.GraphemeFlag { value: 128 }
+pub const TextServer.GRAPHEME_IS_PUNCTUATION: godot.TextServer.GraphemeFlag = godot.TextServer.GraphemeFlag { value: 256 }
+pub const TextServer.GRAPHEME_IS_UNDERSCORE: godot.TextServer.GraphemeFlag = godot.TextServer.GraphemeFlag { value: 512 }
+pub const TextServer.GRAPHEME_IS_CONNECTED: godot.TextServer.GraphemeFlag = godot.TextServer.GraphemeFlag { value: 1024 }
+pub const TextServer.GRAPHEME_IS_SAFE_TO_INSERT_TATWEEL: godot.TextServer.GraphemeFlag = godot.TextServer.GraphemeFlag { value: 2048 }
+pub const TextServer.GRAPHEME_IS_EMBEDDED_OBJECT: godot.TextServer.GraphemeFlag = godot.TextServer.GraphemeFlag { value: 4096 }
+pub const TextServer.GRAPHEME_IS_SOFT_HYPHEN: godot.TextServer.GraphemeFlag = godot.TextServer.GraphemeFlag { value: 8192 }
+
+@derive(Copy, Eq)
+pub struct TextServer.Hinting { pub value: i64 }
+
+pub const TextServer.HINTING_NONE: godot.TextServer.Hinting = godot.TextServer.Hinting { value: 0 }
+pub const TextServer.HINTING_LIGHT: godot.TextServer.Hinting = godot.TextServer.Hinting { value: 1 }
+pub const TextServer.HINTING_NORMAL: godot.TextServer.Hinting = godot.TextServer.Hinting { value: 2 }
+
+@derive(Copy, Eq)
+pub struct TextServer.SubpixelPositioning { pub value: i64 }
+
+pub const TextServer.SUBPIXEL_POSITIONING_DISABLED: godot.TextServer.SubpixelPositioning = godot.TextServer.SubpixelPositioning { value: 0 }
+pub const TextServer.SUBPIXEL_POSITIONING_AUTO: godot.TextServer.SubpixelPositioning = godot.TextServer.SubpixelPositioning { value: 1 }
+pub const TextServer.SUBPIXEL_POSITIONING_ONE_HALF: godot.TextServer.SubpixelPositioning = godot.TextServer.SubpixelPositioning { value: 2 }
+pub const TextServer.SUBPIXEL_POSITIONING_ONE_QUARTER: godot.TextServer.SubpixelPositioning = godot.TextServer.SubpixelPositioning { value: 3 }
+pub const TextServer.SUBPIXEL_POSITIONING_ONE_HALF_MAX_SIZE: godot.TextServer.SubpixelPositioning = godot.TextServer.SubpixelPositioning { value: 20 }
+pub const TextServer.SUBPIXEL_POSITIONING_ONE_QUARTER_MAX_SIZE: godot.TextServer.SubpixelPositioning = godot.TextServer.SubpixelPositioning { value: 16 }
+
+@derive(Copy, Eq)
+pub struct TextServer.Feature { pub value: i64 }
+
+pub const TextServer.FEATURE_SIMPLE_LAYOUT: godot.TextServer.Feature = godot.TextServer.Feature { value: 1 }
+pub const TextServer.FEATURE_BIDI_LAYOUT: godot.TextServer.Feature = godot.TextServer.Feature { value: 2 }
+pub const TextServer.FEATURE_VERTICAL_LAYOUT: godot.TextServer.Feature = godot.TextServer.Feature { value: 4 }
+pub const TextServer.FEATURE_SHAPING: godot.TextServer.Feature = godot.TextServer.Feature { value: 8 }
+pub const TextServer.FEATURE_KASHIDA_JUSTIFICATION: godot.TextServer.Feature = godot.TextServer.Feature { value: 16 }
+pub const TextServer.FEATURE_BREAK_ITERATORS: godot.TextServer.Feature = godot.TextServer.Feature { value: 32 }
+pub const TextServer.FEATURE_FONT_BITMAP: godot.TextServer.Feature = godot.TextServer.Feature { value: 64 }
+pub const TextServer.FEATURE_FONT_DYNAMIC: godot.TextServer.Feature = godot.TextServer.Feature { value: 128 }
+pub const TextServer.FEATURE_FONT_MSDF: godot.TextServer.Feature = godot.TextServer.Feature { value: 256 }
+pub const TextServer.FEATURE_FONT_SYSTEM: godot.TextServer.Feature = godot.TextServer.Feature { value: 512 }
+pub const TextServer.FEATURE_FONT_VARIABLE: godot.TextServer.Feature = godot.TextServer.Feature { value: 1024 }
+pub const TextServer.FEATURE_CONTEXT_SENSITIVE_CASE_CONVERSION: godot.TextServer.Feature = godot.TextServer.Feature { value: 2048 }
+pub const TextServer.FEATURE_USE_SUPPORT_DATA: godot.TextServer.Feature = godot.TextServer.Feature { value: 4096 }
+pub const TextServer.FEATURE_UNICODE_IDENTIFIERS: godot.TextServer.Feature = godot.TextServer.Feature { value: 8192 }
+pub const TextServer.FEATURE_UNICODE_SECURITY: godot.TextServer.Feature = godot.TextServer.Feature { value: 16384 }
+
+@derive(Copy, Eq)
+pub struct TextServer.ContourPointTag { pub value: i64 }
+
+pub const TextServer.CONTOUR_CURVE_TAG_ON: godot.TextServer.ContourPointTag = godot.TextServer.ContourPointTag { value: 1 }
+pub const TextServer.CONTOUR_CURVE_TAG_OFF_CONIC: godot.TextServer.ContourPointTag = godot.TextServer.ContourPointTag { value: 0 }
+pub const TextServer.CONTOUR_CURVE_TAG_OFF_CUBIC: godot.TextServer.ContourPointTag = godot.TextServer.ContourPointTag { value: 2 }
+
+@derive(Copy, Eq)
+pub struct TextServer.SpacingType { pub value: i64 }
+
+pub const TextServer.SPACING_GLYPH: godot.TextServer.SpacingType = godot.TextServer.SpacingType { value: 0 }
+pub const TextServer.SPACING_SPACE: godot.TextServer.SpacingType = godot.TextServer.SpacingType { value: 1 }
+pub const TextServer.SPACING_TOP: godot.TextServer.SpacingType = godot.TextServer.SpacingType { value: 2 }
+pub const TextServer.SPACING_BOTTOM: godot.TextServer.SpacingType = godot.TextServer.SpacingType { value: 3 }
+pub const TextServer.SPACING_MAX: godot.TextServer.SpacingType = godot.TextServer.SpacingType { value: 4 }
+
+@derive(Copy, Eq)
+pub struct TextServer.FontStyle { pub value: i64 }
+
+pub fn TextServer.FontStyle.with(this: godot.TextServer.FontStyle, other: godot.TextServer.FontStyle) -> godot.TextServer.FontStyle { godot.TextServer.FontStyle { value: this.value | other.value } }
+
+pub fn TextServer.FontStyle.has(this: godot.TextServer.FontStyle, other: godot.TextServer.FontStyle) -> bool { this.value & other.value == other.value }
+
+pub const TextServer.FONT_BOLD: godot.TextServer.FontStyle = godot.TextServer.FontStyle { value: 1 }
+pub const TextServer.FONT_ITALIC: godot.TextServer.FontStyle = godot.TextServer.FontStyle { value: 2 }
+pub const TextServer.FONT_FIXED_WIDTH: godot.TextServer.FontStyle = godot.TextServer.FontStyle { value: 4 }
+
+@derive(Copy, Eq)
+pub struct TextServer.StructuredTextParser { pub value: i64 }
+
+pub const TextServer.STRUCTURED_TEXT_DEFAULT: godot.TextServer.StructuredTextParser = godot.TextServer.StructuredTextParser { value: 0 }
+pub const TextServer.STRUCTURED_TEXT_URI: godot.TextServer.StructuredTextParser = godot.TextServer.StructuredTextParser { value: 1 }
+pub const TextServer.STRUCTURED_TEXT_FILE: godot.TextServer.StructuredTextParser = godot.TextServer.StructuredTextParser { value: 2 }
+pub const TextServer.STRUCTURED_TEXT_EMAIL: godot.TextServer.StructuredTextParser = godot.TextServer.StructuredTextParser { value: 3 }
+pub const TextServer.STRUCTURED_TEXT_LIST: godot.TextServer.StructuredTextParser = godot.TextServer.StructuredTextParser { value: 4 }
+pub const TextServer.STRUCTURED_TEXT_GDSCRIPT: godot.TextServer.StructuredTextParser = godot.TextServer.StructuredTextParser { value: 5 }
+pub const TextServer.STRUCTURED_TEXT_CUSTOM: godot.TextServer.StructuredTextParser = godot.TextServer.StructuredTextParser { value: 6 }
+
+@derive(Copy, Eq)
+pub struct TextServer.FixedSizeScaleMode { pub value: i64 }
+
+pub const TextServer.FIXED_SIZE_SCALE_DISABLE: godot.TextServer.FixedSizeScaleMode = godot.TextServer.FixedSizeScaleMode { value: 0 }
+pub const TextServer.FIXED_SIZE_SCALE_INTEGER_ONLY: godot.TextServer.FixedSizeScaleMode = godot.TextServer.FixedSizeScaleMode { value: 1 }
+pub const TextServer.FIXED_SIZE_SCALE_ENABLED: godot.TextServer.FixedSizeScaleMode = godot.TextServer.FixedSizeScaleMode { value: 2 }
+
+pub fn TextServer.has_feature(this: godot.TextServer, feature: godot.TextServer.Feature) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [feature.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13135, "TextServer", "has_feature", 3967367083, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.get_name(this: godot.TextServer) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13136, "TextServer", "get_name", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.get_features(this: godot.TextServer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13137, "TextServer", "get_features", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.load_support_data<A: ?Discard + godot.Text>(this: godot.TextServer, filename: A) -> bool needs { godot.Engine } {
+    let filename_held = godot.Passed.text(4, filename)
+    defer godot.Passed.drop(move filename_held)
+    let engine_args: [u64; 1] = [filename_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13138, "TextServer", "load_support_data", 2323990056, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.get_support_data_filename(this: godot.TextServer) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13139, "TextServer", "get_support_data_filename", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.get_support_data_info(this: godot.TextServer) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13140, "TextServer", "get_support_data_info", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.save_support_data<A: ?Discard + godot.Text>(this: godot.TextServer, filename: A) -> bool needs { godot.Engine } {
+    let filename_held = godot.Passed.text(4, filename)
+    defer godot.Passed.drop(move filename_held)
+    let engine_args: [u64; 1] = [filename_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13141, "TextServer", "save_support_data", 3927539163, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.get_support_data(this: godot.TextServer) -> godot.PackedByteArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(13142, "TextServer", "get_support_data", 2362200018, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    godot.PackedByteArray.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.is_locale_using_support_data<A: ?Discard + godot.Text>(this: godot.TextServer, locale: A) -> bool needs { godot.Engine } {
+    let locale_held = godot.Passed.text(4, locale)
+    defer godot.Passed.drop(move locale_held)
+    let engine_args: [u64; 1] = [locale_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13143, "TextServer", "is_locale_using_support_data", 3927539163, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.is_locale_right_to_left<A: ?Discard + godot.Text>(this: godot.TextServer, locale: A) -> bool needs { godot.Engine } {
+    let locale_held = godot.Passed.text(4, locale)
+    defer godot.Passed.drop(move locale_held)
+    let engine_args: [u64; 1] = [locale_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13144, "TextServer", "is_locale_right_to_left", 3927539163, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.name_to_tag<A: ?Discard + godot.Text>(this: godot.TextServer, name: A) -> i64 needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13145, "TextServer", "name_to_tag", 1321353865, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.tag_to_name(this: godot.TextServer, tag: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [tag.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13146, "TextServer", "tag_to_name", 844755477, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.has(this: godot.TextServer, rid: godot.RID) -> bool needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 1] = [rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13147, "TextServer", "has", 3521089500, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.free_rid(this: godot.TextServer, rid: godot.RID) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 1] = [rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13148, "TextServer", "free_rid", 2722037293, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.create_font(this: godot.TextServer) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13149, "TextServer", "create_font", 529393457, this.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.create_font_linked_variation(this: godot.TextServer, font_rid: godot.RID) -> godot.RID needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13150, "TextServer", "create_font_linked_variation", 41030802, this.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_set_data(this: godot.TextServer, font_rid: godot.RID, data: godot.PackedByteArray) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let data_words = data.raw_words()
+    let engine_args: [u64; 3] = [font_rid_words[0], data_words[0], data_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13151, "TextServer", "font_set_data", 1355495400, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_set_face_index(this: godot.TextServer, font_rid: godot.RID, face_index: i64) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], face_index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13152, "TextServer", "font_set_face_index", 3411492887, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_face_index(this: godot.TextServer, font_rid: godot.RID) -> i64 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13153, "TextServer", "font_get_face_index", 2198884583, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.font_get_face_count(this: godot.TextServer, font_rid: godot.RID) -> i64 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13154, "TextServer", "font_get_face_count", 2198884583, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.font_set_style(this: godot.TextServer, font_rid: godot.RID, style: godot.TextServer.FontStyle) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], style.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13155, "TextServer", "font_set_style", 898466325, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_style(this: godot.TextServer, font_rid: godot.RID) -> godot.TextServer.FontStyle needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13156, "TextServer", "font_get_style", 3082502592, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.FontStyle { value: engine_ret[0].to_i64() }
+}
+
+pub fn TextServer.font_set_name<B: ?Discard + godot.Text>(this: godot.TextServer, font_rid: godot.RID, name: B) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [font_rid_words[0], name_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13157, "TextServer", "font_set_name", 2726140452, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_name(this: godot.TextServer, font_rid: godot.RID) -> godot.GString needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13158, "TextServer", "font_get_name", 642473191, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_get_ot_name_strings(this: godot.TextServer, font_rid: godot.RID) -> godot.Dictionary needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13159, "TextServer", "font_get_ot_name_strings", 1882737106, this.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_set_style_name<B: ?Discard + godot.Text>(this: godot.TextServer, font_rid: godot.RID, name: B) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [font_rid_words[0], name_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13160, "TextServer", "font_set_style_name", 2726140452, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_style_name(this: godot.TextServer, font_rid: godot.RID) -> godot.GString needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13161, "TextServer", "font_get_style_name", 642473191, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_set_weight(this: godot.TextServer, font_rid: godot.RID, weight: i64) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], weight.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13162, "TextServer", "font_set_weight", 3411492887, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_weight(this: godot.TextServer, font_rid: godot.RID) -> i64 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13163, "TextServer", "font_get_weight", 2198884583, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.font_set_stretch(this: godot.TextServer, font_rid: godot.RID, weight: i64) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], weight.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13164, "TextServer", "font_set_stretch", 3411492887, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_stretch(this: godot.TextServer, font_rid: godot.RID) -> i64 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13165, "TextServer", "font_get_stretch", 2198884583, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.font_set_antialiasing(this: godot.TextServer, font_rid: godot.RID, antialiasing: godot.TextServer.FontAntialiasing) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], antialiasing.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13166, "TextServer", "font_set_antialiasing", 958337235, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_antialiasing(this: godot.TextServer, font_rid: godot.RID) -> godot.TextServer.FontAntialiasing needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13167, "TextServer", "font_get_antialiasing", 3389420495, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.FontAntialiasing { value: engine_ret[0].to_i64() }
+}
+
+pub fn TextServer.font_set_disable_embedded_bitmaps(this: godot.TextServer, font_rid: godot.RID, disable_embedded_bitmaps: bool) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], if disable_embedded_bitmaps { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13168, "TextServer", "font_set_disable_embedded_bitmaps", 1265174801, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_disable_embedded_bitmaps(this: godot.TextServer, font_rid: godot.RID) -> bool needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13169, "TextServer", "font_get_disable_embedded_bitmaps", 4155700596, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.font_set_generate_mipmaps(this: godot.TextServer, font_rid: godot.RID, generate_mipmaps: bool) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], if generate_mipmaps { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13170, "TextServer", "font_set_generate_mipmaps", 1265174801, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_generate_mipmaps(this: godot.TextServer, font_rid: godot.RID) -> bool needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13171, "TextServer", "font_get_generate_mipmaps", 4155700596, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.font_set_multichannel_signed_distance_field(this: godot.TextServer, font_rid: godot.RID, msdf: bool) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], if msdf { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13172, "TextServer", "font_set_multichannel_signed_distance_field", 1265174801, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_is_multichannel_signed_distance_field(this: godot.TextServer, font_rid: godot.RID) -> bool needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13173, "TextServer", "font_is_multichannel_signed_distance_field", 4155700596, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.font_set_msdf_pixel_range(this: godot.TextServer, font_rid: godot.RID, msdf_pixel_range: i64) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], msdf_pixel_range.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13174, "TextServer", "font_set_msdf_pixel_range", 3411492887, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_msdf_pixel_range(this: godot.TextServer, font_rid: godot.RID) -> i64 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13175, "TextServer", "font_get_msdf_pixel_range", 2198884583, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.font_set_msdf_size(this: godot.TextServer, font_rid: godot.RID, msdf_size: i64) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], msdf_size.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13176, "TextServer", "font_set_msdf_size", 3411492887, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_msdf_size(this: godot.TextServer, font_rid: godot.RID) -> i64 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13177, "TextServer", "font_get_msdf_size", 2198884583, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.font_set_fixed_size(this: godot.TextServer, font_rid: godot.RID, fixed_size: i64) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], fixed_size.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13178, "TextServer", "font_set_fixed_size", 3411492887, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_fixed_size(this: godot.TextServer, font_rid: godot.RID) -> i64 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13179, "TextServer", "font_get_fixed_size", 2198884583, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.font_set_fixed_size_scale_mode(this: godot.TextServer, font_rid: godot.RID, fixed_size_scale_mode: godot.TextServer.FixedSizeScaleMode) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], fixed_size_scale_mode.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13180, "TextServer", "font_set_fixed_size_scale_mode", 1029390307, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_fixed_size_scale_mode(this: godot.TextServer, font_rid: godot.RID) -> godot.TextServer.FixedSizeScaleMode needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13181, "TextServer", "font_get_fixed_size_scale_mode", 4113120379, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.FixedSizeScaleMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn TextServer.font_set_allow_system_fallback(this: godot.TextServer, font_rid: godot.RID, allow_system_fallback: bool) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], if allow_system_fallback { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13182, "TextServer", "font_set_allow_system_fallback", 1265174801, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_is_allow_system_fallback(this: godot.TextServer, font_rid: godot.RID) -> bool needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13183, "TextServer", "font_is_allow_system_fallback", 4155700596, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.font_clear_system_fallback_cache(this: godot.TextServer) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13184, "TextServer", "font_clear_system_fallback_cache", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_set_force_autohinter(this: godot.TextServer, font_rid: godot.RID, force_autohinter: bool) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], if force_autohinter { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13185, "TextServer", "font_set_force_autohinter", 1265174801, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_is_force_autohinter(this: godot.TextServer, font_rid: godot.RID) -> bool needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13186, "TextServer", "font_is_force_autohinter", 4155700596, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.font_set_modulate_color_glyphs(this: godot.TextServer, font_rid: godot.RID, modulate: bool) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], if modulate { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13187, "TextServer", "font_set_modulate_color_glyphs", 1265174801, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_is_modulate_color_glyphs(this: godot.TextServer, font_rid: godot.RID) -> bool needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13188, "TextServer", "font_is_modulate_color_glyphs", 4155700596, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.font_get_palette_count(this: godot.TextServer, font_rid: godot.RID) -> i64 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13189, "TextServer", "font_get_palette_count", 2198884583, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.font_get_palette_name(this: godot.TextServer, font_rid: godot.RID, index: i64) -> godot.GString needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13190, "TextServer", "font_get_palette_name", 1464764419, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_get_palette_colors(this: godot.TextServer, font_rid: godot.RID, index: i64) -> godot.PackedColorArray needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(13191, "TextServer", "font_get_palette_colors", 1595517857, this.parent.pointer, engine_args, engine_offsets, 37, mut engine_ret)
+    godot.PackedColorArray.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_set_palette_custom_colors(this: godot.TextServer, font_rid: godot.RID, colors: godot.PackedColorArray) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let colors_words = colors.raw_words()
+    let engine_args: [u64; 3] = [font_rid_words[0], colors_words[0], colors_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13192, "TextServer", "font_set_palette_custom_colors", 4037098590, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_palette_custom_colors(this: godot.TextServer, font_rid: godot.RID) -> godot.PackedColorArray needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(13193, "TextServer", "font_get_palette_custom_colors", 1569415609, this.parent.pointer, engine_args, engine_offsets, 37, mut engine_ret)
+    godot.PackedColorArray.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_get_used_palette(this: godot.TextServer, font_rid: godot.RID) -> i64 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13194, "TextServer", "font_get_used_palette", 2198884583, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.font_set_used_palette(this: godot.TextServer, font_rid: godot.RID, index: i64) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13195, "TextServer", "font_set_used_palette", 3411492887, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_set_hinting(this: godot.TextServer, font_rid: godot.RID, hinting: godot.TextServer.Hinting) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], hinting.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13196, "TextServer", "font_set_hinting", 1520010864, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_hinting(this: godot.TextServer, font_rid: godot.RID) -> godot.TextServer.Hinting needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13197, "TextServer", "font_get_hinting", 3971592737, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.Hinting { value: engine_ret[0].to_i64() }
+}
+
+pub fn TextServer.font_set_subpixel_positioning(this: godot.TextServer, font_rid: godot.RID, subpixel_positioning: godot.TextServer.SubpixelPositioning) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], subpixel_positioning.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13198, "TextServer", "font_set_subpixel_positioning", 3830459669, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_subpixel_positioning(this: godot.TextServer, font_rid: godot.RID) -> godot.TextServer.SubpixelPositioning needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13199, "TextServer", "font_get_subpixel_positioning", 2752233671, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.SubpixelPositioning { value: engine_ret[0].to_i64() }
+}
+
+pub fn TextServer.font_set_keep_rounding_remainders(this: godot.TextServer, font_rid: godot.RID, keep_rounding_remainders: bool) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], if keep_rounding_remainders { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13200, "TextServer", "font_set_keep_rounding_remainders", 1265174801, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_keep_rounding_remainders(this: godot.TextServer, font_rid: godot.RID) -> bool needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13201, "TextServer", "font_get_keep_rounding_remainders", 4155700596, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.font_set_embolden(this: godot.TextServer, font_rid: godot.RID, strength: f64) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], strength.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13202, "TextServer", "font_set_embolden", 1794382983, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_embolden(this: godot.TextServer, font_rid: godot.RID) -> f64 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13203, "TextServer", "font_get_embolden", 866169185, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn TextServer.font_set_spacing(this: godot.TextServer, font_rid: godot.RID, spacing: godot.TextServer.SpacingType, value: i64) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 3] = [font_rid_words[0], spacing.value.to_u64(), value.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13204, "TextServer", "font_set_spacing", 1307259930, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_spacing(this: godot.TextServer, font_rid: godot.RID, spacing: godot.TextServer.SpacingType) -> i64 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], spacing.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13205, "TextServer", "font_get_spacing", 1213653558, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.font_set_baseline_offset(this: godot.TextServer, font_rid: godot.RID, baseline_offset: f64) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], baseline_offset.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13206, "TextServer", "font_set_baseline_offset", 1794382983, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_baseline_offset(this: godot.TextServer, font_rid: godot.RID) -> f64 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13207, "TextServer", "font_get_baseline_offset", 866169185, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn TextServer.font_set_transform(this: godot.TextServer, font_rid: godot.RID, transform: godot.Transform2D) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let transform_words = transform.raw_words()
+    let engine_args: [u64; 4] = [font_rid_words[0], transform_words[0], transform_words[1], transform_words[2]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13208, "TextServer", "font_set_transform", 1246044741, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_transform(this: godot.TextServer, font_rid: godot.RID) -> godot.Transform2D needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(13209, "TextServer", "font_get_transform", 213527486, this.parent.pointer, engine_args, engine_offsets, 11, mut engine_ret)
+    godot.Transform2D.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_set_variation_coordinates(this: godot.TextServer, font_rid: godot.RID, variation_coordinates: godot.Dictionary) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let variation_coordinates_words = variation_coordinates.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], variation_coordinates_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13210, "TextServer", "font_set_variation_coordinates", 1217542888, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_variation_coordinates(this: godot.TextServer, font_rid: godot.RID) -> godot.Dictionary needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13211, "TextServer", "font_get_variation_coordinates", 1882737106, this.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_set_oversampling(this: godot.TextServer, font_rid: godot.RID, oversampling: f64) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], oversampling.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13212, "TextServer", "font_set_oversampling", 1794382983, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_oversampling(this: godot.TextServer, font_rid: godot.RID) -> f64 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13213, "TextServer", "font_get_oversampling", 866169185, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn TextServer.font_get_size_cache_list(this: godot.TextServer, font_rid: godot.RID) -> godot.Array needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13214, "TextServer", "font_get_size_cache_list", 2684255073, this.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_clear_size_cache(this: godot.TextServer, font_rid: godot.RID) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13215, "TextServer", "font_clear_size_cache", 2722037293, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_remove_size_cache(this: godot.TextServer, font_rid: godot.RID, size: godot.Vector2i) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let size_words = size.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], size_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13216, "TextServer", "font_remove_size_cache", 2450610377, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_size_cache_info(this: godot.TextServer, font_rid: godot.RID) -> godot.Array needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13217, "TextServer", "font_get_size_cache_info", 2684255073, this.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_set_ascent(this: godot.TextServer, font_rid: godot.RID, size: i64, ascent: f64) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 3] = [font_rid_words[0], size.to_u64(), ascent.to_bits()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13218, "TextServer", "font_set_ascent", 1892459533, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_ascent(this: godot.TextServer, font_rid: godot.RID, size: i64) -> f64 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], size.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13219, "TextServer", "font_get_ascent", 755457166, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn TextServer.font_set_descent(this: godot.TextServer, font_rid: godot.RID, size: i64, descent: f64) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 3] = [font_rid_words[0], size.to_u64(), descent.to_bits()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13220, "TextServer", "font_set_descent", 1892459533, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_descent(this: godot.TextServer, font_rid: godot.RID, size: i64) -> f64 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], size.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13221, "TextServer", "font_get_descent", 755457166, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn TextServer.font_set_underline_position(this: godot.TextServer, font_rid: godot.RID, size: i64, underline_position: f64) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 3] = [font_rid_words[0], size.to_u64(), underline_position.to_bits()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13222, "TextServer", "font_set_underline_position", 1892459533, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_underline_position(this: godot.TextServer, font_rid: godot.RID, size: i64) -> f64 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], size.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13223, "TextServer", "font_get_underline_position", 755457166, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn TextServer.font_set_underline_thickness(this: godot.TextServer, font_rid: godot.RID, size: i64, underline_thickness: f64) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 3] = [font_rid_words[0], size.to_u64(), underline_thickness.to_bits()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13224, "TextServer", "font_set_underline_thickness", 1892459533, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_underline_thickness(this: godot.TextServer, font_rid: godot.RID, size: i64) -> f64 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], size.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13225, "TextServer", "font_get_underline_thickness", 755457166, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn TextServer.font_set_scale(this: godot.TextServer, font_rid: godot.RID, size: i64, scale: f64) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 3] = [font_rid_words[0], size.to_u64(), scale.to_bits()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13226, "TextServer", "font_set_scale", 1892459533, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_scale(this: godot.TextServer, font_rid: godot.RID, size: i64) -> f64 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], size.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13227, "TextServer", "font_get_scale", 755457166, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn TextServer.font_get_texture_count(this: godot.TextServer, font_rid: godot.RID, size: godot.Vector2i) -> i64 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let size_words = size.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], size_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13228, "TextServer", "font_get_texture_count", 1311001310, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.font_clear_textures(this: godot.TextServer, font_rid: godot.RID, size: godot.Vector2i) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let size_words = size.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], size_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13229, "TextServer", "font_clear_textures", 2450610377, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_remove_texture(this: godot.TextServer, font_rid: godot.RID, size: godot.Vector2i, texture_index: i64) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let size_words = size.raw_words()
+    let engine_args: [u64; 3] = [font_rid_words[0], size_words[0], texture_index.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13230, "TextServer", "font_remove_texture", 3810512262, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_set_texture_image<D: ?Discard + godot.Handle + godot.IsImage>(this: godot.TextServer, font_rid: godot.RID, size: godot.Vector2i, texture_index: i64, image: D) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let size_words = size.raw_words()
+    let engine_args: [u64; 4] = [font_rid_words[0], size_words[0], texture_index.to_u64(), image.object_address()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13231, "TextServer", "font_set_texture_image", 2354485091, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_texture_image(this: godot.TextServer, font_rid: godot.RID, size: godot.Vector2i, texture_index: i64) -> godot.Image needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let size_words = size.raw_words()
+    let engine_args: [u64; 3] = [font_rid_words[0], size_words[0], texture_index.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13232, "TextServer", "font_get_texture_image", 2451761155, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Image.from_address(engine_ret[0])
+}
+
+pub fn TextServer.font_set_texture_offsets(this: godot.TextServer, font_rid: godot.RID, size: godot.Vector2i, texture_index: i64, offset: godot.PackedInt32Array) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let size_words = size.raw_words()
+    let offset_words = offset.raw_words()
+    let engine_args: [u64; 5] = [font_rid_words[0], size_words[0], texture_index.to_u64(), offset_words[0], offset_words[1]]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13233, "TextServer", "font_set_texture_offsets", 3005398047, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_texture_offsets(this: godot.TextServer, font_rid: godot.RID, size: godot.Vector2i, texture_index: i64) -> godot.PackedInt32Array needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let size_words = size.raw_words()
+    let engine_args: [u64; 3] = [font_rid_words[0], size_words[0], texture_index.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(13234, "TextServer", "font_get_texture_offsets", 3420028887, this.parent.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    godot.PackedInt32Array.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_get_glyph_list(this: godot.TextServer, font_rid: godot.RID, size: godot.Vector2i) -> godot.PackedInt32Array needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let size_words = size.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], size_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(13235, "TextServer", "font_get_glyph_list", 46086620, this.parent.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    godot.PackedInt32Array.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_clear_glyphs(this: godot.TextServer, font_rid: godot.RID, size: godot.Vector2i) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let size_words = size.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], size_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13236, "TextServer", "font_clear_glyphs", 2450610377, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_remove_glyph(this: godot.TextServer, font_rid: godot.RID, size: godot.Vector2i, glyph: i64) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let size_words = size.raw_words()
+    let engine_args: [u64; 3] = [font_rid_words[0], size_words[0], glyph.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13237, "TextServer", "font_remove_glyph", 3810512262, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_glyph_advance(this: godot.TextServer, font_rid: godot.RID, size: i64, glyph: i64) -> godot.Vector2 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 3] = [font_rid_words[0], size.to_u64(), glyph.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13238, "TextServer", "font_get_glyph_advance", 2555689501, this.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_set_glyph_advance(this: godot.TextServer, font_rid: godot.RID, size: i64, glyph: i64, advance: godot.Vector2) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let advance_words = advance.raw_words()
+    let engine_args: [u64; 4] = [font_rid_words[0], size.to_u64(), glyph.to_u64(), advance_words[0]]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13239, "TextServer", "font_set_glyph_advance", 3219397315, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_glyph_offset(this: godot.TextServer, font_rid: godot.RID, size: godot.Vector2i, glyph: i64) -> godot.Vector2 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let size_words = size.raw_words()
+    let engine_args: [u64; 3] = [font_rid_words[0], size_words[0], glyph.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13240, "TextServer", "font_get_glyph_offset", 513728628, this.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_set_glyph_offset(this: godot.TextServer, font_rid: godot.RID, size: godot.Vector2i, glyph: i64, offset: godot.Vector2) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let size_words = size.raw_words()
+    let offset_words = offset.raw_words()
+    let engine_args: [u64; 4] = [font_rid_words[0], size_words[0], glyph.to_u64(), offset_words[0]]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13241, "TextServer", "font_set_glyph_offset", 1812632090, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_glyph_size(this: godot.TextServer, font_rid: godot.RID, size: godot.Vector2i, glyph: i64) -> godot.Vector2 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let size_words = size.raw_words()
+    let engine_args: [u64; 3] = [font_rid_words[0], size_words[0], glyph.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13242, "TextServer", "font_get_glyph_size", 513728628, this.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_set_glyph_size(this: godot.TextServer, font_rid: godot.RID, size: godot.Vector2i, glyph: i64, gl_size: godot.Vector2) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let size_words = size.raw_words()
+    let gl_size_words = gl_size.raw_words()
+    let engine_args: [u64; 4] = [font_rid_words[0], size_words[0], glyph.to_u64(), gl_size_words[0]]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13243, "TextServer", "font_set_glyph_size", 1812632090, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_glyph_uv_rect(this: godot.TextServer, font_rid: godot.RID, size: godot.Vector2i, glyph: i64) -> godot.Rect2 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let size_words = size.raw_words()
+    let engine_args: [u64; 3] = [font_rid_words[0], size_words[0], glyph.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(13244, "TextServer", "font_get_glyph_uv_rect", 2274268786, this.parent.pointer, engine_args, engine_offsets, 7, mut engine_ret)
+    godot.Rect2.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_set_glyph_uv_rect(this: godot.TextServer, font_rid: godot.RID, size: godot.Vector2i, glyph: i64, uv_rect: godot.Rect2) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let size_words = size.raw_words()
+    let uv_rect_words = uv_rect.raw_words()
+    let engine_args: [u64; 5] = [font_rid_words[0], size_words[0], glyph.to_u64(), uv_rect_words[0], uv_rect_words[1]]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13245, "TextServer", "font_set_glyph_uv_rect", 1973324081, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_glyph_texture_idx(this: godot.TextServer, font_rid: godot.RID, size: godot.Vector2i, glyph: i64) -> i64 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let size_words = size.raw_words()
+    let engine_args: [u64; 3] = [font_rid_words[0], size_words[0], glyph.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13246, "TextServer", "font_get_glyph_texture_idx", 4292800474, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.font_set_glyph_texture_idx(this: godot.TextServer, font_rid: godot.RID, size: godot.Vector2i, glyph: i64, texture_idx: i64) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let size_words = size.raw_words()
+    let engine_args: [u64; 4] = [font_rid_words[0], size_words[0], glyph.to_u64(), texture_idx.to_u64()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13247, "TextServer", "font_set_glyph_texture_idx", 4254580980, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_glyph_texture_rid(this: godot.TextServer, font_rid: godot.RID, size: godot.Vector2i, glyph: i64) -> godot.RID needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let size_words = size.raw_words()
+    let engine_args: [u64; 3] = [font_rid_words[0], size_words[0], glyph.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13248, "TextServer", "font_get_glyph_texture_rid", 1451696141, this.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_get_glyph_texture_size(this: godot.TextServer, font_rid: godot.RID, size: godot.Vector2i, glyph: i64) -> godot.Vector2 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let size_words = size.raw_words()
+    let engine_args: [u64; 3] = [font_rid_words[0], size_words[0], glyph.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13249, "TextServer", "font_get_glyph_texture_size", 513728628, this.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_get_glyph_contours(this: godot.TextServer, font: godot.RID, size: i64, index: i64) -> godot.Dictionary needs { godot.Engine } {
+    let font_words = font.raw_words()
+    let engine_args: [u64; 3] = [font_words[0], size.to_u64(), index.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13250, "TextServer", "font_get_glyph_contours", 2903964473, this.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_get_kerning_list(this: godot.TextServer, font_rid: godot.RID, size: i64) -> godot.Array needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], size.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13251, "TextServer", "font_get_kerning_list", 1778388067, this.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_clear_kerning_map(this: godot.TextServer, font_rid: godot.RID, size: i64) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], size.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13252, "TextServer", "font_clear_kerning_map", 3411492887, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_remove_kerning(this: godot.TextServer, font_rid: godot.RID, size: i64, glyph_pair: godot.Vector2i) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let glyph_pair_words = glyph_pair.raw_words()
+    let engine_args: [u64; 3] = [font_rid_words[0], size.to_u64(), glyph_pair_words[0]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13253, "TextServer", "font_remove_kerning", 2141860016, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_set_kerning(this: godot.TextServer, font_rid: godot.RID, size: i64, glyph_pair: godot.Vector2i, kerning: godot.Vector2) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let glyph_pair_words = glyph_pair.raw_words()
+    let kerning_words = kerning.raw_words()
+    let engine_args: [u64; 4] = [font_rid_words[0], size.to_u64(), glyph_pair_words[0], kerning_words[0]]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13254, "TextServer", "font_set_kerning", 3630965883, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_kerning(this: godot.TextServer, font_rid: godot.RID, size: i64, glyph_pair: godot.Vector2i) -> godot.Vector2 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let glyph_pair_words = glyph_pair.raw_words()
+    let engine_args: [u64; 3] = [font_rid_words[0], size.to_u64(), glyph_pair_words[0]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13255, "TextServer", "font_get_kerning", 1019980169, this.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_get_glyph_index(this: godot.TextServer, font_rid: godot.RID, size: i64, char: i64, variation_selector: i64) -> i64 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 4] = [font_rid_words[0], size.to_u64(), char.to_u64(), variation_selector.to_u64()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13256, "TextServer", "font_get_glyph_index", 1765635060, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.font_get_char_from_glyph_index(this: godot.TextServer, font_rid: godot.RID, size: i64, glyph_index: i64) -> i64 needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 3] = [font_rid_words[0], size.to_u64(), glyph_index.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13257, "TextServer", "font_get_char_from_glyph_index", 2156738276, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.font_has_char(this: godot.TextServer, font_rid: godot.RID, char: i64) -> bool needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], char.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13258, "TextServer", "font_has_char", 3120086654, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.font_get_supported_chars(this: godot.TextServer, font_rid: godot.RID) -> godot.GString needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13259, "TextServer", "font_get_supported_chars", 642473191, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_get_supported_glyphs(this: godot.TextServer, font_rid: godot.RID) -> godot.PackedInt32Array needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(13260, "TextServer", "font_get_supported_glyphs", 788230395, this.parent.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    godot.PackedInt32Array.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_render_range(this: godot.TextServer, font_rid: godot.RID, size: godot.Vector2i, start: i64, end: i64) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let size_words = size.raw_words()
+    let engine_args: [u64; 4] = [font_rid_words[0], size_words[0], start.to_u64(), end.to_u64()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13261, "TextServer", "font_render_range", 4254580980, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_render_glyph(this: godot.TextServer, font_rid: godot.RID, size: godot.Vector2i, index: i64) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let size_words = size.raw_words()
+    let engine_args: [u64; 3] = [font_rid_words[0], size_words[0], index.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13262, "TextServer", "font_render_glyph", 3810512262, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_draw_glyph(this: godot.TextServer, font_rid: godot.RID, canvas: godot.RID, size: i64, pos: godot.Vector2, index: i64, color: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, oversampling: f64 = 0.0) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let canvas_words = canvas.raw_words()
+    let pos_words = pos.raw_words()
+    let color_words = color.raw_words()
+    let engine_args: [u64; 8] = [font_rid_words[0], canvas_words[0], size.to_u64(), pos_words[0], index.to_u64(), color_words[0], color_words[1], oversampling.to_bits()]
+    let engine_offsets: [u32; 7] = [0, 1, 2, 3, 4, 5, 7]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13263, "TextServer", "font_draw_glyph", 3103234926, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_draw_glyph_outline(this: godot.TextServer, font_rid: godot.RID, canvas: godot.RID, size: i64, outline_size: i64, pos: godot.Vector2, index: i64, color: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, oversampling: f64 = 0.0) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let canvas_words = canvas.raw_words()
+    let pos_words = pos.raw_words()
+    let color_words = color.raw_words()
+    let engine_args: [u64; 9] = [font_rid_words[0], canvas_words[0], size.to_u64(), outline_size.to_u64(), pos_words[0], index.to_u64(), color_words[0], color_words[1], oversampling.to_bits()]
+    let engine_offsets: [u32; 8] = [0, 1, 2, 3, 4, 5, 6, 8]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13264, "TextServer", "font_draw_glyph_outline", 1976041553, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_is_language_supported<B: ?Discard + godot.Text>(this: godot.TextServer, font_rid: godot.RID, language: B) -> bool needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let language_held = godot.Passed.text(4, language)
+    defer godot.Passed.drop(move language_held)
+    let engine_args: [u64; 2] = [font_rid_words[0], language_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13265, "TextServer", "font_is_language_supported", 3199320846, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.font_set_language_support_override<B: ?Discard + godot.Text>(this: godot.TextServer, font_rid: godot.RID, language: B, supported: bool) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let language_held = godot.Passed.text(4, language)
+    defer godot.Passed.drop(move language_held)
+    let engine_args: [u64; 3] = [font_rid_words[0], language_held.word(0), if supported { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13266, "TextServer", "font_set_language_support_override", 2313957094, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_language_support_override<B: ?Discard + godot.Text>(this: godot.TextServer, font_rid: godot.RID, language: B) -> bool needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let language_held = godot.Passed.text(4, language)
+    defer godot.Passed.drop(move language_held)
+    let engine_args: [u64; 2] = [font_rid_words[0], language_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13267, "TextServer", "font_get_language_support_override", 2829184646, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.font_remove_language_support_override<B: ?Discard + godot.Text>(this: godot.TextServer, font_rid: godot.RID, language: B) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let language_held = godot.Passed.text(4, language)
+    defer godot.Passed.drop(move language_held)
+    let engine_args: [u64; 2] = [font_rid_words[0], language_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13268, "TextServer", "font_remove_language_support_override", 2726140452, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_language_support_overrides(this: godot.TextServer, font_rid: godot.RID) -> godot.PackedStringArray needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(13269, "TextServer", "font_get_language_support_overrides", 2801473409, this.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_is_script_supported<B: ?Discard + godot.Text>(this: godot.TextServer, font_rid: godot.RID, script: B) -> bool needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let script_held = godot.Passed.text(4, script)
+    defer godot.Passed.drop(move script_held)
+    let engine_args: [u64; 2] = [font_rid_words[0], script_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13270, "TextServer", "font_is_script_supported", 3199320846, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.font_set_script_support_override<B: ?Discard + godot.Text>(this: godot.TextServer, font_rid: godot.RID, script: B, supported: bool) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let script_held = godot.Passed.text(4, script)
+    defer godot.Passed.drop(move script_held)
+    let engine_args: [u64; 3] = [font_rid_words[0], script_held.word(0), if supported { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13271, "TextServer", "font_set_script_support_override", 2313957094, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_script_support_override<B: ?Discard + godot.Text>(this: godot.TextServer, font_rid: godot.RID, script: B) -> bool needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let script_held = godot.Passed.text(4, script)
+    defer godot.Passed.drop(move script_held)
+    let engine_args: [u64; 2] = [font_rid_words[0], script_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13272, "TextServer", "font_get_script_support_override", 2829184646, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.font_remove_script_support_override<B: ?Discard + godot.Text>(this: godot.TextServer, font_rid: godot.RID, script: B) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let script_held = godot.Passed.text(4, script)
+    defer godot.Passed.drop(move script_held)
+    let engine_args: [u64; 2] = [font_rid_words[0], script_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13273, "TextServer", "font_remove_script_support_override", 2726140452, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_script_support_overrides(this: godot.TextServer, font_rid: godot.RID) -> godot.PackedStringArray needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(13274, "TextServer", "font_get_script_support_overrides", 2801473409, this.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_set_opentype_feature_overrides(this: godot.TextServer, font_rid: godot.RID, overrides: godot.Dictionary) needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let overrides_words = overrides.raw_words()
+    let engine_args: [u64; 2] = [font_rid_words[0], overrides_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13275, "TextServer", "font_set_opentype_feature_overrides", 1217542888, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.font_get_opentype_feature_overrides(this: godot.TextServer, font_rid: godot.RID) -> godot.Dictionary needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13276, "TextServer", "font_get_opentype_feature_overrides", 1882737106, this.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_supported_feature_list(this: godot.TextServer, font_rid: godot.RID) -> godot.Dictionary needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13277, "TextServer", "font_supported_feature_list", 1882737106, this.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_supported_variation_list(this: godot.TextServer, font_rid: godot.RID) -> godot.Dictionary needs { godot.Engine } {
+    let font_rid_words = font_rid.raw_words()
+    let engine_args: [u64; 1] = [font_rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13278, "TextServer", "font_supported_variation_list", 1882737106, this.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.font_get_global_oversampling(this: godot.TextServer) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13279, "TextServer", "font_get_global_oversampling", 1740695150, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn TextServer.font_set_global_oversampling(this: godot.TextServer, oversampling: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [oversampling.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13280, "TextServer", "font_set_global_oversampling", 373806689, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.get_hex_code_box_size(this: godot.TextServer, size: i64, index: i64) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 2] = [size.to_u64(), index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13281, "TextServer", "get_hex_code_box_size", 3016396712, this.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.draw_hex_code_box(this: godot.TextServer, canvas: godot.RID, size: i64, pos: godot.Vector2, index: i64, color: godot.Color) needs { godot.Engine } {
+    let canvas_words = canvas.raw_words()
+    let pos_words = pos.raw_words()
+    let color_words = color.raw_words()
+    let engine_args: [u64; 6] = [canvas_words[0], size.to_u64(), pos_words[0], index.to_u64(), color_words[0], color_words[1]]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13282, "TextServer", "draw_hex_code_box", 1602046441, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.create_shaped_text(this: godot.TextServer, direction: godot.TextServer.Direction = godot.TextServer.DIRECTION_AUTO, orientation: godot.TextServer.Orientation = godot.TextServer.ORIENTATION_HORIZONTAL) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 2] = [direction.value.to_u64(), orientation.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13283, "TextServer", "create_shaped_text", 1231398698, this.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_text_clear(this: godot.TextServer, rid: godot.RID) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 1] = [rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13284, "TextServer", "shaped_text_clear", 2722037293, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.shaped_text_duplicate(this: godot.TextServer, rid: godot.RID) -> godot.RID needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 1] = [rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13285, "TextServer", "shaped_text_duplicate", 41030802, this.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_text_set_direction(this: godot.TextServer, shaped: godot.RID, direction: godot.TextServer.Direction = godot.TextServer.DIRECTION_AUTO) needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], direction.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13286, "TextServer", "shaped_text_set_direction", 1551430183, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.shaped_text_get_direction(this: godot.TextServer, shaped: godot.RID) -> godot.TextServer.Direction needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13287, "TextServer", "shaped_text_get_direction", 3065904362, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.Direction { value: engine_ret[0].to_i64() }
+}
+
+pub fn TextServer.shaped_text_get_inferred_direction(this: godot.TextServer, shaped: godot.RID) -> godot.TextServer.Direction needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13288, "TextServer", "shaped_text_get_inferred_direction", 3065904362, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.Direction { value: engine_ret[0].to_i64() }
+}
+
+pub fn TextServer.shaped_text_set_bidi_override(this: godot.TextServer, shaped: godot.RID, override: godot.Array) needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let override_words = override.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], override_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13289, "TextServer", "shaped_text_set_bidi_override", 684822712, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.shaped_text_set_custom_punctuation<B: ?Discard + godot.Text>(this: godot.TextServer, shaped: godot.RID, punct: B) needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let punct_held = godot.Passed.text(4, punct)
+    defer godot.Passed.drop(move punct_held)
+    let engine_args: [u64; 2] = [shaped_words[0], punct_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13290, "TextServer", "shaped_text_set_custom_punctuation", 2726140452, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.shaped_text_get_custom_punctuation(this: godot.TextServer, shaped: godot.RID) -> godot.GString needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13291, "TextServer", "shaped_text_get_custom_punctuation", 642473191, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_text_set_custom_ellipsis(this: godot.TextServer, shaped: godot.RID, char: i64) needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], char.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13292, "TextServer", "shaped_text_set_custom_ellipsis", 3411492887, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.shaped_text_get_custom_ellipsis(this: godot.TextServer, shaped: godot.RID) -> i64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13293, "TextServer", "shaped_text_get_custom_ellipsis", 2198884583, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.shaped_text_set_orientation(this: godot.TextServer, shaped: godot.RID, orientation: godot.TextServer.Orientation = godot.TextServer.ORIENTATION_HORIZONTAL) needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], orientation.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13294, "TextServer", "shaped_text_set_orientation", 3019609126, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.shaped_text_get_orientation(this: godot.TextServer, shaped: godot.RID) -> godot.TextServer.Orientation needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13295, "TextServer", "shaped_text_get_orientation", 3142708106, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.Orientation { value: engine_ret[0].to_i64() }
+}
+
+pub fn TextServer.shaped_text_set_preserve_invalid(this: godot.TextServer, shaped: godot.RID, enabled: bool) needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13296, "TextServer", "shaped_text_set_preserve_invalid", 1265174801, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.shaped_text_get_preserve_invalid(this: godot.TextServer, shaped: godot.RID) -> bool needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13297, "TextServer", "shaped_text_get_preserve_invalid", 4155700596, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.shaped_text_set_preserve_control(this: godot.TextServer, shaped: godot.RID, enabled: bool) needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13298, "TextServer", "shaped_text_set_preserve_control", 1265174801, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.shaped_text_get_preserve_control(this: godot.TextServer, shaped: godot.RID) -> bool needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13299, "TextServer", "shaped_text_get_preserve_control", 4155700596, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.shaped_text_set_spacing(this: godot.TextServer, shaped: godot.RID, spacing: godot.TextServer.SpacingType, value: i64) needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 3] = [shaped_words[0], spacing.value.to_u64(), value.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13300, "TextServer", "shaped_text_set_spacing", 1307259930, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.shaped_text_get_spacing(this: godot.TextServer, shaped: godot.RID, spacing: godot.TextServer.SpacingType) -> i64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], spacing.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13301, "TextServer", "shaped_text_get_spacing", 1213653558, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.shaped_text_add_string<B: ?Discard + godot.Text>(this: godot.TextServer, shaped: godot.RID, text: B, fonts: godot.Array, size: i64, opentype_features: Option<view godot.Dictionary> = .None, language: str = "", meta: Option<view godot.Variant> = .None) -> bool needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let text_held = godot.Passed.text(4, text)
+    defer godot.Passed.drop(move text_held)
+    let fonts_words = fonts.raw_words()
+    let opentype_features_held = godot.Passed.empty(27)
+    defer godot.Passed.drop(move opentype_features_held)
+    let opentype_features_words: [u64; 1] = if opentype_features is .Some(given) { given.raw_words() } else { [opentype_features_held.word(0)] }
+    let language_held = godot.Passed.text(4, language)
+    defer godot.Passed.drop(move language_held)
+    let meta_words: [u64; 3] = if meta is .Some(given) { given.raw_words() } else { [0, 0, 0] }
+    let engine_args: [u64; 9] = [shaped_words[0], text_held.word(0), fonts_words[0], size.to_u64(), opentype_features_words[0], language_held.word(0), meta_words[0], meta_words[1], meta_words[2]]
+    let engine_offsets: [u32; 7] = [0, 1, 2, 3, 4, 5, 6]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13302, "TextServer", "shaped_text_add_string", 623473029, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.shaped_text_add_object<B: ?Discard + godot.Argument>(this: godot.TextServer, shaped: godot.RID, key: B, size: godot.Vector2, inline_align: godot.InlineAlignment = godot.INLINE_ALIGNMENT_CENTER, length: i64 = 1, baseline: f64 = 0.0) -> bool needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let key_held = godot.Passed.variant(key)
+    defer godot.Passed.drop(move key_held)
+    let size_words = size.raw_words()
+    let engine_args: [u64; 8] = [shaped_words[0], key_held.word(0), key_held.word(1), key_held.word(2), size_words[0], inline_align.value.to_u64(), length.to_u64(), baseline.to_bits()]
+    let engine_offsets: [u32; 6] = [0, 1, 4, 5, 6, 7]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13303, "TextServer", "shaped_text_add_object", 3664424789, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.shaped_text_resize_object<B: ?Discard + godot.Argument>(this: godot.TextServer, shaped: godot.RID, key: B, size: godot.Vector2, inline_align: godot.InlineAlignment = godot.INLINE_ALIGNMENT_CENTER, baseline: f64 = 0.0) -> bool needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let key_held = godot.Passed.variant(key)
+    defer godot.Passed.drop(move key_held)
+    let size_words = size.raw_words()
+    let engine_args: [u64; 7] = [shaped_words[0], key_held.word(0), key_held.word(1), key_held.word(2), size_words[0], inline_align.value.to_u64(), baseline.to_bits()]
+    let engine_offsets: [u32; 5] = [0, 1, 4, 5, 6]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13304, "TextServer", "shaped_text_resize_object", 790361552, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.shaped_text_has_object<B: ?Discard + godot.Argument>(this: godot.TextServer, shaped: godot.RID, key: B) -> bool needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let key_held = godot.Passed.variant(key)
+    defer godot.Passed.drop(move key_held)
+    let engine_args: [u64; 4] = [shaped_words[0], key_held.word(0), key_held.word(1), key_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13305, "TextServer", "shaped_text_has_object", 2360964694, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.shaped_get_text(this: godot.TextServer, shaped: godot.RID) -> godot.GString needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13306, "TextServer", "shaped_get_text", 642473191, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_get_span_count(this: godot.TextServer, shaped: godot.RID) -> i64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13307, "TextServer", "shaped_get_span_count", 2198884583, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.shaped_get_span_meta(this: godot.TextServer, shaped: godot.RID, index: i64) -> godot.Variant needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(13308, "TextServer", "shaped_get_span_meta", 4069510997, this.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_get_span_embedded_object(this: godot.TextServer, shaped: godot.RID, index: i64) -> godot.Variant needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(13309, "TextServer", "shaped_get_span_embedded_object", 4069510997, this.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_get_span_text(this: godot.TextServer, shaped: godot.RID, index: i64) -> godot.GString needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13310, "TextServer", "shaped_get_span_text", 1464764419, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_get_span_object(this: godot.TextServer, shaped: godot.RID, index: i64) -> godot.Variant needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(13311, "TextServer", "shaped_get_span_object", 4069510997, this.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_set_span_update_font(this: godot.TextServer, shaped: godot.RID, index: i64, fonts: godot.Array, size: i64, opentype_features: Option<view godot.Dictionary> = .None) needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let fonts_words = fonts.raw_words()
+    let opentype_features_held = godot.Passed.empty(27)
+    defer godot.Passed.drop(move opentype_features_held)
+    let opentype_features_words: [u64; 1] = if opentype_features is .Some(given) { given.raw_words() } else { [opentype_features_held.word(0)] }
+    let engine_args: [u64; 5] = [shaped_words[0], index.to_u64(), fonts_words[0], size.to_u64(), opentype_features_words[0]]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13312, "TextServer", "shaped_set_span_update_font", 2022725822, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.shaped_get_run_count(this: godot.TextServer, shaped: godot.RID) -> i64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13313, "TextServer", "shaped_get_run_count", 2198884583, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.shaped_get_run_text(this: godot.TextServer, shaped: godot.RID, index: i64) -> godot.GString needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13314, "TextServer", "shaped_get_run_text", 1464764419, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_get_run_range(this: godot.TextServer, shaped: godot.RID, index: i64) -> godot.Vector2i needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13315, "TextServer", "shaped_get_run_range", 4069534484, this.parent.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    godot.Vector2i.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_get_run_glyph_range(this: godot.TextServer, shaped: godot.RID, index: i64) -> godot.Vector2i needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13316, "TextServer", "shaped_get_run_glyph_range", 4069534484, this.parent.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    godot.Vector2i.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_get_run_font_rid(this: godot.TextServer, shaped: godot.RID, index: i64) -> godot.RID needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13317, "TextServer", "shaped_get_run_font_rid", 1066463050, this.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_get_run_font_size(this: godot.TextServer, shaped: godot.RID, index: i64) -> i64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13318, "TextServer", "shaped_get_run_font_size", 1120910005, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.shaped_get_run_language(this: godot.TextServer, shaped: godot.RID, index: i64) -> godot.GString needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13319, "TextServer", "shaped_get_run_language", 1464764419, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_get_run_direction(this: godot.TextServer, shaped: godot.RID, index: i64) -> godot.TextServer.Direction needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13320, "TextServer", "shaped_get_run_direction", 2413896864, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.Direction { value: engine_ret[0].to_i64() }
+}
+
+pub fn TextServer.shaped_get_run_object(this: godot.TextServer, shaped: godot.RID, index: i64) -> godot.Variant needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(13321, "TextServer", "shaped_get_run_object", 4069510997, this.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_text_substr(this: godot.TextServer, shaped: godot.RID, start: i64, length: i64) -> godot.RID needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 3] = [shaped_words[0], start.to_u64(), length.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13322, "TextServer", "shaped_text_substr", 1937682086, this.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_text_get_parent(this: godot.TextServer, shaped: godot.RID) -> godot.RID needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13323, "TextServer", "shaped_text_get_parent", 3814569979, this.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_text_fit_to_width(this: godot.TextServer, shaped: godot.RID, width: f64, justification_flags: godot.TextServer.JustificationFlag = godot.TextServer.JustificationFlag { value: 3 }) -> f64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 3] = [shaped_words[0], width.to_bits(), justification_flags.value.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13324, "TextServer", "shaped_text_fit_to_width", 530670926, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn TextServer.shaped_text_tab_align(this: godot.TextServer, shaped: godot.RID, tab_stops: godot.PackedFloat32Array) -> f64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let tab_stops_words = tab_stops.raw_words()
+    let engine_args: [u64; 3] = [shaped_words[0], tab_stops_words[0], tab_stops_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13325, "TextServer", "shaped_text_tab_align", 1283669550, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn TextServer.shaped_text_shape(this: godot.TextServer, shaped: godot.RID) -> bool needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13326, "TextServer", "shaped_text_shape", 3521089500, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.shaped_text_is_ready(this: godot.TextServer, shaped: godot.RID) -> bool needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13327, "TextServer", "shaped_text_is_ready", 4155700596, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.shaped_text_has_visible_chars(this: godot.TextServer, shaped: godot.RID) -> bool needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13328, "TextServer", "shaped_text_has_visible_chars", 4155700596, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.shaped_text_get_glyphs(this: godot.TextServer, shaped: godot.RID) -> godot.Array needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13329, "TextServer", "shaped_text_get_glyphs", 2684255073, this.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_text_sort_logical(this: godot.TextServer, shaped: godot.RID) -> godot.Array needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13330, "TextServer", "shaped_text_sort_logical", 2670461153, this.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_text_get_glyph_count(this: godot.TextServer, shaped: godot.RID) -> i64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13331, "TextServer", "shaped_text_get_glyph_count", 2198884583, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.shaped_text_get_range(this: godot.TextServer, shaped: godot.RID) -> godot.Vector2i needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13332, "TextServer", "shaped_text_get_range", 733700038, this.parent.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    godot.Vector2i.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_text_get_line_breaks_adv(this: godot.TextServer, shaped: godot.RID, width: godot.PackedFloat32Array, start: i64 = 0, once: bool = true, break_flags: godot.TextServer.LineBreakFlag = godot.TextServer.LineBreakFlag { value: 3 }) -> godot.PackedInt32Array needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let width_words = width.raw_words()
+    let engine_args: [u64; 6] = [shaped_words[0], width_words[0], width_words[1], start.to_u64(), if once { 1 } else { 0 }, break_flags.value.to_u64()]
+    let engine_offsets: [u32; 5] = [0, 1, 3, 4, 5]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(13333, "TextServer", "shaped_text_get_line_breaks_adv", 2376991424, this.parent.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    godot.PackedInt32Array.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_text_get_line_breaks(this: godot.TextServer, shaped: godot.RID, width: f64, start: i64 = 0, break_flags: godot.TextServer.LineBreakFlag = godot.TextServer.LineBreakFlag { value: 3 }) -> godot.PackedInt32Array needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 4] = [shaped_words[0], width.to_bits(), start.to_u64(), break_flags.value.to_u64()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(13334, "TextServer", "shaped_text_get_line_breaks", 2651359741, this.parent.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    godot.PackedInt32Array.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_text_get_word_breaks(this: godot.TextServer, shaped: godot.RID, grapheme_flags: godot.TextServer.GraphemeFlag = godot.TextServer.GraphemeFlag { value: 264 }, skip_grapheme_flags: godot.TextServer.GraphemeFlag = godot.TextServer.GRAPHEME_IS_VIRTUAL) -> godot.PackedInt32Array needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 3] = [shaped_words[0], grapheme_flags.value.to_u64(), skip_grapheme_flags.value.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(13335, "TextServer", "shaped_text_get_word_breaks", 4099476853, this.parent.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    godot.PackedInt32Array.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_text_get_trim_pos(this: godot.TextServer, shaped: godot.RID) -> i64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13336, "TextServer", "shaped_text_get_trim_pos", 2198884583, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.shaped_text_get_ellipsis_pos(this: godot.TextServer, shaped: godot.RID) -> i64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13337, "TextServer", "shaped_text_get_ellipsis_pos", 2198884583, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.shaped_text_get_ellipsis_glyphs(this: godot.TextServer, shaped: godot.RID) -> godot.Array needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13338, "TextServer", "shaped_text_get_ellipsis_glyphs", 2684255073, this.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_text_get_ellipsis_glyph_count(this: godot.TextServer, shaped: godot.RID) -> i64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13339, "TextServer", "shaped_text_get_ellipsis_glyph_count", 2198884583, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.shaped_text_overrun_trim_to_width(this: godot.TextServer, shaped: godot.RID, width: f64 = 0.0, overrun_trim_flags: godot.TextServer.TextOverrunFlag = godot.TextServer.OVERRUN_NO_TRIM) needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 3] = [shaped_words[0], width.to_bits(), overrun_trim_flags.value.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13340, "TextServer", "shaped_text_overrun_trim_to_width", 2723146520, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.shaped_text_get_objects(this: godot.TextServer, shaped: godot.RID) -> godot.Array needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13341, "TextServer", "shaped_text_get_objects", 2684255073, this.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_text_get_object_rect<B: ?Discard + godot.Argument>(this: godot.TextServer, shaped: godot.RID, key: B) -> godot.Rect2 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let key_held = godot.Passed.variant(key)
+    defer godot.Passed.drop(move key_held)
+    let engine_args: [u64; 4] = [shaped_words[0], key_held.word(0), key_held.word(1), key_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(13342, "TextServer", "shaped_text_get_object_rect", 447978354, this.parent.pointer, engine_args, engine_offsets, 7, mut engine_ret)
+    godot.Rect2.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_text_get_object_range<B: ?Discard + godot.Argument>(this: godot.TextServer, shaped: godot.RID, key: B) -> godot.Vector2i needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let key_held = godot.Passed.variant(key)
+    defer godot.Passed.drop(move key_held)
+    let engine_args: [u64; 4] = [shaped_words[0], key_held.word(0), key_held.word(1), key_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13343, "TextServer", "shaped_text_get_object_range", 2524675647, this.parent.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    godot.Vector2i.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_text_get_object_glyph<B: ?Discard + godot.Argument>(this: godot.TextServer, shaped: godot.RID, key: B) -> i64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let key_held = godot.Passed.variant(key)
+    defer godot.Passed.drop(move key_held)
+    let engine_args: [u64; 4] = [shaped_words[0], key_held.word(0), key_held.word(1), key_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13344, "TextServer", "shaped_text_get_object_glyph", 1260085030, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.shaped_text_get_size(this: godot.TextServer, shaped: godot.RID) -> godot.Vector2 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13345, "TextServer", "shaped_text_get_size", 2440833711, this.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_text_get_ascent(this: godot.TextServer, shaped: godot.RID) -> f64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13346, "TextServer", "shaped_text_get_ascent", 866169185, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn TextServer.shaped_text_get_descent(this: godot.TextServer, shaped: godot.RID) -> f64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13347, "TextServer", "shaped_text_get_descent", 866169185, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn TextServer.shaped_text_get_width(this: godot.TextServer, shaped: godot.RID) -> f64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13348, "TextServer", "shaped_text_get_width", 866169185, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn TextServer.shaped_text_get_underline_position(this: godot.TextServer, shaped: godot.RID) -> f64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13349, "TextServer", "shaped_text_get_underline_position", 866169185, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn TextServer.shaped_text_get_underline_thickness(this: godot.TextServer, shaped: godot.RID) -> f64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13350, "TextServer", "shaped_text_get_underline_thickness", 866169185, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn TextServer.shaped_text_get_carets(this: godot.TextServer, shaped: godot.RID, position: i64) -> godot.Dictionary needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], position.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13351, "TextServer", "shaped_text_get_carets", 1574219346, this.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_text_get_selection(this: godot.TextServer, shaped: godot.RID, start: i64, end: i64) -> godot.PackedVector2Array needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 3] = [shaped_words[0], start.to_u64(), end.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(13352, "TextServer", "shaped_text_get_selection", 3714187733, this.parent.pointer, engine_args, engine_offsets, 35, mut engine_ret)
+    godot.PackedVector2Array.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_text_hit_test_grapheme(this: godot.TextServer, shaped: godot.RID, coords: f64) -> i64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], coords.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13353, "TextServer", "shaped_text_hit_test_grapheme", 3149310417, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.shaped_text_hit_test_position(this: godot.TextServer, shaped: godot.RID, coords: f64) -> i64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], coords.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13354, "TextServer", "shaped_text_hit_test_position", 3149310417, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.shaped_text_get_grapheme_bounds(this: godot.TextServer, shaped: godot.RID, pos: i64) -> godot.Vector2 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], pos.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13355, "TextServer", "shaped_text_get_grapheme_bounds", 2546185844, this.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_text_next_grapheme_pos(this: godot.TextServer, shaped: godot.RID, pos: i64) -> i64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], pos.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13356, "TextServer", "shaped_text_next_grapheme_pos", 1120910005, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.shaped_text_prev_grapheme_pos(this: godot.TextServer, shaped: godot.RID, pos: i64) -> i64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], pos.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13357, "TextServer", "shaped_text_prev_grapheme_pos", 1120910005, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.shaped_text_get_character_breaks(this: godot.TextServer, shaped: godot.RID) -> godot.PackedInt32Array needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 1] = [shaped_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(13358, "TextServer", "shaped_text_get_character_breaks", 788230395, this.parent.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    godot.PackedInt32Array.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.shaped_text_next_character_pos(this: godot.TextServer, shaped: godot.RID, pos: i64) -> i64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], pos.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13359, "TextServer", "shaped_text_next_character_pos", 1120910005, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.shaped_text_prev_character_pos(this: godot.TextServer, shaped: godot.RID, pos: i64) -> i64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], pos.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13360, "TextServer", "shaped_text_prev_character_pos", 1120910005, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.shaped_text_closest_character_pos(this: godot.TextServer, shaped: godot.RID, pos: i64) -> i64 needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 2] = [shaped_words[0], pos.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13361, "TextServer", "shaped_text_closest_character_pos", 1120910005, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.shaped_text_draw(this: godot.TextServer, shaped: godot.RID, canvas: godot.RID, pos: godot.Vector2, clip_l: f64 = -1.0, clip_r: f64 = -1.0, color: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, oversampling: f64 = 0.0) needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let canvas_words = canvas.raw_words()
+    let pos_words = pos.raw_words()
+    let color_words = color.raw_words()
+    let engine_args: [u64; 8] = [shaped_words[0], canvas_words[0], pos_words[0], clip_l.to_bits(), clip_r.to_bits(), color_words[0], color_words[1], oversampling.to_bits()]
+    let engine_offsets: [u32; 7] = [0, 1, 2, 3, 4, 5, 7]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13362, "TextServer", "shaped_text_draw", 1647687596, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.shaped_text_draw_outline(this: godot.TextServer, shaped: godot.RID, canvas: godot.RID, pos: godot.Vector2, clip_l: f64 = -1.0, clip_r: f64 = -1.0, outline_size: i64 = 1, color: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, oversampling: f64 = 0.0) needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let canvas_words = canvas.raw_words()
+    let pos_words = pos.raw_words()
+    let color_words = color.raw_words()
+    let engine_args: [u64; 9] = [shaped_words[0], canvas_words[0], pos_words[0], clip_l.to_bits(), clip_r.to_bits(), outline_size.to_u64(), color_words[0], color_words[1], oversampling.to_bits()]
+    let engine_offsets: [u32; 8] = [0, 1, 2, 3, 4, 5, 6, 8]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13363, "TextServer", "shaped_text_draw_outline", 1217146601, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServer.shaped_text_get_dominant_direction_in_range(this: godot.TextServer, shaped: godot.RID, start: i64, end: i64) -> godot.TextServer.Direction needs { godot.Engine } {
+    let shaped_words = shaped.raw_words()
+    let engine_args: [u64; 3] = [shaped_words[0], start.to_u64(), end.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13364, "TextServer", "shaped_text_get_dominant_direction_in_range", 3326907668, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.Direction { value: engine_ret[0].to_i64() }
+}
+
+pub fn TextServer.format_number<A: ?Discard + godot.Text>(this: godot.TextServer, number: A, language: str = "") -> godot.GString needs { godot.Engine } {
+    let number_held = godot.Passed.text(4, number)
+    defer godot.Passed.drop(move number_held)
+    let language_held = godot.Passed.text(4, language)
+    defer godot.Passed.drop(move language_held)
+    let engine_args: [u64; 2] = [number_held.word(0), language_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13365, "TextServer", "format_number", 2664628024, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.parse_number<A: ?Discard + godot.Text>(this: godot.TextServer, number: A, language: str = "") -> godot.GString needs { godot.Engine } {
+    let number_held = godot.Passed.text(4, number)
+    defer godot.Passed.drop(move number_held)
+    let language_held = godot.Passed.text(4, language)
+    defer godot.Passed.drop(move language_held)
+    let engine_args: [u64; 2] = [number_held.word(0), language_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13366, "TextServer", "parse_number", 2664628024, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.percent_sign(this: godot.TextServer, language: str = "") -> godot.GString needs { godot.Engine } {
+    let language_held = godot.Passed.text(4, language)
+    defer godot.Passed.drop(move language_held)
+    let engine_args: [u64; 1] = [language_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13367, "TextServer", "percent_sign", 993269549, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.string_get_word_breaks<A: ?Discard + godot.Text>(this: godot.TextServer, string: A, language: str = "", chars_per_line: i64 = 0) -> godot.PackedInt32Array needs { godot.Engine } {
+    let string_held = godot.Passed.text(4, string)
+    defer godot.Passed.drop(move string_held)
+    let language_held = godot.Passed.text(4, language)
+    defer godot.Passed.drop(move language_held)
+    let engine_args: [u64; 3] = [string_held.word(0), language_held.word(0), chars_per_line.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(13368, "TextServer", "string_get_word_breaks", 581857818, this.parent.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    godot.PackedInt32Array.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.string_get_character_breaks<A: ?Discard + godot.Text>(this: godot.TextServer, string: A, language: str = "") -> godot.PackedInt32Array needs { godot.Engine } {
+    let string_held = godot.Passed.text(4, string)
+    defer godot.Passed.drop(move string_held)
+    let language_held = godot.Passed.text(4, language)
+    defer godot.Passed.drop(move language_held)
+    let engine_args: [u64; 2] = [string_held.word(0), language_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(13369, "TextServer", "string_get_character_breaks", 2333794773, this.parent.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    godot.PackedInt32Array.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.is_confusable<A: ?Discard + godot.Text>(this: godot.TextServer, string: A, dict: godot.PackedStringArray) -> i64 needs { godot.Engine } {
+    let string_held = godot.Passed.text(4, string)
+    defer godot.Passed.drop(move string_held)
+    let dict_words = dict.raw_words()
+    let engine_args: [u64; 3] = [string_held.word(0), dict_words[0], dict_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13370, "TextServer", "is_confusable", 1433197768, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServer.spoof_check<A: ?Discard + godot.Text>(this: godot.TextServer, string: A) -> bool needs { godot.Engine } {
+    let string_held = godot.Passed.text(4, string)
+    defer godot.Passed.drop(move string_held)
+    let engine_args: [u64; 1] = [string_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13371, "TextServer", "spoof_check", 3927539163, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.strip_diacritics<A: ?Discard + godot.Text>(this: godot.TextServer, string: A) -> godot.GString needs { godot.Engine } {
+    let string_held = godot.Passed.text(4, string)
+    defer godot.Passed.drop(move string_held)
+    let engine_args: [u64; 1] = [string_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13372, "TextServer", "strip_diacritics", 3135753539, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.is_valid_identifier<A: ?Discard + godot.Text>(this: godot.TextServer, string: A) -> bool needs { godot.Engine } {
+    let string_held = godot.Passed.text(4, string)
+    defer godot.Passed.drop(move string_held)
+    let engine_args: [u64; 1] = [string_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13373, "TextServer", "is_valid_identifier", 3927539163, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.is_valid_letter(this: godot.TextServer, unicode: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [unicode.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13374, "TextServer", "is_valid_letter", 1116898809, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextServer.string_to_upper<A: ?Discard + godot.Text>(this: godot.TextServer, string: A, language: str = "") -> godot.GString needs { godot.Engine } {
+    let string_held = godot.Passed.text(4, string)
+    defer godot.Passed.drop(move string_held)
+    let language_held = godot.Passed.text(4, language)
+    defer godot.Passed.drop(move language_held)
+    let engine_args: [u64; 2] = [string_held.word(0), language_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13375, "TextServer", "string_to_upper", 2664628024, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.string_to_lower<A: ?Discard + godot.Text>(this: godot.TextServer, string: A, language: str = "") -> godot.GString needs { godot.Engine } {
+    let string_held = godot.Passed.text(4, string)
+    defer godot.Passed.drop(move string_held)
+    let language_held = godot.Passed.text(4, language)
+    defer godot.Passed.drop(move language_held)
+    let engine_args: [u64; 2] = [string_held.word(0), language_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13376, "TextServer", "string_to_lower", 2664628024, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.string_to_title<A: ?Discard + godot.Text>(this: godot.TextServer, string: A, language: str = "") -> godot.GString needs { godot.Engine } {
+    let string_held = godot.Passed.text(4, string)
+    defer godot.Passed.drop(move string_held)
+    let language_held = godot.Passed.text(4, language)
+    defer godot.Passed.drop(move language_held)
+    let engine_args: [u64; 2] = [string_held.word(0), language_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13377, "TextServer", "string_to_title", 2664628024, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TextServer.parse_structured_text<C: ?Discard + godot.Text>(this: godot.TextServer, parser_type: godot.TextServer.StructuredTextParser, args: godot.Array, text: C) -> godot.Array needs { godot.Engine } {
+    let args_words = args.raw_words()
+    let text_held = godot.Passed.text(4, text)
+    defer godot.Passed.drop(move text_held)
+    let engine_args: [u64; 3] = [parser_type.value.to_u64(), args_words[0], text_held.word(0)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13378, "TextServer", "parse_structured_text", 3310685015, this.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}

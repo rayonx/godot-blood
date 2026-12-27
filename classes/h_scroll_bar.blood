@@ -1,0 +1,42 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct HScrollBar { priv pointer: u64 }
+
+impl godot.EngineObject for HScrollBar {
+    fn class_slot() -> u32 { 346 }
+    fn class_name() -> str { "HScrollBar" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> HScrollBar { godot.HScrollBar { pointer: address } }
+}
+
+impl godot.Handle for HScrollBar {
+    fn object_address(this: HScrollBar) -> u64 { this.pointer }
+}
+
+impl IsControl for HScrollBar {}
+impl IsNode for HScrollBar {}
+
+pub fn HScrollBar.as_scroll_bar(this: godot.HScrollBar) -> godot.ScrollBar { godot.ScrollBar.from_address(this.pointer) }
+
+pub fn HScrollBar.as_range(this: godot.HScrollBar) -> godot.Range { godot.Range.from_address(this.pointer) }
+
+pub fn HScrollBar.as_control(this: godot.HScrollBar) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn HScrollBar.as_canvas_item(this: godot.HScrollBar) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn HScrollBar.as_node(this: godot.HScrollBar) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn HScrollBar.as_object(this: godot.HScrollBar) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn HScrollBar.is_null(this: godot.HScrollBar) -> bool { this.pointer == 0 }
+
+pub fn HScrollBar.cast<T: ?Discard + godot.EngineObject>(this: godot.HScrollBar) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn HScrollBar.new() -> godot.HScrollBar needs { godot.Engine } {
+    godot.HScrollBar.from_address(godot.Classes.create("HScrollBar"))
+}
+
+pub fn HScrollBar.free(this: godot.HScrollBar) needs { godot.Engine } {
+    this.as_object().free()
+}

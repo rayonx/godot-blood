@@ -1,0 +1,357 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct ClassDB { priv pointer: u64 }
+
+impl godot.EngineObject for ClassDB {
+    fn class_slot() -> u32 { 158 }
+    fn class_name() -> str { "ClassDB" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> ClassDB { godot.ClassDB { pointer: address } }
+}
+
+impl godot.Handle for ClassDB {
+    fn object_address(this: ClassDB) -> u64 { this.pointer }
+}
+
+pub fn ClassDB.as_object(this: godot.ClassDB) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn ClassDB.is_null(this: godot.ClassDB) -> bool { this.pointer == 0 }
+
+pub fn ClassDB.cast<T: ?Discard + godot.EngineObject>(this: godot.ClassDB) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ClassDB.singleton() -> godot.ClassDB needs { godot.Engine } {
+    godot.ClassDB.from_address(godot.Classes.singleton(158, "ClassDB"))
+}
+
+@derive(Copy, Eq)
+pub struct ClassDB.APIType { pub value: i64 }
+
+pub const ClassDB.API_CORE: godot.ClassDB.APIType = godot.ClassDB.APIType { value: 0 }
+pub const ClassDB.API_EDITOR: godot.ClassDB.APIType = godot.ClassDB.APIType { value: 1 }
+pub const ClassDB.API_EXTENSION: godot.ClassDB.APIType = godot.ClassDB.APIType { value: 2 }
+pub const ClassDB.API_EDITOR_EXTENSION: godot.ClassDB.APIType = godot.ClassDB.APIType { value: 3 }
+pub const ClassDB.API_NONE: godot.ClassDB.APIType = godot.ClassDB.APIType { value: 4 }
+
+pub fn ClassDB.get_class_list(this: godot.ClassDB) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(2349, "ClassDB", "get_class_list", 1139954409, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn ClassDB.get_inheriters_from_class<A: ?Discard + godot.Text>(this: godot.ClassDB, class: A) -> godot.PackedStringArray needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let engine_args: [u64; 1] = [class_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(2350, "ClassDB", "get_inheriters_from_class", 1761182771, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn ClassDB.get_parent_class<A: ?Discard + godot.Text>(this: godot.ClassDB, class: A) -> godot.StringName needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let engine_args: [u64; 1] = [class_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2351, "ClassDB", "get_parent_class", 1965194235, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn ClassDB.class_exists<A: ?Discard + godot.Text>(this: godot.ClassDB, class: A) -> bool needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let engine_args: [u64; 1] = [class_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2352, "ClassDB", "class_exists", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ClassDB.is_parent_class<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.ClassDB, class: A, inherits: B) -> bool needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let inherits_held = godot.Passed.text(21, inherits)
+    defer godot.Passed.drop(move inherits_held)
+    let engine_args: [u64; 2] = [class_held.word(0), inherits_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2353, "ClassDB", "is_parent_class", 471820014, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ClassDB.can_instantiate<A: ?Discard + godot.Text>(this: godot.ClassDB, class: A) -> bool needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let engine_args: [u64; 1] = [class_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2354, "ClassDB", "can_instantiate", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ClassDB.instantiate<A: ?Discard + godot.Text>(this: godot.ClassDB, class: A) -> godot.Variant needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let engine_args: [u64; 1] = [class_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(2355, "ClassDB", "instantiate", 2760726917, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn ClassDB.class_get_api_type<A: ?Discard + godot.Text>(this: godot.ClassDB, class: A) -> godot.ClassDB.APIType needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let engine_args: [u64; 1] = [class_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2356, "ClassDB", "class_get_api_type", 2475317043, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.ClassDB.APIType { value: engine_ret[0].to_i64() }
+}
+
+pub fn ClassDB.class_has_signal<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.ClassDB, class: A, signal: B) -> bool needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let signal_held = godot.Passed.text(21, signal)
+    defer godot.Passed.drop(move signal_held)
+    let engine_args: [u64; 2] = [class_held.word(0), signal_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2357, "ClassDB", "class_has_signal", 471820014, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ClassDB.class_get_signal<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.ClassDB, class: A, signal: B) -> godot.Dictionary needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let signal_held = godot.Passed.text(21, signal)
+    defer godot.Passed.drop(move signal_held)
+    let engine_args: [u64; 2] = [class_held.word(0), signal_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2358, "ClassDB", "class_get_signal", 3061114238, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn ClassDB.class_get_signal_list<A: ?Discard + godot.Text>(this: godot.ClassDB, class: A, no_inheritance: bool = false) -> godot.Array needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let engine_args: [u64; 2] = [class_held.word(0), if no_inheritance { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2359, "ClassDB", "class_get_signal_list", 3504980660, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn ClassDB.class_get_property_list<A: ?Discard + godot.Text>(this: godot.ClassDB, class: A, no_inheritance: bool = false) -> godot.Array needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let engine_args: [u64; 2] = [class_held.word(0), if no_inheritance { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2360, "ClassDB", "class_get_property_list", 3504980660, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn ClassDB.class_get_property_getter<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.ClassDB, class: A, property: B) -> godot.StringName needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let property_held = godot.Passed.text(21, property)
+    defer godot.Passed.drop(move property_held)
+    let engine_args: [u64; 2] = [class_held.word(0), property_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2361, "ClassDB", "class_get_property_getter", 3770832642, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn ClassDB.class_get_property_setter<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.ClassDB, class: A, property: B) -> godot.StringName needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let property_held = godot.Passed.text(21, property)
+    defer godot.Passed.drop(move property_held)
+    let engine_args: [u64; 2] = [class_held.word(0), property_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2362, "ClassDB", "class_get_property_setter", 3770832642, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn ClassDB.class_get_property<A: ?Discard + godot.Handle, B: ?Discard + godot.Text>(this: godot.ClassDB, object: A, property: B) -> godot.Variant needs { godot.Engine } {
+    let property_held = godot.Passed.text(21, property)
+    defer godot.Passed.drop(move property_held)
+    let engine_args: [u64; 2] = [object.object_address(), property_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(2363, "ClassDB", "class_get_property", 2498641674, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn ClassDB.class_set_property<A: ?Discard + godot.Handle, B: ?Discard + godot.Text, C: ?Discard + godot.Argument>(this: godot.ClassDB, object: A, property: B, value: C) -> godot.Error needs { godot.Engine } {
+    let property_held = godot.Passed.text(21, property)
+    defer godot.Passed.drop(move property_held)
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let engine_args: [u64; 5] = [object.object_address(), property_held.word(0), value_held.word(0), value_held.word(1), value_held.word(2)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2364, "ClassDB", "class_set_property", 1690314931, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn ClassDB.class_get_property_default_value<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.ClassDB, class: A, property: B) -> godot.Variant needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let property_held = godot.Passed.text(21, property)
+    defer godot.Passed.drop(move property_held)
+    let engine_args: [u64; 2] = [class_held.word(0), property_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(2365, "ClassDB", "class_get_property_default_value", 2718203076, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn ClassDB.class_has_method<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.ClassDB, class: A, method: B, no_inheritance: bool = false) -> bool needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let method_held = godot.Passed.text(21, method)
+    defer godot.Passed.drop(move method_held)
+    let engine_args: [u64; 3] = [class_held.word(0), method_held.word(0), if no_inheritance { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2366, "ClassDB", "class_has_method", 3860701026, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ClassDB.class_get_method_argument_count<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.ClassDB, class: A, method: B, no_inheritance: bool = false) -> i64 needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let method_held = godot.Passed.text(21, method)
+    defer godot.Passed.drop(move method_held)
+    let engine_args: [u64; 3] = [class_held.word(0), method_held.word(0), if no_inheritance { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2367, "ClassDB", "class_get_method_argument_count", 3885694822, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn ClassDB.class_get_method_list<A: ?Discard + godot.Text>(this: godot.ClassDB, class: A, no_inheritance: bool = false) -> godot.Array needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let engine_args: [u64; 2] = [class_held.word(0), if no_inheritance { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2368, "ClassDB", "class_get_method_list", 3504980660, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn ClassDB.class_call_static<A: ?Discard + godot.Argument, B: ?Discard + godot.Argument>(this: godot.ClassDB, class: A, method: B, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    let fixed_args: Vec<godot.Arg> = [godot.arg(class), godot.arg(method)]
+    godot.call_variadic(2369, "ClassDB", "class_call_static", 3344196419, this.pointer, fixed_args, extra_args)
+}
+
+pub fn ClassDB.class_get_integer_constant_list<A: ?Discard + godot.Text>(this: godot.ClassDB, class: A, no_inheritance: bool = false) -> godot.PackedStringArray needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let engine_args: [u64; 2] = [class_held.word(0), if no_inheritance { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(2370, "ClassDB", "class_get_integer_constant_list", 3031669221, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn ClassDB.class_has_integer_constant<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.ClassDB, class: A, name: B) -> bool needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [class_held.word(0), name_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2371, "ClassDB", "class_has_integer_constant", 471820014, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ClassDB.class_get_integer_constant<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.ClassDB, class: A, name: B) -> i64 needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [class_held.word(0), name_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2372, "ClassDB", "class_get_integer_constant", 2419549490, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn ClassDB.class_has_enum<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.ClassDB, class: A, name: B, no_inheritance: bool = false) -> bool needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 3] = [class_held.word(0), name_held.word(0), if no_inheritance { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2373, "ClassDB", "class_has_enum", 3860701026, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ClassDB.class_get_enum_list<A: ?Discard + godot.Text>(this: godot.ClassDB, class: A, no_inheritance: bool = false) -> godot.PackedStringArray needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let engine_args: [u64; 2] = [class_held.word(0), if no_inheritance { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(2374, "ClassDB", "class_get_enum_list", 3031669221, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn ClassDB.class_get_enum_constants<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.ClassDB, class: A, r#enum: B, no_inheritance: bool = false) -> godot.PackedStringArray needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let enum_held = godot.Passed.text(21, r#enum)
+    defer godot.Passed.drop(move enum_held)
+    let engine_args: [u64; 3] = [class_held.word(0), enum_held.word(0), if no_inheritance { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(2375, "ClassDB", "class_get_enum_constants", 661528303, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn ClassDB.class_get_integer_constant_enum<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.ClassDB, class: A, name: B, no_inheritance: bool = false) -> godot.StringName needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 3] = [class_held.word(0), name_held.word(0), if no_inheritance { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2376, "ClassDB", "class_get_integer_constant_enum", 2457504236, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn ClassDB.is_class_enum_bitfield<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.ClassDB, class: A, r#enum: B, no_inheritance: bool = false) -> bool needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let enum_held = godot.Passed.text(21, r#enum)
+    defer godot.Passed.drop(move enum_held)
+    let engine_args: [u64; 3] = [class_held.word(0), enum_held.word(0), if no_inheritance { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2377, "ClassDB", "is_class_enum_bitfield", 3860701026, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ClassDB.is_class_enabled<A: ?Discard + godot.Text>(this: godot.ClassDB, class: A) -> bool needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let engine_args: [u64; 1] = [class_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2378, "ClassDB", "is_class_enabled", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

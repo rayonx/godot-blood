@@ -1,0 +1,64 @@
+namespace godot
+
+pub linear struct GDExtension { priv parent: godot.Resource }
+
+impl godot.EngineObject for GDExtension {
+    fn class_slot() -> u32 { 290 }
+    fn class_name() -> str { "GDExtension" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> GDExtension { godot.GDExtension { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for GDExtension {
+    fn object_address(this: GDExtension) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsResource for GDExtension {}
+
+pub fn GDExtension.as_resource(this: godot.GDExtension) -> view godot.Resource { this.parent }
+
+pub fn GDExtension.as_ref_counted(this: godot.GDExtension) -> view godot.RefCounted { this.parent.parent }
+
+pub fn GDExtension.as_object(this: godot.GDExtension) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn GDExtension.is_null(this: godot.GDExtension) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn GDExtension.cast<T: ?Discard + godot.EngineObject>(this: godot.GDExtension) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn GDExtension.new() -> godot.GDExtension needs { godot.Engine } {
+    godot.GDExtension.from_address(godot.Classes.create("GDExtension"))
+}
+
+pub fn GDExtension.retain(this: godot.GDExtension) -> godot.GDExtension needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.GDExtension.from_address(this.parent.parent.pointer)
+}
+
+pub fn GDExtension.release(move this: godot.GDExtension) needs { godot.Engine } {
+    let GDExtension { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct GDExtension.InitializationLevel { pub value: i64 }
+
+pub const GDExtension.INITIALIZATION_LEVEL_CORE: godot.GDExtension.InitializationLevel = godot.GDExtension.InitializationLevel { value: 0 }
+pub const GDExtension.INITIALIZATION_LEVEL_SERVERS: godot.GDExtension.InitializationLevel = godot.GDExtension.InitializationLevel { value: 1 }
+pub const GDExtension.INITIALIZATION_LEVEL_SCENE: godot.GDExtension.InitializationLevel = godot.GDExtension.InitializationLevel { value: 2 }
+pub const GDExtension.INITIALIZATION_LEVEL_EDITOR: godot.GDExtension.InitializationLevel = godot.GDExtension.InitializationLevel { value: 3 }
+
+pub fn GDExtension.is_library_open(this: godot.GDExtension) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4616, "GDExtension", "is_library_open", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GDExtension.get_minimum_library_initialization_level(this: godot.GDExtension) -> godot.GDExtension.InitializationLevel needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4617, "GDExtension", "get_minimum_library_initialization_level", 964858755, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.GDExtension.InitializationLevel { value: engine_ret[0].to_i64() }
+}

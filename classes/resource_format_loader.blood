@@ -1,0 +1,141 @@
+namespace godot
+
+pub linear struct ResourceFormatLoader { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for ResourceFormatLoader {
+    fn class_slot() -> u32 { 683 }
+    fn class_name() -> str { "ResourceFormatLoader" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ResourceFormatLoader { godot.ResourceFormatLoader { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for ResourceFormatLoader {
+    fn object_address(this: ResourceFormatLoader) -> u64 { this.parent.pointer }
+}
+
+pub trait IsResourceFormatLoader {}
+
+impl IsResourceFormatLoader for godot.Null {}
+
+impl IsResourceFormatLoader for ResourceFormatLoader {}
+
+pub fn ResourceFormatLoader.as_ref_counted(this: godot.ResourceFormatLoader) -> view godot.RefCounted { this.parent }
+
+pub fn ResourceFormatLoader.as_object(this: godot.ResourceFormatLoader) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn ResourceFormatLoader.is_null(this: godot.ResourceFormatLoader) -> bool { this.parent.pointer == 0 }
+
+pub fn ResourceFormatLoader.cast<T: ?Discard + godot.EngineObject>(this: godot.ResourceFormatLoader) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ResourceFormatLoader.new() -> godot.ResourceFormatLoader needs { godot.Engine } {
+    godot.ResourceFormatLoader.from_address(godot.Classes.create("ResourceFormatLoader"))
+}
+
+pub fn ResourceFormatLoader.retain(this: godot.ResourceFormatLoader) -> godot.ResourceFormatLoader needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.ResourceFormatLoader.from_address(this.parent.pointer)
+}
+
+pub fn ResourceFormatLoader.release(move this: godot.ResourceFormatLoader) needs { godot.Engine } {
+    let ResourceFormatLoader { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct ResourceFormatLoader.CacheMode { pub value: i64 }
+
+pub const ResourceFormatLoader.CACHE_MODE_IGNORE: godot.ResourceFormatLoader.CacheMode = godot.ResourceFormatLoader.CacheMode { value: 0 }
+pub const ResourceFormatLoader.CACHE_MODE_REUSE: godot.ResourceFormatLoader.CacheMode = godot.ResourceFormatLoader.CacheMode { value: 1 }
+pub const ResourceFormatLoader.CACHE_MODE_REPLACE: godot.ResourceFormatLoader.CacheMode = godot.ResourceFormatLoader.CacheMode { value: 2 }
+pub const ResourceFormatLoader.CACHE_MODE_IGNORE_DEEP: godot.ResourceFormatLoader.CacheMode = godot.ResourceFormatLoader.CacheMode { value: 3 }
+pub const ResourceFormatLoader.CACHE_MODE_REPLACE_DEEP: godot.ResourceFormatLoader.CacheMode = godot.ResourceFormatLoader.CacheMode { value: 4 }
+
+pub fn ResourceFormatLoader.on_get_recognized_extensions<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.PackedStringArray) needs { godot.Engine } {
+    class.bind_virtual("_get_recognized_extensions", 1139954409, 34, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn ResourceFormatLoader.on_recognize_path<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, godot.StringName) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_recognize_path", 2594487047, 1, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg1 = call.read<godot.StringName>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        call.write(body(mut instance, arg0, arg1))
+    }
+}
+
+pub fn ResourceFormatLoader.on_handles_type<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.StringName) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_handles_type", 2619796661, 1, 0) { instance, call =>
+        let arg0 = call.read<godot.StringName>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn ResourceFormatLoader.on_get_resource_type<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_resource_type", 3135753539, 4, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn ResourceFormatLoader.on_get_resource_script_class<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_resource_script_class", 3135753539, 4, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn ResourceFormatLoader.on_get_resource_uid<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_resource_uid", 1321353865, 2, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn ResourceFormatLoader.on_get_dependencies<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, bool) -> godot.PackedStringArray) needs { godot.Engine } {
+    class.bind_virtual("_get_dependencies", 6257701, 34, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0, call.read<bool>(1)))
+    }
+}
+
+pub fn ResourceFormatLoader.on_rename_dependencies<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, godot.Dictionary) -> godot.Error) needs { godot.Engine } {
+    class.bind_virtual("_rename_dependencies", 223715120, 2, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg1 = call.read<godot.Dictionary>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        call.write(body(mut instance, arg0, arg1).value)
+    }
+}
+
+pub fn ResourceFormatLoader.on_exists<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_exists", 3927539163, 1, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn ResourceFormatLoader.on_get_classes_used<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> godot.PackedStringArray) needs { godot.Engine } {
+    class.bind_virtual("_get_classes_used", 4291131558, 34, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn ResourceFormatLoader.on_load<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, godot.GString, bool, i64) -> godot.Variant) needs { godot.Engine } {
+    class.bind_virtual("_load", 2885906527, 39, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg1 = call.read<godot.GString>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        call.write(body(mut instance, arg0, arg1, call.read<bool>(2), call.read<i64>(3)))
+    }
+}

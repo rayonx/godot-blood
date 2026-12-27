@@ -1,0 +1,210 @@
+namespace godot
+
+pub linear struct NoiseTexture2D { priv parent: godot.Texture2D }
+
+impl godot.EngineObject for NoiseTexture2D {
+    fn class_slot() -> u32 { 480 }
+    fn class_name() -> str { "NoiseTexture2D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> NoiseTexture2D { godot.NoiseTexture2D { parent: godot.Texture2D { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for NoiseTexture2D {
+    fn object_address(this: NoiseTexture2D) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsTexture2D for NoiseTexture2D {}
+impl IsTexture for NoiseTexture2D {}
+impl IsResource for NoiseTexture2D {}
+
+pub fn NoiseTexture2D.as_texture2d(this: godot.NoiseTexture2D) -> view godot.Texture2D { this.parent }
+
+pub fn NoiseTexture2D.as_texture(this: godot.NoiseTexture2D) -> view godot.Texture { this.parent.parent }
+
+pub fn NoiseTexture2D.as_resource(this: godot.NoiseTexture2D) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn NoiseTexture2D.as_ref_counted(this: godot.NoiseTexture2D) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn NoiseTexture2D.as_object(this: godot.NoiseTexture2D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn NoiseTexture2D.is_null(this: godot.NoiseTexture2D) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn NoiseTexture2D.cast<T: ?Discard + godot.EngineObject>(this: godot.NoiseTexture2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn NoiseTexture2D.new() -> godot.NoiseTexture2D needs { godot.Engine } {
+    godot.NoiseTexture2D.from_address(godot.Classes.create("NoiseTexture2D"))
+}
+
+pub fn NoiseTexture2D.retain(this: godot.NoiseTexture2D) -> godot.NoiseTexture2D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.NoiseTexture2D.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn NoiseTexture2D.release(move this: godot.NoiseTexture2D) needs { godot.Engine } {
+    let NoiseTexture2D { parent } = move this
+    parent.release()
+}
+
+pub fn NoiseTexture2D.set_width(this: godot.NoiseTexture2D, width: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [width.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8095, "NoiseTexture2D", "set_width", 1286410249, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NoiseTexture2D.set_height(this: godot.NoiseTexture2D, height: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [height.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8096, "NoiseTexture2D", "set_height", 1286410249, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NoiseTexture2D.set_generate_mipmaps(this: godot.NoiseTexture2D, invert: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if invert { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8097, "NoiseTexture2D", "set_generate_mipmaps", 2586408642, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NoiseTexture2D.is_generating_mipmaps(this: godot.NoiseTexture2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8098, "NoiseTexture2D", "is_generating_mipmaps", 36873697, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn NoiseTexture2D.set_noise<A: ?Discard + godot.Handle + godot.IsNoise>(this: godot.NoiseTexture2D, noise: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [noise.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8099, "NoiseTexture2D", "set_noise", 4135492439, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NoiseTexture2D.get_noise(this: godot.NoiseTexture2D) -> godot.Noise needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8100, "NoiseTexture2D", "get_noise", 185851837, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Noise.from_address(engine_ret[0])
+}
+
+pub fn NoiseTexture2D.set_color_ramp<A: ?Discard + godot.Handle + godot.IsGradient>(this: godot.NoiseTexture2D, gradient: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [gradient.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8101, "NoiseTexture2D", "set_color_ramp", 2756054477, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NoiseTexture2D.get_color_ramp(this: godot.NoiseTexture2D) -> godot.Gradient needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8102, "NoiseTexture2D", "get_color_ramp", 132272999, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Gradient.from_address(engine_ret[0])
+}
+
+pub fn NoiseTexture2D.set_seamless(this: godot.NoiseTexture2D, seamless: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if seamless { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8103, "NoiseTexture2D", "set_seamless", 2586408642, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NoiseTexture2D.get_seamless(this: godot.NoiseTexture2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8104, "NoiseTexture2D", "get_seamless", 2240911060, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn NoiseTexture2D.set_invert(this: godot.NoiseTexture2D, invert: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if invert { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8105, "NoiseTexture2D", "set_invert", 2586408642, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NoiseTexture2D.get_invert(this: godot.NoiseTexture2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8106, "NoiseTexture2D", "get_invert", 36873697, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn NoiseTexture2D.set_in_3d_space(this: godot.NoiseTexture2D, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8107, "NoiseTexture2D", "set_in_3d_space", 2586408642, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NoiseTexture2D.is_in_3d_space(this: godot.NoiseTexture2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8108, "NoiseTexture2D", "is_in_3d_space", 36873697, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn NoiseTexture2D.set_as_normal_map(this: godot.NoiseTexture2D, as_normal_map: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if as_normal_map { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8109, "NoiseTexture2D", "set_as_normal_map", 2586408642, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NoiseTexture2D.is_normal_map(this: godot.NoiseTexture2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8110, "NoiseTexture2D", "is_normal_map", 2240911060, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn NoiseTexture2D.set_normalize(this: godot.NoiseTexture2D, normalize: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if normalize { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8111, "NoiseTexture2D", "set_normalize", 2586408642, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NoiseTexture2D.is_normalized(this: godot.NoiseTexture2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8112, "NoiseTexture2D", "is_normalized", 36873697, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn NoiseTexture2D.set_seamless_blend_skirt(this: godot.NoiseTexture2D, seamless_blend_skirt: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [seamless_blend_skirt.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8113, "NoiseTexture2D", "set_seamless_blend_skirt", 373806689, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NoiseTexture2D.get_seamless_blend_skirt(this: godot.NoiseTexture2D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8114, "NoiseTexture2D", "get_seamless_blend_skirt", 191475506, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn NoiseTexture2D.set_bump_strength(this: godot.NoiseTexture2D, bump_strength: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bump_strength.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8115, "NoiseTexture2D", "set_bump_strength", 373806689, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NoiseTexture2D.get_bump_strength(this: godot.NoiseTexture2D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8116, "NoiseTexture2D", "get_bump_strength", 191475506, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}

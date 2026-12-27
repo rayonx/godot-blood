@@ -1,0 +1,42 @@
+namespace godot
+
+pub linear struct FBXDocument { priv parent: godot.GLTFDocument }
+
+impl godot.EngineObject for FBXDocument {
+    fn class_slot() -> u32 { 275 }
+    fn class_name() -> str { "FBXDocument" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> FBXDocument { godot.FBXDocument { parent: godot.GLTFDocument { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for FBXDocument {
+    fn object_address(this: FBXDocument) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsResource for FBXDocument {}
+
+pub fn FBXDocument.as_gltf_document(this: godot.FBXDocument) -> view godot.GLTFDocument { this.parent }
+
+pub fn FBXDocument.as_resource(this: godot.FBXDocument) -> view godot.Resource { this.parent.parent }
+
+pub fn FBXDocument.as_ref_counted(this: godot.FBXDocument) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn FBXDocument.as_object(this: godot.FBXDocument) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn FBXDocument.is_null(this: godot.FBXDocument) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn FBXDocument.cast<T: ?Discard + godot.EngineObject>(this: godot.FBXDocument) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn FBXDocument.new() -> godot.FBXDocument needs { godot.Engine } {
+    godot.FBXDocument.from_address(godot.Classes.create("FBXDocument"))
+}
+
+pub fn FBXDocument.retain(this: godot.FBXDocument) -> godot.FBXDocument needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.FBXDocument.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn FBXDocument.release(move this: godot.FBXDocument) needs { godot.Engine } {
+    let FBXDocument { parent } = move this
+    parent.release()
+}

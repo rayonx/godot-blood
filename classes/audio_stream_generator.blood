@@ -1,0 +1,96 @@
+namespace godot
+
+pub linear struct AudioStreamGenerator { priv parent: godot.AudioStream }
+
+impl godot.EngineObject for AudioStreamGenerator {
+    fn class_slot() -> u32 { 82 }
+    fn class_name() -> str { "AudioStreamGenerator" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioStreamGenerator { godot.AudioStreamGenerator { parent: godot.AudioStream { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for AudioStreamGenerator {
+    fn object_address(this: AudioStreamGenerator) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsAudioStream for AudioStreamGenerator {}
+impl IsResource for AudioStreamGenerator {}
+
+pub fn AudioStreamGenerator.as_audio_stream(this: godot.AudioStreamGenerator) -> view godot.AudioStream { this.parent }
+
+pub fn AudioStreamGenerator.as_resource(this: godot.AudioStreamGenerator) -> view godot.Resource { this.parent.parent }
+
+pub fn AudioStreamGenerator.as_ref_counted(this: godot.AudioStreamGenerator) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn AudioStreamGenerator.as_object(this: godot.AudioStreamGenerator) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn AudioStreamGenerator.is_null(this: godot.AudioStreamGenerator) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn AudioStreamGenerator.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioStreamGenerator) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioStreamGenerator.new() -> godot.AudioStreamGenerator needs { godot.Engine } {
+    godot.AudioStreamGenerator.from_address(godot.Classes.create("AudioStreamGenerator"))
+}
+
+pub fn AudioStreamGenerator.retain(this: godot.AudioStreamGenerator) -> godot.AudioStreamGenerator needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.AudioStreamGenerator.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn AudioStreamGenerator.release(move this: godot.AudioStreamGenerator) needs { godot.Engine } {
+    let AudioStreamGenerator { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct AudioStreamGenerator.AudioStreamGeneratorMixRate { pub value: i64 }
+
+pub const AudioStreamGenerator.MIX_RATE_OUTPUT: godot.AudioStreamGenerator.AudioStreamGeneratorMixRate = godot.AudioStreamGenerator.AudioStreamGeneratorMixRate { value: 0 }
+pub const AudioStreamGenerator.MIX_RATE_INPUT: godot.AudioStreamGenerator.AudioStreamGeneratorMixRate = godot.AudioStreamGenerator.AudioStreamGeneratorMixRate { value: 1 }
+pub const AudioStreamGenerator.MIX_RATE_CUSTOM: godot.AudioStreamGenerator.AudioStreamGeneratorMixRate = godot.AudioStreamGenerator.AudioStreamGeneratorMixRate { value: 2 }
+pub const AudioStreamGenerator.MIX_RATE_MAX: godot.AudioStreamGenerator.AudioStreamGeneratorMixRate = godot.AudioStreamGenerator.AudioStreamGeneratorMixRate { value: 3 }
+
+pub fn AudioStreamGenerator.set_mix_rate(this: godot.AudioStreamGenerator, hz: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [hz.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1015, "AudioStreamGenerator", "set_mix_rate", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamGenerator.get_mix_rate(this: godot.AudioStreamGenerator) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1016, "AudioStreamGenerator", "get_mix_rate", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn AudioStreamGenerator.set_mix_rate_mode(this: godot.AudioStreamGenerator, mode: godot.AudioStreamGenerator.AudioStreamGeneratorMixRate) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1017, "AudioStreamGenerator", "set_mix_rate_mode", 3354885803, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamGenerator.get_mix_rate_mode(this: godot.AudioStreamGenerator) -> godot.AudioStreamGenerator.AudioStreamGeneratorMixRate needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1018, "AudioStreamGenerator", "get_mix_rate_mode", 3537132591, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.AudioStreamGenerator.AudioStreamGeneratorMixRate { value: engine_ret[0].to_i64() }
+}
+
+pub fn AudioStreamGenerator.set_buffer_length(this: godot.AudioStreamGenerator, seconds: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [seconds.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1019, "AudioStreamGenerator", "set_buffer_length", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamGenerator.get_buffer_length(this: godot.AudioStreamGenerator) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1020, "AudioStreamGenerator", "get_buffer_length", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}

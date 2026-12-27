@@ -1,0 +1,425 @@
+namespace godot
+
+pub linear struct DirAccess { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for DirAccess {
+    fn class_slot() -> u32 { 205 }
+    fn class_name() -> str { "DirAccess" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> DirAccess { godot.DirAccess { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for DirAccess {
+    fn object_address(this: DirAccess) -> u64 { this.parent.pointer }
+}
+
+pub fn DirAccess.as_ref_counted(this: godot.DirAccess) -> view godot.RefCounted { this.parent }
+
+pub fn DirAccess.as_object(this: godot.DirAccess) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn DirAccess.is_null(this: godot.DirAccess) -> bool { this.parent.pointer == 0 }
+
+pub fn DirAccess.cast<T: ?Discard + godot.EngineObject>(this: godot.DirAccess) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn DirAccess.retain(this: godot.DirAccess) -> godot.DirAccess needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.DirAccess.from_address(this.parent.pointer)
+}
+
+pub fn DirAccess.release(move this: godot.DirAccess) needs { godot.Engine } {
+    let DirAccess { parent } = move this
+    parent.release()
+}
+
+pub fn DirAccess.open<A: ?Discard + godot.Text>(path: A) -> godot.DirAccess needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(3147, "DirAccess", "open", 1923528528, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.DirAccess.from_address(engine_ret[0])
+}
+
+pub fn DirAccess.get_open_error() -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(3148, "DirAccess", "get_open_error", 166280745, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn DirAccess.create_temp(prefix: str = "", keep: bool = false) -> godot.DirAccess needs { godot.Engine } {
+    let prefix_held = godot.Passed.text(4, prefix)
+    defer godot.Passed.drop(move prefix_held)
+    let engine_args: [u64; 2] = [prefix_held.word(0), if keep { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(3149, "DirAccess", "create_temp", 812913566, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.DirAccess.from_address(engine_ret[0])
+}
+
+pub fn DirAccess.list_dir_begin(this: godot.DirAccess) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3150, "DirAccess", "list_dir_begin", 166280745, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn DirAccess.get_next(this: godot.DirAccess) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3151, "DirAccess", "get_next", 2841200299, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn DirAccess.current_is_dir(this: godot.DirAccess) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3152, "DirAccess", "current_is_dir", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn DirAccess.list_dir_end(this: godot.DirAccess) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3153, "DirAccess", "list_dir_end", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn DirAccess.get_files(this: godot.DirAccess) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(3154, "DirAccess", "get_files", 2981934095, this.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn DirAccess.get_files_at<A: ?Discard + godot.Text>(path: A) -> godot.PackedStringArray needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call_static(3155, "DirAccess", "get_files_at", 3538744774, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn DirAccess.get_directories(this: godot.DirAccess) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(3156, "DirAccess", "get_directories", 2981934095, this.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn DirAccess.get_directories_at<A: ?Discard + godot.Text>(path: A) -> godot.PackedStringArray needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call_static(3157, "DirAccess", "get_directories_at", 3538744774, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn DirAccess.get_drive_count() -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(3158, "DirAccess", "get_drive_count", 2455072627, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn DirAccess.get_drive_name(idx: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(3159, "DirAccess", "get_drive_name", 990163283, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn DirAccess.get_drive_label(idx: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(3160, "DirAccess", "get_drive_label", 990163283, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn DirAccess.get_current_drive(this: godot.DirAccess) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3161, "DirAccess", "get_current_drive", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn DirAccess.change_dir<A: ?Discard + godot.Text>(this: godot.DirAccess, to_dir: A) -> godot.Error needs { godot.Engine } {
+    let to_dir_held = godot.Passed.text(4, to_dir)
+    defer godot.Passed.drop(move to_dir_held)
+    let engine_args: [u64; 1] = [to_dir_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3162, "DirAccess", "change_dir", 166001499, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn DirAccess.get_current_dir(this: godot.DirAccess, include_drive: bool = true) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if include_drive { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3163, "DirAccess", "get_current_dir", 1287308131, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn DirAccess.make_dir<A: ?Discard + godot.Text>(this: godot.DirAccess, path: A) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3164, "DirAccess", "make_dir", 166001499, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn DirAccess.make_dir_absolute<A: ?Discard + godot.Text>(path: A) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(3165, "DirAccess", "make_dir_absolute", 166001499, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn DirAccess.make_dir_recursive<A: ?Discard + godot.Text>(this: godot.DirAccess, path: A) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3166, "DirAccess", "make_dir_recursive", 166001499, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn DirAccess.make_dir_recursive_absolute<A: ?Discard + godot.Text>(path: A) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(3167, "DirAccess", "make_dir_recursive_absolute", 166001499, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn DirAccess.file_exists<A: ?Discard + godot.Text>(this: godot.DirAccess, path: A) -> bool needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3168, "DirAccess", "file_exists", 2323990056, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn DirAccess.dir_exists<A: ?Discard + godot.Text>(this: godot.DirAccess, path: A) -> bool needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3169, "DirAccess", "dir_exists", 2323990056, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn DirAccess.dir_exists_absolute<A: ?Discard + godot.Text>(path: A) -> bool needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(3170, "DirAccess", "dir_exists_absolute", 2323990056, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn DirAccess.get_space_left(this: godot.DirAccess) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3171, "DirAccess", "get_space_left", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn DirAccess.copy_<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.DirAccess, r#from: A, to: B, chmod_flags: i64 = -1) -> godot.Error needs { godot.Engine } {
+    let from_held = godot.Passed.text(4, r#from)
+    defer godot.Passed.drop(move from_held)
+    let to_held = godot.Passed.text(4, to)
+    defer godot.Passed.drop(move to_held)
+    let engine_args: [u64; 3] = [from_held.word(0), to_held.word(0), chmod_flags.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3172, "DirAccess", "copy", 1063198817, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn DirAccess.copy_absolute<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(r#from: A, to: B, chmod_flags: i64 = -1) -> godot.Error needs { godot.Engine } {
+    let from_held = godot.Passed.text(4, r#from)
+    defer godot.Passed.drop(move from_held)
+    let to_held = godot.Passed.text(4, to)
+    defer godot.Passed.drop(move to_held)
+    let engine_args: [u64; 3] = [from_held.word(0), to_held.word(0), chmod_flags.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(3173, "DirAccess", "copy_absolute", 1063198817, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn DirAccess.rename<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.DirAccess, r#from: A, to: B) -> godot.Error needs { godot.Engine } {
+    let from_held = godot.Passed.text(4, r#from)
+    defer godot.Passed.drop(move from_held)
+    let to_held = godot.Passed.text(4, to)
+    defer godot.Passed.drop(move to_held)
+    let engine_args: [u64; 2] = [from_held.word(0), to_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3174, "DirAccess", "rename", 852856452, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn DirAccess.rename_absolute<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(r#from: A, to: B) -> godot.Error needs { godot.Engine } {
+    let from_held = godot.Passed.text(4, r#from)
+    defer godot.Passed.drop(move from_held)
+    let to_held = godot.Passed.text(4, to)
+    defer godot.Passed.drop(move to_held)
+    let engine_args: [u64; 2] = [from_held.word(0), to_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(3175, "DirAccess", "rename_absolute", 852856452, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn DirAccess.remove<A: ?Discard + godot.Text>(this: godot.DirAccess, path: A) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3176, "DirAccess", "remove", 166001499, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn DirAccess.remove_absolute<A: ?Discard + godot.Text>(path: A) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(3177, "DirAccess", "remove_absolute", 166001499, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn DirAccess.is_link<A: ?Discard + godot.Text>(this: godot.DirAccess, path: A) -> bool needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3178, "DirAccess", "is_link", 2323990056, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn DirAccess.read_link<A: ?Discard + godot.Text>(this: godot.DirAccess, path: A) -> godot.GString needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3179, "DirAccess", "read_link", 1703090593, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn DirAccess.create_link<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.DirAccess, source: A, target: B) -> godot.Error needs { godot.Engine } {
+    let source_held = godot.Passed.text(4, source)
+    defer godot.Passed.drop(move source_held)
+    let target_held = godot.Passed.text(4, target)
+    defer godot.Passed.drop(move target_held)
+    let engine_args: [u64; 2] = [source_held.word(0), target_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3180, "DirAccess", "create_link", 852856452, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn DirAccess.is_bundle<A: ?Discard + godot.Text>(this: godot.DirAccess, path: A) -> bool needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3181, "DirAccess", "is_bundle", 3927539163, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn DirAccess.set_include_navigational(this: godot.DirAccess, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3182, "DirAccess", "set_include_navigational", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn DirAccess.get_include_navigational(this: godot.DirAccess) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3183, "DirAccess", "get_include_navigational", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn DirAccess.set_include_hidden(this: godot.DirAccess, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3184, "DirAccess", "set_include_hidden", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn DirAccess.get_include_hidden(this: godot.DirAccess) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3185, "DirAccess", "get_include_hidden", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn DirAccess.get_filesystem_type(this: godot.DirAccess) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3186, "DirAccess", "get_filesystem_type", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn DirAccess.is_case_sensitive<A: ?Discard + godot.Text>(this: godot.DirAccess, path: A) -> bool needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3187, "DirAccess", "is_case_sensitive", 3927539163, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn DirAccess.is_equivalent<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.DirAccess, path_a: A, path_b: B) -> bool needs { godot.Engine } {
+    let path_a_held = godot.Passed.text(4, path_a)
+    defer godot.Passed.drop(move path_a_held)
+    let path_b_held = godot.Passed.text(4, path_b)
+    defer godot.Passed.drop(move path_b_held)
+    let engine_args: [u64; 2] = [path_a_held.word(0), path_b_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3188, "DirAccess", "is_equivalent", 820780508, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

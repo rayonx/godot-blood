@@ -1,0 +1,48 @@
+namespace godot
+
+pub linear struct AudioEffectSpectrumAnalyzerInstance { priv parent: godot.AudioEffectInstance }
+
+impl godot.EngineObject for AudioEffectSpectrumAnalyzerInstance {
+    fn class_slot() -> u32 { 74 }
+    fn class_name() -> str { "AudioEffectSpectrumAnalyzerInstance" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioEffectSpectrumAnalyzerInstance { godot.AudioEffectSpectrumAnalyzerInstance { parent: godot.AudioEffectInstance { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for AudioEffectSpectrumAnalyzerInstance {
+    fn object_address(this: AudioEffectSpectrumAnalyzerInstance) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn AudioEffectSpectrumAnalyzerInstance.as_audio_effect_instance(this: godot.AudioEffectSpectrumAnalyzerInstance) -> view godot.AudioEffectInstance { this.parent }
+
+pub fn AudioEffectSpectrumAnalyzerInstance.as_ref_counted(this: godot.AudioEffectSpectrumAnalyzerInstance) -> view godot.RefCounted { this.parent.parent }
+
+pub fn AudioEffectSpectrumAnalyzerInstance.as_object(this: godot.AudioEffectSpectrumAnalyzerInstance) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn AudioEffectSpectrumAnalyzerInstance.is_null(this: godot.AudioEffectSpectrumAnalyzerInstance) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn AudioEffectSpectrumAnalyzerInstance.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioEffectSpectrumAnalyzerInstance) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioEffectSpectrumAnalyzerInstance.retain(this: godot.AudioEffectSpectrumAnalyzerInstance) -> godot.AudioEffectSpectrumAnalyzerInstance needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.AudioEffectSpectrumAnalyzerInstance.from_address(this.parent.parent.pointer)
+}
+
+pub fn AudioEffectSpectrumAnalyzerInstance.release(move this: godot.AudioEffectSpectrumAnalyzerInstance) needs { godot.Engine } {
+    let AudioEffectSpectrumAnalyzerInstance { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct AudioEffectSpectrumAnalyzerInstance.MagnitudeMode { pub value: i64 }
+
+pub const AudioEffectSpectrumAnalyzerInstance.MAGNITUDE_AVERAGE: godot.AudioEffectSpectrumAnalyzerInstance.MagnitudeMode = godot.AudioEffectSpectrumAnalyzerInstance.MagnitudeMode { value: 0 }
+pub const AudioEffectSpectrumAnalyzerInstance.MAGNITUDE_MAX: godot.AudioEffectSpectrumAnalyzerInstance.MagnitudeMode = godot.AudioEffectSpectrumAnalyzerInstance.MagnitudeMode { value: 1 }
+
+pub fn AudioEffectSpectrumAnalyzerInstance.get_magnitude_for_frequency_range(this: godot.AudioEffectSpectrumAnalyzerInstance, from_hz: f64, to_hz: f64, mode: godot.AudioEffectSpectrumAnalyzerInstance.MagnitudeMode = godot.AudioEffectSpectrumAnalyzerInstance.MAGNITUDE_MAX) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 3] = [from_hz.to_bits(), to_hz.to_bits(), mode.value.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(936, "AudioEffectSpectrumAnalyzerInstance", "get_magnitude_for_frequency_range", 797993915, this.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}

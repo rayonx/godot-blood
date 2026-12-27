@@ -1,0 +1,129 @@
+namespace godot
+
+pub linear struct PlaneMesh { priv parent: godot.PrimitiveMesh }
+
+impl godot.EngineObject for PlaneMesh {
+    fn class_slot() -> u32 { 620 }
+    fn class_name() -> str { "PlaneMesh" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> PlaneMesh { godot.PlaneMesh { parent: godot.PrimitiveMesh { parent: godot.Mesh { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for PlaneMesh {
+    fn object_address(this: PlaneMesh) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsMesh for PlaneMesh {}
+impl IsResource for PlaneMesh {}
+
+pub fn PlaneMesh.as_primitive_mesh(this: godot.PlaneMesh) -> view godot.PrimitiveMesh { this.parent }
+
+pub fn PlaneMesh.as_mesh(this: godot.PlaneMesh) -> view godot.Mesh { this.parent.parent }
+
+pub fn PlaneMesh.as_resource(this: godot.PlaneMesh) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn PlaneMesh.as_ref_counted(this: godot.PlaneMesh) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn PlaneMesh.as_object(this: godot.PlaneMesh) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn PlaneMesh.is_null(this: godot.PlaneMesh) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn PlaneMesh.cast<T: ?Discard + godot.EngineObject>(this: godot.PlaneMesh) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn PlaneMesh.new() -> godot.PlaneMesh needs { godot.Engine } {
+    godot.PlaneMesh.from_address(godot.Classes.create("PlaneMesh"))
+}
+
+pub fn PlaneMesh.retain(this: godot.PlaneMesh) -> godot.PlaneMesh needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.PlaneMesh.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn PlaneMesh.release(move this: godot.PlaneMesh) needs { godot.Engine } {
+    let PlaneMesh { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct PlaneMesh.Orientation { pub value: i64 }
+
+pub const PlaneMesh.FACE_X: godot.PlaneMesh.Orientation = godot.PlaneMesh.Orientation { value: 0 }
+pub const PlaneMesh.FACE_Y: godot.PlaneMesh.Orientation = godot.PlaneMesh.Orientation { value: 1 }
+pub const PlaneMesh.FACE_Z: godot.PlaneMesh.Orientation = godot.PlaneMesh.Orientation { value: 2 }
+
+pub fn PlaneMesh.set_size(this: godot.PlaneMesh, size: godot.Vector2) needs { godot.Engine } {
+    let size_words = size.raw_words()
+    let engine_args: [u64; 1] = [size_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9680, "PlaneMesh", "set_size", 743155724, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PlaneMesh.get_size(this: godot.PlaneMesh) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9681, "PlaneMesh", "get_size", 3341600327, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn PlaneMesh.set_subdivide_width(this: godot.PlaneMesh, subdivide: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [subdivide.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9682, "PlaneMesh", "set_subdivide_width", 1286410249, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PlaneMesh.get_subdivide_width(this: godot.PlaneMesh) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9683, "PlaneMesh", "get_subdivide_width", 3905245786, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PlaneMesh.set_subdivide_depth(this: godot.PlaneMesh, subdivide: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [subdivide.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9684, "PlaneMesh", "set_subdivide_depth", 1286410249, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PlaneMesh.get_subdivide_depth(this: godot.PlaneMesh) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9685, "PlaneMesh", "get_subdivide_depth", 3905245786, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PlaneMesh.set_center_offset(this: godot.PlaneMesh, offset: godot.Vector3) needs { godot.Engine } {
+    let offset_words = offset.raw_words()
+    let engine_args: [u64; 2] = [offset_words[0], offset_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9686, "PlaneMesh", "set_center_offset", 3460891852, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PlaneMesh.get_center_offset(this: godot.PlaneMesh) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(9687, "PlaneMesh", "get_center_offset", 3360562783, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn PlaneMesh.set_orientation(this: godot.PlaneMesh, orientation: godot.PlaneMesh.Orientation) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [orientation.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9688, "PlaneMesh", "set_orientation", 2751399687, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PlaneMesh.get_orientation(this: godot.PlaneMesh) -> godot.PlaneMesh.Orientation needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9689, "PlaneMesh", "get_orientation", 3227599250, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.PlaneMesh.Orientation { value: engine_ret[0].to_i64() }
+}

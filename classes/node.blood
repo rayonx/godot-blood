@@ -1,0 +1,1367 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct Node { priv pointer: u64 }
+
+impl godot.EngineObject for Node {
+    fn class_slot() -> u32 { 475 }
+    fn class_name() -> str { "Node" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> Node { godot.Node { pointer: address } }
+}
+
+impl godot.Handle for Node {
+    fn object_address(this: Node) -> u64 { this.pointer }
+}
+
+pub trait IsNode {}
+
+impl IsNode for godot.Null {}
+
+impl IsNode for Node {}
+
+pub fn Node.as_object(this: godot.Node) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn Node.is_null(this: godot.Node) -> bool { this.pointer == 0 }
+
+pub fn Node.cast<T: ?Discard + godot.EngineObject>(this: godot.Node) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Node.new() -> godot.Node needs { godot.Engine } {
+    godot.Node.from_address(godot.Classes.create("Node"))
+}
+
+pub fn Node.free(this: godot.Node) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct Node.ProcessMode { pub value: i64 }
+
+pub const Node.PROCESS_MODE_INHERIT: godot.Node.ProcessMode = godot.Node.ProcessMode { value: 0 }
+pub const Node.PROCESS_MODE_PAUSABLE: godot.Node.ProcessMode = godot.Node.ProcessMode { value: 1 }
+pub const Node.PROCESS_MODE_WHEN_PAUSED: godot.Node.ProcessMode = godot.Node.ProcessMode { value: 2 }
+pub const Node.PROCESS_MODE_ALWAYS: godot.Node.ProcessMode = godot.Node.ProcessMode { value: 3 }
+pub const Node.PROCESS_MODE_DISABLED: godot.Node.ProcessMode = godot.Node.ProcessMode { value: 4 }
+
+@derive(Copy, Eq)
+pub struct Node.ProcessThreadGroup { pub value: i64 }
+
+pub const Node.PROCESS_THREAD_GROUP_INHERIT: godot.Node.ProcessThreadGroup = godot.Node.ProcessThreadGroup { value: 0 }
+pub const Node.PROCESS_THREAD_GROUP_MAIN_THREAD: godot.Node.ProcessThreadGroup = godot.Node.ProcessThreadGroup { value: 1 }
+pub const Node.PROCESS_THREAD_GROUP_SUB_THREAD: godot.Node.ProcessThreadGroup = godot.Node.ProcessThreadGroup { value: 2 }
+
+@derive(Copy, Eq)
+pub struct Node.ProcessThreadMessages { pub value: i64 }
+
+pub fn Node.ProcessThreadMessages.with(this: godot.Node.ProcessThreadMessages, other: godot.Node.ProcessThreadMessages) -> godot.Node.ProcessThreadMessages { godot.Node.ProcessThreadMessages { value: this.value | other.value } }
+
+pub fn Node.ProcessThreadMessages.has(this: godot.Node.ProcessThreadMessages, other: godot.Node.ProcessThreadMessages) -> bool { this.value & other.value == other.value }
+
+pub const Node.FLAG_PROCESS_THREAD_MESSAGES: godot.Node.ProcessThreadMessages = godot.Node.ProcessThreadMessages { value: 1 }
+pub const Node.FLAG_PROCESS_THREAD_MESSAGES_PHYSICS: godot.Node.ProcessThreadMessages = godot.Node.ProcessThreadMessages { value: 2 }
+pub const Node.FLAG_PROCESS_THREAD_MESSAGES_ALL: godot.Node.ProcessThreadMessages = godot.Node.ProcessThreadMessages { value: 3 }
+
+@derive(Copy, Eq)
+pub struct Node.PhysicsInterpolationMode { pub value: i64 }
+
+pub const Node.PHYSICS_INTERPOLATION_MODE_INHERIT: godot.Node.PhysicsInterpolationMode = godot.Node.PhysicsInterpolationMode { value: 0 }
+pub const Node.PHYSICS_INTERPOLATION_MODE_ON: godot.Node.PhysicsInterpolationMode = godot.Node.PhysicsInterpolationMode { value: 1 }
+pub const Node.PHYSICS_INTERPOLATION_MODE_OFF: godot.Node.PhysicsInterpolationMode = godot.Node.PhysicsInterpolationMode { value: 2 }
+
+@derive(Copy, Eq)
+pub struct Node.DuplicateFlags { pub value: i64 }
+
+pub const Node.DUPLICATE_SIGNALS: godot.Node.DuplicateFlags = godot.Node.DuplicateFlags { value: 1 }
+pub const Node.DUPLICATE_GROUPS: godot.Node.DuplicateFlags = godot.Node.DuplicateFlags { value: 2 }
+pub const Node.DUPLICATE_SCRIPTS: godot.Node.DuplicateFlags = godot.Node.DuplicateFlags { value: 4 }
+pub const Node.DUPLICATE_USE_INSTANTIATION: godot.Node.DuplicateFlags = godot.Node.DuplicateFlags { value: 8 }
+pub const Node.DUPLICATE_INTERNAL_STATE: godot.Node.DuplicateFlags = godot.Node.DuplicateFlags { value: 16 }
+pub const Node.DUPLICATE_DEFAULT: godot.Node.DuplicateFlags = godot.Node.DuplicateFlags { value: 15 }
+
+@derive(Copy, Eq)
+pub struct Node.InternalMode { pub value: i64 }
+
+pub const Node.INTERNAL_MODE_DISABLED: godot.Node.InternalMode = godot.Node.InternalMode { value: 0 }
+pub const Node.INTERNAL_MODE_FRONT: godot.Node.InternalMode = godot.Node.InternalMode { value: 1 }
+pub const Node.INTERNAL_MODE_BACK: godot.Node.InternalMode = godot.Node.InternalMode { value: 2 }
+
+@derive(Copy, Eq)
+pub struct Node.AutoTranslateMode { pub value: i64 }
+
+pub const Node.AUTO_TRANSLATE_MODE_INHERIT: godot.Node.AutoTranslateMode = godot.Node.AutoTranslateMode { value: 0 }
+pub const Node.AUTO_TRANSLATE_MODE_ALWAYS: godot.Node.AutoTranslateMode = godot.Node.AutoTranslateMode { value: 1 }
+pub const Node.AUTO_TRANSLATE_MODE_DISABLED: godot.Node.AutoTranslateMode = godot.Node.AutoTranslateMode { value: 2 }
+
+pub const Node.NOTIFICATION_ENTER_TREE: i64 = 10
+pub const Node.NOTIFICATION_EXIT_TREE: i64 = 11
+pub const Node.NOTIFICATION_MOVED_IN_PARENT: i64 = 12
+pub const Node.NOTIFICATION_READY: i64 = 13
+pub const Node.NOTIFICATION_PAUSED: i64 = 14
+pub const Node.NOTIFICATION_UNPAUSED: i64 = 15
+pub const Node.NOTIFICATION_PHYSICS_PROCESS: i64 = 16
+pub const Node.NOTIFICATION_PROCESS: i64 = 17
+pub const Node.NOTIFICATION_PARENTED: i64 = 18
+pub const Node.NOTIFICATION_UNPARENTED: i64 = 19
+pub const Node.NOTIFICATION_SCENE_INSTANTIATED: i64 = 20
+pub const Node.NOTIFICATION_DRAG_BEGIN: i64 = 21
+pub const Node.NOTIFICATION_DRAG_END: i64 = 22
+pub const Node.NOTIFICATION_PATH_RENAMED: i64 = 23
+pub const Node.NOTIFICATION_CHILD_ORDER_CHANGED: i64 = 24
+pub const Node.NOTIFICATION_INTERNAL_PROCESS: i64 = 25
+pub const Node.NOTIFICATION_INTERNAL_PHYSICS_PROCESS: i64 = 26
+pub const Node.NOTIFICATION_POST_ENTER_TREE: i64 = 27
+pub const Node.NOTIFICATION_DISABLED: i64 = 28
+pub const Node.NOTIFICATION_ENABLED: i64 = 29
+pub const Node.NOTIFICATION_RESET_PHYSICS_INTERPOLATION: i64 = 2001
+pub const Node.NOTIFICATION_EDITOR_PRE_SAVE: i64 = 9001
+pub const Node.NOTIFICATION_EDITOR_POST_SAVE: i64 = 9002
+pub const Node.NOTIFICATION_WM_MOUSE_ENTER: i64 = 1002
+pub const Node.NOTIFICATION_WM_MOUSE_EXIT: i64 = 1003
+pub const Node.NOTIFICATION_WM_WINDOW_FOCUS_IN: i64 = 1004
+pub const Node.NOTIFICATION_WM_WINDOW_FOCUS_OUT: i64 = 1005
+pub const Node.NOTIFICATION_WM_CLOSE_REQUEST: i64 = 1006
+pub const Node.NOTIFICATION_WM_GO_BACK_REQUEST: i64 = 1007
+pub const Node.NOTIFICATION_WM_SIZE_CHANGED: i64 = 1008
+pub const Node.NOTIFICATION_WM_DPI_CHANGE: i64 = 1009
+pub const Node.NOTIFICATION_VP_MOUSE_ENTER: i64 = 1010
+pub const Node.NOTIFICATION_VP_MOUSE_EXIT: i64 = 1011
+pub const Node.NOTIFICATION_WM_POSITION_CHANGED: i64 = 1012
+pub const Node.NOTIFICATION_WM_OUTPUT_MAX_LINEAR_VALUE_CHANGED: i64 = 1013
+pub const Node.NOTIFICATION_OS_MEMORY_WARNING: i64 = 2009
+pub const Node.NOTIFICATION_TRANSLATION_CHANGED: i64 = 2010
+pub const Node.NOTIFICATION_WM_ABOUT: i64 = 2011
+pub const Node.NOTIFICATION_CRASH: i64 = 2012
+pub const Node.NOTIFICATION_OS_IME_UPDATE: i64 = 2013
+pub const Node.NOTIFICATION_APPLICATION_RESUMED: i64 = 2014
+pub const Node.NOTIFICATION_APPLICATION_PAUSED: i64 = 2015
+pub const Node.NOTIFICATION_APPLICATION_FOCUS_IN: i64 = 2016
+pub const Node.NOTIFICATION_APPLICATION_FOCUS_OUT: i64 = 2017
+pub const Node.NOTIFICATION_TEXT_SERVER_CHANGED: i64 = 2018
+pub const Node.NOTIFICATION_APPLICATION_PIP_MODE_ENTERED: i64 = 2019
+pub const Node.NOTIFICATION_APPLICATION_PIP_MODE_EXITED: i64 = 2020
+pub const Node.NOTIFICATION_ACCESSIBILITY_UPDATE: i64 = 3000
+pub const Node.NOTIFICATION_ACCESSIBILITY_INVALIDATE: i64 = 3001
+
+pub fn Node.print_orphan_nodes() needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(7861, "Node", "print_orphan_nodes", 3218959716, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.get_orphan_node_ids() -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(7862, "Node", "get_orphan_node_ids", 2915620761, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Node.add_sibling<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Node, sibling: A, force_readable_name: bool = false) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [sibling.object_address(), if force_readable_name { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7863, "Node", "add_sibling", 2570952461, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.set_name<A: ?Discard + godot.Text>(this: godot.Node, name: A) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7864, "Node", "set_name", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.get_name(this: godot.Node) -> godot.StringName needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7865, "Node", "get_name", 2002593661, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn Node.add_child<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Node, node: A, force_readable_name: bool = false, internal: godot.Node.InternalMode = godot.Node.INTERNAL_MODE_DISABLED) needs { godot.Engine } {
+    let engine_args: [u64; 3] = [node.object_address(), if force_readable_name { 1 } else { 0 }, internal.value.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7866, "Node", "add_child", 3863233950, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.remove_child<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Node, node: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [node.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7867, "Node", "remove_child", 1078189570, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.reparent<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Node, new_parent: A, keep_global_transform: bool = true) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [new_parent.object_address(), if keep_global_transform { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7868, "Node", "reparent", 3685795103, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.get_child_count(this: godot.Node, include_internal: bool = false) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if include_internal { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7869, "Node", "get_child_count", 894402480, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Node.get_children(this: godot.Node, include_internal: bool = false) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if include_internal { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7870, "Node", "get_children", 873284517, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Node.get_child(this: godot.Node, idx: i64, include_internal: bool = false) -> godot.Node needs { godot.Engine } {
+    let engine_args: [u64; 2] = [idx.to_u64(), if include_internal { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7871, "Node", "get_child", 541253412, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Node.from_address(engine_ret[0])
+}
+
+pub fn Node.has_node<A: ?Discard + godot.Text>(this: godot.Node, path: A) -> bool needs { godot.Engine } {
+    let path_held = godot.Passed.text(22, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7872, "Node", "has_node", 861721659, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.get_node<A: ?Discard + godot.Text>(this: godot.Node, path: A) -> godot.Node needs { godot.Engine } {
+    let path_held = godot.Passed.text(22, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7873, "Node", "get_node", 2734337346, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Node.from_address(engine_ret[0])
+}
+
+pub fn Node.get_node_or_null<A: ?Discard + godot.Text>(this: godot.Node, path: A) -> godot.Node needs { godot.Engine } {
+    let path_held = godot.Passed.text(22, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7874, "Node", "get_node_or_null", 2734337346, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Node.from_address(engine_ret[0])
+}
+
+pub fn Node.get_parent(this: godot.Node) -> godot.Node needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7875, "Node", "get_parent", 3160264692, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Node.from_address(engine_ret[0])
+}
+
+pub fn Node.find_child<A: ?Discard + godot.Text>(this: godot.Node, pattern: A, recursive: bool = true, owned: bool = true) -> godot.Node needs { godot.Engine } {
+    let pattern_held = godot.Passed.text(4, pattern)
+    defer godot.Passed.drop(move pattern_held)
+    let engine_args: [u64; 3] = [pattern_held.word(0), if recursive { 1 } else { 0 }, if owned { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7876, "Node", "find_child", 2008217037, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Node.from_address(engine_ret[0])
+}
+
+pub fn Node.find_children<A: ?Discard + godot.Text>(this: godot.Node, pattern: A, r#type: str = "", recursive: bool = true, owned: bool = true) -> godot.Array needs { godot.Engine } {
+    let pattern_held = godot.Passed.text(4, pattern)
+    defer godot.Passed.drop(move pattern_held)
+    let type_held = godot.Passed.text(4, r#type)
+    defer godot.Passed.drop(move type_held)
+    let engine_args: [u64; 4] = [pattern_held.word(0), type_held.word(0), if recursive { 1 } else { 0 }, if owned { 1 } else { 0 }]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7877, "Node", "find_children", 2560337219, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Node.find_parent<A: ?Discard + godot.Text>(this: godot.Node, pattern: A) -> godot.Node needs { godot.Engine } {
+    let pattern_held = godot.Passed.text(4, pattern)
+    defer godot.Passed.drop(move pattern_held)
+    let engine_args: [u64; 1] = [pattern_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7878, "Node", "find_parent", 1140089439, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Node.from_address(engine_ret[0])
+}
+
+pub fn Node.has_node_and_resource<A: ?Discard + godot.Text>(this: godot.Node, path: A) -> bool needs { godot.Engine } {
+    let path_held = godot.Passed.text(22, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7879, "Node", "has_node_and_resource", 861721659, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.get_node_and_resource<A: ?Discard + godot.Text>(this: godot.Node, path: A) -> godot.Array needs { godot.Engine } {
+    let path_held = godot.Passed.text(22, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7880, "Node", "get_node_and_resource", 502563882, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Node.is_inside_tree(this: godot.Node) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7881, "Node", "is_inside_tree", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.is_part_of_edited_scene(this: godot.Node) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7882, "Node", "is_part_of_edited_scene", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.is_ancestor_of<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Node, node: A) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [node.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7883, "Node", "is_ancestor_of", 3093956946, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.is_greater_than<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Node, node: A) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [node.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7884, "Node", "is_greater_than", 3093956946, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.get_path(this: godot.Node) -> godot.NodePath needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7885, "Node", "get_path", 4075236667, this.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    godot.NodePath.from_raw_words(engine_ret)
+}
+
+pub fn Node.get_path_to<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Node, node: A, use_unique_path: bool = false) -> godot.NodePath needs { godot.Engine } {
+    let engine_args: [u64; 2] = [node.object_address(), if use_unique_path { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7886, "Node", "get_path_to", 498846349, this.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    godot.NodePath.from_raw_words(engine_ret)
+}
+
+pub fn Node.add_to_group<A: ?Discard + godot.Text>(this: godot.Node, group: A, persistent: bool = false) needs { godot.Engine } {
+    let group_held = godot.Passed.text(21, group)
+    defer godot.Passed.drop(move group_held)
+    let engine_args: [u64; 2] = [group_held.word(0), if persistent { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7887, "Node", "add_to_group", 3683006648, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.remove_from_group<A: ?Discard + godot.Text>(this: godot.Node, group: A) needs { godot.Engine } {
+    let group_held = godot.Passed.text(21, group)
+    defer godot.Passed.drop(move group_held)
+    let engine_args: [u64; 1] = [group_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7888, "Node", "remove_from_group", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.is_in_group<A: ?Discard + godot.Text>(this: godot.Node, group: A) -> bool needs { godot.Engine } {
+    let group_held = godot.Passed.text(21, group)
+    defer godot.Passed.drop(move group_held)
+    let engine_args: [u64; 1] = [group_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7889, "Node", "is_in_group", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.move_child<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Node, child_node: A, to_index: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [child_node.object_address(), to_index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7890, "Node", "move_child", 3315886247, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.get_groups(this: godot.Node) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7891, "Node", "get_groups", 3995934104, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Node.set_owner<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Node, owner: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [owner.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7892, "Node", "set_owner", 1078189570, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.get_owner(this: godot.Node) -> godot.Node needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7893, "Node", "get_owner", 3160264692, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Node.from_address(engine_ret[0])
+}
+
+pub fn Node.get_index(this: godot.Node, include_internal: bool = false) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if include_internal { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7894, "Node", "get_index", 894402480, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Node.print_tree(this: godot.Node) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7895, "Node", "print_tree", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.print_tree_pretty(this: godot.Node) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7896, "Node", "print_tree_pretty", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.get_tree_string(this: godot.Node) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7897, "Node", "get_tree_string", 2841200299, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Node.get_tree_string_pretty(this: godot.Node) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7898, "Node", "get_tree_string_pretty", 2841200299, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Node.set_scene_file_path<A: ?Discard + godot.Text>(this: godot.Node, scene_file_path: A) needs { godot.Engine } {
+    let scene_file_path_held = godot.Passed.text(4, scene_file_path)
+    defer godot.Passed.drop(move scene_file_path_held)
+    let engine_args: [u64; 1] = [scene_file_path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7899, "Node", "set_scene_file_path", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.get_scene_file_path(this: godot.Node) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7900, "Node", "get_scene_file_path", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Node.propagate_notification(this: godot.Node, what: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [what.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7901, "Node", "propagate_notification", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.propagate_call<A: ?Discard + godot.Text>(this: godot.Node, method: A, args: Option<view godot.Array> = .None, parent_first: bool = false) needs { godot.Engine } {
+    let method_held = godot.Passed.text(21, method)
+    defer godot.Passed.drop(move method_held)
+    let args_held = godot.Passed.empty(28)
+    defer godot.Passed.drop(move args_held)
+    let args_words: [u64; 1] = if args is .Some(given) { given.raw_words() } else { [args_held.word(0)] }
+    let engine_args: [u64; 3] = [method_held.word(0), args_words[0], if parent_first { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7902, "Node", "propagate_call", 1871007965, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.set_physics_process(this: godot.Node, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7903, "Node", "set_physics_process", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.get_physics_process_delta_time(this: godot.Node) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7904, "Node", "get_physics_process_delta_time", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Node.is_physics_processing(this: godot.Node) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7905, "Node", "is_physics_processing", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.get_process_delta_time(this: godot.Node) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7906, "Node", "get_process_delta_time", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Node.set_process(this: godot.Node, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7907, "Node", "set_process", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.set_process_priority(this: godot.Node, priority: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [priority.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7908, "Node", "set_process_priority", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.get_process_priority(this: godot.Node) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7909, "Node", "get_process_priority", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Node.set_physics_process_priority(this: godot.Node, priority: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [priority.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7910, "Node", "set_physics_process_priority", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.get_physics_process_priority(this: godot.Node) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7911, "Node", "get_physics_process_priority", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Node.is_processing(this: godot.Node) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7912, "Node", "is_processing", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.set_process_input(this: godot.Node, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7913, "Node", "set_process_input", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.is_processing_input(this: godot.Node) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7914, "Node", "is_processing_input", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.set_process_shortcut_input(this: godot.Node, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7915, "Node", "set_process_shortcut_input", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.is_processing_shortcut_input(this: godot.Node) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7916, "Node", "is_processing_shortcut_input", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.set_process_unhandled_input(this: godot.Node, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7917, "Node", "set_process_unhandled_input", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.is_processing_unhandled_input(this: godot.Node) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7918, "Node", "is_processing_unhandled_input", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.set_process_unhandled_key_input(this: godot.Node, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7919, "Node", "set_process_unhandled_key_input", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.is_processing_unhandled_key_input(this: godot.Node) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7920, "Node", "is_processing_unhandled_key_input", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.set_process_mode(this: godot.Node, mode: godot.Node.ProcessMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7921, "Node", "set_process_mode", 1841290486, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.get_process_mode(this: godot.Node) -> godot.Node.ProcessMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7922, "Node", "get_process_mode", 739966102, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Node.ProcessMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn Node.can_process(this: godot.Node) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7923, "Node", "can_process", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.set_process_thread_group(this: godot.Node, mode: godot.Node.ProcessThreadGroup) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7924, "Node", "set_process_thread_group", 2275442745, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.get_process_thread_group(this: godot.Node) -> godot.Node.ProcessThreadGroup needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7925, "Node", "get_process_thread_group", 1866404740, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Node.ProcessThreadGroup { value: engine_ret[0].to_i64() }
+}
+
+pub fn Node.set_process_thread_messages(this: godot.Node, flags: godot.Node.ProcessThreadMessages) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [flags.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7926, "Node", "set_process_thread_messages", 1357280998, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.get_process_thread_messages(this: godot.Node) -> godot.Node.ProcessThreadMessages needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7927, "Node", "get_process_thread_messages", 4228993612, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Node.ProcessThreadMessages { value: engine_ret[0].to_i64() }
+}
+
+pub fn Node.set_process_thread_group_order(this: godot.Node, order: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [order.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7928, "Node", "set_process_thread_group_order", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.get_process_thread_group_order(this: godot.Node) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7929, "Node", "get_process_thread_group_order", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Node.queue_accessibility_update(this: godot.Node) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7930, "Node", "queue_accessibility_update", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.get_accessibility_element(this: godot.Node) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7931, "Node", "get_accessibility_element", 2944877500, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn Node.set_display_folded(this: godot.Node, fold: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if fold { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7932, "Node", "set_display_folded", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.is_displayed_folded(this: godot.Node) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7933, "Node", "is_displayed_folded", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.set_process_internal(this: godot.Node, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7934, "Node", "set_process_internal", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.is_processing_internal(this: godot.Node) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7935, "Node", "is_processing_internal", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.set_physics_process_internal(this: godot.Node, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7936, "Node", "set_physics_process_internal", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.is_physics_processing_internal(this: godot.Node) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7937, "Node", "is_physics_processing_internal", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.set_physics_interpolation_mode(this: godot.Node, mode: godot.Node.PhysicsInterpolationMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7938, "Node", "set_physics_interpolation_mode", 3202404928, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.get_physics_interpolation_mode(this: godot.Node) -> godot.Node.PhysicsInterpolationMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7939, "Node", "get_physics_interpolation_mode", 2920385216, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Node.PhysicsInterpolationMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn Node.is_physics_interpolated(this: godot.Node) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7940, "Node", "is_physics_interpolated", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.is_physics_interpolated_and_enabled(this: godot.Node) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7941, "Node", "is_physics_interpolated_and_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.reset_physics_interpolation(this: godot.Node) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7942, "Node", "reset_physics_interpolation", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.set_auto_translate_mode(this: godot.Node, mode: godot.Node.AutoTranslateMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7943, "Node", "set_auto_translate_mode", 776149714, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.get_auto_translate_mode(this: godot.Node) -> godot.Node.AutoTranslateMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7944, "Node", "get_auto_translate_mode", 2498906432, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Node.AutoTranslateMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn Node.can_auto_translate(this: godot.Node) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7945, "Node", "can_auto_translate", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.set_translation_domain_inherited(this: godot.Node) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7946, "Node", "set_translation_domain_inherited", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.get_window(this: godot.Node) -> godot.Window needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7947, "Node", "get_window", 1757182445, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Window.from_address(engine_ret[0])
+}
+
+pub fn Node.get_last_exclusive_window(this: godot.Node) -> godot.Window needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7948, "Node", "get_last_exclusive_window", 1757182445, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Window.from_address(engine_ret[0])
+}
+
+pub fn Node.get_tree(this: godot.Node) -> godot.SceneTree needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7949, "Node", "get_tree", 2958820483, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.SceneTree.from_address(engine_ret[0])
+}
+
+pub fn Node.create_tween(this: godot.Node) -> godot.Tween needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7950, "Node", "create_tween", 3426978995, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Tween.from_address(engine_ret[0])
+}
+
+pub fn Node.duplicate(this: godot.Node, flags: i64 = 15) -> godot.Node needs { godot.Engine } {
+    let engine_args: [u64; 1] = [flags.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7951, "Node", "duplicate", 3511555459, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Node.from_address(engine_ret[0])
+}
+
+pub fn Node.replace_by<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Node, node: A, keep_groups: bool = false) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [node.object_address(), if keep_groups { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7952, "Node", "replace_by", 2570952461, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.set_scene_instance_load_placeholder(this: godot.Node, load_placeholder: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if load_placeholder { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7953, "Node", "set_scene_instance_load_placeholder", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.get_scene_instance_load_placeholder(this: godot.Node) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7954, "Node", "get_scene_instance_load_placeholder", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.set_editable_instance<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Node, node: A, is_editable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [node.object_address(), if is_editable { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7955, "Node", "set_editable_instance", 2731852923, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.is_editable_instance<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Node, node: A) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [node.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7956, "Node", "is_editable_instance", 3093956946, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.get_viewport(this: godot.Node) -> godot.Viewport needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7957, "Node", "get_viewport", 3596683776, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Viewport.from_address(engine_ret[0])
+}
+
+pub fn Node.queue_free(this: godot.Node) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7958, "Node", "queue_free", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.request_ready(this: godot.Node) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7959, "Node", "request_ready", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.is_node_ready(this: godot.Node) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7960, "Node", "is_node_ready", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.set_multiplayer_authority(this: godot.Node, id: i64, recursive: bool = true) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [id.to_u64(), if recursive { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7961, "Node", "set_multiplayer_authority", 972357352, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.get_multiplayer_authority(this: godot.Node) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7962, "Node", "get_multiplayer_authority", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Node.is_multiplayer_authority(this: godot.Node) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7963, "Node", "is_multiplayer_authority", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.get_multiplayer(this: godot.Node) -> godot.MultiplayerAPI needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7964, "Node", "get_multiplayer", 406750475, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.MultiplayerAPI.from_address(engine_ret[0])
+}
+
+pub fn Node.rpc_config<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Node, method: A, config: B) needs { godot.Engine } {
+    let method_held = godot.Passed.text(21, method)
+    defer godot.Passed.drop(move method_held)
+    let config_held = godot.Passed.variant(config)
+    defer godot.Passed.drop(move config_held)
+    let engine_args: [u64; 4] = [method_held.word(0), config_held.word(0), config_held.word(1), config_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7965, "Node", "rpc_config", 3776071444, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.get_node_rpc_config(this: godot.Node) -> godot.Variant needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(7966, "Node", "get_node_rpc_config", 1214101251, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn Node.set_editor_description<A: ?Discard + godot.Text>(this: godot.Node, editor_description: A) needs { godot.Engine } {
+    let editor_description_held = godot.Passed.text(4, editor_description)
+    defer godot.Passed.drop(move editor_description_held)
+    let engine_args: [u64; 1] = [editor_description_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7967, "Node", "set_editor_description", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.get_editor_description(this: godot.Node) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7968, "Node", "get_editor_description", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Node.set_unique_name_in_owner(this: godot.Node, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7969, "Node", "set_unique_name_in_owner", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.is_unique_name_in_owner(this: godot.Node) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7970, "Node", "is_unique_name_in_owner", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Node.atr<A: ?Discard + godot.Text>(this: godot.Node, message: A, context: str = "") -> godot.GString needs { godot.Engine } {
+    let message_held = godot.Passed.text(4, message)
+    defer godot.Passed.drop(move message_held)
+    let context_held = godot.Passed.text(21, context)
+    defer godot.Passed.drop(move context_held)
+    let engine_args: [u64; 2] = [message_held.word(0), context_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7971, "Node", "atr", 3344478075, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Node.atr_n<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.Node, message: A, plural_message: B, n: i64, context: str = "") -> godot.GString needs { godot.Engine } {
+    let message_held = godot.Passed.text(4, message)
+    defer godot.Passed.drop(move message_held)
+    let plural_message_held = godot.Passed.text(21, plural_message)
+    defer godot.Passed.drop(move plural_message_held)
+    let context_held = godot.Passed.text(21, context)
+    defer godot.Passed.drop(move context_held)
+    let engine_args: [u64; 4] = [message_held.word(0), plural_message_held.word(0), n.to_u64(), context_held.word(0)]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7972, "Node", "atr_n", 259354841, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Node.rpc<A: ?Discard + godot.Argument>(this: godot.Node, method: A, extra_args: [godot.Arg]) -> godot.Error needs { godot.Engine } {
+    let fixed_args: Vec<godot.Arg> = [godot.arg(method)]
+    godot.Error { value: godot.call_variadic(7973, "Node", "rpc", 4047867050, this.pointer, fixed_args, extra_args).into<i64>() }
+}
+
+pub fn Node.rpc_id<A: ?Discard + godot.Argument, B: ?Discard + godot.Argument>(this: godot.Node, peer_id: A, method: B, extra_args: [godot.Arg]) -> godot.Error needs { godot.Engine } {
+    let fixed_args: Vec<godot.Arg> = [godot.arg(peer_id), godot.arg(method)]
+    godot.Error { value: godot.call_variadic(7974, "Node", "rpc_id", 361499283, this.pointer, fixed_args, extra_args).into<i64>() }
+}
+
+pub fn Node.update_configuration_warnings(this: godot.Node) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7975, "Node", "update_configuration_warnings", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.call_deferred_thread_group<A: ?Discard + godot.Argument>(this: godot.Node, method: A, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    let fixed_args: Vec<godot.Arg> = [godot.arg(method)]
+    godot.call_variadic(7976, "Node", "call_deferred_thread_group", 3400424181, this.pointer, fixed_args, extra_args)
+}
+
+pub fn Node.set_deferred_thread_group<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Node, property: A, value: B) needs { godot.Engine } {
+    let property_held = godot.Passed.text(21, property)
+    defer godot.Passed.drop(move property_held)
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let engine_args: [u64; 4] = [property_held.word(0), value_held.word(0), value_held.word(1), value_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7977, "Node", "set_deferred_thread_group", 3776071444, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.notify_deferred_thread_group(this: godot.Node, what: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [what.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7978, "Node", "notify_deferred_thread_group", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.call_thread_safe<A: ?Discard + godot.Argument>(this: godot.Node, method: A, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    let fixed_args: Vec<godot.Arg> = [godot.arg(method)]
+    godot.call_variadic(7979, "Node", "call_thread_safe", 3400424181, this.pointer, fixed_args, extra_args)
+}
+
+pub fn Node.set_thread_safe<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Node, property: A, value: B) needs { godot.Engine } {
+    let property_held = godot.Passed.text(21, property)
+    defer godot.Passed.drop(move property_held)
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let engine_args: [u64; 4] = [property_held.word(0), value_held.word(0), value_held.word(1), value_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7980, "Node", "set_thread_safe", 3776071444, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.notify_thread_safe(this: godot.Node, what: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [what.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7981, "Node", "notify_thread_safe", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Node.on_process<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, f64) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_process", 373806689, 40, 0) { instance, call => body(mut instance, call.read<f64>(0)) }
+}
+
+pub fn Node.on_physics_process<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, f64) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_physics_process", 373806689, 40, 0) { instance, call => body(mut instance, call.read<f64>(0)) }
+}
+
+pub fn Node.on_enter_tree<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_enter_tree", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn Node.on_exit_tree<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_exit_tree", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn Node.on_ready<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_ready", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn Node.on_get_configuration_warnings<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.PackedStringArray) needs { godot.Engine } {
+    class.bind_virtual("_get_configuration_warnings", 1139954409, 34, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn Node.on_get_accessibility_configuration_warnings<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.PackedStringArray) needs { godot.Engine } {
+    class.bind_virtual("_get_accessibility_configuration_warnings", 1139954409, 34, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn Node.on_input<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.InputEvent) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_input", 3754044979, 40, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.InputEvent>(0)
+        defer arg0.release()
+        body(mut instance, arg0)
+    }
+}
+
+pub fn Node.on_shortcut_input<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.InputEvent) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_shortcut_input", 3754044979, 40, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.InputEvent>(0)
+        defer arg0.release()
+        body(mut instance, arg0)
+    }
+}
+
+pub fn Node.on_unhandled_input<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.InputEvent) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_unhandled_input", 3754044979, 40, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.InputEvent>(0)
+        defer arg0.release()
+        body(mut instance, arg0)
+    }
+}
+
+pub fn Node.on_unhandled_key_input<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.InputEvent) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_unhandled_key_input", 3754044979, 40, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.InputEvent>(0)
+        defer arg0.release()
+        body(mut instance, arg0)
+    }
+}
+
+pub fn Node.on_get_focused_accessibility_element<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.RID) needs { godot.Engine } {
+    class.bind_virtual("_get_focused_accessibility_element", 2944877500, 23, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn Node.get_class(this: godot.Node) -> godot.GString needs { godot.Engine } {
+    this.as_object().get_class()
+}
+
+pub fn Node.is_class<A: ?Discard + godot.Text>(this: godot.Node, class: A) -> bool needs { godot.Engine } {
+    this.as_object().is_class(class)
+}
+
+pub fn Node.set<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Node, property: A, value: B) needs { godot.Engine } {
+    this.as_object().set(property, value)
+}
+
+pub fn Node.get<A: ?Discard + godot.Text>(this: godot.Node, property: A) -> godot.Variant needs { godot.Engine } {
+    this.as_object().get(property)
+}
+
+pub fn Node.set_indexed<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Node, property_path: A, value: B) needs { godot.Engine } {
+    this.as_object().set_indexed(property_path, value)
+}
+
+pub fn Node.get_indexed<A: ?Discard + godot.Text>(this: godot.Node, property_path: A) -> godot.Variant needs { godot.Engine } {
+    this.as_object().get_indexed(property_path)
+}
+
+pub fn Node.get_property_list(this: godot.Node) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_property_list()
+}
+
+pub fn Node.get_method_list(this: godot.Node) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_method_list()
+}
+
+pub fn Node.property_can_revert<A: ?Discard + godot.Text>(this: godot.Node, property: A) -> bool needs { godot.Engine } {
+    this.as_object().property_can_revert(property)
+}
+
+pub fn Node.property_get_revert<A: ?Discard + godot.Text>(this: godot.Node, property: A) -> godot.Variant needs { godot.Engine } {
+    this.as_object().property_get_revert(property)
+}
+
+pub fn Node.notification(this: godot.Node, what: i64, reversed: bool = false) needs { godot.Engine } {
+    this.as_object().notification(what, reversed)
+}
+
+pub fn Node.to_string(this: godot.Node) -> godot.GString needs { godot.Engine } {
+    this.as_object().to_string()
+}
+
+pub fn Node.get_instance_id(this: godot.Node) -> i64 needs { godot.Engine } {
+    this.as_object().get_instance_id()
+}
+
+pub fn Node.set_script<A: ?Discard + godot.Argument>(this: godot.Node, script: A) needs { godot.Engine } {
+    this.as_object().set_script(script)
+}
+
+pub fn Node.get_script(this: godot.Node) -> godot.Variant needs { godot.Engine } {
+    this.as_object().get_script()
+}
+
+pub fn Node.set_meta<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Node, name: A, value: B) needs { godot.Engine } {
+    this.as_object().set_meta(name, value)
+}
+
+pub fn Node.remove_meta<A: ?Discard + godot.Text>(this: godot.Node, name: A) needs { godot.Engine } {
+    this.as_object().remove_meta(name)
+}
+
+pub fn Node.get_meta<A: ?Discard + godot.Text>(this: godot.Node, name: A, r#default: Option<view godot.Variant> = .None) -> godot.Variant needs { godot.Engine } {
+    this.as_object().get_meta(name, r#default)
+}
+
+pub fn Node.has_meta<A: ?Discard + godot.Text>(this: godot.Node, name: A) -> bool needs { godot.Engine } {
+    this.as_object().has_meta(name)
+}
+
+pub fn Node.get_meta_list(this: godot.Node) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_meta_list()
+}
+
+pub fn Node.add_user_signal<A: ?Discard + godot.Text>(this: godot.Node, signal: A, arguments: Option<view godot.Array> = .None) needs { godot.Engine } {
+    this.as_object().add_user_signal(signal, arguments)
+}
+
+pub fn Node.has_user_signal<A: ?Discard + godot.Text>(this: godot.Node, signal: A) -> bool needs { godot.Engine } {
+    this.as_object().has_user_signal(signal)
+}
+
+pub fn Node.remove_user_signal<A: ?Discard + godot.Text>(this: godot.Node, signal: A) needs { godot.Engine } {
+    this.as_object().remove_user_signal(signal)
+}
+
+pub fn Node.emit_signal<A: ?Discard + godot.Argument>(this: godot.Node, signal: A, extra_args: [godot.Arg]) -> godot.Error needs { godot.Engine } {
+    this.as_object().emit_signal(signal, extra_args)
+}
+
+pub fn Node.call<A: ?Discard + godot.Argument>(this: godot.Node, method: A, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    this.as_object().call(method, extra_args)
+}
+
+pub fn Node.call_deferred<A: ?Discard + godot.Argument>(this: godot.Node, method: A, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    this.as_object().call_deferred(method, extra_args)
+}
+
+pub fn Node.set_deferred<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Node, property: A, value: B) needs { godot.Engine } {
+    this.as_object().set_deferred(property, value)
+}
+
+pub fn Node.callv<A: ?Discard + godot.Text>(this: godot.Node, method: A, arg_array: godot.Array) -> godot.Variant needs { godot.Engine } {
+    this.as_object().callv(method, arg_array)
+}
+
+pub fn Node.has_method<A: ?Discard + godot.Text>(this: godot.Node, method: A) -> bool needs { godot.Engine } {
+    this.as_object().has_method(method)
+}
+
+pub fn Node.get_method_argument_count<A: ?Discard + godot.Text>(this: godot.Node, method: A) -> i64 needs { godot.Engine } {
+    this.as_object().get_method_argument_count(method)
+}
+
+pub fn Node.has_signal<A: ?Discard + godot.Text>(this: godot.Node, signal: A) -> bool needs { godot.Engine } {
+    this.as_object().has_signal(signal)
+}
+
+pub fn Node.get_signal_list(this: godot.Node) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_signal_list()
+}
+
+pub fn Node.get_signal_connection_list<A: ?Discard + godot.Text>(this: godot.Node, signal: A) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_signal_connection_list(signal)
+}
+
+pub fn Node.get_incoming_connections(this: godot.Node) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_incoming_connections()
+}
+
+pub fn Node.connect<A: ?Discard + godot.Text>(this: godot.Node, signal: A, callable: godot.Callable, flags: i64 = 0) -> godot.Error needs { godot.Engine } {
+    this.as_object().connect(signal, callable, flags)
+}
+
+pub fn Node.disconnect<A: ?Discard + godot.Text>(this: godot.Node, signal: A, callable: godot.Callable) needs { godot.Engine } {
+    this.as_object().disconnect(signal, callable)
+}
+
+pub fn Node.is_connected<A: ?Discard + godot.Text>(this: godot.Node, signal: A, callable: godot.Callable) -> bool needs { godot.Engine } {
+    this.as_object().is_connected(signal, callable)
+}
+
+pub fn Node.has_connections<A: ?Discard + godot.Text>(this: godot.Node, signal: A) -> bool needs { godot.Engine } {
+    this.as_object().has_connections(signal)
+}
+
+pub fn Node.set_block_signals(this: godot.Node, enable: bool) needs { godot.Engine } {
+    this.as_object().set_block_signals(enable)
+}
+
+pub fn Node.is_blocking_signals(this: godot.Node) -> bool needs { godot.Engine } {
+    this.as_object().is_blocking_signals()
+}
+
+pub fn Node.notify_property_list_changed(this: godot.Node) needs { godot.Engine } {
+    this.as_object().notify_property_list_changed()
+}
+
+pub fn Node.set_message_translation(this: godot.Node, enable: bool) needs { godot.Engine } {
+    this.as_object().set_message_translation(enable)
+}
+
+pub fn Node.can_translate_messages(this: godot.Node) -> bool needs { godot.Engine } {
+    this.as_object().can_translate_messages()
+}
+
+pub fn Node.tr<A: ?Discard + godot.Text>(this: godot.Node, message: A, context: str = "") -> godot.GString needs { godot.Engine } {
+    this.as_object().tr(message, context)
+}
+
+pub fn Node.tr_n<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.Node, message: A, plural_message: B, n: i64, context: str = "") -> godot.GString needs { godot.Engine } {
+    this.as_object().tr_n(message, plural_message, n, context)
+}
+
+pub fn Node.get_translation_domain(this: godot.Node) -> godot.StringName needs { godot.Engine } {
+    this.as_object().get_translation_domain()
+}
+
+pub fn Node.set_translation_domain<A: ?Discard + godot.Text>(this: godot.Node, domain: A) needs { godot.Engine } {
+    this.as_object().set_translation_domain(domain)
+}
+
+pub fn Node.is_queued_for_deletion(this: godot.Node) -> bool needs { godot.Engine } {
+    this.as_object().is_queued_for_deletion()
+}
+
+pub fn Node.cancel_free(this: godot.Node) needs { godot.Engine } {
+    this.as_object().cancel_free()
+}

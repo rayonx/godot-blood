@@ -1,0 +1,1886 @@
+namespace godot
+
+pub fn GString.new() -> GString needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(235, TYPE_STRING, 0)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.from_string<A: ?Discard + Text>(from: A) -> GString needs { Engine } {
+    let from_held = hold_text(TYPE_STRING, from)
+    defer drop_held(move from_held)
+    let args: [u64; 1] = [from_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(236, TYPE_STRING, 1)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.from_string_name<A: ?Discard + Text>(from: A) -> GString needs { Engine } {
+    let from_held = hold_text(TYPE_STRING_NAME, from)
+    defer drop_held(move from_held)
+    let args: [u64; 1] = [from_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(237, TYPE_STRING, 2)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.from_node_path<A: ?Discard + Text>(from: A) -> GString needs { Engine } {
+    let from_held = hold_text(TYPE_NODE_PATH, from)
+    defer drop_held(move from_held)
+    let args: [u64; 1] = [from_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(238, TYPE_STRING, 3)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.get_index(value: GString, index: i64) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let ret: [u64; 1] = [0]
+    let function = Builtin.index_getter(239, TYPE_STRING)
+    Builtin.get_index(function, base, index, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.set_index<B: ?Discard + Text>(mut value: GString, index: i64, to: B) needs { Engine } {
+    let to_held = hold_text(TYPE_STRING, to)
+    defer drop_held(move to_held)
+    let args: [u64; 1] = [to_held.words[0]]
+    let function = Builtin.index_setter(240, TYPE_STRING)
+    Builtin.set_index(function, mut value.words, index, args)
+}
+
+pub fn GString.casecmp_to<A: ?Discard + Text>(value: GString, to: A) -> i64 needs { Engine } {
+    let to_held = hold_text(TYPE_STRING, to)
+    defer drop_held(move to_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [to_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(241, TYPE_STRING, "casecmp_to", 2920860731)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn GString.nocasecmp_to<A: ?Discard + Text>(value: GString, to: A) -> i64 needs { Engine } {
+    let to_held = hold_text(TYPE_STRING, to)
+    defer drop_held(move to_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [to_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(242, TYPE_STRING, "nocasecmp_to", 2920860731)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn GString.naturalcasecmp_to<A: ?Discard + Text>(value: GString, to: A) -> i64 needs { Engine } {
+    let to_held = hold_text(TYPE_STRING, to)
+    defer drop_held(move to_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [to_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(243, TYPE_STRING, "naturalcasecmp_to", 2920860731)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn GString.naturalnocasecmp_to<A: ?Discard + Text>(value: GString, to: A) -> i64 needs { Engine } {
+    let to_held = hold_text(TYPE_STRING, to)
+    defer drop_held(move to_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [to_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(244, TYPE_STRING, "naturalnocasecmp_to", 2920860731)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn GString.filecasecmp_to<A: ?Discard + Text>(value: GString, to: A) -> i64 needs { Engine } {
+    let to_held = hold_text(TYPE_STRING, to)
+    defer drop_held(move to_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [to_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(245, TYPE_STRING, "filecasecmp_to", 2920860731)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn GString.filenocasecmp_to<A: ?Discard + Text>(value: GString, to: A) -> i64 needs { Engine } {
+    let to_held = hold_text(TYPE_STRING, to)
+    defer drop_held(move to_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [to_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(246, TYPE_STRING, "filenocasecmp_to", 2920860731)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn GString.length(value: GString) -> i64 needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(247, TYPE_STRING, "length", 3173160232)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn GString.substr(value: GString, from: i64, len: i64 = -1) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [from.to_u64(), len.to_u64()]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(248, TYPE_STRING, "substr", 787537301)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.get_slice<A: ?Discard + Text>(value: GString, delimiter: A, slice: i64) -> GString needs { Engine } {
+    let delimiter_held = hold_text(TYPE_STRING, delimiter)
+    defer drop_held(move delimiter_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [delimiter_held.words[0], slice.to_u64()]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(249, TYPE_STRING, "get_slice", 3535100402)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.get_slicec(value: GString, delimiter: i64, slice: i64) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [delimiter.to_u64(), slice.to_u64()]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(250, TYPE_STRING, "get_slicec", 787537301)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.get_slice_count<A: ?Discard + Text>(value: GString, delimiter: A) -> i64 needs { Engine } {
+    let delimiter_held = hold_text(TYPE_STRING, delimiter)
+    defer drop_held(move delimiter_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [delimiter_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(251, TYPE_STRING, "get_slice_count", 2920860731)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn GString.find<A: ?Discard + Text>(value: GString, what: A, from: i64 = 0) -> i64 needs { Engine } {
+    let what_held = hold_text(TYPE_STRING, what)
+    defer drop_held(move what_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [what_held.words[0], from.to_u64()]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(252, TYPE_STRING, "find", 1760645412)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn GString.findn<A: ?Discard + Text>(value: GString, what: A, from: i64 = 0) -> i64 needs { Engine } {
+    let what_held = hold_text(TYPE_STRING, what)
+    defer drop_held(move what_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [what_held.words[0], from.to_u64()]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(253, TYPE_STRING, "findn", 1760645412)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn GString.count<A: ?Discard + Text>(value: GString, what: A, from: i64 = 0, to: i64 = 0) -> i64 needs { Engine } {
+    let what_held = hold_text(TYPE_STRING, what)
+    defer drop_held(move what_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 3] = [what_held.words[0], from.to_u64(), to.to_u64()]
+    let offsets: [u32; 3] = [0, 1, 2]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(254, TYPE_STRING, "count", 2343087891)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn GString.countn<A: ?Discard + Text>(value: GString, what: A, from: i64 = 0, to: i64 = 0) -> i64 needs { Engine } {
+    let what_held = hold_text(TYPE_STRING, what)
+    defer drop_held(move what_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 3] = [what_held.words[0], from.to_u64(), to.to_u64()]
+    let offsets: [u32; 3] = [0, 1, 2]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(255, TYPE_STRING, "countn", 2343087891)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn GString.rfind<A: ?Discard + Text>(value: GString, what: A, from: i64 = -1) -> i64 needs { Engine } {
+    let what_held = hold_text(TYPE_STRING, what)
+    defer drop_held(move what_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [what_held.words[0], from.to_u64()]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(256, TYPE_STRING, "rfind", 1760645412)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn GString.rfindn<A: ?Discard + Text>(value: GString, what: A, from: i64 = -1) -> i64 needs { Engine } {
+    let what_held = hold_text(TYPE_STRING, what)
+    defer drop_held(move what_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [what_held.words[0], from.to_u64()]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(257, TYPE_STRING, "rfindn", 1760645412)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn GString.r#match<A: ?Discard + Text>(value: GString, expr: A) -> bool needs { Engine } {
+    let expr_held = hold_text(TYPE_STRING, expr)
+    defer drop_held(move expr_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [expr_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(258, TYPE_STRING, "match", 2566493496)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn GString.matchn<A: ?Discard + Text>(value: GString, expr: A) -> bool needs { Engine } {
+    let expr_held = hold_text(TYPE_STRING, expr)
+    defer drop_held(move expr_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [expr_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(259, TYPE_STRING, "matchn", 2566493496)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn GString.begins_with<A: ?Discard + Text>(value: GString, text: A) -> bool needs { Engine } {
+    let text_held = hold_text(TYPE_STRING, text)
+    defer drop_held(move text_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [text_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(260, TYPE_STRING, "begins_with", 2566493496)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn GString.ends_with<A: ?Discard + Text>(value: GString, text: A) -> bool needs { Engine } {
+    let text_held = hold_text(TYPE_STRING, text)
+    defer drop_held(move text_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [text_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(261, TYPE_STRING, "ends_with", 2566493496)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn GString.is_subsequence_of<A: ?Discard + Text>(value: GString, text: A) -> bool needs { Engine } {
+    let text_held = hold_text(TYPE_STRING, text)
+    defer drop_held(move text_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [text_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(262, TYPE_STRING, "is_subsequence_of", 2566493496)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn GString.is_subsequence_ofn<A: ?Discard + Text>(value: GString, text: A) -> bool needs { Engine } {
+    let text_held = hold_text(TYPE_STRING, text)
+    defer drop_held(move text_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [text_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(263, TYPE_STRING, "is_subsequence_ofn", 2566493496)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn GString.bigrams(value: GString) -> PackedStringArray needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(264, TYPE_STRING, "bigrams", 747180633)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    packedstringarray_from_words(ret)
+}
+
+pub fn GString.similarity<A: ?Discard + Text>(value: GString, text: A) -> f64 needs { Engine } {
+    let text_held = hold_text(TYPE_STRING, text)
+    defer drop_held(move text_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [text_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(265, TYPE_STRING, "similarity", 2697460964)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn GString.format<A: ?Discard + Argument, B: ?Discard + Text>(value: GString, values: A, placeholder: B) -> GString needs { Engine } {
+    let values_held = hold_variant(values)
+    defer drop_held(move values_held)
+    let placeholder_held = hold_text(TYPE_STRING, placeholder)
+    defer drop_held(move placeholder_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 4] = [values_held.words[0], values_held.words[1], values_held.words[2], placeholder_held.words[0]]
+    let offsets: [u32; 2] = [0, 3]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(266, TYPE_STRING, "format", 3212199029)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.format_default<A: ?Discard + Argument>(value: GString, values: A) -> GString needs { Engine } {
+    value.format(values, "{_}")
+}
+
+pub fn GString.replace<A: ?Discard + Text, B: ?Discard + Text>(value: GString, what: A, forwhat: B) -> GString needs { Engine } {
+    let what_held = hold_text(TYPE_STRING, what)
+    defer drop_held(move what_held)
+    let forwhat_held = hold_text(TYPE_STRING, forwhat)
+    defer drop_held(move forwhat_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [what_held.words[0], forwhat_held.words[0]]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(267, TYPE_STRING, "replace", 1340436205)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.replacen<A: ?Discard + Text, B: ?Discard + Text>(value: GString, what: A, forwhat: B) -> GString needs { Engine } {
+    let what_held = hold_text(TYPE_STRING, what)
+    defer drop_held(move what_held)
+    let forwhat_held = hold_text(TYPE_STRING, forwhat)
+    defer drop_held(move forwhat_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [what_held.words[0], forwhat_held.words[0]]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(268, TYPE_STRING, "replacen", 1340436205)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.replace_char(value: GString, key: i64, with: i64) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [key.to_u64(), with.to_u64()]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(269, TYPE_STRING, "replace_char", 787537301)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.replace_chars<A: ?Discard + Text>(value: GString, keys: A, with: i64) -> GString needs { Engine } {
+    let keys_held = hold_text(TYPE_STRING, keys)
+    defer drop_held(move keys_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [keys_held.words[0], with.to_u64()]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(270, TYPE_STRING, "replace_chars", 3535100402)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.remove_char(value: GString, what: i64) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [what.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(271, TYPE_STRING, "remove_char", 2162347432)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.remove_chars<A: ?Discard + Text>(value: GString, chars: A) -> GString needs { Engine } {
+    let chars_held = hold_text(TYPE_STRING, chars)
+    defer drop_held(move chars_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [chars_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(272, TYPE_STRING, "remove_chars", 3134094431)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.repeat(value: GString, count: i64) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [count.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(273, TYPE_STRING, "repeat", 2162347432)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.reverse(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(274, TYPE_STRING, "reverse", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.insert<B: ?Discard + Text>(value: GString, position: i64, what: B) -> GString needs { Engine } {
+    let what_held = hold_text(TYPE_STRING, what)
+    defer drop_held(move what_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [position.to_u64(), what_held.words[0]]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(275, TYPE_STRING, "insert", 248737229)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.erase(value: GString, position: i64, chars: i64 = 1) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [position.to_u64(), chars.to_u64()]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(276, TYPE_STRING, "erase", 787537301)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.capitalize(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(277, TYPE_STRING, "capitalize", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.to_camel_case(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(278, TYPE_STRING, "to_camel_case", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.to_pascal_case(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(279, TYPE_STRING, "to_pascal_case", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.to_snake_case(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(280, TYPE_STRING, "to_snake_case", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.to_kebab_case(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(281, TYPE_STRING, "to_kebab_case", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.split<A: ?Discard + Text>(value: GString, delimiter: A, allow_empty: bool = true, maxsplit: i64 = 0) -> PackedStringArray needs { Engine } {
+    let delimiter_held = hold_text(TYPE_STRING, delimiter)
+    defer drop_held(move delimiter_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 3] = [delimiter_held.words[0], if allow_empty { 1 } else { 0 }, maxsplit.to_u64()]
+    let offsets: [u32; 3] = [0, 1, 2]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(282, TYPE_STRING, "split", 1252735785)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    packedstringarray_from_words(ret)
+}
+
+pub fn GString.split_default(value: GString) -> PackedStringArray needs { Engine } {
+    value.split("")
+}
+
+pub fn GString.rsplit<A: ?Discard + Text>(value: GString, delimiter: A, allow_empty: bool = true, maxsplit: i64 = 0) -> PackedStringArray needs { Engine } {
+    let delimiter_held = hold_text(TYPE_STRING, delimiter)
+    defer drop_held(move delimiter_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 3] = [delimiter_held.words[0], if allow_empty { 1 } else { 0 }, maxsplit.to_u64()]
+    let offsets: [u32; 3] = [0, 1, 2]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(283, TYPE_STRING, "rsplit", 1252735785)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    packedstringarray_from_words(ret)
+}
+
+pub fn GString.rsplit_default(value: GString) -> PackedStringArray needs { Engine } {
+    value.rsplit("")
+}
+
+pub fn GString.split_floats<A: ?Discard + Text>(value: GString, delimiter: A, allow_empty: bool = true) -> PackedFloat64Array needs { Engine } {
+    let delimiter_held = hold_text(TYPE_STRING, delimiter)
+    defer drop_held(move delimiter_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [delimiter_held.words[0], if allow_empty { 1 } else { 0 }]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(284, TYPE_STRING, "split_floats", 2092079095)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    packedfloat64array_from_words(ret)
+}
+
+pub fn GString.join(value: GString, parts: PackedStringArray) -> GString needs { Engine } {
+    let parts_packed: [u64; 2] = packedstringarray_words(parts)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [parts_packed[0], parts_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(285, TYPE_STRING, "join", 3595973238)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.to_upper(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(286, TYPE_STRING, "to_upper", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.to_lower(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(287, TYPE_STRING, "to_lower", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.left(value: GString, length: i64) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [length.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(288, TYPE_STRING, "left", 2162347432)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.right(value: GString, length: i64) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [length.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(289, TYPE_STRING, "right", 2162347432)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.strip_edges(value: GString, left: bool = true, right: bool = true) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [if left { 1 } else { 0 }, if right { 1 } else { 0 }]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(290, TYPE_STRING, "strip_edges", 907855311)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.strip_escapes(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(291, TYPE_STRING, "strip_escapes", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.lstrip<A: ?Discard + Text>(value: GString, chars: A) -> GString needs { Engine } {
+    let chars_held = hold_text(TYPE_STRING, chars)
+    defer drop_held(move chars_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [chars_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(292, TYPE_STRING, "lstrip", 3134094431)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.rstrip<A: ?Discard + Text>(value: GString, chars: A) -> GString needs { Engine } {
+    let chars_held = hold_text(TYPE_STRING, chars)
+    defer drop_held(move chars_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [chars_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(293, TYPE_STRING, "rstrip", 3134094431)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.get_extension(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(294, TYPE_STRING, "get_extension", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.get_basename(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(295, TYPE_STRING, "get_basename", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.path_join<A: ?Discard + Text>(value: GString, path: A) -> GString needs { Engine } {
+    let path_held = hold_text(TYPE_STRING, path)
+    defer drop_held(move path_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [path_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(296, TYPE_STRING, "path_join", 3134094431)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.unicode_at(value: GString, at: i64) -> i64 needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [at.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(297, TYPE_STRING, "unicode_at", 4103005248)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn GString.indent<A: ?Discard + Text>(value: GString, prefix: A) -> GString needs { Engine } {
+    let prefix_held = hold_text(TYPE_STRING, prefix)
+    defer drop_held(move prefix_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [prefix_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(298, TYPE_STRING, "indent", 3134094431)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.dedent(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(299, TYPE_STRING, "dedent", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.hash(value: GString) -> i64 needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(300, TYPE_STRING, "hash", 3173160232)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn GString.md5_text(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(301, TYPE_STRING, "md5_text", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.sha1_text(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(302, TYPE_STRING, "sha1_text", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.sha256_text(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(303, TYPE_STRING, "sha256_text", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.md5_buffer(value: GString) -> PackedByteArray needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(304, TYPE_STRING, "md5_buffer", 247621236)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    packedbytearray_from_words(ret)
+}
+
+pub fn GString.sha1_buffer(value: GString) -> PackedByteArray needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(305, TYPE_STRING, "sha1_buffer", 247621236)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    packedbytearray_from_words(ret)
+}
+
+pub fn GString.sha256_buffer(value: GString) -> PackedByteArray needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(306, TYPE_STRING, "sha256_buffer", 247621236)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    packedbytearray_from_words(ret)
+}
+
+pub fn GString.is_empty(value: GString) -> bool needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(307, TYPE_STRING, "is_empty", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn GString.contains<A: ?Discard + Text>(value: GString, what: A) -> bool needs { Engine } {
+    let what_held = hold_text(TYPE_STRING, what)
+    defer drop_held(move what_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [what_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(308, TYPE_STRING, "contains", 2566493496)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn GString.containsn<A: ?Discard + Text>(value: GString, what: A) -> bool needs { Engine } {
+    let what_held = hold_text(TYPE_STRING, what)
+    defer drop_held(move what_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [what_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(309, TYPE_STRING, "containsn", 2566493496)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn GString.is_absolute_path(value: GString) -> bool needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(310, TYPE_STRING, "is_absolute_path", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn GString.is_relative_path(value: GString) -> bool needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(311, TYPE_STRING, "is_relative_path", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn GString.simplify_path(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(312, TYPE_STRING, "simplify_path", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.get_base_dir(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(313, TYPE_STRING, "get_base_dir", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.get_file(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(314, TYPE_STRING, "get_file", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.xml_escape(value: GString, escape_quotes: bool = false) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [if escape_quotes { 1 } else { 0 }]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(315, TYPE_STRING, "xml_escape", 3429816538)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.xml_unescape(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(316, TYPE_STRING, "xml_unescape", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.uri_encode(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(317, TYPE_STRING, "uri_encode", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.uri_decode(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(318, TYPE_STRING, "uri_decode", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.uri_file_decode(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(319, TYPE_STRING, "uri_file_decode", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.c_escape(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(320, TYPE_STRING, "c_escape", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.c_unescape(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(321, TYPE_STRING, "c_unescape", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.json_escape(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(322, TYPE_STRING, "json_escape", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.validate_node_name(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(323, TYPE_STRING, "validate_node_name", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.validate_filename(value: GString) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(324, TYPE_STRING, "validate_filename", 3942272618)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.is_valid_ascii_identifier(value: GString) -> bool needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(325, TYPE_STRING, "is_valid_ascii_identifier", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn GString.is_valid_unicode_identifier(value: GString) -> bool needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(326, TYPE_STRING, "is_valid_unicode_identifier", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn GString.is_valid_identifier(value: GString) -> bool needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(327, TYPE_STRING, "is_valid_identifier", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn GString.is_valid_int(value: GString) -> bool needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(328, TYPE_STRING, "is_valid_int", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn GString.is_valid_float(value: GString) -> bool needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(329, TYPE_STRING, "is_valid_float", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn GString.is_valid_hex_number(value: GString, with_prefix: bool = false) -> bool needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [if with_prefix { 1 } else { 0 }]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(330, TYPE_STRING, "is_valid_hex_number", 593672999)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn GString.is_valid_html_color(value: GString) -> bool needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(331, TYPE_STRING, "is_valid_html_color", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn GString.is_valid_ip_address(value: GString) -> bool needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(332, TYPE_STRING, "is_valid_ip_address", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn GString.is_valid_filename(value: GString) -> bool needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(333, TYPE_STRING, "is_valid_filename", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn GString.to_int(value: GString) -> i64 needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(334, TYPE_STRING, "to_int", 3173160232)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn GString.to_float(value: GString) -> f64 needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(335, TYPE_STRING, "to_float", 466405837)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn GString.hex_to_int(value: GString) -> i64 needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(336, TYPE_STRING, "hex_to_int", 3173160232)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn GString.bin_to_int(value: GString) -> i64 needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(337, TYPE_STRING, "bin_to_int", 3173160232)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn GString.lpad<B: ?Discard + Text>(value: GString, min_length: i64, character: B) -> GString needs { Engine } {
+    let character_held = hold_text(TYPE_STRING, character)
+    defer drop_held(move character_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [min_length.to_u64(), character_held.words[0]]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(338, TYPE_STRING, "lpad", 248737229)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.lpad_default(value: GString, min_length: i64) -> GString needs { Engine } {
+    value.lpad(min_length, " ")
+}
+
+pub fn GString.rpad<B: ?Discard + Text>(value: GString, min_length: i64, character: B) -> GString needs { Engine } {
+    let character_held = hold_text(TYPE_STRING, character)
+    defer drop_held(move character_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [min_length.to_u64(), character_held.words[0]]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(339, TYPE_STRING, "rpad", 248737229)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.rpad_default(value: GString, min_length: i64) -> GString needs { Engine } {
+    value.rpad(min_length, " ")
+}
+
+pub fn GString.pad_decimals(value: GString, digits: i64) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [digits.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(340, TYPE_STRING, "pad_decimals", 2162347432)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.pad_zeros(value: GString, digits: i64) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [digits.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(341, TYPE_STRING, "pad_zeros", 2162347432)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.trim_prefix<A: ?Discard + Text>(value: GString, prefix: A) -> GString needs { Engine } {
+    let prefix_held = hold_text(TYPE_STRING, prefix)
+    defer drop_held(move prefix_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [prefix_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(342, TYPE_STRING, "trim_prefix", 3134094431)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.trim_suffix<A: ?Discard + Text>(value: GString, suffix: A) -> GString needs { Engine } {
+    let suffix_held = hold_text(TYPE_STRING, suffix)
+    defer drop_held(move suffix_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [suffix_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(343, TYPE_STRING, "trim_suffix", 3134094431)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.to_ascii_buffer(value: GString) -> PackedByteArray needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(344, TYPE_STRING, "to_ascii_buffer", 247621236)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    packedbytearray_from_words(ret)
+}
+
+pub fn GString.to_utf8_buffer(value: GString) -> PackedByteArray needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(345, TYPE_STRING, "to_utf8_buffer", 247621236)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    packedbytearray_from_words(ret)
+}
+
+pub fn GString.to_utf16_buffer(value: GString) -> PackedByteArray needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(346, TYPE_STRING, "to_utf16_buffer", 247621236)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    packedbytearray_from_words(ret)
+}
+
+pub fn GString.to_utf32_buffer(value: GString) -> PackedByteArray needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(347, TYPE_STRING, "to_utf32_buffer", 247621236)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    packedbytearray_from_words(ret)
+}
+
+pub fn GString.to_wchar_buffer(value: GString) -> PackedByteArray needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(348, TYPE_STRING, "to_wchar_buffer", 247621236)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    packedbytearray_from_words(ret)
+}
+
+pub fn GString.to_multibyte_char_buffer<A: ?Discard + Text>(value: GString, encoding: A) -> PackedByteArray needs { Engine } {
+    let encoding_held = hold_text(TYPE_STRING, encoding)
+    defer drop_held(move encoding_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [encoding_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(349, TYPE_STRING, "to_multibyte_char_buffer", 3055765187)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    packedbytearray_from_words(ret)
+}
+
+pub fn GString.to_multibyte_char_buffer_default(value: GString) -> PackedByteArray needs { Engine } {
+    value.to_multibyte_char_buffer("")
+}
+
+pub fn GString.hex_decode(value: GString) -> PackedByteArray needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(350, TYPE_STRING, "hex_decode", 247621236)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    packedbytearray_from_words(ret)
+}
+
+pub fn GString.num_scientific(number: f64) -> GString needs { Engine } {
+    let args: [u64; 1] = [number.to_bits()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(351, TYPE_STRING, "num_scientific", 2710373411)
+    Builtin.method_call(function, [0], mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.num(number: f64, decimals: i64 = -1) -> GString needs { Engine } {
+    let args: [u64; 2] = [number.to_bits(), decimals.to_u64()]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(352, TYPE_STRING, "num", 1555901022)
+    Builtin.method_call(function, [0], mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.num_int64(number: i64, base: i64 = 10, capitalize_hex: bool = false) -> GString needs { Engine } {
+    let args: [u64; 3] = [number.to_u64(), base.to_u64(), if capitalize_hex { 1 } else { 0 }]
+    let offsets: [u32; 3] = [0, 1, 2]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(353, TYPE_STRING, "num_int64", 2111271071)
+    Builtin.method_call(function, [0], mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.num_uint64(number: i64, base: i64 = 10, capitalize_hex: bool = false) -> GString needs { Engine } {
+    let args: [u64; 3] = [number.to_u64(), base.to_u64(), if capitalize_hex { 1 } else { 0 }]
+    let offsets: [u32; 3] = [0, 1, 2]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(354, TYPE_STRING, "num_uint64", 2111271071)
+    Builtin.method_call(function, [0], mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.chr(code: i64) -> GString needs { Engine } {
+    let args: [u64; 1] = [code.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(355, TYPE_STRING, "chr", 897497541)
+    Builtin.method_call(function, [0], mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.humanize_size(size: i64) -> GString needs { Engine } {
+    let args: [u64; 1] = [size.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(356, TYPE_STRING, "humanize_size", 897497541)
+    Builtin.method_call(function, [0], mut ret, args, offsets)
+    gstring_from_words(ret)
+}
+
+pub fn GString.equal_variant<A: ?Discard + Argument>(value: GString, right: A) -> bool needs { Engine } {
+    evaluate(0, value, right).into<bool>()
+}
+
+pub fn GString.not_equal_variant<A: ?Discard + Argument>(value: GString, right: A) -> bool needs { Engine } {
+    evaluate(1, value, right).into<bool>()
+}
+
+pub fn GString.modulo_variant<A: ?Discard + Argument>(value: GString, right: A) -> GString needs { Engine } {
+    evaluate(12, value, right).into<GString>()
+}
+
+pub fn GString.not(value: GString) -> bool needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(357, 23, TYPE_STRING, TYPE_NIL)
+    Builtin.operator_call(function, base, [0], mut ret)
+    ret[0] != 0
+}
+
+pub fn GString.modulo_bool(value: GString, right: bool) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [if right { 1 } else { 0 }]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(358, 12, TYPE_STRING, TYPE_BOOL)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_int(value: GString, right: i64) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(359, 12, TYPE_STRING, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_float(value: GString, right: f64) -> GString needs { Engine } {
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(360, 12, TYPE_STRING, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.equal<A: ?Discard + Text>(value: GString, right: A) -> bool needs { Engine } {
+    let right_held = hold_text(TYPE_STRING, right)
+    defer drop_held(move right_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right_held.words[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(361, 0, TYPE_STRING, TYPE_STRING)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn GString.not_equal<A: ?Discard + Text>(value: GString, right: A) -> bool needs { Engine } {
+    let right_held = hold_text(TYPE_STRING, right)
+    defer drop_held(move right_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right_held.words[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(362, 1, TYPE_STRING, TYPE_STRING)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn GString.less<A: ?Discard + Text>(value: GString, right: A) -> bool needs { Engine } {
+    let right_held = hold_text(TYPE_STRING, right)
+    defer drop_held(move right_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right_held.words[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(363, 2, TYPE_STRING, TYPE_STRING)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn GString.less_equal<A: ?Discard + Text>(value: GString, right: A) -> bool needs { Engine } {
+    let right_held = hold_text(TYPE_STRING, right)
+    defer drop_held(move right_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right_held.words[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(364, 3, TYPE_STRING, TYPE_STRING)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn GString.greater<A: ?Discard + Text>(value: GString, right: A) -> bool needs { Engine } {
+    let right_held = hold_text(TYPE_STRING, right)
+    defer drop_held(move right_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right_held.words[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(365, 4, TYPE_STRING, TYPE_STRING)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn GString.greater_equal<A: ?Discard + Text>(value: GString, right: A) -> bool needs { Engine } {
+    let right_held = hold_text(TYPE_STRING, right)
+    defer drop_held(move right_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right_held.words[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(366, 5, TYPE_STRING, TYPE_STRING)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn GString.add<A: ?Discard + Text>(value: GString, right: A) -> GString needs { Engine } {
+    let right_held = hold_text(TYPE_STRING, right)
+    defer drop_held(move right_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right_held.words[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(367, 6, TYPE_STRING, TYPE_STRING)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo<A: ?Discard + Text>(value: GString, right: A) -> GString needs { Engine } {
+    let right_held = hold_text(TYPE_STRING, right)
+    defer drop_held(move right_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right_held.words[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(368, 12, TYPE_STRING, TYPE_STRING)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.in_string<A: ?Discard + Text>(value: GString, right: A) -> bool needs { Engine } {
+    let right_held = hold_text(TYPE_STRING, right)
+    defer drop_held(move right_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right_held.words[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(369, 24, TYPE_STRING, TYPE_STRING)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn GString.modulo_vector2(value: GString, right: Vector2) -> GString needs { Engine } {
+    let right_packed: [u64; 1] = vector2_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(370, 12, TYPE_STRING, TYPE_VECTOR2)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_vector2i(value: GString, right: Vector2i) -> GString needs { Engine } {
+    let right_packed: [u64; 1] = vector2i_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(371, 12, TYPE_STRING, TYPE_VECTOR2I)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_rect2(value: GString, right: Rect2) -> GString needs { Engine } {
+    let right_packed: [u64; 2] = rect2_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(372, 12, TYPE_STRING, TYPE_RECT2)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_rect2i(value: GString, right: Rect2i) -> GString needs { Engine } {
+    let right_packed: [u64; 2] = rect2i_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(373, 12, TYPE_STRING, TYPE_RECT2I)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_vector3(value: GString, right: Vector3) -> GString needs { Engine } {
+    let right_packed: [u64; 2] = vector3_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(374, 12, TYPE_STRING, TYPE_VECTOR3)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_vector3i(value: GString, right: Vector3i) -> GString needs { Engine } {
+    let right_packed: [u64; 2] = vector3i_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(375, 12, TYPE_STRING, TYPE_VECTOR3I)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_transform2d(value: GString, right: Transform2D) -> GString needs { Engine } {
+    let right_packed: [u64; 3] = transform2d_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 3] = [right_packed[0], right_packed[1], right_packed[2]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(376, 12, TYPE_STRING, TYPE_TRANSFORM2D)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_vector4(value: GString, right: Vector4) -> GString needs { Engine } {
+    let right_packed: [u64; 2] = vector4_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(377, 12, TYPE_STRING, TYPE_VECTOR4)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_vector4i(value: GString, right: Vector4i) -> GString needs { Engine } {
+    let right_packed: [u64; 2] = vector4i_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(378, 12, TYPE_STRING, TYPE_VECTOR4I)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_plane(value: GString, right: Plane) -> GString needs { Engine } {
+    let right_packed: [u64; 2] = plane_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(379, 12, TYPE_STRING, TYPE_PLANE)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_quaternion(value: GString, right: Quaternion) -> GString needs { Engine } {
+    let right_packed: [u64; 2] = quaternion_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(380, 12, TYPE_STRING, TYPE_QUATERNION)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_aabb(value: GString, right: AABB) -> GString needs { Engine } {
+    let right_packed: [u64; 3] = aabb_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 3] = [right_packed[0], right_packed[1], right_packed[2]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(381, 12, TYPE_STRING, TYPE_AABB)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_basis(value: GString, right: Basis) -> GString needs { Engine } {
+    let right_packed: [u64; 5] = basis_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 5] = [right_packed[0], right_packed[1], right_packed[2], right_packed[3], right_packed[4]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(382, 12, TYPE_STRING, TYPE_BASIS)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_transform3d(value: GString, right: Transform3D) -> GString needs { Engine } {
+    let right_packed: [u64; 6] = transform3d_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 6] = [right_packed[0], right_packed[1], right_packed[2], right_packed[3], right_packed[4], right_packed[5]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(383, 12, TYPE_STRING, TYPE_TRANSFORM3D)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_projection(value: GString, right: Projection) -> GString needs { Engine } {
+    let right_packed: [u64; 8] = projection_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 8] = [right_packed[0], right_packed[1], right_packed[2], right_packed[3], right_packed[4], right_packed[5], right_packed[6], right_packed[7]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(384, 12, TYPE_STRING, TYPE_PROJECTION)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_color(value: GString, right: Color) -> GString needs { Engine } {
+    let right_packed: [u64; 2] = color_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(385, 12, TYPE_STRING, TYPE_COLOR)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.equal_string_name<A: ?Discard + Text>(value: GString, right: A) -> bool needs { Engine } {
+    let right_held = hold_text(TYPE_STRING_NAME, right)
+    defer drop_held(move right_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right_held.words[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(386, 0, TYPE_STRING, TYPE_STRING_NAME)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn GString.not_equal_string_name<A: ?Discard + Text>(value: GString, right: A) -> bool needs { Engine } {
+    let right_held = hold_text(TYPE_STRING_NAME, right)
+    defer drop_held(move right_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right_held.words[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(387, 1, TYPE_STRING, TYPE_STRING_NAME)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn GString.add_string_name<A: ?Discard + Text>(value: GString, right: A) -> GString needs { Engine } {
+    let right_held = hold_text(TYPE_STRING_NAME, right)
+    defer drop_held(move right_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right_held.words[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(388, 6, TYPE_STRING, TYPE_STRING_NAME)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_string_name<A: ?Discard + Text>(value: GString, right: A) -> GString needs { Engine } {
+    let right_held = hold_text(TYPE_STRING_NAME, right)
+    defer drop_held(move right_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right_held.words[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(389, 12, TYPE_STRING, TYPE_STRING_NAME)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.in_string_name<A: ?Discard + Text>(value: GString, right: A) -> bool needs { Engine } {
+    let right_held = hold_text(TYPE_STRING_NAME, right)
+    defer drop_held(move right_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right_held.words[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(390, 24, TYPE_STRING, TYPE_STRING_NAME)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn GString.modulo_node_path<A: ?Discard + Text>(value: GString, right: A) -> GString needs { Engine } {
+    let right_held = hold_text(TYPE_NODE_PATH, right)
+    defer drop_held(move right_held)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right_held.words[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(391, 12, TYPE_STRING, TYPE_NODE_PATH)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_rid(value: GString, right: RID) -> GString needs { Engine } {
+    let right_packed: [u64; 1] = rid_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(392, 12, TYPE_STRING, TYPE_RID)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_object(value: GString, right: Object) -> GString needs { Engine } {
+    evaluate(12, value, right).into<GString>()
+}
+
+pub fn GString.in_object(value: GString, right: Object) -> bool needs { Engine } {
+    evaluate(24, value, right).into<bool>()
+}
+
+pub fn GString.modulo_callable(value: GString, right: Callable) -> GString needs { Engine } {
+    let right_packed: [u64; 2] = callable_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(393, 12, TYPE_STRING, TYPE_CALLABLE)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_signal(value: GString, right: Signal) -> GString needs { Engine } {
+    let right_packed: [u64; 2] = signal_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(394, 12, TYPE_STRING, TYPE_SIGNAL)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_dictionary(value: GString, right: Dictionary) -> GString needs { Engine } {
+    let right_packed: [u64; 1] = dictionary_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(395, 12, TYPE_STRING, TYPE_DICTIONARY)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.in_dictionary(value: GString, right: Dictionary) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = dictionary_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(396, 24, TYPE_STRING, TYPE_DICTIONARY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn GString.modulo_array(value: GString, right: Array) -> GString needs { Engine } {
+    let right_packed: [u64; 1] = array_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(397, 12, TYPE_STRING, TYPE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.in_array(value: GString, right: Array) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = array_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(398, 24, TYPE_STRING, TYPE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn GString.modulo_packed_byte_array(value: GString, right: PackedByteArray) -> GString needs { Engine } {
+    let right_packed: [u64; 2] = packedbytearray_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(399, 12, TYPE_STRING, TYPE_PACKED_BYTE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_packed_int32_array(value: GString, right: PackedInt32Array) -> GString needs { Engine } {
+    let right_packed: [u64; 2] = packedint32array_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(400, 12, TYPE_STRING, TYPE_PACKED_INT32_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_packed_int64_array(value: GString, right: PackedInt64Array) -> GString needs { Engine } {
+    let right_packed: [u64; 2] = packedint64array_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(401, 12, TYPE_STRING, TYPE_PACKED_INT64_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_packed_float32_array(value: GString, right: PackedFloat32Array) -> GString needs { Engine } {
+    let right_packed: [u64; 2] = packedfloat32array_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(402, 12, TYPE_STRING, TYPE_PACKED_FLOAT32_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_packed_float64_array(value: GString, right: PackedFloat64Array) -> GString needs { Engine } {
+    let right_packed: [u64; 2] = packedfloat64array_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(403, 12, TYPE_STRING, TYPE_PACKED_FLOAT64_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_packed_string_array(value: GString, right: PackedStringArray) -> GString needs { Engine } {
+    let right_packed: [u64; 2] = packedstringarray_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(404, 12, TYPE_STRING, TYPE_PACKED_STRING_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.in_packed_string_array(value: GString, right: PackedStringArray) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedstringarray_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(405, 24, TYPE_STRING, TYPE_PACKED_STRING_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn GString.modulo_packed_vector2_array(value: GString, right: PackedVector2Array) -> GString needs { Engine } {
+    let right_packed: [u64; 2] = packedvector2array_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(406, 12, TYPE_STRING, TYPE_PACKED_VECTOR2_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_packed_vector3_array(value: GString, right: PackedVector3Array) -> GString needs { Engine } {
+    let right_packed: [u64; 2] = packedvector3array_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(407, 12, TYPE_STRING, TYPE_PACKED_VECTOR3_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_packed_color_array(value: GString, right: PackedColorArray) -> GString needs { Engine } {
+    let right_packed: [u64; 2] = packedcolorarray_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(408, 12, TYPE_STRING, TYPE_PACKED_COLOR_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}
+
+pub fn GString.modulo_packed_vector4_array(value: GString, right: PackedVector4Array) -> GString needs { Engine } {
+    let right_packed: [u64; 2] = packedvector4array_words(right)
+    let base: [u64; 1] = gstring_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(409, 12, TYPE_STRING, TYPE_PACKED_VECTOR4_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    gstring_from_words(ret)
+}

@@ -1,0 +1,88 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct StaticBody2D { priv pointer: u64 }
+
+impl godot.EngineObject for StaticBody2D {
+    fn class_slot() -> u32 { 783 }
+    fn class_name() -> str { "StaticBody2D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> StaticBody2D { godot.StaticBody2D { pointer: address } }
+}
+
+impl godot.Handle for StaticBody2D {
+    fn object_address(this: StaticBody2D) -> u64 { this.pointer }
+}
+
+impl IsCollisionObject2D for StaticBody2D {}
+impl IsNode for StaticBody2D {}
+
+pub fn StaticBody2D.as_physics_body2d(this: godot.StaticBody2D) -> godot.PhysicsBody2D { godot.PhysicsBody2D.from_address(this.pointer) }
+
+pub fn StaticBody2D.as_collision_object2d(this: godot.StaticBody2D) -> godot.CollisionObject2D { godot.CollisionObject2D.from_address(this.pointer) }
+
+pub fn StaticBody2D.as_node2d(this: godot.StaticBody2D) -> godot.Node2D { godot.Node2D.from_address(this.pointer) }
+
+pub fn StaticBody2D.as_canvas_item(this: godot.StaticBody2D) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn StaticBody2D.as_node(this: godot.StaticBody2D) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn StaticBody2D.as_object(this: godot.StaticBody2D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn StaticBody2D.is_null(this: godot.StaticBody2D) -> bool { this.pointer == 0 }
+
+pub fn StaticBody2D.cast<T: ?Discard + godot.EngineObject>(this: godot.StaticBody2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn StaticBody2D.new() -> godot.StaticBody2D needs { godot.Engine } {
+    godot.StaticBody2D.from_address(godot.Classes.create("StaticBody2D"))
+}
+
+pub fn StaticBody2D.free(this: godot.StaticBody2D) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn StaticBody2D.set_constant_linear_velocity(this: godot.StaticBody2D, vel: godot.Vector2) needs { godot.Engine } {
+    let vel_words = vel.raw_words()
+    let engine_args: [u64; 1] = [vel_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12383, "StaticBody2D", "set_constant_linear_velocity", 743155724, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn StaticBody2D.set_constant_angular_velocity(this: godot.StaticBody2D, vel: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [vel.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12384, "StaticBody2D", "set_constant_angular_velocity", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn StaticBody2D.get_constant_linear_velocity(this: godot.StaticBody2D) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12385, "StaticBody2D", "get_constant_linear_velocity", 3341600327, this.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn StaticBody2D.get_constant_angular_velocity(this: godot.StaticBody2D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12386, "StaticBody2D", "get_constant_angular_velocity", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn StaticBody2D.set_physics_material_override<A: ?Discard + godot.Handle + godot.IsPhysicsMaterial>(this: godot.StaticBody2D, physics_material_override: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [physics_material_override.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12387, "StaticBody2D", "set_physics_material_override", 1784508650, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn StaticBody2D.get_physics_material_override(this: godot.StaticBody2D) -> godot.PhysicsMaterial needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12388, "StaticBody2D", "get_physics_material_override", 2521850424, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.PhysicsMaterial.from_address(engine_ret[0])
+}

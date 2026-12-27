@@ -1,0 +1,31 @@
+namespace runner
+
+pub struct BloodRunner {}
+
+fn BloodRunner.resolve(mut runner: BloodRunner, row: str) -> bool needs { godot.Engine } {
+    let cells = row.split("\t")
+    let group = cells[1]
+    let name = cells[3]
+    let index = std.num.parse_i64(cells[4]) ?? 0
+    let hash = std.num.parse_i64(cells[5]) ?? 0
+    if group == "utility" { return godot.find_utility_function(name, hash) != 0 }
+    if group == "class_method" { return godot.find_class_method(cells[2], name, hash) != 0 }
+    let kind = godot.find_type(cells[2])
+    if group == "method" { return godot.find_builtin_method(kind, name, hash) != 0 }
+    if group == "constructor" { return godot.find_constructor(kind, index.to_i32()) != 0 }
+    if group == "destructor" { return godot.find_destructor(kind) != 0 }
+    let right = if cells[6].is_empty() { 0 } else { godot.find_type(cells[6]) }
+    group == "operator" && godot.find_operator(index.to_u32(), kind, right) != 0
+}
+
+@export("godot_blood_init")
+pub fn init(get_proc_address: u64, handle: u64, initialization: u64) -> u8 needs { godot.Engine } {
+    godot.run(get_proc_address, handle, initialization) { library =>
+        library.class("BloodRunner", "RefCounted", { => BloodRunner {} }) { class =>
+            class.method1("resolve", "row", BloodRunner.resolve)
+            class.method2("call_case", "index", "given", BloodRunner.call_case)
+            class.method1("usage", "name", BloodRunner.usage)
+            describe_values(mut class)
+        }
+    }
+}

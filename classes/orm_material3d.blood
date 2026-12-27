@@ -1,0 +1,45 @@
+namespace godot
+
+pub linear struct ORMMaterial3D { priv parent: godot.BaseMaterial3D }
+
+impl godot.EngineObject for ORMMaterial3D {
+    fn class_slot() -> u32 { 482 }
+    fn class_name() -> str { "ORMMaterial3D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ORMMaterial3D { godot.ORMMaterial3D { parent: godot.BaseMaterial3D { parent: godot.Material { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for ORMMaterial3D {
+    fn object_address(this: ORMMaterial3D) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsMaterial for ORMMaterial3D {}
+impl IsResource for ORMMaterial3D {}
+
+pub fn ORMMaterial3D.as_base_material3d(this: godot.ORMMaterial3D) -> view godot.BaseMaterial3D { this.parent }
+
+pub fn ORMMaterial3D.as_material(this: godot.ORMMaterial3D) -> view godot.Material { this.parent.parent }
+
+pub fn ORMMaterial3D.as_resource(this: godot.ORMMaterial3D) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn ORMMaterial3D.as_ref_counted(this: godot.ORMMaterial3D) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn ORMMaterial3D.as_object(this: godot.ORMMaterial3D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn ORMMaterial3D.is_null(this: godot.ORMMaterial3D) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn ORMMaterial3D.cast<T: ?Discard + godot.EngineObject>(this: godot.ORMMaterial3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ORMMaterial3D.new() -> godot.ORMMaterial3D needs { godot.Engine } {
+    godot.ORMMaterial3D.from_address(godot.Classes.create("ORMMaterial3D"))
+}
+
+pub fn ORMMaterial3D.retain(this: godot.ORMMaterial3D) -> godot.ORMMaterial3D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.ORMMaterial3D.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn ORMMaterial3D.release(move this: godot.ORMMaterial3D) needs { godot.Engine } {
+    let ORMMaterial3D { parent } = move this
+    parent.release()
+}

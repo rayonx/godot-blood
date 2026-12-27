@@ -1,0 +1,114 @@
+namespace godot
+
+pub linear struct Shader { priv parent: godot.Resource }
+
+impl godot.EngineObject for Shader {
+    fn class_slot() -> u32 { 733 }
+    fn class_name() -> str { "Shader" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> Shader { godot.Shader { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for Shader {
+    fn object_address(this: Shader) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsShader {}
+
+impl IsShader for godot.Null {}
+
+impl IsShader for Shader {}
+impl IsResource for Shader {}
+
+pub fn Shader.as_resource(this: godot.Shader) -> view godot.Resource { this.parent }
+
+pub fn Shader.as_ref_counted(this: godot.Shader) -> view godot.RefCounted { this.parent.parent }
+
+pub fn Shader.as_object(this: godot.Shader) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn Shader.is_null(this: godot.Shader) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn Shader.cast<T: ?Discard + godot.EngineObject>(this: godot.Shader) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Shader.new() -> godot.Shader needs { godot.Engine } {
+    godot.Shader.from_address(godot.Classes.create("Shader"))
+}
+
+pub fn Shader.retain(this: godot.Shader) -> godot.Shader needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.Shader.from_address(this.parent.parent.pointer)
+}
+
+pub fn Shader.release(move this: godot.Shader) needs { godot.Engine } {
+    let Shader { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct Shader.Mode { pub value: i64 }
+
+pub const Shader.MODE_SPATIAL: godot.Shader.Mode = godot.Shader.Mode { value: 0 }
+pub const Shader.MODE_CANVAS_ITEM: godot.Shader.Mode = godot.Shader.Mode { value: 1 }
+pub const Shader.MODE_PARTICLES: godot.Shader.Mode = godot.Shader.Mode { value: 2 }
+pub const Shader.MODE_SKY: godot.Shader.Mode = godot.Shader.Mode { value: 3 }
+pub const Shader.MODE_FOG: godot.Shader.Mode = godot.Shader.Mode { value: 4 }
+pub const Shader.MODE_TEXTURE_BLIT: godot.Shader.Mode = godot.Shader.Mode { value: 5 }
+
+pub fn Shader.get_mode(this: godot.Shader) -> godot.Shader.Mode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11668, "Shader", "get_mode", 3392948163, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Shader.Mode { value: engine_ret[0].to_i64() }
+}
+
+pub fn Shader.set_code<A: ?Discard + godot.Text>(this: godot.Shader, code: A) needs { godot.Engine } {
+    let code_held = godot.Passed.text(4, code)
+    defer godot.Passed.drop(move code_held)
+    let engine_args: [u64; 1] = [code_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11669, "Shader", "set_code", 83702148, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Shader.get_code(this: godot.Shader) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11670, "Shader", "get_code", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Shader.set_default_texture_parameter<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsTexture>(this: godot.Shader, name: A, texture: B, index: i64 = 0) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 3] = [name_held.word(0), texture.object_address(), index.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11671, "Shader", "set_default_texture_parameter", 3850209648, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Shader.get_default_texture_parameter<A: ?Discard + godot.Text>(this: godot.Shader, name: A, index: i64 = 0) -> godot.Texture needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [name_held.word(0), index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11672, "Shader", "get_default_texture_parameter", 4213877425, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Texture.from_address(engine_ret[0])
+}
+
+pub fn Shader.get_shader_uniform_list(this: godot.Shader, get_groups: bool = false) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if get_groups { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11673, "Shader", "get_shader_uniform_list", 1230511656, this.parent.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Shader.inspect_native_shader_code(this: godot.Shader) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11674, "Shader", "inspect_native_shader_code", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

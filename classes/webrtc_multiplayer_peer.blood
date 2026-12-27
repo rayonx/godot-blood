@@ -1,0 +1,114 @@
+namespace godot
+
+pub linear struct WebRTCMultiplayerPeer { priv parent: godot.MultiplayerPeer }
+
+impl godot.EngineObject for WebRTCMultiplayerPeer {
+    fn class_slot() -> u32 { 1000 }
+    fn class_name() -> str { "WebRTCMultiplayerPeer" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> WebRTCMultiplayerPeer { godot.WebRTCMultiplayerPeer { parent: godot.MultiplayerPeer { parent: godot.PacketPeer { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for WebRTCMultiplayerPeer {
+    fn object_address(this: WebRTCMultiplayerPeer) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsMultiplayerPeer for WebRTCMultiplayerPeer {}
+
+pub fn WebRTCMultiplayerPeer.as_multiplayer_peer(this: godot.WebRTCMultiplayerPeer) -> view godot.MultiplayerPeer { this.parent }
+
+pub fn WebRTCMultiplayerPeer.as_packet_peer(this: godot.WebRTCMultiplayerPeer) -> view godot.PacketPeer { this.parent.parent }
+
+pub fn WebRTCMultiplayerPeer.as_ref_counted(this: godot.WebRTCMultiplayerPeer) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn WebRTCMultiplayerPeer.as_object(this: godot.WebRTCMultiplayerPeer) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn WebRTCMultiplayerPeer.is_null(this: godot.WebRTCMultiplayerPeer) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn WebRTCMultiplayerPeer.cast<T: ?Discard + godot.EngineObject>(this: godot.WebRTCMultiplayerPeer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn WebRTCMultiplayerPeer.new() -> godot.WebRTCMultiplayerPeer needs { godot.Engine } {
+    godot.WebRTCMultiplayerPeer.from_address(godot.Classes.create("WebRTCMultiplayerPeer"))
+}
+
+pub fn WebRTCMultiplayerPeer.retain(this: godot.WebRTCMultiplayerPeer) -> godot.WebRTCMultiplayerPeer needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.WebRTCMultiplayerPeer.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn WebRTCMultiplayerPeer.release(move this: godot.WebRTCMultiplayerPeer) needs { godot.Engine } {
+    let WebRTCMultiplayerPeer { parent } = move this
+    parent.release()
+}
+
+pub fn WebRTCMultiplayerPeer.create_server(this: godot.WebRTCMultiplayerPeer, channels_config: Option<view godot.Array> = .None) -> godot.Error needs { godot.Engine } {
+    let channels_config_held = godot.Passed.empty(28)
+    defer godot.Passed.drop(move channels_config_held)
+    let channels_config_words: [u64; 1] = if channels_config is .Some(given) { given.raw_words() } else { [channels_config_held.word(0)] }
+    let engine_args: [u64; 1] = [channels_config_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14947, "WebRTCMultiplayerPeer", "create_server", 2865356025, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn WebRTCMultiplayerPeer.create_client(this: godot.WebRTCMultiplayerPeer, peer_id: i64, channels_config: Option<view godot.Array> = .None) -> godot.Error needs { godot.Engine } {
+    let channels_config_held = godot.Passed.empty(28)
+    defer godot.Passed.drop(move channels_config_held)
+    let channels_config_words: [u64; 1] = if channels_config is .Some(given) { given.raw_words() } else { [channels_config_held.word(0)] }
+    let engine_args: [u64; 2] = [peer_id.to_u64(), channels_config_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14948, "WebRTCMultiplayerPeer", "create_client", 2641732907, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn WebRTCMultiplayerPeer.create_mesh(this: godot.WebRTCMultiplayerPeer, peer_id: i64, channels_config: Option<view godot.Array> = .None) -> godot.Error needs { godot.Engine } {
+    let channels_config_held = godot.Passed.empty(28)
+    defer godot.Passed.drop(move channels_config_held)
+    let channels_config_words: [u64; 1] = if channels_config is .Some(given) { given.raw_words() } else { [channels_config_held.word(0)] }
+    let engine_args: [u64; 2] = [peer_id.to_u64(), channels_config_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14949, "WebRTCMultiplayerPeer", "create_mesh", 2641732907, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn WebRTCMultiplayerPeer.add_peer<A: ?Discard + godot.Handle + godot.IsWebRTCPeerConnection>(this: godot.WebRTCMultiplayerPeer, peer: A, peer_id: i64, unreliable_lifetime: i64 = 1) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 3] = [peer.object_address(), peer_id.to_u64(), unreliable_lifetime.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14950, "WebRTCMultiplayerPeer", "add_peer", 4078953270, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn WebRTCMultiplayerPeer.remove_peer(this: godot.WebRTCMultiplayerPeer, peer_id: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [peer_id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14951, "WebRTCMultiplayerPeer", "remove_peer", 1286410249, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn WebRTCMultiplayerPeer.has_peer(this: godot.WebRTCMultiplayerPeer, peer_id: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [peer_id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14952, "WebRTCMultiplayerPeer", "has_peer", 3067735520, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn WebRTCMultiplayerPeer.get_peer(this: godot.WebRTCMultiplayerPeer, peer_id: i64) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [peer_id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14953, "WebRTCMultiplayerPeer", "get_peer", 3554694381, this.parent.parent.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn WebRTCMultiplayerPeer.get_peers(this: godot.WebRTCMultiplayerPeer) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14954, "WebRTCMultiplayerPeer", "get_peers", 2382534195, this.parent.parent.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}

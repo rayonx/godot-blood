@@ -1,0 +1,46 @@
+namespace godot
+
+pub linear struct AwaitTweener { priv parent: godot.Tweener }
+
+impl godot.EngineObject for AwaitTweener {
+    fn class_slot() -> u32 { 103 }
+    fn class_name() -> str { "AwaitTweener" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AwaitTweener { godot.AwaitTweener { parent: godot.Tweener { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for AwaitTweener {
+    fn object_address(this: AwaitTweener) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn AwaitTweener.as_tweener(this: godot.AwaitTweener) -> view godot.Tweener { this.parent }
+
+pub fn AwaitTweener.as_ref_counted(this: godot.AwaitTweener) -> view godot.RefCounted { this.parent.parent }
+
+pub fn AwaitTweener.as_object(this: godot.AwaitTweener) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn AwaitTweener.is_null(this: godot.AwaitTweener) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn AwaitTweener.cast<T: ?Discard + godot.EngineObject>(this: godot.AwaitTweener) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AwaitTweener.new() -> godot.AwaitTweener needs { godot.Engine } {
+    godot.AwaitTweener.from_address(godot.Classes.create("AwaitTweener"))
+}
+
+pub fn AwaitTweener.retain(this: godot.AwaitTweener) -> godot.AwaitTweener needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.AwaitTweener.from_address(this.parent.parent.pointer)
+}
+
+pub fn AwaitTweener.release(move this: godot.AwaitTweener) needs { godot.Engine } {
+    let AwaitTweener { parent } = move this
+    parent.release()
+}
+
+pub fn AwaitTweener.set_timeout(this: godot.AwaitTweener, timeout: f64) -> godot.AwaitTweener needs { godot.Engine } {
+    let engine_args: [u64; 1] = [timeout.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1265, "AwaitTweener", "set_timeout", 3123469156, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.AwaitTweener.from_address(engine_ret[0])
+}

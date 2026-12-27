@@ -1,0 +1,106 @@
+namespace godot
+
+pub linear struct BoxMesh { priv parent: godot.PrimitiveMesh }
+
+impl godot.EngineObject for BoxMesh {
+    fn class_slot() -> u32 { 115 }
+    fn class_name() -> str { "BoxMesh" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> BoxMesh { godot.BoxMesh { parent: godot.PrimitiveMesh { parent: godot.Mesh { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for BoxMesh {
+    fn object_address(this: BoxMesh) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsMesh for BoxMesh {}
+impl IsResource for BoxMesh {}
+
+pub fn BoxMesh.as_primitive_mesh(this: godot.BoxMesh) -> view godot.PrimitiveMesh { this.parent }
+
+pub fn BoxMesh.as_mesh(this: godot.BoxMesh) -> view godot.Mesh { this.parent.parent }
+
+pub fn BoxMesh.as_resource(this: godot.BoxMesh) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn BoxMesh.as_ref_counted(this: godot.BoxMesh) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn BoxMesh.as_object(this: godot.BoxMesh) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn BoxMesh.is_null(this: godot.BoxMesh) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn BoxMesh.cast<T: ?Discard + godot.EngineObject>(this: godot.BoxMesh) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn BoxMesh.new() -> godot.BoxMesh needs { godot.Engine } {
+    godot.BoxMesh.from_address(godot.Classes.create("BoxMesh"))
+}
+
+pub fn BoxMesh.retain(this: godot.BoxMesh) -> godot.BoxMesh needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.BoxMesh.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn BoxMesh.release(move this: godot.BoxMesh) needs { godot.Engine } {
+    let BoxMesh { parent } = move this
+    parent.release()
+}
+
+pub fn BoxMesh.set_size(this: godot.BoxMesh, size: godot.Vector3) needs { godot.Engine } {
+    let size_words = size.raw_words()
+    let engine_args: [u64; 2] = [size_words[0], size_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1546, "BoxMesh", "set_size", 3460891852, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BoxMesh.get_size(this: godot.BoxMesh) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(1547, "BoxMesh", "get_size", 3360562783, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn BoxMesh.set_subdivide_width(this: godot.BoxMesh, subdivide: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [subdivide.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1548, "BoxMesh", "set_subdivide_width", 1286410249, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BoxMesh.get_subdivide_width(this: godot.BoxMesh) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1549, "BoxMesh", "get_subdivide_width", 3905245786, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn BoxMesh.set_subdivide_height(this: godot.BoxMesh, divisions: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [divisions.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1550, "BoxMesh", "set_subdivide_height", 1286410249, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BoxMesh.get_subdivide_height(this: godot.BoxMesh) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1551, "BoxMesh", "get_subdivide_height", 3905245786, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn BoxMesh.set_subdivide_depth(this: godot.BoxMesh, divisions: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [divisions.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1552, "BoxMesh", "set_subdivide_depth", 1286410249, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BoxMesh.get_subdivide_depth(this: godot.BoxMesh) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1553, "BoxMesh", "get_subdivide_depth", 3905245786, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

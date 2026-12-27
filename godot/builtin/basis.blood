@@ -1,0 +1,456 @@
+namespace godot
+
+pub const Basis.IDENTITY: Basis = Basis { row_x: Vector3 { x: 1.0, y: 0.0, z: 0.0 }, row_y: Vector3 { x: 0.0, y: 1.0, z: 0.0 }, row_z: Vector3 { x: 0.0, y: 0.0, z: 1.0 } }
+pub const Basis.FLIP_X: Basis = Basis { row_x: Vector3 { x: -1.0, y: 0.0, z: 0.0 }, row_y: Vector3 { x: 0.0, y: 1.0, z: 0.0 }, row_z: Vector3 { x: 0.0, y: 0.0, z: 1.0 } }
+pub const Basis.FLIP_Y: Basis = Basis { row_x: Vector3 { x: 1.0, y: 0.0, z: 0.0 }, row_y: Vector3 { x: 0.0, y: -1.0, z: 0.0 }, row_z: Vector3 { x: 0.0, y: 0.0, z: 1.0 } }
+pub const Basis.FLIP_Z: Basis = Basis { row_x: Vector3 { x: 1.0, y: 0.0, z: 0.0 }, row_y: Vector3 { x: 0.0, y: 1.0, z: 0.0 }, row_z: Vector3 { x: 0.0, y: 0.0, z: -1.0 } }
+
+pub fn Basis.default() -> Basis needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 5] = [0, 0, 0, 0, 0]
+    let function = Builtin.constructor(1010, TYPE_BASIS, 0)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    basis_from_words(ret)
+}
+
+pub fn Basis.from_basis(from: Basis) -> Basis needs { Engine } {
+    let from_packed: [u64; 5] = basis_words(from)
+    let args: [u64; 5] = [from_packed[0], from_packed[1], from_packed[2], from_packed[3], from_packed[4]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 5] = [0, 0, 0, 0, 0]
+    let function = Builtin.constructor(1011, TYPE_BASIS, 1)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    basis_from_words(ret)
+}
+
+pub fn Basis.from_quaternion(from: Quaternion) -> Basis needs { Engine } {
+    let from_packed: [u64; 2] = quaternion_words(from)
+    let args: [u64; 2] = [from_packed[0], from_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 5] = [0, 0, 0, 0, 0]
+    let function = Builtin.constructor(1012, TYPE_BASIS, 2)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    basis_from_words(ret)
+}
+
+pub fn Basis.from_axis_angle(axis: Vector3, angle: f64) -> Basis needs { Engine } {
+    let axis_packed: [u64; 2] = vector3_words(axis)
+    let args: [u64; 3] = [axis_packed[0], axis_packed[1], angle.to_bits()]
+    let offsets: [u32; 2] = [0, 2]
+    let ret: [u64; 5] = [0, 0, 0, 0, 0]
+    let function = Builtin.constructor(1013, TYPE_BASIS, 3)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    basis_from_words(ret)
+}
+
+pub fn Basis.new(x_axis: Vector3, y_axis: Vector3, z_axis: Vector3) -> Basis needs { Engine } {
+    let x_axis_packed: [u64; 2] = vector3_words(x_axis)
+    let y_axis_packed: [u64; 2] = vector3_words(y_axis)
+    let z_axis_packed: [u64; 2] = vector3_words(z_axis)
+    let args: [u64; 6] = [x_axis_packed[0], x_axis_packed[1], y_axis_packed[0], y_axis_packed[1], z_axis_packed[0], z_axis_packed[1]]
+    let offsets: [u32; 3] = [0, 2, 4]
+    let ret: [u64; 5] = [0, 0, 0, 0, 0]
+    let function = Builtin.constructor(1014, TYPE_BASIS, 4)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    basis_from_words(ret)
+}
+
+pub fn Basis.x(value: Basis) -> Vector3 needs { Engine } {
+    let base: [u64; 5] = basis_words(value)
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.getter(1015, TYPE_BASIS, "x")
+    Builtin.get(function, base, mut ret)
+    vector3_from_words(ret)
+}
+
+pub fn Basis.set_x(mut value: Basis, to: Vector3) needs { Engine } {
+    let to_packed: [u64; 2] = vector3_words(to)
+    let args: [u64; 2] = [to_packed[0], to_packed[1]]
+    let base: [u64; 5] = basis_words(value)
+    let function = Builtin.setter(1016, TYPE_BASIS, "x")
+    Builtin.set(function, mut base, args)
+    value = basis_from_words(base)
+}
+
+pub fn Basis.y(value: Basis) -> Vector3 needs { Engine } {
+    let base: [u64; 5] = basis_words(value)
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.getter(1017, TYPE_BASIS, "y")
+    Builtin.get(function, base, mut ret)
+    vector3_from_words(ret)
+}
+
+pub fn Basis.set_y(mut value: Basis, to: Vector3) needs { Engine } {
+    let to_packed: [u64; 2] = vector3_words(to)
+    let args: [u64; 2] = [to_packed[0], to_packed[1]]
+    let base: [u64; 5] = basis_words(value)
+    let function = Builtin.setter(1018, TYPE_BASIS, "y")
+    Builtin.set(function, mut base, args)
+    value = basis_from_words(base)
+}
+
+pub fn Basis.z(value: Basis) -> Vector3 needs { Engine } {
+    let base: [u64; 5] = basis_words(value)
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.getter(1019, TYPE_BASIS, "z")
+    Builtin.get(function, base, mut ret)
+    vector3_from_words(ret)
+}
+
+pub fn Basis.set_z(mut value: Basis, to: Vector3) needs { Engine } {
+    let to_packed: [u64; 2] = vector3_words(to)
+    let args: [u64; 2] = [to_packed[0], to_packed[1]]
+    let base: [u64; 5] = basis_words(value)
+    let function = Builtin.setter(1020, TYPE_BASIS, "z")
+    Builtin.set(function, mut base, args)
+    value = basis_from_words(base)
+}
+
+pub fn Basis.get_index(value: Basis, index: i64) -> Vector3 needs { Engine } {
+    let base: [u64; 5] = basis_words(value)
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.index_getter(1021, TYPE_BASIS)
+    Builtin.get_index(function, base, index, mut ret)
+    vector3_from_words(ret)
+}
+
+pub fn Basis.set_index(mut value: Basis, index: i64, to: Vector3) needs { Engine } {
+    let to_packed: [u64; 2] = vector3_words(to)
+    let args: [u64; 2] = [to_packed[0], to_packed[1]]
+    let base: [u64; 5] = basis_words(value)
+    let function = Builtin.index_setter(1022, TYPE_BASIS)
+    Builtin.set_index(function, mut base, index, args)
+    value = basis_from_words(base)
+}
+
+pub fn Basis.inverse(value: Basis) -> Basis needs { Engine } {
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 5] = [0, 0, 0, 0, 0]
+    let function = Builtin.method(1023, TYPE_BASIS, "inverse", 594669093)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    basis_from_words(ret)
+}
+
+pub fn Basis.transposed(value: Basis) -> Basis needs { Engine } {
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 5] = [0, 0, 0, 0, 0]
+    let function = Builtin.method(1024, TYPE_BASIS, "transposed", 594669093)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    basis_from_words(ret)
+}
+
+pub fn Basis.orthonormalized(value: Basis) -> Basis needs { Engine } {
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 5] = [0, 0, 0, 0, 0]
+    let function = Builtin.method(1025, TYPE_BASIS, "orthonormalized", 594669093)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    basis_from_words(ret)
+}
+
+pub fn Basis.determinant(value: Basis) -> f64 needs { Engine } {
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1026, TYPE_BASIS, "determinant", 466405837)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Basis.rotated(value: Basis, axis: Vector3, angle: f64) -> Basis needs { Engine } {
+    let axis_packed: [u64; 2] = vector3_words(axis)
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 3] = [axis_packed[0], axis_packed[1], angle.to_bits()]
+    let offsets: [u32; 2] = [0, 2]
+    let ret: [u64; 5] = [0, 0, 0, 0, 0]
+    let function = Builtin.method(1027, TYPE_BASIS, "rotated", 1998708965)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    basis_from_words(ret)
+}
+
+pub fn Basis.scaled(value: Basis, scale: Vector3) -> Basis needs { Engine } {
+    let scale_packed: [u64; 2] = vector3_words(scale)
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 2] = [scale_packed[0], scale_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 5] = [0, 0, 0, 0, 0]
+    let function = Builtin.method(1028, TYPE_BASIS, "scaled", 3934786792)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    basis_from_words(ret)
+}
+
+pub fn Basis.scaled_local(value: Basis, scale: Vector3) -> Basis needs { Engine } {
+    let scale_packed: [u64; 2] = vector3_words(scale)
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 2] = [scale_packed[0], scale_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 5] = [0, 0, 0, 0, 0]
+    let function = Builtin.method(1029, TYPE_BASIS, "scaled_local", 3934786792)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    basis_from_words(ret)
+}
+
+pub fn Basis.get_scale(value: Basis) -> Vector3 needs { Engine } {
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(1030, TYPE_BASIS, "get_scale", 1776574132)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector3_from_words(ret)
+}
+
+pub fn Basis.get_euler(value: Basis, order: i64 = 2) -> Vector3 needs { Engine } {
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 1] = [order.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(1031, TYPE_BASIS, "get_euler", 1394941017)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    vector3_from_words(ret)
+}
+
+pub fn Basis.tdotx(value: Basis, with: Vector3) -> f64 needs { Engine } {
+    let with_packed: [u64; 2] = vector3_words(with)
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 2] = [with_packed[0], with_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1032, TYPE_BASIS, "tdotx", 1047977935)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Basis.tdoty(value: Basis, with: Vector3) -> f64 needs { Engine } {
+    let with_packed: [u64; 2] = vector3_words(with)
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 2] = [with_packed[0], with_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1033, TYPE_BASIS, "tdoty", 1047977935)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Basis.tdotz(value: Basis, with: Vector3) -> f64 needs { Engine } {
+    let with_packed: [u64; 2] = vector3_words(with)
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 2] = [with_packed[0], with_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1034, TYPE_BASIS, "tdotz", 1047977935)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn Basis.slerp(value: Basis, to: Basis, weight: f64) -> Basis needs { Engine } {
+    let to_packed: [u64; 5] = basis_words(to)
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 6] = [to_packed[0], to_packed[1], to_packed[2], to_packed[3], to_packed[4], weight.to_bits()]
+    let offsets: [u32; 2] = [0, 5]
+    let ret: [u64; 5] = [0, 0, 0, 0, 0]
+    let function = Builtin.method(1035, TYPE_BASIS, "slerp", 3118673011)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    basis_from_words(ret)
+}
+
+pub fn Basis.is_conformal(value: Basis) -> bool needs { Engine } {
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1036, TYPE_BASIS, "is_conformal", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn Basis.is_equal_approx(value: Basis, b: Basis) -> bool needs { Engine } {
+    let b_packed: [u64; 5] = basis_words(b)
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 5] = [b_packed[0], b_packed[1], b_packed[2], b_packed[3], b_packed[4]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1037, TYPE_BASIS, "is_equal_approx", 3165333982)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn Basis.is_finite(value: Basis) -> bool needs { Engine } {
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1038, TYPE_BASIS, "is_finite", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn Basis.is_orthonormal(value: Basis) -> bool needs { Engine } {
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1039, TYPE_BASIS, "is_orthonormal", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn Basis.get_rotation_quaternion(value: Basis) -> Quaternion needs { Engine } {
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(1040, TYPE_BASIS, "get_rotation_quaternion", 4274879941)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    quaternion_from_words(ret)
+}
+
+pub fn Basis.looking_at(target: Vector3, up: Vector3 = Vector3 { x: 0.0, y: 1.0, z: 0.0 }, use_model_front: bool = false) -> Basis needs { Engine } {
+    let target_packed: [u64; 2] = vector3_words(target)
+    let up_packed: [u64; 2] = vector3_words(up)
+    let args: [u64; 5] = [target_packed[0], target_packed[1], up_packed[0], up_packed[1], if use_model_front { 1 } else { 0 }]
+    let offsets: [u32; 3] = [0, 2, 4]
+    let ret: [u64; 5] = [0, 0, 0, 0, 0]
+    let function = Builtin.method(1041, TYPE_BASIS, "looking_at", 3728732505)
+    Builtin.method_call(function, [0], mut ret, args, offsets)
+    basis_from_words(ret)
+}
+
+pub fn Basis.from_scale(scale: Vector3) -> Basis needs { Engine } {
+    let scale_packed: [u64; 2] = vector3_words(scale)
+    let args: [u64; 2] = [scale_packed[0], scale_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 5] = [0, 0, 0, 0, 0]
+    let function = Builtin.method(1042, TYPE_BASIS, "from_scale", 3703240166)
+    Builtin.method_call(function, [0], mut ret, args, offsets)
+    basis_from_words(ret)
+}
+
+pub fn Basis.from_euler(euler: Vector3, order: i64 = 2) -> Basis needs { Engine } {
+    let euler_packed: [u64; 2] = vector3_words(euler)
+    let args: [u64; 3] = [euler_packed[0], euler_packed[1], order.to_u64()]
+    let offsets: [u32; 2] = [0, 2]
+    let ret: [u64; 5] = [0, 0, 0, 0, 0]
+    let function = Builtin.method(1043, TYPE_BASIS, "from_euler", 2802321791)
+    Builtin.method_call(function, [0], mut ret, args, offsets)
+    basis_from_words(ret)
+}
+
+pub fn Basis.equal_variant<A: ?Discard + Argument>(value: Basis, right: A) -> bool needs { Engine } {
+    evaluate(0, value, right).into<bool>()
+}
+
+pub fn Basis.not_equal_variant<A: ?Discard + Argument>(value: Basis, right: A) -> bool needs { Engine } {
+    evaluate(1, value, right).into<bool>()
+}
+
+pub fn Basis.not(value: Basis) -> bool needs { Engine } {
+    let base: [u64; 5] = basis_words(value)
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1044, 23, TYPE_BASIS, TYPE_NIL)
+    Builtin.operator_call(function, base, [0], mut ret)
+    ret[0] != 0
+}
+
+pub fn Basis.multiply_int(value: Basis, right: i64) -> Basis needs { Engine } {
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 5] = [0, 0, 0, 0, 0]
+    let function = Builtin.operator(1045, 8, TYPE_BASIS, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    basis_from_words(ret)
+}
+
+pub fn Basis.divide_int(value: Basis, right: i64) -> Basis needs { Engine } {
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 5] = [0, 0, 0, 0, 0]
+    let function = Builtin.operator(1046, 9, TYPE_BASIS, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    basis_from_words(ret)
+}
+
+pub fn Basis.multiply_float(value: Basis, right: f64) -> Basis needs { Engine } {
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 5] = [0, 0, 0, 0, 0]
+    let function = Builtin.operator(1047, 8, TYPE_BASIS, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    basis_from_words(ret)
+}
+
+pub fn Basis.divide_float(value: Basis, right: f64) -> Basis needs { Engine } {
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 5] = [0, 0, 0, 0, 0]
+    let function = Builtin.operator(1048, 9, TYPE_BASIS, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    basis_from_words(ret)
+}
+
+pub fn Basis.multiply_vector3(value: Basis, right: Vector3) -> Vector3 needs { Engine } {
+    let right_packed: [u64; 2] = vector3_words(right)
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.operator(1049, 8, TYPE_BASIS, TYPE_VECTOR3)
+    Builtin.operator_call(function, base, args, mut ret)
+    vector3_from_words(ret)
+}
+
+pub fn Basis.equal(value: Basis, right: Basis) -> bool needs { Engine } {
+    let right_packed: [u64; 5] = basis_words(right)
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 5] = [right_packed[0], right_packed[1], right_packed[2], right_packed[3], right_packed[4]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1050, 0, TYPE_BASIS, TYPE_BASIS)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Basis.not_equal(value: Basis, right: Basis) -> bool needs { Engine } {
+    let right_packed: [u64; 5] = basis_words(right)
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 5] = [right_packed[0], right_packed[1], right_packed[2], right_packed[3], right_packed[4]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1051, 1, TYPE_BASIS, TYPE_BASIS)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Basis.multiply(value: Basis, right: Basis) -> Basis needs { Engine } {
+    let right_packed: [u64; 5] = basis_words(right)
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 5] = [right_packed[0], right_packed[1], right_packed[2], right_packed[3], right_packed[4]]
+    let ret: [u64; 5] = [0, 0, 0, 0, 0]
+    let function = Builtin.operator(1052, 8, TYPE_BASIS, TYPE_BASIS)
+    Builtin.operator_call(function, base, args, mut ret)
+    basis_from_words(ret)
+}
+
+pub fn Basis.in_dictionary(value: Basis, right: Dictionary) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = dictionary_words(right)
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1053, 24, TYPE_BASIS, TYPE_DICTIONARY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Basis.in_array(value: Basis, right: Array) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = array_words(right)
+    let base: [u64; 5] = basis_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1054, 24, TYPE_BASIS, TYPE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}

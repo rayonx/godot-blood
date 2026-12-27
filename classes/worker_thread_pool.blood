@@ -1,0 +1,102 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct WorkerThreadPool { priv pointer: u64 }
+
+impl godot.EngineObject for WorkerThreadPool {
+    fn class_slot() -> u32 { 1007 }
+    fn class_name() -> str { "WorkerThreadPool" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> WorkerThreadPool { godot.WorkerThreadPool { pointer: address } }
+}
+
+impl godot.Handle for WorkerThreadPool {
+    fn object_address(this: WorkerThreadPool) -> u64 { this.pointer }
+}
+
+pub fn WorkerThreadPool.as_object(this: godot.WorkerThreadPool) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn WorkerThreadPool.is_null(this: godot.WorkerThreadPool) -> bool { this.pointer == 0 }
+
+pub fn WorkerThreadPool.cast<T: ?Discard + godot.EngineObject>(this: godot.WorkerThreadPool) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn WorkerThreadPool.singleton() -> godot.WorkerThreadPool needs { godot.Engine } {
+    godot.WorkerThreadPool.from_address(godot.Classes.singleton(1007, "WorkerThreadPool"))
+}
+
+pub fn WorkerThreadPool.add_task(this: godot.WorkerThreadPool, action: godot.Callable, high_priority: bool = false, description: str = "") -> i64 needs { godot.Engine } {
+    let action_words = action.raw_words()
+    let description_held = godot.Passed.text(4, description)
+    defer godot.Passed.drop(move description_held)
+    let engine_args: [u64; 4] = [action_words[0], action_words[1], if high_priority { 1 } else { 0 }, description_held.word(0)]
+    let engine_offsets: [u32; 3] = [0, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15163, "WorkerThreadPool", "add_task", 3745067146, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn WorkerThreadPool.is_task_completed(this: godot.WorkerThreadPool, task_id: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [task_id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15164, "WorkerThreadPool", "is_task_completed", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn WorkerThreadPool.wait_for_task_completion(this: godot.WorkerThreadPool, task_id: i64) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [task_id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15165, "WorkerThreadPool", "wait_for_task_completion", 844576869, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn WorkerThreadPool.get_caller_task_id(this: godot.WorkerThreadPool) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15166, "WorkerThreadPool", "get_caller_task_id", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn WorkerThreadPool.add_group_task(this: godot.WorkerThreadPool, action: godot.Callable, elements: i64, tasks_needed: i64 = -1, high_priority: bool = false, description: str = "") -> i64 needs { godot.Engine } {
+    let action_words = action.raw_words()
+    let description_held = godot.Passed.text(4, description)
+    defer godot.Passed.drop(move description_held)
+    let engine_args: [u64; 6] = [action_words[0], action_words[1], elements.to_u64(), tasks_needed.to_u64(), if high_priority { 1 } else { 0 }, description_held.word(0)]
+    let engine_offsets: [u32; 5] = [0, 2, 3, 4, 5]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15167, "WorkerThreadPool", "add_group_task", 1801953219, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn WorkerThreadPool.is_group_task_completed(this: godot.WorkerThreadPool, group_id: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [group_id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15168, "WorkerThreadPool", "is_group_task_completed", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn WorkerThreadPool.get_group_processed_element_count(this: godot.WorkerThreadPool, group_id: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [group_id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15169, "WorkerThreadPool", "get_group_processed_element_count", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn WorkerThreadPool.wait_for_group_task_completion(this: godot.WorkerThreadPool, group_id: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [group_id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15170, "WorkerThreadPool", "wait_for_group_task_completion", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn WorkerThreadPool.get_caller_group_id(this: godot.WorkerThreadPool) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15171, "WorkerThreadPool", "get_caller_group_id", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

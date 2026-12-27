@@ -1,0 +1,38 @@
+namespace godot
+
+pub linear struct ResourceImporterWAV { priv parent: godot.ResourceImporter }
+
+impl godot.EngineObject for ResourceImporterWAV {
+    fn class_slot() -> u32 { 701 }
+    fn class_name() -> str { "ResourceImporterWAV" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ResourceImporterWAV { godot.ResourceImporterWAV { parent: godot.ResourceImporter { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for ResourceImporterWAV {
+    fn object_address(this: ResourceImporterWAV) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn ResourceImporterWAV.as_resource_importer(this: godot.ResourceImporterWAV) -> view godot.ResourceImporter { this.parent }
+
+pub fn ResourceImporterWAV.as_ref_counted(this: godot.ResourceImporterWAV) -> view godot.RefCounted { this.parent.parent }
+
+pub fn ResourceImporterWAV.as_object(this: godot.ResourceImporterWAV) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn ResourceImporterWAV.is_null(this: godot.ResourceImporterWAV) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn ResourceImporterWAV.cast<T: ?Discard + godot.EngineObject>(this: godot.ResourceImporterWAV) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ResourceImporterWAV.new() -> godot.ResourceImporterWAV needs { godot.Engine } {
+    godot.ResourceImporterWAV.from_address(godot.Classes.create("ResourceImporterWAV"))
+}
+
+pub fn ResourceImporterWAV.retain(this: godot.ResourceImporterWAV) -> godot.ResourceImporterWAV needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.ResourceImporterWAV.from_address(this.parent.parent.pointer)
+}
+
+pub fn ResourceImporterWAV.release(move this: godot.ResourceImporterWAV) needs { godot.Engine } {
+    let ResourceImporterWAV { parent } = move this
+    parent.release()
+}

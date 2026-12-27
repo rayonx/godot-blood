@@ -1,0 +1,59 @@
+namespace godot
+
+pub linear struct ConcavePolygonShape2D { priv parent: godot.Shape2D }
+
+impl godot.EngineObject for ConcavePolygonShape2D {
+    fn class_slot() -> u32 { 179 }
+    fn class_name() -> str { "ConcavePolygonShape2D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ConcavePolygonShape2D { godot.ConcavePolygonShape2D { parent: godot.Shape2D { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for ConcavePolygonShape2D {
+    fn object_address(this: ConcavePolygonShape2D) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsShape2D for ConcavePolygonShape2D {}
+impl IsResource for ConcavePolygonShape2D {}
+
+pub fn ConcavePolygonShape2D.as_shape2d(this: godot.ConcavePolygonShape2D) -> view godot.Shape2D { this.parent }
+
+pub fn ConcavePolygonShape2D.as_resource(this: godot.ConcavePolygonShape2D) -> view godot.Resource { this.parent.parent }
+
+pub fn ConcavePolygonShape2D.as_ref_counted(this: godot.ConcavePolygonShape2D) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn ConcavePolygonShape2D.as_object(this: godot.ConcavePolygonShape2D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn ConcavePolygonShape2D.is_null(this: godot.ConcavePolygonShape2D) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn ConcavePolygonShape2D.cast<T: ?Discard + godot.EngineObject>(this: godot.ConcavePolygonShape2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ConcavePolygonShape2D.new() -> godot.ConcavePolygonShape2D needs { godot.Engine } {
+    godot.ConcavePolygonShape2D.from_address(godot.Classes.create("ConcavePolygonShape2D"))
+}
+
+pub fn ConcavePolygonShape2D.retain(this: godot.ConcavePolygonShape2D) -> godot.ConcavePolygonShape2D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.ConcavePolygonShape2D.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn ConcavePolygonShape2D.release(move this: godot.ConcavePolygonShape2D) needs { godot.Engine } {
+    let ConcavePolygonShape2D { parent } = move this
+    parent.release()
+}
+
+pub fn ConcavePolygonShape2D.set_segments(this: godot.ConcavePolygonShape2D, segments: godot.PackedVector2Array) needs { godot.Engine } {
+    let segments_words = segments.raw_words()
+    let engine_args: [u64; 2] = [segments_words[0], segments_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2699, "ConcavePolygonShape2D", "set_segments", 1509147220, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ConcavePolygonShape2D.get_segments(this: godot.ConcavePolygonShape2D) -> godot.PackedVector2Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(2700, "ConcavePolygonShape2D", "get_segments", 2961356807, this.parent.parent.parent.pointer, engine_args, engine_offsets, 35, mut engine_ret)
+    godot.PackedVector2Array.from_raw_words(engine_ret)
+}

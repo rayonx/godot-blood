@@ -1,0 +1,48 @@
+namespace godot
+
+pub linear struct TextureCubemapRD { priv parent: godot.TextureLayeredRD }
+
+impl godot.EngineObject for TextureCubemapRD {
+    fn class_slot() -> u32 { 827 }
+    fn class_name() -> str { "TextureCubemapRD" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> TextureCubemapRD { godot.TextureCubemapRD { parent: godot.TextureLayeredRD { parent: godot.TextureLayered { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } } }
+}
+
+impl godot.Handle for TextureCubemapRD {
+    fn object_address(this: TextureCubemapRD) -> u64 { this.parent.parent.parent.parent.parent.pointer }
+}
+
+impl IsTextureLayered for TextureCubemapRD {}
+impl IsTexture for TextureCubemapRD {}
+impl IsResource for TextureCubemapRD {}
+
+pub fn TextureCubemapRD.as_texture_layeredrd(this: godot.TextureCubemapRD) -> view godot.TextureLayeredRD { this.parent }
+
+pub fn TextureCubemapRD.as_texture_layered(this: godot.TextureCubemapRD) -> view godot.TextureLayered { this.parent.parent }
+
+pub fn TextureCubemapRD.as_texture(this: godot.TextureCubemapRD) -> view godot.Texture { this.parent.parent.parent }
+
+pub fn TextureCubemapRD.as_resource(this: godot.TextureCubemapRD) -> view godot.Resource { this.parent.parent.parent.parent }
+
+pub fn TextureCubemapRD.as_ref_counted(this: godot.TextureCubemapRD) -> view godot.RefCounted { this.parent.parent.parent.parent.parent }
+
+pub fn TextureCubemapRD.as_object(this: godot.TextureCubemapRD) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.parent.pointer) }
+
+pub fn TextureCubemapRD.is_null(this: godot.TextureCubemapRD) -> bool { this.parent.parent.parent.parent.parent.pointer == 0 }
+
+pub fn TextureCubemapRD.cast<T: ?Discard + godot.EngineObject>(this: godot.TextureCubemapRD) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn TextureCubemapRD.new() -> godot.TextureCubemapRD needs { godot.Engine } {
+    godot.TextureCubemapRD.from_address(godot.Classes.create("TextureCubemapRD"))
+}
+
+pub fn TextureCubemapRD.retain(this: godot.TextureCubemapRD) -> godot.TextureCubemapRD needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.parent.pointer)
+    godot.TextureCubemapRD.from_address(this.parent.parent.parent.parent.parent.pointer)
+}
+
+pub fn TextureCubemapRD.release(move this: godot.TextureCubemapRD) needs { godot.Engine } {
+    let TextureCubemapRD { parent } = move this
+    parent.release()
+}

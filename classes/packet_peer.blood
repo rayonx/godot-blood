@@ -1,0 +1,98 @@
+namespace godot
+
+pub linear struct PacketPeer { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for PacketPeer {
+    fn class_slot() -> u32 { 561 }
+    fn class_name() -> str { "PacketPeer" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> PacketPeer { godot.PacketPeer { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for PacketPeer {
+    fn object_address(this: PacketPeer) -> u64 { this.parent.pointer }
+}
+
+pub fn PacketPeer.as_ref_counted(this: godot.PacketPeer) -> view godot.RefCounted { this.parent }
+
+pub fn PacketPeer.as_object(this: godot.PacketPeer) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn PacketPeer.is_null(this: godot.PacketPeer) -> bool { this.parent.pointer == 0 }
+
+pub fn PacketPeer.cast<T: ?Discard + godot.EngineObject>(this: godot.PacketPeer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn PacketPeer.retain(this: godot.PacketPeer) -> godot.PacketPeer needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.PacketPeer.from_address(this.parent.pointer)
+}
+
+pub fn PacketPeer.release(move this: godot.PacketPeer) needs { godot.Engine } {
+    let PacketPeer { parent } = move this
+    parent.release()
+}
+
+pub fn PacketPeer.get_var(this: godot.PacketPeer, allow_objects: bool = false) -> godot.Variant needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if allow_objects { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(8759, "PacketPeer", "get_var", 3442865206, this.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn PacketPeer.put_var<A: ?Discard + godot.Argument>(this: godot.PacketPeer, var: A, full_objects: bool = false) -> godot.Error needs { godot.Engine } {
+    let var_held = godot.Passed.variant(var)
+    defer godot.Passed.drop(move var_held)
+    let engine_args: [u64; 4] = [var_held.word(0), var_held.word(1), var_held.word(2), if full_objects { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8760, "PacketPeer", "put_var", 2436251611, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn PacketPeer.get_packet(this: godot.PacketPeer) -> godot.PackedByteArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(8761, "PacketPeer", "get_packet", 2115431945, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    godot.PackedByteArray.from_raw_words(engine_ret)
+}
+
+pub fn PacketPeer.put_packet(this: godot.PacketPeer, buffer: godot.PackedByteArray) -> godot.Error needs { godot.Engine } {
+    let buffer_words = buffer.raw_words()
+    let engine_args: [u64; 2] = [buffer_words[0], buffer_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8762, "PacketPeer", "put_packet", 680677267, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn PacketPeer.get_packet_error(this: godot.PacketPeer) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8763, "PacketPeer", "get_packet_error", 3185525595, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn PacketPeer.get_available_packet_count(this: godot.PacketPeer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8764, "PacketPeer", "get_available_packet_count", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PacketPeer.get_encode_buffer_max_size(this: godot.PacketPeer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8765, "PacketPeer", "get_encode_buffer_max_size", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PacketPeer.set_encode_buffer_max_size(this: godot.PacketPeer, max_size: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [max_size.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8766, "PacketPeer", "set_encode_buffer_max_size", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

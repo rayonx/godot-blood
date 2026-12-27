@@ -1,0 +1,48 @@
+namespace godot
+
+pub linear struct GDScript { priv parent: godot.Script }
+
+impl godot.EngineObject for GDScript {
+    fn class_slot() -> u32 { 292 }
+    fn class_name() -> str { "GDScript" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> GDScript { godot.GDScript { parent: godot.Script { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for GDScript {
+    fn object_address(this: GDScript) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsScript for GDScript {}
+impl IsResource for GDScript {}
+
+pub fn GDScript.as_script(this: godot.GDScript) -> view godot.Script { this.parent }
+
+pub fn GDScript.as_resource(this: godot.GDScript) -> view godot.Resource { this.parent.parent }
+
+pub fn GDScript.as_ref_counted(this: godot.GDScript) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn GDScript.as_object(this: godot.GDScript) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn GDScript.is_null(this: godot.GDScript) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn GDScript.cast<T: ?Discard + godot.EngineObject>(this: godot.GDScript) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn GDScript.new() -> godot.GDScript needs { godot.Engine } {
+    godot.GDScript.from_address(godot.Classes.create("GDScript"))
+}
+
+pub fn GDScript.retain(this: godot.GDScript) -> godot.GDScript needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.GDScript.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn GDScript.release(move this: godot.GDScript) needs { godot.Engine } {
+    let GDScript { parent } = move this
+    parent.release()
+}
+
+pub fn GDScript.new_instance(this: godot.GDScript, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    let fixed_args: Vec<godot.Arg> = []
+    godot.call_variadic(4625, "GDScript", "new", 1545262638, this.parent.parent.parent.pointer, fixed_args, extra_args)
+}

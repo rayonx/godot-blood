@@ -1,0 +1,226 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct EngineDebugger { priv pointer: u64 }
+
+impl godot.EngineObject for EngineDebugger {
+    fn class_slot() -> u32 { 269 }
+    fn class_name() -> str { "EngineDebugger" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> EngineDebugger { godot.EngineDebugger { pointer: address } }
+}
+
+impl godot.Handle for EngineDebugger {
+    fn object_address(this: EngineDebugger) -> u64 { this.pointer }
+}
+
+pub fn EngineDebugger.as_object(this: godot.EngineDebugger) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn EngineDebugger.is_null(this: godot.EngineDebugger) -> bool { this.pointer == 0 }
+
+pub fn EngineDebugger.cast<T: ?Discard + godot.EngineObject>(this: godot.EngineDebugger) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EngineDebugger.singleton() -> godot.EngineDebugger needs { godot.Engine } {
+    godot.EngineDebugger.from_address(godot.Classes.singleton(269, "EngineDebugger"))
+}
+
+pub fn EngineDebugger.is_active(this: godot.EngineDebugger) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4020, "EngineDebugger", "is_active", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn EngineDebugger.register_profiler<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsEngineProfiler>(this: godot.EngineDebugger, name: A, profiler: B) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [name_held.word(0), profiler.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4021, "EngineDebugger", "register_profiler", 3651669560, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EngineDebugger.unregister_profiler<A: ?Discard + godot.Text>(this: godot.EngineDebugger, name: A) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4022, "EngineDebugger", "unregister_profiler", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EngineDebugger.is_profiling<A: ?Discard + godot.Text>(this: godot.EngineDebugger, name: A) -> bool needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4023, "EngineDebugger", "is_profiling", 2041966384, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn EngineDebugger.has_profiler<A: ?Discard + godot.Text>(this: godot.EngineDebugger, name: A) -> bool needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4024, "EngineDebugger", "has_profiler", 2041966384, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn EngineDebugger.profiler_add_frame_data<A: ?Discard + godot.Text>(this: godot.EngineDebugger, name: A, data: godot.Array) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let data_words = data.raw_words()
+    let engine_args: [u64; 2] = [name_held.word(0), data_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4025, "EngineDebugger", "profiler_add_frame_data", 1895267858, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EngineDebugger.profiler_enable<A: ?Discard + godot.Text>(this: godot.EngineDebugger, name: A, enable: bool, arguments: Option<view godot.Array> = .None) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let arguments_held = godot.Passed.empty(28)
+    defer godot.Passed.drop(move arguments_held)
+    let arguments_words: [u64; 1] = if arguments is .Some(given) { given.raw_words() } else { [arguments_held.word(0)] }
+    let engine_args: [u64; 3] = [name_held.word(0), if enable { 1 } else { 0 }, arguments_words[0]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4026, "EngineDebugger", "profiler_enable", 3192561009, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EngineDebugger.register_message_capture<A: ?Discard + godot.Text>(this: godot.EngineDebugger, name: A, callable: godot.Callable) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let callable_words = callable.raw_words()
+    let engine_args: [u64; 3] = [name_held.word(0), callable_words[0], callable_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4027, "EngineDebugger", "register_message_capture", 1874754934, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EngineDebugger.unregister_message_capture<A: ?Discard + godot.Text>(this: godot.EngineDebugger, name: A) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4028, "EngineDebugger", "unregister_message_capture", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EngineDebugger.has_capture<A: ?Discard + godot.Text>(this: godot.EngineDebugger, name: A) -> bool needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4029, "EngineDebugger", "has_capture", 2041966384, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn EngineDebugger.line_poll(this: godot.EngineDebugger) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4030, "EngineDebugger", "line_poll", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EngineDebugger.send_message<A: ?Discard + godot.Text>(this: godot.EngineDebugger, message: A, data: godot.Array) needs { godot.Engine } {
+    let message_held = godot.Passed.text(4, message)
+    defer godot.Passed.drop(move message_held)
+    let data_words = data.raw_words()
+    let engine_args: [u64; 2] = [message_held.word(0), data_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4031, "EngineDebugger", "send_message", 1209351045, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EngineDebugger.debug(this: godot.EngineDebugger, can_continue: bool = true, is_error_breakpoint: bool = false) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [if can_continue { 1 } else { 0 }, if is_error_breakpoint { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4032, "EngineDebugger", "debug", 2751962654, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EngineDebugger.script_debug<A: ?Discard + godot.Handle + godot.IsScriptLanguage>(this: godot.EngineDebugger, language: A, can_continue: bool = true, is_error_breakpoint: bool = false) needs { godot.Engine } {
+    let engine_args: [u64; 3] = [language.object_address(), if can_continue { 1 } else { 0 }, if is_error_breakpoint { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4033, "EngineDebugger", "script_debug", 2442343672, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EngineDebugger.set_lines_left(this: godot.EngineDebugger, lines: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [lines.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4034, "EngineDebugger", "set_lines_left", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EngineDebugger.get_lines_left(this: godot.EngineDebugger) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4035, "EngineDebugger", "get_lines_left", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn EngineDebugger.set_depth(this: godot.EngineDebugger, depth: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [depth.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4036, "EngineDebugger", "set_depth", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EngineDebugger.get_depth(this: godot.EngineDebugger) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4037, "EngineDebugger", "get_depth", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn EngineDebugger.is_breakpoint<B: ?Discard + godot.Text>(this: godot.EngineDebugger, line: i64, source: B) -> bool needs { godot.Engine } {
+    let source_held = godot.Passed.text(21, source)
+    defer godot.Passed.drop(move source_held)
+    let engine_args: [u64; 2] = [line.to_u64(), source_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4038, "EngineDebugger", "is_breakpoint", 921227809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn EngineDebugger.is_skipping_breakpoints(this: godot.EngineDebugger) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4039, "EngineDebugger", "is_skipping_breakpoints", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn EngineDebugger.insert_breakpoint<B: ?Discard + godot.Text>(this: godot.EngineDebugger, line: i64, source: B) needs { godot.Engine } {
+    let source_held = godot.Passed.text(21, source)
+    defer godot.Passed.drop(move source_held)
+    let engine_args: [u64; 2] = [line.to_u64(), source_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4040, "EngineDebugger", "insert_breakpoint", 3780747571, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EngineDebugger.remove_breakpoint<B: ?Discard + godot.Text>(this: godot.EngineDebugger, line: i64, source: B) needs { godot.Engine } {
+    let source_held = godot.Passed.text(21, source)
+    defer godot.Passed.drop(move source_held)
+    let engine_args: [u64; 2] = [line.to_u64(), source_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4041, "EngineDebugger", "remove_breakpoint", 3780747571, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EngineDebugger.clear_breakpoints(this: godot.EngineDebugger) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4042, "EngineDebugger", "clear_breakpoints", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

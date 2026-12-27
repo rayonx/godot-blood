@@ -1,0 +1,73 @@
+namespace godot
+
+pub linear struct SeparationRayShape2D { priv parent: godot.Shape2D }
+
+impl godot.EngineObject for SeparationRayShape2D {
+    fn class_slot() -> u32 { 730 }
+    fn class_name() -> str { "SeparationRayShape2D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> SeparationRayShape2D { godot.SeparationRayShape2D { parent: godot.Shape2D { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for SeparationRayShape2D {
+    fn object_address(this: SeparationRayShape2D) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsShape2D for SeparationRayShape2D {}
+impl IsResource for SeparationRayShape2D {}
+
+pub fn SeparationRayShape2D.as_shape2d(this: godot.SeparationRayShape2D) -> view godot.Shape2D { this.parent }
+
+pub fn SeparationRayShape2D.as_resource(this: godot.SeparationRayShape2D) -> view godot.Resource { this.parent.parent }
+
+pub fn SeparationRayShape2D.as_ref_counted(this: godot.SeparationRayShape2D) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn SeparationRayShape2D.as_object(this: godot.SeparationRayShape2D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn SeparationRayShape2D.is_null(this: godot.SeparationRayShape2D) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn SeparationRayShape2D.cast<T: ?Discard + godot.EngineObject>(this: godot.SeparationRayShape2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn SeparationRayShape2D.new() -> godot.SeparationRayShape2D needs { godot.Engine } {
+    godot.SeparationRayShape2D.from_address(godot.Classes.create("SeparationRayShape2D"))
+}
+
+pub fn SeparationRayShape2D.retain(this: godot.SeparationRayShape2D) -> godot.SeparationRayShape2D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.SeparationRayShape2D.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn SeparationRayShape2D.release(move this: godot.SeparationRayShape2D) needs { godot.Engine } {
+    let SeparationRayShape2D { parent } = move this
+    parent.release()
+}
+
+pub fn SeparationRayShape2D.set_length(this: godot.SeparationRayShape2D, length: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [length.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11660, "SeparationRayShape2D", "set_length", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SeparationRayShape2D.get_length(this: godot.SeparationRayShape2D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11661, "SeparationRayShape2D", "get_length", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn SeparationRayShape2D.set_slide_on_slope(this: godot.SeparationRayShape2D, active: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if active { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11662, "SeparationRayShape2D", "set_slide_on_slope", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SeparationRayShape2D.get_slide_on_slope(this: godot.SeparationRayShape2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11663, "SeparationRayShape2D", "get_slide_on_slope", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

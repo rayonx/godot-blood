@@ -1,0 +1,88 @@
+namespace godot
+
+pub linear struct PanoramaSkyMaterial { priv parent: godot.Material }
+
+impl godot.EngineObject for PanoramaSkyMaterial {
+    fn class_slot() -> u32 { 568 }
+    fn class_name() -> str { "PanoramaSkyMaterial" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> PanoramaSkyMaterial { godot.PanoramaSkyMaterial { parent: godot.Material { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for PanoramaSkyMaterial {
+    fn object_address(this: PanoramaSkyMaterial) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsMaterial for PanoramaSkyMaterial {}
+impl IsResource for PanoramaSkyMaterial {}
+
+pub fn PanoramaSkyMaterial.as_material(this: godot.PanoramaSkyMaterial) -> view godot.Material { this.parent }
+
+pub fn PanoramaSkyMaterial.as_resource(this: godot.PanoramaSkyMaterial) -> view godot.Resource { this.parent.parent }
+
+pub fn PanoramaSkyMaterial.as_ref_counted(this: godot.PanoramaSkyMaterial) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn PanoramaSkyMaterial.as_object(this: godot.PanoramaSkyMaterial) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn PanoramaSkyMaterial.is_null(this: godot.PanoramaSkyMaterial) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn PanoramaSkyMaterial.cast<T: ?Discard + godot.EngineObject>(this: godot.PanoramaSkyMaterial) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn PanoramaSkyMaterial.new() -> godot.PanoramaSkyMaterial needs { godot.Engine } {
+    godot.PanoramaSkyMaterial.from_address(godot.Classes.create("PanoramaSkyMaterial"))
+}
+
+pub fn PanoramaSkyMaterial.retain(this: godot.PanoramaSkyMaterial) -> godot.PanoramaSkyMaterial needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.PanoramaSkyMaterial.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn PanoramaSkyMaterial.release(move this: godot.PanoramaSkyMaterial) needs { godot.Engine } {
+    let PanoramaSkyMaterial { parent } = move this
+    parent.release()
+}
+
+pub fn PanoramaSkyMaterial.set_panorama<A: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.PanoramaSkyMaterial, texture: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [texture.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8790, "PanoramaSkyMaterial", "set_panorama", 4051416890, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PanoramaSkyMaterial.get_panorama(this: godot.PanoramaSkyMaterial) -> godot.Texture2D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8791, "PanoramaSkyMaterial", "get_panorama", 3635182373, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Texture2D.from_address(engine_ret[0])
+}
+
+pub fn PanoramaSkyMaterial.set_filtering_enabled(this: godot.PanoramaSkyMaterial, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8792, "PanoramaSkyMaterial", "set_filtering_enabled", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PanoramaSkyMaterial.is_filtering_enabled(this: godot.PanoramaSkyMaterial) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8793, "PanoramaSkyMaterial", "is_filtering_enabled", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PanoramaSkyMaterial.set_energy_multiplier(this: godot.PanoramaSkyMaterial, multiplier: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [multiplier.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8794, "PanoramaSkyMaterial", "set_energy_multiplier", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PanoramaSkyMaterial.get_energy_multiplier(this: godot.PanoramaSkyMaterial) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8795, "PanoramaSkyMaterial", "get_energy_multiplier", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}

@@ -1,0 +1,49 @@
+namespace godot
+
+pub linear struct OpenXRBindingModifier { priv parent: godot.Resource }
+
+impl godot.EngineObject for OpenXRBindingModifier {
+    fn class_slot() -> u32 { 500 }
+    fn class_name() -> str { "OpenXRBindingModifier" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> OpenXRBindingModifier { godot.OpenXRBindingModifier { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for OpenXRBindingModifier {
+    fn object_address(this: OpenXRBindingModifier) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsOpenXRBindingModifier {}
+
+impl IsOpenXRBindingModifier for godot.Null {}
+
+impl IsOpenXRBindingModifier for OpenXRBindingModifier {}
+impl IsResource for OpenXRBindingModifier {}
+
+pub fn OpenXRBindingModifier.as_resource(this: godot.OpenXRBindingModifier) -> view godot.Resource { this.parent }
+
+pub fn OpenXRBindingModifier.as_ref_counted(this: godot.OpenXRBindingModifier) -> view godot.RefCounted { this.parent.parent }
+
+pub fn OpenXRBindingModifier.as_object(this: godot.OpenXRBindingModifier) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn OpenXRBindingModifier.is_null(this: godot.OpenXRBindingModifier) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn OpenXRBindingModifier.cast<T: ?Discard + godot.EngineObject>(this: godot.OpenXRBindingModifier) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn OpenXRBindingModifier.retain(this: godot.OpenXRBindingModifier) -> godot.OpenXRBindingModifier needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.OpenXRBindingModifier.from_address(this.parent.parent.pointer)
+}
+
+pub fn OpenXRBindingModifier.release(move this: godot.OpenXRBindingModifier) needs { godot.Engine } {
+    let OpenXRBindingModifier { parent } = move this
+    parent.release()
+}
+
+pub fn OpenXRBindingModifier.on_get_description<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_description", 201670096, 4, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn OpenXRBindingModifier.on_get_ip_modification<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.PackedByteArray) needs { godot.Engine } {
+    class.bind_virtual("_get_ip_modification", 2115431945, 29, 0) { instance, call => call.write(body(mut instance)) }
+}

@@ -1,0 +1,93 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct SubViewportContainer { priv pointer: u64 }
+
+impl godot.EngineObject for SubViewportContainer {
+    fn class_slot() -> u32 { 800 }
+    fn class_name() -> str { "SubViewportContainer" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> SubViewportContainer { godot.SubViewportContainer { pointer: address } }
+}
+
+impl godot.Handle for SubViewportContainer {
+    fn object_address(this: SubViewportContainer) -> u64 { this.pointer }
+}
+
+impl IsControl for SubViewportContainer {}
+impl IsNode for SubViewportContainer {}
+
+pub fn SubViewportContainer.as_container(this: godot.SubViewportContainer) -> godot.Container { godot.Container.from_address(this.pointer) }
+
+pub fn SubViewportContainer.as_control(this: godot.SubViewportContainer) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn SubViewportContainer.as_canvas_item(this: godot.SubViewportContainer) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn SubViewportContainer.as_node(this: godot.SubViewportContainer) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn SubViewportContainer.as_object(this: godot.SubViewportContainer) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn SubViewportContainer.is_null(this: godot.SubViewportContainer) -> bool { this.pointer == 0 }
+
+pub fn SubViewportContainer.cast<T: ?Discard + godot.EngineObject>(this: godot.SubViewportContainer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn SubViewportContainer.new() -> godot.SubViewportContainer needs { godot.Engine } {
+    godot.SubViewportContainer.from_address(godot.Classes.create("SubViewportContainer"))
+}
+
+pub fn SubViewportContainer.free(this: godot.SubViewportContainer) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn SubViewportContainer.set_stretch(this: godot.SubViewportContainer, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12550, "SubViewportContainer", "set_stretch", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SubViewportContainer.is_stretch_enabled(this: godot.SubViewportContainer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12551, "SubViewportContainer", "is_stretch_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn SubViewportContainer.set_stretch_shrink(this: godot.SubViewportContainer, amount: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [amount.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12552, "SubViewportContainer", "set_stretch_shrink", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SubViewportContainer.get_stretch_shrink(this: godot.SubViewportContainer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12553, "SubViewportContainer", "get_stretch_shrink", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn SubViewportContainer.set_mouse_target(this: godot.SubViewportContainer, amount: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if amount { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12554, "SubViewportContainer", "set_mouse_target", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SubViewportContainer.is_mouse_target_enabled(this: godot.SubViewportContainer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12555, "SubViewportContainer", "is_mouse_target_enabled", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn SubViewportContainer.on_propagate_input_event<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.InputEvent) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_propagate_input_event", 3738334489, 1, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.InputEvent>(0)
+        defer arg0.release()
+        call.write(body(mut instance, arg0))
+    }
+}

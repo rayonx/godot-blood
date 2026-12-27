@@ -1,0 +1,289 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct Light2D { priv pointer: u64 }
+
+impl godot.EngineObject for Light2D {
+    fn class_slot() -> u32 { 407 }
+    fn class_name() -> str { "Light2D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> Light2D { godot.Light2D { pointer: address } }
+}
+
+impl godot.Handle for Light2D {
+    fn object_address(this: Light2D) -> u64 { this.pointer }
+}
+
+impl IsNode for Light2D {}
+
+pub fn Light2D.as_node2d(this: godot.Light2D) -> godot.Node2D { godot.Node2D.from_address(this.pointer) }
+
+pub fn Light2D.as_canvas_item(this: godot.Light2D) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn Light2D.as_node(this: godot.Light2D) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn Light2D.as_object(this: godot.Light2D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn Light2D.is_null(this: godot.Light2D) -> bool { this.pointer == 0 }
+
+pub fn Light2D.cast<T: ?Discard + godot.EngineObject>(this: godot.Light2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Light2D.free(this: godot.Light2D) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct Light2D.ShadowFilter { pub value: i64 }
+
+pub const Light2D.SHADOW_FILTER_NONE: godot.Light2D.ShadowFilter = godot.Light2D.ShadowFilter { value: 0 }
+pub const Light2D.SHADOW_FILTER_PCF5: godot.Light2D.ShadowFilter = godot.Light2D.ShadowFilter { value: 1 }
+pub const Light2D.SHADOW_FILTER_PCF13: godot.Light2D.ShadowFilter = godot.Light2D.ShadowFilter { value: 2 }
+
+@derive(Copy, Eq)
+pub struct Light2D.BlendMode { pub value: i64 }
+
+pub const Light2D.BLEND_MODE_ADD: godot.Light2D.BlendMode = godot.Light2D.BlendMode { value: 0 }
+pub const Light2D.BLEND_MODE_SUB: godot.Light2D.BlendMode = godot.Light2D.BlendMode { value: 1 }
+pub const Light2D.BLEND_MODE_MIX: godot.Light2D.BlendMode = godot.Light2D.BlendMode { value: 2 }
+
+pub fn Light2D.set_enabled(this: godot.Light2D, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6303, "Light2D", "set_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light2D.is_enabled(this: godot.Light2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6304, "Light2D", "is_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Light2D.set_editor_only(this: godot.Light2D, editor_only: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if editor_only { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6305, "Light2D", "set_editor_only", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light2D.is_editor_only(this: godot.Light2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6306, "Light2D", "is_editor_only", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Light2D.set_color(this: godot.Light2D, color: godot.Color) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 2] = [color_words[0], color_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6307, "Light2D", "set_color", 2920490490, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light2D.get_color(this: godot.Light2D) -> godot.Color needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(6308, "Light2D", "get_color", 3444240500, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    godot.Color.from_raw_words(engine_ret)
+}
+
+pub fn Light2D.set_energy(this: godot.Light2D, energy: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [energy.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6309, "Light2D", "set_energy", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light2D.get_energy(this: godot.Light2D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6310, "Light2D", "get_energy", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Light2D.set_z_range_min(this: godot.Light2D, z: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [z.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6311, "Light2D", "set_z_range_min", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light2D.get_z_range_min(this: godot.Light2D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6312, "Light2D", "get_z_range_min", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Light2D.set_z_range_max(this: godot.Light2D, z: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [z.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6313, "Light2D", "set_z_range_max", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light2D.get_z_range_max(this: godot.Light2D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6314, "Light2D", "get_z_range_max", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Light2D.set_layer_range_min(this: godot.Light2D, r#layer: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#layer.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6315, "Light2D", "set_layer_range_min", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light2D.get_layer_range_min(this: godot.Light2D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6316, "Light2D", "get_layer_range_min", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Light2D.set_layer_range_max(this: godot.Light2D, r#layer: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#layer.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6317, "Light2D", "set_layer_range_max", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light2D.get_layer_range_max(this: godot.Light2D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6318, "Light2D", "get_layer_range_max", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Light2D.set_item_cull_mask(this: godot.Light2D, item_cull_mask: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [item_cull_mask.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6319, "Light2D", "set_item_cull_mask", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light2D.get_item_cull_mask(this: godot.Light2D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6320, "Light2D", "get_item_cull_mask", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Light2D.set_item_shadow_cull_mask(this: godot.Light2D, item_shadow_cull_mask: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [item_shadow_cull_mask.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6321, "Light2D", "set_item_shadow_cull_mask", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light2D.get_item_shadow_cull_mask(this: godot.Light2D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6322, "Light2D", "get_item_shadow_cull_mask", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Light2D.set_shadow_enabled(this: godot.Light2D, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6323, "Light2D", "set_shadow_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light2D.is_shadow_enabled(this: godot.Light2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6324, "Light2D", "is_shadow_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Light2D.set_shadow_smooth(this: godot.Light2D, smooth: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [smooth.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6325, "Light2D", "set_shadow_smooth", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light2D.get_shadow_smooth(this: godot.Light2D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6326, "Light2D", "get_shadow_smooth", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Light2D.set_shadow_filter(this: godot.Light2D, filter: godot.Light2D.ShadowFilter) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [filter.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6327, "Light2D", "set_shadow_filter", 3209356555, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light2D.get_shadow_filter(this: godot.Light2D) -> godot.Light2D.ShadowFilter needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6328, "Light2D", "get_shadow_filter", 1973619177, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Light2D.ShadowFilter { value: engine_ret[0].to_i64() }
+}
+
+pub fn Light2D.set_shadow_color(this: godot.Light2D, shadow_color: godot.Color) needs { godot.Engine } {
+    let shadow_color_words = shadow_color.raw_words()
+    let engine_args: [u64; 2] = [shadow_color_words[0], shadow_color_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6329, "Light2D", "set_shadow_color", 2920490490, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light2D.get_shadow_color(this: godot.Light2D) -> godot.Color needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(6330, "Light2D", "get_shadow_color", 3444240500, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    godot.Color.from_raw_words(engine_ret)
+}
+
+pub fn Light2D.set_blend_mode(this: godot.Light2D, mode: godot.Light2D.BlendMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6331, "Light2D", "set_blend_mode", 2916638796, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light2D.get_blend_mode(this: godot.Light2D) -> godot.Light2D.BlendMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6332, "Light2D", "get_blend_mode", 936255250, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Light2D.BlendMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn Light2D.set_height(this: godot.Light2D, height: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [height.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6333, "Light2D", "set_height", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light2D.get_height(this: godot.Light2D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6334, "Light2D", "get_height", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}

@@ -1,0 +1,211 @@
+namespace godot
+
+pub linear struct SceneMultiplayer { priv parent: godot.MultiplayerAPI }
+
+impl godot.EngineObject for SceneMultiplayer {
+    fn class_slot() -> u32 { 713 }
+    fn class_name() -> str { "SceneMultiplayer" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> SceneMultiplayer { godot.SceneMultiplayer { parent: godot.MultiplayerAPI { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for SceneMultiplayer {
+    fn object_address(this: SceneMultiplayer) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsMultiplayerAPI for SceneMultiplayer {}
+
+pub fn SceneMultiplayer.as_multiplayerapi(this: godot.SceneMultiplayer) -> view godot.MultiplayerAPI { this.parent }
+
+pub fn SceneMultiplayer.as_ref_counted(this: godot.SceneMultiplayer) -> view godot.RefCounted { this.parent.parent }
+
+pub fn SceneMultiplayer.as_object(this: godot.SceneMultiplayer) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn SceneMultiplayer.is_null(this: godot.SceneMultiplayer) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn SceneMultiplayer.cast<T: ?Discard + godot.EngineObject>(this: godot.SceneMultiplayer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn SceneMultiplayer.new() -> godot.SceneMultiplayer needs { godot.Engine } {
+    godot.SceneMultiplayer.from_address(godot.Classes.create("SceneMultiplayer"))
+}
+
+pub fn SceneMultiplayer.retain(this: godot.SceneMultiplayer) -> godot.SceneMultiplayer needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.SceneMultiplayer.from_address(this.parent.parent.pointer)
+}
+
+pub fn SceneMultiplayer.release(move this: godot.SceneMultiplayer) needs { godot.Engine } {
+    let SceneMultiplayer { parent } = move this
+    parent.release()
+}
+
+pub fn SceneMultiplayer.set_root_path<A: ?Discard + godot.Text>(this: godot.SceneMultiplayer, path: A) needs { godot.Engine } {
+    let path_held = godot.Passed.text(22, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11463, "SceneMultiplayer", "set_root_path", 1348162250, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SceneMultiplayer.get_root_path(this: godot.SceneMultiplayer) -> godot.NodePath needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11464, "SceneMultiplayer", "get_root_path", 4075236667, this.parent.parent.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    godot.NodePath.from_raw_words(engine_ret)
+}
+
+pub fn SceneMultiplayer.clear(this: godot.SceneMultiplayer) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11465, "SceneMultiplayer", "clear", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SceneMultiplayer.disconnect_peer(this: godot.SceneMultiplayer, id: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11466, "SceneMultiplayer", "disconnect_peer", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SceneMultiplayer.get_authenticating_peers(this: godot.SceneMultiplayer) -> godot.PackedInt32Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(11467, "SceneMultiplayer", "get_authenticating_peers", 969006518, this.parent.parent.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    godot.PackedInt32Array.from_raw_words(engine_ret)
+}
+
+pub fn SceneMultiplayer.send_auth(this: godot.SceneMultiplayer, id: i64, data: godot.PackedByteArray) -> godot.Error needs { godot.Engine } {
+    let data_words = data.raw_words()
+    let engine_args: [u64; 3] = [id.to_u64(), data_words[0], data_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11468, "SceneMultiplayer", "send_auth", 506032537, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn SceneMultiplayer.complete_auth(this: godot.SceneMultiplayer, id: i64) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11469, "SceneMultiplayer", "complete_auth", 844576869, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn SceneMultiplayer.set_auth_callback(this: godot.SceneMultiplayer, callback: godot.Callable) needs { godot.Engine } {
+    let callback_words = callback.raw_words()
+    let engine_args: [u64; 2] = [callback_words[0], callback_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11470, "SceneMultiplayer", "set_auth_callback", 1611583062, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SceneMultiplayer.get_auth_callback(this: godot.SceneMultiplayer) -> godot.Callable needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(11471, "SceneMultiplayer", "get_auth_callback", 1307783378, this.parent.parent.pointer, engine_args, engine_offsets, 25, mut engine_ret)
+    godot.Callable.from_raw_words(engine_ret)
+}
+
+pub fn SceneMultiplayer.set_auth_timeout(this: godot.SceneMultiplayer, timeout: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [timeout.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11472, "SceneMultiplayer", "set_auth_timeout", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SceneMultiplayer.get_auth_timeout(this: godot.SceneMultiplayer) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11473, "SceneMultiplayer", "get_auth_timeout", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn SceneMultiplayer.set_refuse_new_connections(this: godot.SceneMultiplayer, refuse: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if refuse { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11474, "SceneMultiplayer", "set_refuse_new_connections", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SceneMultiplayer.is_refusing_new_connections(this: godot.SceneMultiplayer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11475, "SceneMultiplayer", "is_refusing_new_connections", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn SceneMultiplayer.set_allow_object_decoding(this: godot.SceneMultiplayer, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11476, "SceneMultiplayer", "set_allow_object_decoding", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SceneMultiplayer.is_object_decoding_allowed(this: godot.SceneMultiplayer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11477, "SceneMultiplayer", "is_object_decoding_allowed", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn SceneMultiplayer.set_server_relay_enabled(this: godot.SceneMultiplayer, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11478, "SceneMultiplayer", "set_server_relay_enabled", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SceneMultiplayer.is_server_relay_enabled(this: godot.SceneMultiplayer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11479, "SceneMultiplayer", "is_server_relay_enabled", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn SceneMultiplayer.send_bytes(this: godot.SceneMultiplayer, bytes: godot.PackedByteArray, id: i64 = 0, mode: godot.MultiplayerPeer.TransferMode = godot.MultiplayerPeer.TRANSFER_MODE_RELIABLE, channel: i64 = 0) -> godot.Error needs { godot.Engine } {
+    let bytes_words = bytes.raw_words()
+    let engine_args: [u64; 5] = [bytes_words[0], bytes_words[1], id.to_u64(), mode.value.to_u64(), channel.to_u64()]
+    let engine_offsets: [u32; 4] = [0, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11480, "SceneMultiplayer", "send_bytes", 1307428718, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn SceneMultiplayer.get_max_sync_packet_size(this: godot.SceneMultiplayer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11481, "SceneMultiplayer", "get_max_sync_packet_size", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn SceneMultiplayer.set_max_sync_packet_size(this: godot.SceneMultiplayer, size: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [size.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11482, "SceneMultiplayer", "set_max_sync_packet_size", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SceneMultiplayer.get_max_delta_packet_size(this: godot.SceneMultiplayer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11483, "SceneMultiplayer", "get_max_delta_packet_size", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn SceneMultiplayer.set_max_delta_packet_size(this: godot.SceneMultiplayer, size: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [size.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11484, "SceneMultiplayer", "set_max_delta_packet_size", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

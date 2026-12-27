@@ -1,0 +1,671 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct GraphEdit { priv pointer: u64 }
+
+impl godot.EngineObject for GraphEdit {
+    fn class_slot() -> u32 { 335 }
+    fn class_name() -> str { "GraphEdit" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> GraphEdit { godot.GraphEdit { pointer: address } }
+}
+
+impl godot.Handle for GraphEdit {
+    fn object_address(this: GraphEdit) -> u64 { this.pointer }
+}
+
+impl IsControl for GraphEdit {}
+impl IsNode for GraphEdit {}
+
+pub fn GraphEdit.as_control(this: godot.GraphEdit) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn GraphEdit.as_canvas_item(this: godot.GraphEdit) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn GraphEdit.as_node(this: godot.GraphEdit) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn GraphEdit.as_object(this: godot.GraphEdit) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn GraphEdit.is_null(this: godot.GraphEdit) -> bool { this.pointer == 0 }
+
+pub fn GraphEdit.cast<T: ?Discard + godot.EngineObject>(this: godot.GraphEdit) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn GraphEdit.new() -> godot.GraphEdit needs { godot.Engine } {
+    godot.GraphEdit.from_address(godot.Classes.create("GraphEdit"))
+}
+
+pub fn GraphEdit.free(this: godot.GraphEdit) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct GraphEdit.PanningScheme { pub value: i64 }
+
+pub const GraphEdit.SCROLL_ZOOMS: godot.GraphEdit.PanningScheme = godot.GraphEdit.PanningScheme { value: 0 }
+pub const GraphEdit.SCROLL_PANS: godot.GraphEdit.PanningScheme = godot.GraphEdit.PanningScheme { value: 1 }
+
+@derive(Copy, Eq)
+pub struct GraphEdit.GridPattern { pub value: i64 }
+
+pub const GraphEdit.GRID_PATTERN_LINES: godot.GraphEdit.GridPattern = godot.GraphEdit.GridPattern { value: 0 }
+pub const GraphEdit.GRID_PATTERN_DOTS: godot.GraphEdit.GridPattern = godot.GraphEdit.GridPattern { value: 1 }
+
+pub fn GraphEdit.connect_node<A: ?Discard + godot.Text, C: ?Discard + godot.Text>(this: godot.GraphEdit, from_node: A, from_port: i64, to_node: C, to_port: i64, keep_alive: bool = false) -> godot.Error needs { godot.Engine } {
+    let from_node_held = godot.Passed.text(21, from_node)
+    defer godot.Passed.drop(move from_node_held)
+    let to_node_held = godot.Passed.text(21, to_node)
+    defer godot.Passed.drop(move to_node_held)
+    let engine_args: [u64; 5] = [from_node_held.word(0), from_port.to_u64(), to_node_held.word(0), to_port.to_u64(), if keep_alive { 1 } else { 0 }]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5292, "GraphEdit", "connect_node", 1376144231, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn GraphEdit.is_node_connected<A: ?Discard + godot.Text, C: ?Discard + godot.Text>(this: godot.GraphEdit, from_node: A, from_port: i64, to_node: C, to_port: i64) -> bool needs { godot.Engine } {
+    let from_node_held = godot.Passed.text(21, from_node)
+    defer godot.Passed.drop(move from_node_held)
+    let to_node_held = godot.Passed.text(21, to_node)
+    defer godot.Passed.drop(move to_node_held)
+    let engine_args: [u64; 4] = [from_node_held.word(0), from_port.to_u64(), to_node_held.word(0), to_port.to_u64()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5293, "GraphEdit", "is_node_connected", 4216241294, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GraphEdit.disconnect_node<A: ?Discard + godot.Text, C: ?Discard + godot.Text>(this: godot.GraphEdit, from_node: A, from_port: i64, to_node: C, to_port: i64) needs { godot.Engine } {
+    let from_node_held = godot.Passed.text(21, from_node)
+    defer godot.Passed.drop(move from_node_held)
+    let to_node_held = godot.Passed.text(21, to_node)
+    defer godot.Passed.drop(move to_node_held)
+    let engine_args: [u64; 4] = [from_node_held.word(0), from_port.to_u64(), to_node_held.word(0), to_port.to_u64()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5294, "GraphEdit", "disconnect_node", 1933654315, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.set_connection_activity<A: ?Discard + godot.Text, C: ?Discard + godot.Text>(this: godot.GraphEdit, from_node: A, from_port: i64, to_node: C, to_port: i64, amount: f64) needs { godot.Engine } {
+    let from_node_held = godot.Passed.text(21, from_node)
+    defer godot.Passed.drop(move from_node_held)
+    let to_node_held = godot.Passed.text(21, to_node)
+    defer godot.Passed.drop(move to_node_held)
+    let engine_args: [u64; 5] = [from_node_held.word(0), from_port.to_u64(), to_node_held.word(0), to_port.to_u64(), amount.to_bits()]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5295, "GraphEdit", "set_connection_activity", 1141899943, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.set_connections(this: godot.GraphEdit, connections: godot.Array) needs { godot.Engine } {
+    let connections_words = connections.raw_words()
+    let engine_args: [u64; 1] = [connections_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5296, "GraphEdit", "set_connections", 381264803, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.get_connection_list(this: godot.GraphEdit) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5297, "GraphEdit", "get_connection_list", 3995934104, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn GraphEdit.get_connection_count<A: ?Discard + godot.Text>(this: godot.GraphEdit, from_node: A, from_port: i64) -> i64 needs { godot.Engine } {
+    let from_node_held = godot.Passed.text(21, from_node)
+    defer godot.Passed.drop(move from_node_held)
+    let engine_args: [u64; 2] = [from_node_held.word(0), from_port.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5298, "GraphEdit", "get_connection_count", 861718734, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn GraphEdit.get_closest_connection_at_point(this: godot.GraphEdit, point: godot.Vector2, max_distance: f64 = 4.0) -> godot.Dictionary needs { godot.Engine } {
+    let point_words = point.raw_words()
+    let engine_args: [u64; 2] = [point_words[0], max_distance.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5299, "GraphEdit", "get_closest_connection_at_point", 453879819, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn GraphEdit.get_connection_list_from_node<A: ?Discard + godot.Text>(this: godot.GraphEdit, node: A) -> godot.Array needs { godot.Engine } {
+    let node_held = godot.Passed.text(21, node)
+    defer godot.Passed.drop(move node_held)
+    let engine_args: [u64; 1] = [node_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5300, "GraphEdit", "get_connection_list_from_node", 3147814860, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn GraphEdit.get_connections_intersecting_with_rect(this: godot.GraphEdit, rect: godot.Rect2) -> godot.Array needs { godot.Engine } {
+    let rect_words = rect.raw_words()
+    let engine_args: [u64; 2] = [rect_words[0], rect_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5301, "GraphEdit", "get_connections_intersecting_with_rect", 2709748719, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn GraphEdit.clear_connections(this: godot.GraphEdit) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5302, "GraphEdit", "clear_connections", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.force_connection_drag_end(this: godot.GraphEdit) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5303, "GraphEdit", "force_connection_drag_end", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.get_scroll_offset(this: godot.GraphEdit) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5304, "GraphEdit", "get_scroll_offset", 3341600327, this.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn GraphEdit.set_scroll_offset(this: godot.GraphEdit, offset: godot.Vector2) needs { godot.Engine } {
+    let offset_words = offset.raw_words()
+    let engine_args: [u64; 1] = [offset_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5305, "GraphEdit", "set_scroll_offset", 743155724, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.add_valid_right_disconnect_type(this: godot.GraphEdit, r#type: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#type.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5306, "GraphEdit", "add_valid_right_disconnect_type", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.remove_valid_right_disconnect_type(this: godot.GraphEdit, r#type: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#type.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5307, "GraphEdit", "remove_valid_right_disconnect_type", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.add_valid_left_disconnect_type(this: godot.GraphEdit, r#type: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#type.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5308, "GraphEdit", "add_valid_left_disconnect_type", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.remove_valid_left_disconnect_type(this: godot.GraphEdit, r#type: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#type.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5309, "GraphEdit", "remove_valid_left_disconnect_type", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.add_valid_connection_type(this: godot.GraphEdit, from_type: i64, to_type: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [from_type.to_u64(), to_type.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5310, "GraphEdit", "add_valid_connection_type", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.remove_valid_connection_type(this: godot.GraphEdit, from_type: i64, to_type: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [from_type.to_u64(), to_type.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5311, "GraphEdit", "remove_valid_connection_type", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.is_valid_connection_type(this: godot.GraphEdit, from_type: i64, to_type: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 2] = [from_type.to_u64(), to_type.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5312, "GraphEdit", "is_valid_connection_type", 2522259332, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GraphEdit.get_connection_line(this: godot.GraphEdit, from_node: godot.Vector2, to_node: godot.Vector2) -> godot.PackedVector2Array needs { godot.Engine } {
+    let from_node_words = from_node.raw_words()
+    let to_node_words = to_node.raw_words()
+    let engine_args: [u64; 2] = [from_node_words[0], to_node_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(5313, "GraphEdit", "get_connection_line", 3932192302, this.pointer, engine_args, engine_offsets, 35, mut engine_ret)
+    godot.PackedVector2Array.from_raw_words(engine_ret)
+}
+
+pub fn GraphEdit.attach_graph_element_to_frame<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.GraphEdit, element: A, frame: B) needs { godot.Engine } {
+    let element_held = godot.Passed.text(21, element)
+    defer godot.Passed.drop(move element_held)
+    let frame_held = godot.Passed.text(21, frame)
+    defer godot.Passed.drop(move frame_held)
+    let engine_args: [u64; 2] = [element_held.word(0), frame_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5314, "GraphEdit", "attach_graph_element_to_frame", 3740211285, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.detach_graph_element_from_frame<A: ?Discard + godot.Text>(this: godot.GraphEdit, element: A) needs { godot.Engine } {
+    let element_held = godot.Passed.text(21, element)
+    defer godot.Passed.drop(move element_held)
+    let engine_args: [u64; 1] = [element_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5315, "GraphEdit", "detach_graph_element_from_frame", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.get_element_frame<A: ?Discard + godot.Text>(this: godot.GraphEdit, element: A) -> godot.GraphFrame needs { godot.Engine } {
+    let element_held = godot.Passed.text(21, element)
+    defer godot.Passed.drop(move element_held)
+    let engine_args: [u64; 1] = [element_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5316, "GraphEdit", "get_element_frame", 988084372, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.GraphFrame.from_address(engine_ret[0])
+}
+
+pub fn GraphEdit.get_attached_nodes_of_frame<A: ?Discard + godot.Text>(this: godot.GraphEdit, frame: A) -> godot.Array needs { godot.Engine } {
+    let frame_held = godot.Passed.text(21, frame)
+    defer godot.Passed.drop(move frame_held)
+    let engine_args: [u64; 1] = [frame_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5317, "GraphEdit", "get_attached_nodes_of_frame", 689397652, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn GraphEdit.set_panning_scheme(this: godot.GraphEdit, scheme: godot.GraphEdit.PanningScheme) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [scheme.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5318, "GraphEdit", "set_panning_scheme", 18893313, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.get_panning_scheme(this: godot.GraphEdit) -> godot.GraphEdit.PanningScheme needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5319, "GraphEdit", "get_panning_scheme", 549924446, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.GraphEdit.PanningScheme { value: engine_ret[0].to_i64() }
+}
+
+pub fn GraphEdit.set_zoom(this: godot.GraphEdit, zoom: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [zoom.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5320, "GraphEdit", "set_zoom", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.get_zoom(this: godot.GraphEdit) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5321, "GraphEdit", "get_zoom", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn GraphEdit.set_zoom_min(this: godot.GraphEdit, zoom_min: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [zoom_min.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5322, "GraphEdit", "set_zoom_min", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.get_zoom_min(this: godot.GraphEdit) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5323, "GraphEdit", "get_zoom_min", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn GraphEdit.set_zoom_max(this: godot.GraphEdit, zoom_max: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [zoom_max.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5324, "GraphEdit", "set_zoom_max", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.get_zoom_max(this: godot.GraphEdit) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5325, "GraphEdit", "get_zoom_max", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn GraphEdit.set_zoom_step(this: godot.GraphEdit, zoom_step: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [zoom_step.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5326, "GraphEdit", "set_zoom_step", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.get_zoom_step(this: godot.GraphEdit) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5327, "GraphEdit", "get_zoom_step", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn GraphEdit.set_show_grid(this: godot.GraphEdit, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5328, "GraphEdit", "set_show_grid", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.is_showing_grid(this: godot.GraphEdit) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5329, "GraphEdit", "is_showing_grid", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GraphEdit.set_grid_pattern(this: godot.GraphEdit, pattern: godot.GraphEdit.GridPattern) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [pattern.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5330, "GraphEdit", "set_grid_pattern", 1074098205, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.get_grid_pattern(this: godot.GraphEdit) -> godot.GraphEdit.GridPattern needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5331, "GraphEdit", "get_grid_pattern", 1286127528, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.GraphEdit.GridPattern { value: engine_ret[0].to_i64() }
+}
+
+pub fn GraphEdit.set_snapping_enabled(this: godot.GraphEdit, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5332, "GraphEdit", "set_snapping_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.is_snapping_enabled(this: godot.GraphEdit) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5333, "GraphEdit", "is_snapping_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GraphEdit.set_snapping_distance(this: godot.GraphEdit, pixels: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [pixels.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5334, "GraphEdit", "set_snapping_distance", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.get_snapping_distance(this: godot.GraphEdit) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5335, "GraphEdit", "get_snapping_distance", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn GraphEdit.set_connection_lines_curvature(this: godot.GraphEdit, curvature: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [curvature.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5336, "GraphEdit", "set_connection_lines_curvature", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.get_connection_lines_curvature(this: godot.GraphEdit) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5337, "GraphEdit", "get_connection_lines_curvature", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn GraphEdit.set_connection_lines_thickness(this: godot.GraphEdit, pixels: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [pixels.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5338, "GraphEdit", "set_connection_lines_thickness", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.get_connection_lines_thickness(this: godot.GraphEdit) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5339, "GraphEdit", "get_connection_lines_thickness", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn GraphEdit.set_connection_lines_antialiased(this: godot.GraphEdit, pixels: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if pixels { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5340, "GraphEdit", "set_connection_lines_antialiased", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.is_connection_lines_antialiased(this: godot.GraphEdit) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5341, "GraphEdit", "is_connection_lines_antialiased", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GraphEdit.set_minimap_size(this: godot.GraphEdit, size: godot.Vector2) needs { godot.Engine } {
+    let size_words = size.raw_words()
+    let engine_args: [u64; 1] = [size_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5342, "GraphEdit", "set_minimap_size", 743155724, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.get_minimap_size(this: godot.GraphEdit) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5343, "GraphEdit", "get_minimap_size", 3341600327, this.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn GraphEdit.set_minimap_opacity(this: godot.GraphEdit, opacity: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [opacity.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5344, "GraphEdit", "set_minimap_opacity", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.get_minimap_opacity(this: godot.GraphEdit) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5345, "GraphEdit", "get_minimap_opacity", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn GraphEdit.set_minimap_enabled(this: godot.GraphEdit, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5346, "GraphEdit", "set_minimap_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.is_minimap_enabled(this: godot.GraphEdit) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5347, "GraphEdit", "is_minimap_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GraphEdit.set_show_menu(this: godot.GraphEdit, hidden: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if hidden { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5348, "GraphEdit", "set_show_menu", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.is_showing_menu(this: godot.GraphEdit) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5349, "GraphEdit", "is_showing_menu", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GraphEdit.set_show_zoom_label(this: godot.GraphEdit, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5350, "GraphEdit", "set_show_zoom_label", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.is_showing_zoom_label(this: godot.GraphEdit) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5351, "GraphEdit", "is_showing_zoom_label", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GraphEdit.set_show_grid_buttons(this: godot.GraphEdit, hidden: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if hidden { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5352, "GraphEdit", "set_show_grid_buttons", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.is_showing_grid_buttons(this: godot.GraphEdit) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5353, "GraphEdit", "is_showing_grid_buttons", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GraphEdit.set_show_zoom_buttons(this: godot.GraphEdit, hidden: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if hidden { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5354, "GraphEdit", "set_show_zoom_buttons", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.is_showing_zoom_buttons(this: godot.GraphEdit) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5355, "GraphEdit", "is_showing_zoom_buttons", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GraphEdit.set_show_minimap_button(this: godot.GraphEdit, hidden: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if hidden { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5356, "GraphEdit", "set_show_minimap_button", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.is_showing_minimap_button(this: godot.GraphEdit) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5357, "GraphEdit", "is_showing_minimap_button", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GraphEdit.set_show_arrange_button(this: godot.GraphEdit, hidden: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if hidden { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5358, "GraphEdit", "set_show_arrange_button", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.is_showing_arrange_button(this: godot.GraphEdit) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5359, "GraphEdit", "is_showing_arrange_button", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GraphEdit.set_right_disconnects(this: godot.GraphEdit, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5360, "GraphEdit", "set_right_disconnects", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.is_right_disconnects_enabled(this: godot.GraphEdit) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5361, "GraphEdit", "is_right_disconnects_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GraphEdit.set_type_names(this: godot.GraphEdit, type_names: godot.Dictionary) needs { godot.Engine } {
+    let type_names_words = type_names.raw_words()
+    let engine_args: [u64; 1] = [type_names_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5362, "GraphEdit", "set_type_names", 4155329257, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.get_type_names(this: godot.GraphEdit) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5363, "GraphEdit", "get_type_names", 3102165223, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn GraphEdit.get_menu_hbox(this: godot.GraphEdit) -> godot.HBoxContainer needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5364, "GraphEdit", "get_menu_hbox", 3590609951, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.HBoxContainer.from_address(engine_ret[0])
+}
+
+pub fn GraphEdit.arrange_nodes(this: godot.GraphEdit) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5365, "GraphEdit", "arrange_nodes", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.set_selected<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.GraphEdit, node: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [node.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5366, "GraphEdit", "set_selected", 1078189570, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphEdit.on_is_in_input_hotzone<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Object, i64, godot.Vector2) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_is_in_input_hotzone", 1779768129, 1, 0) { instance, call => call.write(body(mut instance, call.read<godot.Object>(0), call.read<i64>(1), call.read<godot.Vector2>(2))) }
+}
+
+pub fn GraphEdit.on_is_in_output_hotzone<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Object, i64, godot.Vector2) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_is_in_output_hotzone", 1779768129, 1, 0) { instance, call => call.write(body(mut instance, call.read<godot.Object>(0), call.read<i64>(1), call.read<godot.Vector2>(2))) }
+}
+
+pub fn GraphEdit.on_get_connection_line<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Vector2, godot.Vector2) -> godot.PackedVector2Array) needs { godot.Engine } {
+    class.bind_virtual("_get_connection_line", 3932192302, 35, 0) { instance, call => call.write(body(mut instance, call.read<godot.Vector2>(0), call.read<godot.Vector2>(1))) }
+}
+
+pub fn GraphEdit.on_is_node_hover_valid<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.StringName, i64, godot.StringName, i64) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_is_node_hover_valid", 4216241294, 1, 0) { instance, call =>
+        let arg0 = call.read<godot.StringName>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg2 = call.read<godot.StringName>(2)
+        defer godot.VirtualCall.drop(move arg2)
+        call.write(body(mut instance, arg0, call.read<i64>(1), arg2, call.read<i64>(3)))
+    }
+}

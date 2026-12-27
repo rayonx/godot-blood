@@ -1,0 +1,69 @@
+namespace godot
+
+pub linear struct AnimationNodeExtension { priv parent: godot.AnimationNode }
+
+impl godot.EngineObject for AnimationNodeExtension {
+    fn class_slot() -> u32 { 24 }
+    fn class_name() -> str { "AnimationNodeExtension" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AnimationNodeExtension { godot.AnimationNodeExtension { parent: godot.AnimationNode { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for AnimationNodeExtension {
+    fn object_address(this: AnimationNodeExtension) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsAnimationNode for AnimationNodeExtension {}
+impl IsResource for AnimationNodeExtension {}
+
+pub fn AnimationNodeExtension.as_animation_node(this: godot.AnimationNodeExtension) -> view godot.AnimationNode { this.parent }
+
+pub fn AnimationNodeExtension.as_resource(this: godot.AnimationNodeExtension) -> view godot.Resource { this.parent.parent }
+
+pub fn AnimationNodeExtension.as_ref_counted(this: godot.AnimationNodeExtension) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn AnimationNodeExtension.as_object(this: godot.AnimationNodeExtension) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn AnimationNodeExtension.is_null(this: godot.AnimationNodeExtension) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn AnimationNodeExtension.cast<T: ?Discard + godot.EngineObject>(this: godot.AnimationNodeExtension) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AnimationNodeExtension.new() -> godot.AnimationNodeExtension needs { godot.Engine } {
+    godot.AnimationNodeExtension.from_address(godot.Classes.create("AnimationNodeExtension"))
+}
+
+pub fn AnimationNodeExtension.retain(this: godot.AnimationNodeExtension) -> godot.AnimationNodeExtension needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.AnimationNodeExtension.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn AnimationNodeExtension.release(move this: godot.AnimationNodeExtension) needs { godot.Engine } {
+    let AnimationNodeExtension { parent } = move this
+    parent.release()
+}
+
+pub fn AnimationNodeExtension.is_looping(node_info: godot.PackedFloat32Array) -> bool needs { godot.Engine } {
+    let node_info_words = node_info.raw_words()
+    let engine_args: [u64; 2] = [node_info_words[0], node_info_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(491, "AnimationNodeExtension", "is_looping", 2035584311, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AnimationNodeExtension.get_remaining_time(node_info: godot.PackedFloat32Array, break_loop: bool) -> f64 needs { godot.Engine } {
+    let node_info_words = node_info.raw_words()
+    let engine_args: [u64; 3] = [node_info_words[0], node_info_words[1], if break_loop { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(492, "AnimationNodeExtension", "get_remaining_time", 2851904656, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn AnimationNodeExtension.on_process_animation_node<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.PackedFloat64Array, bool) -> godot.PackedFloat32Array) needs { godot.Engine } {
+    class.bind_virtual("_process_animation_node", 912931771, 32, 0) { instance, call =>
+        let arg0 = call.read<godot.PackedFloat64Array>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0, call.read<bool>(1)))
+    }
+}

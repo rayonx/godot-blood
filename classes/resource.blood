@@ -1,0 +1,251 @@
+namespace godot
+
+pub linear struct Resource { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for Resource {
+    fn class_slot() -> u32 { 682 }
+    fn class_name() -> str { "Resource" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> Resource { godot.Resource { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for Resource {
+    fn object_address(this: Resource) -> u64 { this.parent.pointer }
+}
+
+pub trait IsResource {}
+
+impl IsResource for godot.Null {}
+
+impl IsResource for Resource {}
+
+pub fn Resource.as_ref_counted(this: godot.Resource) -> view godot.RefCounted { this.parent }
+
+pub fn Resource.as_object(this: godot.Resource) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn Resource.is_null(this: godot.Resource) -> bool { this.parent.pointer == 0 }
+
+pub fn Resource.cast<T: ?Discard + godot.EngineObject>(this: godot.Resource) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Resource.new() -> godot.Resource needs { godot.Engine } {
+    godot.Resource.from_address(godot.Classes.create("Resource"))
+}
+
+pub fn Resource.retain(this: godot.Resource) -> godot.Resource needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.Resource.from_address(this.parent.pointer)
+}
+
+pub fn Resource.release(move this: godot.Resource) needs { godot.Engine } {
+    let Resource { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct Resource.DeepDuplicateMode { pub value: i64 }
+
+pub const Resource.DEEP_DUPLICATE_NONE: godot.Resource.DeepDuplicateMode = godot.Resource.DeepDuplicateMode { value: 0 }
+pub const Resource.DEEP_DUPLICATE_INTERNAL: godot.Resource.DeepDuplicateMode = godot.Resource.DeepDuplicateMode { value: 1 }
+pub const Resource.DEEP_DUPLICATE_ALL: godot.Resource.DeepDuplicateMode = godot.Resource.DeepDuplicateMode { value: 2 }
+
+pub fn Resource.set_path<A: ?Discard + godot.Text>(this: godot.Resource, path: A) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11112, "Resource", "set_path", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Resource.take_over_path<A: ?Discard + godot.Text>(this: godot.Resource, path: A) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11113, "Resource", "take_over_path", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Resource.get_path(this: godot.Resource) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11114, "Resource", "get_path", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Resource.set_path_cache<A: ?Discard + godot.Text>(this: godot.Resource, path: A) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11115, "Resource", "set_path_cache", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Resource.set_name<A: ?Discard + godot.Text>(this: godot.Resource, name: A) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11116, "Resource", "set_name", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Resource.get_name(this: godot.Resource) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11117, "Resource", "get_name", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Resource.get_rid(this: godot.Resource) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11118, "Resource", "get_rid", 2944877500, this.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn Resource.set_local_to_scene(this: godot.Resource, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11119, "Resource", "set_local_to_scene", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Resource.is_local_to_scene(this: godot.Resource) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11120, "Resource", "is_local_to_scene", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Resource.get_local_scene(this: godot.Resource) -> godot.Node needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11121, "Resource", "get_local_scene", 3160264692, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Node.from_address(engine_ret[0])
+}
+
+pub fn Resource.setup_local_to_scene(this: godot.Resource) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11122, "Resource", "setup_local_to_scene", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Resource.reset_state(this: godot.Resource) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11123, "Resource", "reset_state", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Resource.set_id_for_path<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.Resource, path: A, id: B) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let id_held = godot.Passed.text(4, id)
+    defer godot.Passed.drop(move id_held)
+    let engine_args: [u64; 2] = [path_held.word(0), id_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11124, "Resource", "set_id_for_path", 3186203200, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Resource.get_id_for_path<A: ?Discard + godot.Text>(this: godot.Resource, path: A) -> godot.GString needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11125, "Resource", "get_id_for_path", 3135753539, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Resource.is_built_in(this: godot.Resource) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11126, "Resource", "is_built_in", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Resource.generate_scene_unique_id() -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(11127, "Resource", "generate_scene_unique_id", 2841200299, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Resource.set_scene_unique_id<A: ?Discard + godot.Text>(this: godot.Resource, id: A) needs { godot.Engine } {
+    let id_held = godot.Passed.text(4, id)
+    defer godot.Passed.drop(move id_held)
+    let engine_args: [u64; 1] = [id_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11128, "Resource", "set_scene_unique_id", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Resource.get_scene_unique_id(this: godot.Resource) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11129, "Resource", "get_scene_unique_id", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Resource.emit_changed(this: godot.Resource) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11130, "Resource", "emit_changed", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Resource.duplicate(this: godot.Resource, deep: bool = false) -> godot.Resource needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if deep { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11131, "Resource", "duplicate", 482882304, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Resource.from_address(engine_ret[0])
+}
+
+pub fn Resource.duplicate_deep(this: godot.Resource, deep_subresources_mode: godot.Resource.DeepDuplicateMode = godot.Resource.DEEP_DUPLICATE_INTERNAL) -> godot.Resource needs { godot.Engine } {
+    let engine_args: [u64; 1] = [deep_subresources_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11132, "Resource", "duplicate_deep", 905779109, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Resource.from_address(engine_ret[0])
+}
+
+pub fn Resource.copy_from_resource<A: ?Discard + godot.Handle + godot.IsResource>(this: godot.Resource, resource: A) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [resource.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11133, "Resource", "copy_from_resource", 3338311164, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn Resource.on_setup_local_to_scene<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_setup_local_to_scene", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn Resource.on_get_rid<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.RID) needs { godot.Engine } {
+    class.bind_virtual("_get_rid", 2944877500, 23, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn Resource.on_reset_state<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_reset_state", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn Resource.on_set_path_cache<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_set_path_cache", 3089850668, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        body(mut instance, arg0)
+    }
+}

@@ -1,0 +1,99 @@
+namespace godot
+
+pub linear struct Thread { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for Thread {
+    fn class_slot() -> u32 { 834 }
+    fn class_name() -> str { "Thread" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> Thread { godot.Thread { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for Thread {
+    fn object_address(this: Thread) -> u64 { this.parent.pointer }
+}
+
+pub fn Thread.as_ref_counted(this: godot.Thread) -> view godot.RefCounted { this.parent }
+
+pub fn Thread.as_object(this: godot.Thread) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn Thread.is_null(this: godot.Thread) -> bool { this.parent.pointer == 0 }
+
+pub fn Thread.cast<T: ?Discard + godot.EngineObject>(this: godot.Thread) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Thread.new() -> godot.Thread needs { godot.Engine } {
+    godot.Thread.from_address(godot.Classes.create("Thread"))
+}
+
+pub fn Thread.retain(this: godot.Thread) -> godot.Thread needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.Thread.from_address(this.parent.pointer)
+}
+
+pub fn Thread.release(move this: godot.Thread) needs { godot.Engine } {
+    let Thread { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct Thread.Priority { pub value: i64 }
+
+pub const Thread.PRIORITY_LOW: godot.Thread.Priority = godot.Thread.Priority { value: 0 }
+pub const Thread.PRIORITY_NORMAL: godot.Thread.Priority = godot.Thread.Priority { value: 1 }
+pub const Thread.PRIORITY_HIGH: godot.Thread.Priority = godot.Thread.Priority { value: 2 }
+
+pub fn Thread.start(this: godot.Thread, callable: godot.Callable, priority: godot.Thread.Priority = godot.Thread.PRIORITY_NORMAL) -> godot.Error needs { godot.Engine } {
+    let callable_words = callable.raw_words()
+    let engine_args: [u64; 3] = [callable_words[0], callable_words[1], priority.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13557, "Thread", "start", 1327203254, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn Thread.get_id(this: godot.Thread) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13558, "Thread", "get_id", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Thread.is_started(this: godot.Thread) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13559, "Thread", "is_started", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Thread.is_alive(this: godot.Thread) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13560, "Thread", "is_alive", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Thread.wait_to_finish(this: godot.Thread) -> godot.Variant needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(13561, "Thread", "wait_to_finish", 1460262497, this.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn Thread.set_thread_safety_checks_enabled(enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(13562, "Thread", "set_thread_safety_checks_enabled", 2586408642, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Thread.is_main_thread() -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(13563, "Thread", "is_main_thread", 2240911060, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

@@ -1,0 +1,254 @@
+namespace godot
+
+pub linear struct AudioStreamInteractive { priv parent: godot.AudioStream }
+
+impl godot.EngineObject for AudioStreamInteractive {
+    fn class_slot() -> u32 { 84 }
+    fn class_name() -> str { "AudioStreamInteractive" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioStreamInteractive { godot.AudioStreamInteractive { parent: godot.AudioStream { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for AudioStreamInteractive {
+    fn object_address(this: AudioStreamInteractive) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsAudioStream for AudioStreamInteractive {}
+impl IsResource for AudioStreamInteractive {}
+
+pub fn AudioStreamInteractive.as_audio_stream(this: godot.AudioStreamInteractive) -> view godot.AudioStream { this.parent }
+
+pub fn AudioStreamInteractive.as_resource(this: godot.AudioStreamInteractive) -> view godot.Resource { this.parent.parent }
+
+pub fn AudioStreamInteractive.as_ref_counted(this: godot.AudioStreamInteractive) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn AudioStreamInteractive.as_object(this: godot.AudioStreamInteractive) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn AudioStreamInteractive.is_null(this: godot.AudioStreamInteractive) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn AudioStreamInteractive.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioStreamInteractive) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioStreamInteractive.new() -> godot.AudioStreamInteractive needs { godot.Engine } {
+    godot.AudioStreamInteractive.from_address(godot.Classes.create("AudioStreamInteractive"))
+}
+
+pub fn AudioStreamInteractive.retain(this: godot.AudioStreamInteractive) -> godot.AudioStreamInteractive needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.AudioStreamInteractive.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn AudioStreamInteractive.release(move this: godot.AudioStreamInteractive) needs { godot.Engine } {
+    let AudioStreamInteractive { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct AudioStreamInteractive.TransitionFromTime { pub value: i64 }
+
+pub const AudioStreamInteractive.TRANSITION_FROM_TIME_IMMEDIATE: godot.AudioStreamInteractive.TransitionFromTime = godot.AudioStreamInteractive.TransitionFromTime { value: 0 }
+pub const AudioStreamInteractive.TRANSITION_FROM_TIME_NEXT_BEAT: godot.AudioStreamInteractive.TransitionFromTime = godot.AudioStreamInteractive.TransitionFromTime { value: 1 }
+pub const AudioStreamInteractive.TRANSITION_FROM_TIME_NEXT_BAR: godot.AudioStreamInteractive.TransitionFromTime = godot.AudioStreamInteractive.TransitionFromTime { value: 2 }
+pub const AudioStreamInteractive.TRANSITION_FROM_TIME_END: godot.AudioStreamInteractive.TransitionFromTime = godot.AudioStreamInteractive.TransitionFromTime { value: 3 }
+
+@derive(Copy, Eq)
+pub struct AudioStreamInteractive.TransitionToTime { pub value: i64 }
+
+pub const AudioStreamInteractive.TRANSITION_TO_TIME_SAME_POSITION: godot.AudioStreamInteractive.TransitionToTime = godot.AudioStreamInteractive.TransitionToTime { value: 0 }
+pub const AudioStreamInteractive.TRANSITION_TO_TIME_START: godot.AudioStreamInteractive.TransitionToTime = godot.AudioStreamInteractive.TransitionToTime { value: 1 }
+pub const AudioStreamInteractive.TRANSITION_TO_TIME_PREVIOUS_POSITION: godot.AudioStreamInteractive.TransitionToTime = godot.AudioStreamInteractive.TransitionToTime { value: 2 }
+
+@derive(Copy, Eq)
+pub struct AudioStreamInteractive.FadeMode { pub value: i64 }
+
+pub const AudioStreamInteractive.FADE_DISABLED: godot.AudioStreamInteractive.FadeMode = godot.AudioStreamInteractive.FadeMode { value: 0 }
+pub const AudioStreamInteractive.FADE_IN: godot.AudioStreamInteractive.FadeMode = godot.AudioStreamInteractive.FadeMode { value: 1 }
+pub const AudioStreamInteractive.FADE_OUT: godot.AudioStreamInteractive.FadeMode = godot.AudioStreamInteractive.FadeMode { value: 2 }
+pub const AudioStreamInteractive.FADE_CROSS: godot.AudioStreamInteractive.FadeMode = godot.AudioStreamInteractive.FadeMode { value: 3 }
+pub const AudioStreamInteractive.FADE_AUTOMATIC: godot.AudioStreamInteractive.FadeMode = godot.AudioStreamInteractive.FadeMode { value: 4 }
+
+@derive(Copy, Eq)
+pub struct AudioStreamInteractive.AutoAdvanceMode { pub value: i64 }
+
+pub const AudioStreamInteractive.AUTO_ADVANCE_DISABLED: godot.AudioStreamInteractive.AutoAdvanceMode = godot.AudioStreamInteractive.AutoAdvanceMode { value: 0 }
+pub const AudioStreamInteractive.AUTO_ADVANCE_ENABLED: godot.AudioStreamInteractive.AutoAdvanceMode = godot.AudioStreamInteractive.AutoAdvanceMode { value: 1 }
+pub const AudioStreamInteractive.AUTO_ADVANCE_RETURN_TO_HOLD: godot.AudioStreamInteractive.AutoAdvanceMode = godot.AudioStreamInteractive.AutoAdvanceMode { value: 2 }
+
+pub const AudioStreamInteractive.CLIP_ANY: i64 = -1
+
+pub fn AudioStreamInteractive.set_clip_count(this: godot.AudioStreamInteractive, clip_count: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [clip_count.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1027, "AudioStreamInteractive", "set_clip_count", 1286410249, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamInteractive.get_clip_count(this: godot.AudioStreamInteractive) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1028, "AudioStreamInteractive", "get_clip_count", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AudioStreamInteractive.set_initial_clip(this: godot.AudioStreamInteractive, clip_index: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [clip_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1029, "AudioStreamInteractive", "set_initial_clip", 1286410249, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamInteractive.get_initial_clip(this: godot.AudioStreamInteractive) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1030, "AudioStreamInteractive", "get_initial_clip", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AudioStreamInteractive.set_clip_name<B: ?Discard + godot.Text>(this: godot.AudioStreamInteractive, clip_index: i64, name: B) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [clip_index.to_u64(), name_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1031, "AudioStreamInteractive", "set_clip_name", 3780747571, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamInteractive.get_clip_name(this: godot.AudioStreamInteractive, clip_index: i64) -> godot.StringName needs { godot.Engine } {
+    let engine_args: [u64; 1] = [clip_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1032, "AudioStreamInteractive", "get_clip_name", 659327637, this.parent.parent.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn AudioStreamInteractive.set_clip_stream<B: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamInteractive, clip_index: i64, stream: B) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [clip_index.to_u64(), stream.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1033, "AudioStreamInteractive", "set_clip_stream", 111075094, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamInteractive.get_clip_stream(this: godot.AudioStreamInteractive, clip_index: i64) -> godot.AudioStream needs { godot.Engine } {
+    let engine_args: [u64; 1] = [clip_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1034, "AudioStreamInteractive", "get_clip_stream", 2739380747, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.AudioStream.from_address(engine_ret[0])
+}
+
+pub fn AudioStreamInteractive.set_clip_auto_advance(this: godot.AudioStreamInteractive, clip_index: i64, mode: godot.AudioStreamInteractive.AutoAdvanceMode) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [clip_index.to_u64(), mode.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1035, "AudioStreamInteractive", "set_clip_auto_advance", 57217598, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamInteractive.get_clip_auto_advance(this: godot.AudioStreamInteractive, clip_index: i64) -> godot.AudioStreamInteractive.AutoAdvanceMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [clip_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1036, "AudioStreamInteractive", "get_clip_auto_advance", 1778634807, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.AudioStreamInteractive.AutoAdvanceMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn AudioStreamInteractive.set_clip_auto_advance_next_clip(this: godot.AudioStreamInteractive, clip_index: i64, auto_advance_next_clip: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [clip_index.to_u64(), auto_advance_next_clip.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1037, "AudioStreamInteractive", "set_clip_auto_advance_next_clip", 3937882851, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamInteractive.get_clip_auto_advance_next_clip(this: godot.AudioStreamInteractive, clip_index: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [clip_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1038, "AudioStreamInteractive", "get_clip_auto_advance_next_clip", 923996154, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AudioStreamInteractive.add_transition(this: godot.AudioStreamInteractive, from_clip: i64, to_clip: i64, from_time: godot.AudioStreamInteractive.TransitionFromTime, to_time: godot.AudioStreamInteractive.TransitionToTime, fade_mode: godot.AudioStreamInteractive.FadeMode, fade_beats: f64, use_filler_clip: bool = false, filler_clip: i64 = -1, hold_previous: bool = false) needs { godot.Engine } {
+    let engine_args: [u64; 9] = [from_clip.to_u64(), to_clip.to_u64(), from_time.value.to_u64(), to_time.value.to_u64(), fade_mode.value.to_u64(), fade_beats.to_bits(), if use_filler_clip { 1 } else { 0 }, filler_clip.to_u64(), if hold_previous { 1 } else { 0 }]
+    let engine_offsets: [u32; 9] = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1039, "AudioStreamInteractive", "add_transition", 1630280552, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamInteractive.has_transition(this: godot.AudioStreamInteractive, from_clip: i64, to_clip: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 2] = [from_clip.to_u64(), to_clip.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1040, "AudioStreamInteractive", "has_transition", 2522259332, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AudioStreamInteractive.erase_transition(this: godot.AudioStreamInteractive, from_clip: i64, to_clip: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [from_clip.to_u64(), to_clip.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1041, "AudioStreamInteractive", "erase_transition", 3937882851, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamInteractive.get_transition_list(this: godot.AudioStreamInteractive) -> godot.PackedInt32Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(1042, "AudioStreamInteractive", "get_transition_list", 1930428628, this.parent.parent.parent.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    godot.PackedInt32Array.from_raw_words(engine_ret)
+}
+
+pub fn AudioStreamInteractive.get_transition_from_time(this: godot.AudioStreamInteractive, from_clip: i64, to_clip: i64) -> godot.AudioStreamInteractive.TransitionFromTime needs { godot.Engine } {
+    let engine_args: [u64; 2] = [from_clip.to_u64(), to_clip.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1043, "AudioStreamInteractive", "get_transition_from_time", 3453338158, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.AudioStreamInteractive.TransitionFromTime { value: engine_ret[0].to_i64() }
+}
+
+pub fn AudioStreamInteractive.get_transition_to_time(this: godot.AudioStreamInteractive, from_clip: i64, to_clip: i64) -> godot.AudioStreamInteractive.TransitionToTime needs { godot.Engine } {
+    let engine_args: [u64; 2] = [from_clip.to_u64(), to_clip.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1044, "AudioStreamInteractive", "get_transition_to_time", 1369651373, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.AudioStreamInteractive.TransitionToTime { value: engine_ret[0].to_i64() }
+}
+
+pub fn AudioStreamInteractive.get_transition_fade_mode(this: godot.AudioStreamInteractive, from_clip: i64, to_clip: i64) -> godot.AudioStreamInteractive.FadeMode needs { godot.Engine } {
+    let engine_args: [u64; 2] = [from_clip.to_u64(), to_clip.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1045, "AudioStreamInteractive", "get_transition_fade_mode", 4065396087, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.AudioStreamInteractive.FadeMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn AudioStreamInteractive.get_transition_fade_beats(this: godot.AudioStreamInteractive, from_clip: i64, to_clip: i64) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 2] = [from_clip.to_u64(), to_clip.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1046, "AudioStreamInteractive", "get_transition_fade_beats", 3085491603, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn AudioStreamInteractive.is_transition_using_filler_clip(this: godot.AudioStreamInteractive, from_clip: i64, to_clip: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 2] = [from_clip.to_u64(), to_clip.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1047, "AudioStreamInteractive", "is_transition_using_filler_clip", 2522259332, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AudioStreamInteractive.get_transition_filler_clip(this: godot.AudioStreamInteractive, from_clip: i64, to_clip: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 2] = [from_clip.to_u64(), to_clip.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1048, "AudioStreamInteractive", "get_transition_filler_clip", 3175239445, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AudioStreamInteractive.is_transition_holding_previous(this: godot.AudioStreamInteractive, from_clip: i64, to_clip: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 2] = [from_clip.to_u64(), to_clip.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1049, "AudioStreamInteractive", "is_transition_holding_previous", 2522259332, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

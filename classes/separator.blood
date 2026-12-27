@@ -1,0 +1,34 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct Separator { priv pointer: u64 }
+
+impl godot.EngineObject for Separator {
+    fn class_slot() -> u32 { 732 }
+    fn class_name() -> str { "Separator" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> Separator { godot.Separator { pointer: address } }
+}
+
+impl godot.Handle for Separator {
+    fn object_address(this: Separator) -> u64 { this.pointer }
+}
+
+impl IsControl for Separator {}
+impl IsNode for Separator {}
+
+pub fn Separator.as_control(this: godot.Separator) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn Separator.as_canvas_item(this: godot.Separator) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn Separator.as_node(this: godot.Separator) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn Separator.as_object(this: godot.Separator) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn Separator.is_null(this: godot.Separator) -> bool { this.pointer == 0 }
+
+pub fn Separator.cast<T: ?Discard + godot.EngineObject>(this: godot.Separator) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Separator.free(this: godot.Separator) needs { godot.Engine } {
+    this.as_object().free()
+}

@@ -1,0 +1,70 @@
+namespace godot
+
+pub linear struct StreamPeerUDS { priv parent: godot.StreamPeerSocket }
+
+impl godot.EngineObject for StreamPeerUDS {
+    fn class_slot() -> u32 { 793 }
+    fn class_name() -> str { "StreamPeerUDS" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> StreamPeerUDS { godot.StreamPeerUDS { parent: godot.StreamPeerSocket { parent: godot.StreamPeer { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for StreamPeerUDS {
+    fn object_address(this: StreamPeerUDS) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsStreamPeer for StreamPeerUDS {}
+
+pub fn StreamPeerUDS.as_stream_peer_socket(this: godot.StreamPeerUDS) -> view godot.StreamPeerSocket { this.parent }
+
+pub fn StreamPeerUDS.as_stream_peer(this: godot.StreamPeerUDS) -> view godot.StreamPeer { this.parent.parent }
+
+pub fn StreamPeerUDS.as_ref_counted(this: godot.StreamPeerUDS) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn StreamPeerUDS.as_object(this: godot.StreamPeerUDS) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn StreamPeerUDS.is_null(this: godot.StreamPeerUDS) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn StreamPeerUDS.cast<T: ?Discard + godot.EngineObject>(this: godot.StreamPeerUDS) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn StreamPeerUDS.new() -> godot.StreamPeerUDS needs { godot.Engine } {
+    godot.StreamPeerUDS.from_address(godot.Classes.create("StreamPeerUDS"))
+}
+
+pub fn StreamPeerUDS.retain(this: godot.StreamPeerUDS) -> godot.StreamPeerUDS needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.StreamPeerUDS.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn StreamPeerUDS.release(move this: godot.StreamPeerUDS) needs { godot.Engine } {
+    let StreamPeerUDS { parent } = move this
+    parent.release()
+}
+
+pub fn StreamPeerUDS.bind<A: ?Discard + godot.Text>(this: godot.StreamPeerUDS, path: A) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12466, "StreamPeerUDS", "bind", 166001499, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn StreamPeerUDS.connect_to_host<A: ?Discard + godot.Text>(this: godot.StreamPeerUDS, path: A) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12467, "StreamPeerUDS", "connect_to_host", 166001499, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn StreamPeerUDS.get_connected_path(this: godot.StreamPeerUDS) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12468, "StreamPeerUDS", "get_connected_path", 201670096, this.parent.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}

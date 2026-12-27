@@ -1,0 +1,58 @@
+namespace godot
+
+pub linear struct PackedDataContainer { priv parent: godot.Resource }
+
+impl godot.EngineObject for PackedDataContainer {
+    fn class_slot() -> u32 { 558 }
+    fn class_name() -> str { "PackedDataContainer" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> PackedDataContainer { godot.PackedDataContainer { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for PackedDataContainer {
+    fn object_address(this: PackedDataContainer) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsResource for PackedDataContainer {}
+
+pub fn PackedDataContainer.as_resource(this: godot.PackedDataContainer) -> view godot.Resource { this.parent }
+
+pub fn PackedDataContainer.as_ref_counted(this: godot.PackedDataContainer) -> view godot.RefCounted { this.parent.parent }
+
+pub fn PackedDataContainer.as_object(this: godot.PackedDataContainer) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn PackedDataContainer.is_null(this: godot.PackedDataContainer) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn PackedDataContainer.cast<T: ?Discard + godot.EngineObject>(this: godot.PackedDataContainer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn PackedDataContainer.new() -> godot.PackedDataContainer needs { godot.Engine } {
+    godot.PackedDataContainer.from_address(godot.Classes.create("PackedDataContainer"))
+}
+
+pub fn PackedDataContainer.retain(this: godot.PackedDataContainer) -> godot.PackedDataContainer needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.PackedDataContainer.from_address(this.parent.parent.pointer)
+}
+
+pub fn PackedDataContainer.release(move this: godot.PackedDataContainer) needs { godot.Engine } {
+    let PackedDataContainer { parent } = move this
+    parent.release()
+}
+
+pub fn PackedDataContainer.pack<A: ?Discard + godot.Argument>(this: godot.PackedDataContainer, value: A) -> godot.Error needs { godot.Engine } {
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let engine_args: [u64; 3] = [value_held.word(0), value_held.word(1), value_held.word(2)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8752, "PackedDataContainer", "pack", 966674026, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn PackedDataContainer.size(this: godot.PackedDataContainer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8753, "PackedDataContainer", "size", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

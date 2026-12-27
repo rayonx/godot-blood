@@ -1,0 +1,74 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct MovieWriter { priv pointer: u64 }
+
+impl godot.EngineObject for MovieWriter {
+    fn class_slot() -> u32 { 441 }
+    fn class_name() -> str { "MovieWriter" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> MovieWriter { godot.MovieWriter { pointer: address } }
+}
+
+impl godot.Handle for MovieWriter {
+    fn object_address(this: MovieWriter) -> u64 { this.pointer }
+}
+
+pub trait IsMovieWriter {}
+
+impl IsMovieWriter for godot.Null {}
+
+impl IsMovieWriter for MovieWriter {}
+
+pub fn MovieWriter.as_object(this: godot.MovieWriter) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn MovieWriter.is_null(this: godot.MovieWriter) -> bool { this.pointer == 0 }
+
+pub fn MovieWriter.cast<T: ?Discard + godot.EngineObject>(this: godot.MovieWriter) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn MovieWriter.new() -> godot.MovieWriter needs { godot.Engine } {
+    godot.MovieWriter.from_address(godot.Classes.create("MovieWriter"))
+}
+
+pub fn MovieWriter.free(this: godot.MovieWriter) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn MovieWriter.add_writer<A: ?Discard + godot.Handle + godot.IsMovieWriter>(writer: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [writer.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(6876, "MovieWriter", "add_writer", 4023702871, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MovieWriter.on_get_audio_mix_rate<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_audio_mix_rate", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn MovieWriter.on_get_audio_speaker_mode<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.AudioServer.SpeakerMode) needs { godot.Engine } {
+    class.bind_virtual("_get_audio_speaker_mode", 2549190337, 2, 0) { instance, call => call.write(body(mut instance).value) }
+}
+
+pub fn MovieWriter.on_handles_file<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_handles_file", 3927539163, 1, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn MovieWriter.on_get_supported_extensions<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.PackedStringArray) needs { godot.Engine } {
+    class.bind_virtual("_get_supported_extensions", 1139954409, 34, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn MovieWriter.on_write_begin<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Vector2i, i64, godot.GString) -> godot.Error) needs { godot.Engine } {
+    class.bind_virtual("_write_begin", 1866453460, 2, 0) { instance, call =>
+        let arg2 = call.read<godot.GString>(2)
+        defer godot.VirtualCall.drop(move arg2)
+        call.write(body(mut instance, call.read<godot.Vector2i>(0), call.read<i64>(1), arg2).value)
+    }
+}
+
+pub fn MovieWriter.on_write_end<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_write_end", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}

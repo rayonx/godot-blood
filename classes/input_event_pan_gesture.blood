@@ -1,0 +1,65 @@
+namespace godot
+
+pub linear struct InputEventPanGesture { priv parent: godot.InputEventGesture }
+
+impl godot.EngineObject for InputEventPanGesture {
+    fn class_slot() -> u32 { 379 }
+    fn class_name() -> str { "InputEventPanGesture" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> InputEventPanGesture { godot.InputEventPanGesture { parent: godot.InputEventGesture { parent: godot.InputEventWithModifiers { parent: godot.InputEventFromWindow { parent: godot.InputEvent { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } } } }
+}
+
+impl godot.Handle for InputEventPanGesture {
+    fn object_address(this: InputEventPanGesture) -> u64 { this.parent.parent.parent.parent.parent.parent.pointer }
+}
+
+impl IsInputEvent for InputEventPanGesture {}
+impl IsResource for InputEventPanGesture {}
+
+pub fn InputEventPanGesture.as_input_event_gesture(this: godot.InputEventPanGesture) -> view godot.InputEventGesture { this.parent }
+
+pub fn InputEventPanGesture.as_input_event_with_modifiers(this: godot.InputEventPanGesture) -> view godot.InputEventWithModifiers { this.parent.parent }
+
+pub fn InputEventPanGesture.as_input_event_from_window(this: godot.InputEventPanGesture) -> view godot.InputEventFromWindow { this.parent.parent.parent }
+
+pub fn InputEventPanGesture.as_input_event(this: godot.InputEventPanGesture) -> view godot.InputEvent { this.parent.parent.parent.parent }
+
+pub fn InputEventPanGesture.as_resource(this: godot.InputEventPanGesture) -> view godot.Resource { this.parent.parent.parent.parent.parent }
+
+pub fn InputEventPanGesture.as_ref_counted(this: godot.InputEventPanGesture) -> view godot.RefCounted { this.parent.parent.parent.parent.parent.parent }
+
+pub fn InputEventPanGesture.as_object(this: godot.InputEventPanGesture) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.parent.parent.pointer) }
+
+pub fn InputEventPanGesture.is_null(this: godot.InputEventPanGesture) -> bool { this.parent.parent.parent.parent.parent.parent.pointer == 0 }
+
+pub fn InputEventPanGesture.cast<T: ?Discard + godot.EngineObject>(this: godot.InputEventPanGesture) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn InputEventPanGesture.new() -> godot.InputEventPanGesture needs { godot.Engine } {
+    godot.InputEventPanGesture.from_address(godot.Classes.create("InputEventPanGesture"))
+}
+
+pub fn InputEventPanGesture.retain(this: godot.InputEventPanGesture) -> godot.InputEventPanGesture needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.parent.parent.pointer)
+    godot.InputEventPanGesture.from_address(this.parent.parent.parent.parent.parent.parent.pointer)
+}
+
+pub fn InputEventPanGesture.release(move this: godot.InputEventPanGesture) needs { godot.Engine } {
+    let InputEventPanGesture { parent } = move this
+    parent.release()
+}
+
+pub fn InputEventPanGesture.set_delta(this: godot.InputEventPanGesture, delta: godot.Vector2) needs { godot.Engine } {
+    let delta_words = delta.raw_words()
+    let engine_args: [u64; 1] = [delta_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5902, "InputEventPanGesture", "set_delta", 743155724, this.parent.parent.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn InputEventPanGesture.get_delta(this: godot.InputEventPanGesture) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5903, "InputEventPanGesture", "get_delta", 3341600327, this.parent.parent.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}

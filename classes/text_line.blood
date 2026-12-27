@@ -1,0 +1,359 @@
+namespace godot
+
+pub linear struct TextLine { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for TextLine {
+    fn class_slot() -> u32 { 810 }
+    fn class_name() -> str { "TextLine" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> TextLine { godot.TextLine { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for TextLine {
+    fn object_address(this: TextLine) -> u64 { this.parent.pointer }
+}
+
+pub fn TextLine.as_ref_counted(this: godot.TextLine) -> view godot.RefCounted { this.parent }
+
+pub fn TextLine.as_object(this: godot.TextLine) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn TextLine.is_null(this: godot.TextLine) -> bool { this.parent.pointer == 0 }
+
+pub fn TextLine.cast<T: ?Discard + godot.EngineObject>(this: godot.TextLine) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn TextLine.new() -> godot.TextLine needs { godot.Engine } {
+    godot.TextLine.from_address(godot.Classes.create("TextLine"))
+}
+
+pub fn TextLine.retain(this: godot.TextLine) -> godot.TextLine needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.TextLine.from_address(this.parent.pointer)
+}
+
+pub fn TextLine.release(move this: godot.TextLine) needs { godot.Engine } {
+    let TextLine { parent } = move this
+    parent.release()
+}
+
+pub fn TextLine.clear(this: godot.TextLine) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12998, "TextLine", "clear", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextLine.duplicate(this: godot.TextLine) -> godot.TextLine needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12999, "TextLine", "duplicate", 1912703884, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.TextLine.from_address(engine_ret[0])
+}
+
+pub fn TextLine.set_direction(this: godot.TextLine, direction: godot.TextServer.Direction) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [direction.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13000, "TextLine", "set_direction", 1418190634, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextLine.get_direction(this: godot.TextLine) -> godot.TextServer.Direction needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13001, "TextLine", "get_direction", 2516697328, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.Direction { value: engine_ret[0].to_i64() }
+}
+
+pub fn TextLine.get_inferred_direction(this: godot.TextLine) -> godot.TextServer.Direction needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13002, "TextLine", "get_inferred_direction", 2516697328, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.Direction { value: engine_ret[0].to_i64() }
+}
+
+pub fn TextLine.set_orientation(this: godot.TextLine, orientation: godot.TextServer.Orientation) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [orientation.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13003, "TextLine", "set_orientation", 42823726, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextLine.get_orientation(this: godot.TextLine) -> godot.TextServer.Orientation needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13004, "TextLine", "get_orientation", 175768116, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.Orientation { value: engine_ret[0].to_i64() }
+}
+
+pub fn TextLine.set_preserve_invalid(this: godot.TextLine, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13005, "TextLine", "set_preserve_invalid", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextLine.get_preserve_invalid(this: godot.TextLine) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13006, "TextLine", "get_preserve_invalid", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextLine.set_preserve_control(this: godot.TextLine, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13007, "TextLine", "set_preserve_control", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextLine.get_preserve_control(this: godot.TextLine) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13008, "TextLine", "get_preserve_control", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextLine.set_bidi_override(this: godot.TextLine, override: godot.Array) needs { godot.Engine } {
+    let override_words = override.raw_words()
+    let engine_args: [u64; 1] = [override_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13009, "TextLine", "set_bidi_override", 381264803, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextLine.add_string<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsFont>(this: godot.TextLine, text: A, font: B, font_size: i64, language: str = "", meta: Option<view godot.Variant> = .None) -> bool needs { godot.Engine } {
+    let text_held = godot.Passed.text(4, text)
+    defer godot.Passed.drop(move text_held)
+    let language_held = godot.Passed.text(4, language)
+    defer godot.Passed.drop(move language_held)
+    let meta_words: [u64; 3] = if meta is .Some(given) { given.raw_words() } else { [0, 0, 0] }
+    let engine_args: [u64; 7] = [text_held.word(0), font.object_address(), font_size.to_u64(), language_held.word(0), meta_words[0], meta_words[1], meta_words[2]]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13010, "TextLine", "add_string", 621426851, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextLine.add_object<A: ?Discard + godot.Argument>(this: godot.TextLine, key: A, size: godot.Vector2, inline_align: godot.InlineAlignment = godot.INLINE_ALIGNMENT_CENTER, length: i64 = 1, baseline: f64 = 0.0) -> bool needs { godot.Engine } {
+    let key_held = godot.Passed.variant(key)
+    defer godot.Passed.drop(move key_held)
+    let size_words = size.raw_words()
+    let engine_args: [u64; 7] = [key_held.word(0), key_held.word(1), key_held.word(2), size_words[0], inline_align.value.to_u64(), length.to_u64(), baseline.to_bits()]
+    let engine_offsets: [u32; 5] = [0, 3, 4, 5, 6]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13011, "TextLine", "add_object", 1316529304, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextLine.resize_object<A: ?Discard + godot.Argument>(this: godot.TextLine, key: A, size: godot.Vector2, inline_align: godot.InlineAlignment = godot.INLINE_ALIGNMENT_CENTER, baseline: f64 = 0.0) -> bool needs { godot.Engine } {
+    let key_held = godot.Passed.variant(key)
+    defer godot.Passed.drop(move key_held)
+    let size_words = size.raw_words()
+    let engine_args: [u64; 6] = [key_held.word(0), key_held.word(1), key_held.word(2), size_words[0], inline_align.value.to_u64(), baseline.to_bits()]
+    let engine_offsets: [u32; 4] = [0, 3, 4, 5]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13012, "TextLine", "resize_object", 2095776372, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextLine.has_object<A: ?Discard + godot.Argument>(this: godot.TextLine, key: A) -> bool needs { godot.Engine } {
+    let key_held = godot.Passed.variant(key)
+    defer godot.Passed.drop(move key_held)
+    let engine_args: [u64; 3] = [key_held.word(0), key_held.word(1), key_held.word(2)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13013, "TextLine", "has_object", 77467830, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextLine.set_width(this: godot.TextLine, width: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [width.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13014, "TextLine", "set_width", 373806689, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextLine.get_width(this: godot.TextLine) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13015, "TextLine", "get_width", 1740695150, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn TextLine.set_horizontal_alignment(this: godot.TextLine, alignment: godot.HorizontalAlignment) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [alignment.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13016, "TextLine", "set_horizontal_alignment", 2312603777, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextLine.get_horizontal_alignment(this: godot.TextLine) -> godot.HorizontalAlignment needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13017, "TextLine", "get_horizontal_alignment", 341400642, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.HorizontalAlignment { value: engine_ret[0].to_i64() }
+}
+
+pub fn TextLine.tab_align(this: godot.TextLine, tab_stops: godot.PackedFloat32Array) needs { godot.Engine } {
+    let tab_stops_words = tab_stops.raw_words()
+    let engine_args: [u64; 2] = [tab_stops_words[0], tab_stops_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13018, "TextLine", "tab_align", 2899603908, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextLine.set_flags(this: godot.TextLine, flags: godot.TextServer.JustificationFlag) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [flags.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13019, "TextLine", "set_flags", 2877345813, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextLine.get_flags(this: godot.TextLine) -> godot.TextServer.JustificationFlag needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13020, "TextLine", "get_flags", 1583363614, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.JustificationFlag { value: engine_ret[0].to_i64() }
+}
+
+pub fn TextLine.set_text_overrun_behavior(this: godot.TextLine, overrun_behavior: godot.TextServer.OverrunBehavior) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [overrun_behavior.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13021, "TextLine", "set_text_overrun_behavior", 1008890932, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextLine.get_text_overrun_behavior(this: godot.TextLine) -> godot.TextServer.OverrunBehavior needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13022, "TextLine", "get_text_overrun_behavior", 3779142101, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.OverrunBehavior { value: engine_ret[0].to_i64() }
+}
+
+pub fn TextLine.set_ellipsis_char<A: ?Discard + godot.Text>(this: godot.TextLine, char: A) needs { godot.Engine } {
+    let char_held = godot.Passed.text(4, char)
+    defer godot.Passed.drop(move char_held)
+    let engine_args: [u64; 1] = [char_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13023, "TextLine", "set_ellipsis_char", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextLine.get_ellipsis_char(this: godot.TextLine) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13024, "TextLine", "get_ellipsis_char", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TextLine.get_objects(this: godot.TextLine) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13025, "TextLine", "get_objects", 3995934104, this.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn TextLine.get_object_rect<A: ?Discard + godot.Argument>(this: godot.TextLine, key: A) -> godot.Rect2 needs { godot.Engine } {
+    let key_held = godot.Passed.variant(key)
+    defer godot.Passed.drop(move key_held)
+    let engine_args: [u64; 3] = [key_held.word(0), key_held.word(1), key_held.word(2)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(13026, "TextLine", "get_object_rect", 1742700391, this.parent.pointer, engine_args, engine_offsets, 7, mut engine_ret)
+    godot.Rect2.from_raw_words(engine_ret)
+}
+
+pub fn TextLine.get_size(this: godot.TextLine) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13027, "TextLine", "get_size", 3341600327, this.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn TextLine.get_rid(this: godot.TextLine) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13028, "TextLine", "get_rid", 2944877500, this.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn TextLine.get_line_ascent(this: godot.TextLine) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13029, "TextLine", "get_line_ascent", 1740695150, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn TextLine.get_line_descent(this: godot.TextLine) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13030, "TextLine", "get_line_descent", 1740695150, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn TextLine.get_line_width(this: godot.TextLine) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13031, "TextLine", "get_line_width", 1740695150, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn TextLine.get_line_underline_position(this: godot.TextLine) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13032, "TextLine", "get_line_underline_position", 1740695150, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn TextLine.get_line_underline_thickness(this: godot.TextLine) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13033, "TextLine", "get_line_underline_thickness", 1740695150, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn TextLine.draw(this: godot.TextLine, canvas: godot.RID, pos: godot.Vector2, color: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, oversampling: f64 = 0.0) needs { godot.Engine } {
+    let canvas_words = canvas.raw_words()
+    let pos_words = pos.raw_words()
+    let color_words = color.raw_words()
+    let engine_args: [u64; 5] = [canvas_words[0], pos_words[0], color_words[0], color_words[1], oversampling.to_bits()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13034, "TextLine", "draw", 3625105422, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextLine.draw_outline(this: godot.TextLine, canvas: godot.RID, pos: godot.Vector2, outline_size: i64 = 1, color: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, oversampling: f64 = 0.0) needs { godot.Engine } {
+    let canvas_words = canvas.raw_words()
+    let pos_words = pos.raw_words()
+    let color_words = color.raw_words()
+    let engine_args: [u64; 6] = [canvas_words[0], pos_words[0], outline_size.to_u64(), color_words[0], color_words[1], oversampling.to_bits()]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 5]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13035, "TextLine", "draw_outline", 2592177763, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextLine.hit_test(this: godot.TextLine, coords: f64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [coords.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13036, "TextLine", "hit_test", 2401831903, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

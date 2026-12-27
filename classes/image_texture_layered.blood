@@ -1,0 +1,58 @@
+namespace godot
+
+pub linear struct ImageTextureLayered { priv parent: godot.TextureLayered }
+
+impl godot.EngineObject for ImageTextureLayered {
+    fn class_slot() -> u32 { 362 }
+    fn class_name() -> str { "ImageTextureLayered" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ImageTextureLayered { godot.ImageTextureLayered { parent: godot.TextureLayered { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for ImageTextureLayered {
+    fn object_address(this: ImageTextureLayered) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsTextureLayered for ImageTextureLayered {}
+impl IsTexture for ImageTextureLayered {}
+impl IsResource for ImageTextureLayered {}
+
+pub fn ImageTextureLayered.as_texture_layered(this: godot.ImageTextureLayered) -> view godot.TextureLayered { this.parent }
+
+pub fn ImageTextureLayered.as_texture(this: godot.ImageTextureLayered) -> view godot.Texture { this.parent.parent }
+
+pub fn ImageTextureLayered.as_resource(this: godot.ImageTextureLayered) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn ImageTextureLayered.as_ref_counted(this: godot.ImageTextureLayered) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn ImageTextureLayered.as_object(this: godot.ImageTextureLayered) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn ImageTextureLayered.is_null(this: godot.ImageTextureLayered) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn ImageTextureLayered.cast<T: ?Discard + godot.EngineObject>(this: godot.ImageTextureLayered) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ImageTextureLayered.retain(this: godot.ImageTextureLayered) -> godot.ImageTextureLayered needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.ImageTextureLayered.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn ImageTextureLayered.release(move this: godot.ImageTextureLayered) needs { godot.Engine } {
+    let ImageTextureLayered { parent } = move this
+    parent.release()
+}
+
+pub fn ImageTextureLayered.create_from_images(this: godot.ImageTextureLayered, images: godot.Array) -> godot.Error needs { godot.Engine } {
+    let images_words = images.raw_words()
+    let engine_args: [u64; 1] = [images_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5668, "ImageTextureLayered", "create_from_images", 2785773503, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn ImageTextureLayered.update_layer<A: ?Discard + godot.Handle + godot.IsImage>(this: godot.ImageTextureLayered, image: A, r#layer: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [image.object_address(), r#layer.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5669, "ImageTextureLayered", "update_layer", 3331733361, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

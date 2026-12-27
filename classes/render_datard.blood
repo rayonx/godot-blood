@@ -1,0 +1,31 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct RenderDataRD { priv pointer: u64 }
+
+impl godot.EngineObject for RenderDataRD {
+    fn class_slot() -> u32 { 672 }
+    fn class_name() -> str { "RenderDataRD" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> RenderDataRD { godot.RenderDataRD { pointer: address } }
+}
+
+impl godot.Handle for RenderDataRD {
+    fn object_address(this: RenderDataRD) -> u64 { this.pointer }
+}
+
+pub fn RenderDataRD.as_render_data(this: godot.RenderDataRD) -> godot.RenderData { godot.RenderData.from_address(this.pointer) }
+
+pub fn RenderDataRD.as_object(this: godot.RenderDataRD) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn RenderDataRD.is_null(this: godot.RenderDataRD) -> bool { this.pointer == 0 }
+
+pub fn RenderDataRD.cast<T: ?Discard + godot.EngineObject>(this: godot.RenderDataRD) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn RenderDataRD.new() -> godot.RenderDataRD needs { godot.Engine } {
+    godot.RenderDataRD.from_address(godot.Classes.create("RenderDataRD"))
+}
+
+pub fn RenderDataRD.free(this: godot.RenderDataRD) needs { godot.Engine } {
+    this.as_object().free()
+}

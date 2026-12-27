@@ -1,0 +1,159 @@
+namespace godot
+
+pub linear struct CompositorEffect { priv parent: godot.Resource }
+
+impl godot.EngineObject for CompositorEffect {
+    fn class_slot() -> u32 { 172 }
+    fn class_name() -> str { "CompositorEffect" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> CompositorEffect { godot.CompositorEffect { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for CompositorEffect {
+    fn object_address(this: CompositorEffect) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsResource for CompositorEffect {}
+
+pub fn CompositorEffect.as_resource(this: godot.CompositorEffect) -> view godot.Resource { this.parent }
+
+pub fn CompositorEffect.as_ref_counted(this: godot.CompositorEffect) -> view godot.RefCounted { this.parent.parent }
+
+pub fn CompositorEffect.as_object(this: godot.CompositorEffect) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn CompositorEffect.is_null(this: godot.CompositorEffect) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn CompositorEffect.cast<T: ?Discard + godot.EngineObject>(this: godot.CompositorEffect) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn CompositorEffect.new() -> godot.CompositorEffect needs { godot.Engine } {
+    godot.CompositorEffect.from_address(godot.Classes.create("CompositorEffect"))
+}
+
+pub fn CompositorEffect.retain(this: godot.CompositorEffect) -> godot.CompositorEffect needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.CompositorEffect.from_address(this.parent.parent.pointer)
+}
+
+pub fn CompositorEffect.release(move this: godot.CompositorEffect) needs { godot.Engine } {
+    let CompositorEffect { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct CompositorEffect.EffectCallbackType { pub value: i64 }
+
+pub const CompositorEffect.EFFECT_CALLBACK_TYPE_PRE_OPAQUE: godot.CompositorEffect.EffectCallbackType = godot.CompositorEffect.EffectCallbackType { value: 0 }
+pub const CompositorEffect.EFFECT_CALLBACK_TYPE_POST_OPAQUE: godot.CompositorEffect.EffectCallbackType = godot.CompositorEffect.EffectCallbackType { value: 1 }
+pub const CompositorEffect.EFFECT_CALLBACK_TYPE_POST_SKY: godot.CompositorEffect.EffectCallbackType = godot.CompositorEffect.EffectCallbackType { value: 2 }
+pub const CompositorEffect.EFFECT_CALLBACK_TYPE_PRE_TRANSPARENT: godot.CompositorEffect.EffectCallbackType = godot.CompositorEffect.EffectCallbackType { value: 3 }
+pub const CompositorEffect.EFFECT_CALLBACK_TYPE_POST_TRANSPARENT: godot.CompositorEffect.EffectCallbackType = godot.CompositorEffect.EffectCallbackType { value: 4 }
+pub const CompositorEffect.EFFECT_CALLBACK_TYPE_MAX: godot.CompositorEffect.EffectCallbackType = godot.CompositorEffect.EffectCallbackType { value: 5 }
+
+pub fn CompositorEffect.set_enabled(this: godot.CompositorEffect, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2679, "CompositorEffect", "set_enabled", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CompositorEffect.get_enabled(this: godot.CompositorEffect) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2680, "CompositorEffect", "get_enabled", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn CompositorEffect.set_effect_callback_type(this: godot.CompositorEffect, effect_callback_type: godot.CompositorEffect.EffectCallbackType) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [effect_callback_type.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2681, "CompositorEffect", "set_effect_callback_type", 1390728419, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CompositorEffect.get_effect_callback_type(this: godot.CompositorEffect) -> godot.CompositorEffect.EffectCallbackType needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2682, "CompositorEffect", "get_effect_callback_type", 1221912590, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.CompositorEffect.EffectCallbackType { value: engine_ret[0].to_i64() }
+}
+
+pub fn CompositorEffect.set_access_resolved_color(this: godot.CompositorEffect, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2683, "CompositorEffect", "set_access_resolved_color", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CompositorEffect.get_access_resolved_color(this: godot.CompositorEffect) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2684, "CompositorEffect", "get_access_resolved_color", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn CompositorEffect.set_access_resolved_depth(this: godot.CompositorEffect, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2685, "CompositorEffect", "set_access_resolved_depth", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CompositorEffect.get_access_resolved_depth(this: godot.CompositorEffect) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2686, "CompositorEffect", "get_access_resolved_depth", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn CompositorEffect.set_needs_motion_vectors(this: godot.CompositorEffect, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2687, "CompositorEffect", "set_needs_motion_vectors", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CompositorEffect.get_needs_motion_vectors(this: godot.CompositorEffect) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2688, "CompositorEffect", "get_needs_motion_vectors", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn CompositorEffect.set_needs_normal_roughness(this: godot.CompositorEffect, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2689, "CompositorEffect", "set_needs_normal_roughness", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CompositorEffect.get_needs_normal_roughness(this: godot.CompositorEffect) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2690, "CompositorEffect", "get_needs_normal_roughness", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn CompositorEffect.set_needs_separate_specular(this: godot.CompositorEffect, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2691, "CompositorEffect", "set_needs_separate_specular", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CompositorEffect.get_needs_separate_specular(this: godot.CompositorEffect) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2692, "CompositorEffect", "get_needs_separate_specular", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn CompositorEffect.on_render_callback<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64, godot.RenderData) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_render_callback", 2153422729, 40, 0) { instance, call => body(mut instance, call.read<i64>(0), call.read_object<godot.RenderData>(1)) }
+}

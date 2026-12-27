@@ -1,0 +1,61 @@
+namespace godot
+
+pub linear struct VisualShaderNodeColorConstant { priv parent: godot.VisualShaderNodeConstant }
+
+impl godot.EngineObject for VisualShaderNodeColorConstant {
+    fn class_slot() -> u32 { 889 }
+    fn class_name() -> str { "VisualShaderNodeColorConstant" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> VisualShaderNodeColorConstant { godot.VisualShaderNodeColorConstant { parent: godot.VisualShaderNodeConstant { parent: godot.VisualShaderNode { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for VisualShaderNodeColorConstant {
+    fn object_address(this: VisualShaderNodeColorConstant) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsVisualShaderNode for VisualShaderNodeColorConstant {}
+impl IsResource for VisualShaderNodeColorConstant {}
+
+pub fn VisualShaderNodeColorConstant.as_visual_shader_node_constant(this: godot.VisualShaderNodeColorConstant) -> view godot.VisualShaderNodeConstant { this.parent }
+
+pub fn VisualShaderNodeColorConstant.as_visual_shader_node(this: godot.VisualShaderNodeColorConstant) -> view godot.VisualShaderNode { this.parent.parent }
+
+pub fn VisualShaderNodeColorConstant.as_resource(this: godot.VisualShaderNodeColorConstant) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn VisualShaderNodeColorConstant.as_ref_counted(this: godot.VisualShaderNodeColorConstant) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn VisualShaderNodeColorConstant.as_object(this: godot.VisualShaderNodeColorConstant) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn VisualShaderNodeColorConstant.is_null(this: godot.VisualShaderNodeColorConstant) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn VisualShaderNodeColorConstant.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeColorConstant) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn VisualShaderNodeColorConstant.new() -> godot.VisualShaderNodeColorConstant needs { godot.Engine } {
+    godot.VisualShaderNodeColorConstant.from_address(godot.Classes.create("VisualShaderNodeColorConstant"))
+}
+
+pub fn VisualShaderNodeColorConstant.retain(this: godot.VisualShaderNodeColorConstant) -> godot.VisualShaderNodeColorConstant needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.VisualShaderNodeColorConstant.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn VisualShaderNodeColorConstant.release(move this: godot.VisualShaderNodeColorConstant) needs { godot.Engine } {
+    let VisualShaderNodeColorConstant { parent } = move this
+    parent.release()
+}
+
+pub fn VisualShaderNodeColorConstant.set_constant(this: godot.VisualShaderNodeColorConstant, constant: godot.Color) needs { godot.Engine } {
+    let constant_words = constant.raw_words()
+    let engine_args: [u64; 2] = [constant_words[0], constant_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14675, "VisualShaderNodeColorConstant", "set_constant", 2920490490, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShaderNodeColorConstant.get_constant(this: godot.VisualShaderNodeColorConstant) -> godot.Color needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(14676, "VisualShaderNodeColorConstant", "get_constant", 3444240500, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    godot.Color.from_raw_words(engine_ret)
+}

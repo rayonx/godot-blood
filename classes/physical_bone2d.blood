@@ -1,0 +1,137 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct PhysicalBone2D { priv pointer: u64 }
+
+impl godot.EngineObject for PhysicalBone2D {
+    fn class_slot() -> u32 { 578 }
+    fn class_name() -> str { "PhysicalBone2D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> PhysicalBone2D { godot.PhysicalBone2D { pointer: address } }
+}
+
+impl godot.Handle for PhysicalBone2D {
+    fn object_address(this: PhysicalBone2D) -> u64 { this.pointer }
+}
+
+impl IsCollisionObject2D for PhysicalBone2D {}
+impl IsNode for PhysicalBone2D {}
+
+pub fn PhysicalBone2D.as_rigid_body2d(this: godot.PhysicalBone2D) -> godot.RigidBody2D { godot.RigidBody2D.from_address(this.pointer) }
+
+pub fn PhysicalBone2D.as_physics_body2d(this: godot.PhysicalBone2D) -> godot.PhysicsBody2D { godot.PhysicsBody2D.from_address(this.pointer) }
+
+pub fn PhysicalBone2D.as_collision_object2d(this: godot.PhysicalBone2D) -> godot.CollisionObject2D { godot.CollisionObject2D.from_address(this.pointer) }
+
+pub fn PhysicalBone2D.as_node2d(this: godot.PhysicalBone2D) -> godot.Node2D { godot.Node2D.from_address(this.pointer) }
+
+pub fn PhysicalBone2D.as_canvas_item(this: godot.PhysicalBone2D) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn PhysicalBone2D.as_node(this: godot.PhysicalBone2D) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn PhysicalBone2D.as_object(this: godot.PhysicalBone2D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn PhysicalBone2D.is_null(this: godot.PhysicalBone2D) -> bool { this.pointer == 0 }
+
+pub fn PhysicalBone2D.cast<T: ?Discard + godot.EngineObject>(this: godot.PhysicalBone2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn PhysicalBone2D.new() -> godot.PhysicalBone2D needs { godot.Engine } {
+    godot.PhysicalBone2D.from_address(godot.Classes.create("PhysicalBone2D"))
+}
+
+pub fn PhysicalBone2D.free(this: godot.PhysicalBone2D) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn PhysicalBone2D.get_joint(this: godot.PhysicalBone2D) -> godot.Joint2D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8997, "PhysicalBone2D", "get_joint", 3582132112, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Joint2D.from_address(engine_ret[0])
+}
+
+pub fn PhysicalBone2D.get_auto_configure_joint(this: godot.PhysicalBone2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8998, "PhysicalBone2D", "get_auto_configure_joint", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PhysicalBone2D.set_auto_configure_joint(this: godot.PhysicalBone2D, auto_configure_joint: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if auto_configure_joint { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8999, "PhysicalBone2D", "set_auto_configure_joint", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicalBone2D.set_simulate_physics(this: godot.PhysicalBone2D, simulate_physics: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if simulate_physics { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9000, "PhysicalBone2D", "set_simulate_physics", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicalBone2D.get_simulate_physics(this: godot.PhysicalBone2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9001, "PhysicalBone2D", "get_simulate_physics", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PhysicalBone2D.is_simulating_physics(this: godot.PhysicalBone2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9002, "PhysicalBone2D", "is_simulating_physics", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PhysicalBone2D.set_bone2d_nodepath<A: ?Discard + godot.Text>(this: godot.PhysicalBone2D, nodepath: A) needs { godot.Engine } {
+    let nodepath_held = godot.Passed.text(22, nodepath)
+    defer godot.Passed.drop(move nodepath_held)
+    let engine_args: [u64; 1] = [nodepath_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9003, "PhysicalBone2D", "set_bone2d_nodepath", 1348162250, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicalBone2D.get_bone2d_nodepath(this: godot.PhysicalBone2D) -> godot.NodePath needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9004, "PhysicalBone2D", "get_bone2d_nodepath", 4075236667, this.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    godot.NodePath.from_raw_words(engine_ret)
+}
+
+pub fn PhysicalBone2D.set_bone2d_index(this: godot.PhysicalBone2D, bone_index: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bone_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9005, "PhysicalBone2D", "set_bone2d_index", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicalBone2D.get_bone2d_index(this: godot.PhysicalBone2D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9006, "PhysicalBone2D", "get_bone2d_index", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PhysicalBone2D.set_follow_bone_when_simulating(this: godot.PhysicalBone2D, follow_bone: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if follow_bone { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9007, "PhysicalBone2D", "set_follow_bone_when_simulating", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicalBone2D.get_follow_bone_when_simulating(this: godot.PhysicalBone2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9008, "PhysicalBone2D", "get_follow_bone_when_simulating", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

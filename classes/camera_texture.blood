@@ -1,0 +1,91 @@
+namespace godot
+
+pub linear struct CameraTexture { priv parent: godot.Texture2D }
+
+impl godot.EngineObject for CameraTexture {
+    fn class_slot() -> u32 { 140 }
+    fn class_name() -> str { "CameraTexture" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> CameraTexture { godot.CameraTexture { parent: godot.Texture2D { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for CameraTexture {
+    fn object_address(this: CameraTexture) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsTexture2D for CameraTexture {}
+impl IsTexture for CameraTexture {}
+impl IsResource for CameraTexture {}
+
+pub fn CameraTexture.as_texture2d(this: godot.CameraTexture) -> view godot.Texture2D { this.parent }
+
+pub fn CameraTexture.as_texture(this: godot.CameraTexture) -> view godot.Texture { this.parent.parent }
+
+pub fn CameraTexture.as_resource(this: godot.CameraTexture) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn CameraTexture.as_ref_counted(this: godot.CameraTexture) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn CameraTexture.as_object(this: godot.CameraTexture) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn CameraTexture.is_null(this: godot.CameraTexture) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn CameraTexture.cast<T: ?Discard + godot.EngineObject>(this: godot.CameraTexture) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn CameraTexture.new() -> godot.CameraTexture needs { godot.Engine } {
+    godot.CameraTexture.from_address(godot.Classes.create("CameraTexture"))
+}
+
+pub fn CameraTexture.retain(this: godot.CameraTexture) -> godot.CameraTexture needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.CameraTexture.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn CameraTexture.release(move this: godot.CameraTexture) needs { godot.Engine } {
+    let CameraTexture { parent } = move this
+    parent.release()
+}
+
+pub fn CameraTexture.set_camera_feed_id(this: godot.CameraTexture, feed_id: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [feed_id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2030, "CameraTexture", "set_camera_feed_id", 1286410249, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CameraTexture.get_camera_feed_id(this: godot.CameraTexture) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2031, "CameraTexture", "get_camera_feed_id", 3905245786, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn CameraTexture.set_which_feed(this: godot.CameraTexture, which_feed: godot.CameraServer.FeedImage) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [which_feed.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2032, "CameraTexture", "set_which_feed", 1595299230, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CameraTexture.get_which_feed(this: godot.CameraTexture) -> godot.CameraServer.FeedImage needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2033, "CameraTexture", "get_which_feed", 91039457, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.CameraServer.FeedImage { value: engine_ret[0].to_i64() }
+}
+
+pub fn CameraTexture.set_camera_active(this: godot.CameraTexture, active: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if active { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2034, "CameraTexture", "set_camera_active", 2586408642, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CameraTexture.get_camera_active(this: godot.CameraTexture) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2035, "CameraTexture", "get_camera_active", 36873697, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

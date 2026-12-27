@@ -1,0 +1,88 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct TextServerManager { priv pointer: u64 }
+
+impl godot.EngineObject for TextServerManager {
+    fn class_slot() -> u32 { 817 }
+    fn class_name() -> str { "TextServerManager" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> TextServerManager { godot.TextServerManager { pointer: address } }
+}
+
+impl godot.Handle for TextServerManager {
+    fn object_address(this: TextServerManager) -> u64 { this.pointer }
+}
+
+pub fn TextServerManager.as_object(this: godot.TextServerManager) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn TextServerManager.is_null(this: godot.TextServerManager) -> bool { this.pointer == 0 }
+
+pub fn TextServerManager.cast<T: ?Discard + godot.EngineObject>(this: godot.TextServerManager) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn TextServerManager.singleton() -> godot.TextServerManager needs { godot.Engine } {
+    godot.TextServerManager.from_address(godot.Classes.singleton(817, "TextServerManager"))
+}
+
+pub fn TextServerManager.add_interface<A: ?Discard + godot.Handle + godot.IsTextServer>(this: godot.TextServerManager, interface: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [interface.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13379, "TextServerManager", "add_interface", 1799689403, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServerManager.get_interface_count(this: godot.TextServerManager) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13380, "TextServerManager", "get_interface_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextServerManager.remove_interface<A: ?Discard + godot.Handle + godot.IsTextServer>(this: godot.TextServerManager, interface: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [interface.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13381, "TextServerManager", "remove_interface", 1799689403, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServerManager.get_interface(this: godot.TextServerManager, idx: i64) -> godot.TextServer needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13382, "TextServerManager", "get_interface", 1672475555, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.TextServer.from_address(engine_ret[0])
+}
+
+pub fn TextServerManager.get_interfaces(this: godot.TextServerManager) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13383, "TextServerManager", "get_interfaces", 3995934104, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn TextServerManager.find_interface<A: ?Discard + godot.Text>(this: godot.TextServerManager, name: A) -> godot.TextServer needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13384, "TextServerManager", "find_interface", 2240905781, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.TextServer.from_address(engine_ret[0])
+}
+
+pub fn TextServerManager.set_primary_interface<A: ?Discard + godot.Handle + godot.IsTextServer>(this: godot.TextServerManager, index: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13385, "TextServerManager", "set_primary_interface", 1799689403, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TextServerManager.get_primary_interface(this: godot.TextServerManager) -> godot.TextServer needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13386, "TextServerManager", "get_primary_interface", 905850878, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.TextServer.from_address(engine_ret[0])
+}

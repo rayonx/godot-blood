@@ -1,0 +1,73 @@
+namespace godot
+
+pub linear struct InputEventJoypadMotion { priv parent: godot.InputEvent }
+
+impl godot.EngineObject for InputEventJoypadMotion {
+    fn class_slot() -> u32 { 372 }
+    fn class_name() -> str { "InputEventJoypadMotion" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> InputEventJoypadMotion { godot.InputEventJoypadMotion { parent: godot.InputEvent { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for InputEventJoypadMotion {
+    fn object_address(this: InputEventJoypadMotion) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsInputEvent for InputEventJoypadMotion {}
+impl IsResource for InputEventJoypadMotion {}
+
+pub fn InputEventJoypadMotion.as_input_event(this: godot.InputEventJoypadMotion) -> view godot.InputEvent { this.parent }
+
+pub fn InputEventJoypadMotion.as_resource(this: godot.InputEventJoypadMotion) -> view godot.Resource { this.parent.parent }
+
+pub fn InputEventJoypadMotion.as_ref_counted(this: godot.InputEventJoypadMotion) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn InputEventJoypadMotion.as_object(this: godot.InputEventJoypadMotion) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn InputEventJoypadMotion.is_null(this: godot.InputEventJoypadMotion) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn InputEventJoypadMotion.cast<T: ?Discard + godot.EngineObject>(this: godot.InputEventJoypadMotion) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn InputEventJoypadMotion.new() -> godot.InputEventJoypadMotion needs { godot.Engine } {
+    godot.InputEventJoypadMotion.from_address(godot.Classes.create("InputEventJoypadMotion"))
+}
+
+pub fn InputEventJoypadMotion.retain(this: godot.InputEventJoypadMotion) -> godot.InputEventJoypadMotion needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.InputEventJoypadMotion.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn InputEventJoypadMotion.release(move this: godot.InputEventJoypadMotion) needs { godot.Engine } {
+    let InputEventJoypadMotion { parent } = move this
+    parent.release()
+}
+
+pub fn InputEventJoypadMotion.set_axis(this: godot.InputEventJoypadMotion, axis: godot.JoyAxis) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [axis.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5833, "InputEventJoypadMotion", "set_axis", 1332685170, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn InputEventJoypadMotion.get_axis(this: godot.InputEventJoypadMotion) -> godot.JoyAxis needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5834, "InputEventJoypadMotion", "get_axis", 4019121683, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.JoyAxis { value: engine_ret[0].to_i64() }
+}
+
+pub fn InputEventJoypadMotion.set_axis_value(this: godot.InputEventJoypadMotion, axis_value: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [axis_value.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5835, "InputEventJoypadMotion", "set_axis_value", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn InputEventJoypadMotion.get_axis_value(this: godot.InputEventJoypadMotion) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5836, "InputEventJoypadMotion", "get_axis_value", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}

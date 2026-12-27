@@ -1,0 +1,58 @@
+namespace godot
+
+pub linear struct SphereOccluder3D { priv parent: godot.Occluder3D }
+
+impl godot.EngineObject for SphereOccluder3D {
+    fn class_slot() -> u32 { 766 }
+    fn class_name() -> str { "SphereOccluder3D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> SphereOccluder3D { godot.SphereOccluder3D { parent: godot.Occluder3D { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for SphereOccluder3D {
+    fn object_address(this: SphereOccluder3D) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsOccluder3D for SphereOccluder3D {}
+impl IsResource for SphereOccluder3D {}
+
+pub fn SphereOccluder3D.as_occluder3d(this: godot.SphereOccluder3D) -> view godot.Occluder3D { this.parent }
+
+pub fn SphereOccluder3D.as_resource(this: godot.SphereOccluder3D) -> view godot.Resource { this.parent.parent }
+
+pub fn SphereOccluder3D.as_ref_counted(this: godot.SphereOccluder3D) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn SphereOccluder3D.as_object(this: godot.SphereOccluder3D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn SphereOccluder3D.is_null(this: godot.SphereOccluder3D) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn SphereOccluder3D.cast<T: ?Discard + godot.EngineObject>(this: godot.SphereOccluder3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn SphereOccluder3D.new() -> godot.SphereOccluder3D needs { godot.Engine } {
+    godot.SphereOccluder3D.from_address(godot.Classes.create("SphereOccluder3D"))
+}
+
+pub fn SphereOccluder3D.retain(this: godot.SphereOccluder3D) -> godot.SphereOccluder3D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.SphereOccluder3D.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn SphereOccluder3D.release(move this: godot.SphereOccluder3D) needs { godot.Engine } {
+    let SphereOccluder3D { parent } = move this
+    parent.release()
+}
+
+pub fn SphereOccluder3D.set_radius(this: godot.SphereOccluder3D, radius: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [radius.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12116, "SphereOccluder3D", "set_radius", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SphereOccluder3D.get_radius(this: godot.SphereOccluder3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12117, "SphereOccluder3D", "get_radius", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}

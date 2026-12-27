@@ -1,0 +1,73 @@
+namespace godot
+
+pub linear struct CylinderShape3D { priv parent: godot.Shape3D }
+
+impl godot.EngineObject for CylinderShape3D {
+    fn class_slot() -> u32 { 200 }
+    fn class_name() -> str { "CylinderShape3D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> CylinderShape3D { godot.CylinderShape3D { parent: godot.Shape3D { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for CylinderShape3D {
+    fn object_address(this: CylinderShape3D) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsShape3D for CylinderShape3D {}
+impl IsResource for CylinderShape3D {}
+
+pub fn CylinderShape3D.as_shape3d(this: godot.CylinderShape3D) -> view godot.Shape3D { this.parent }
+
+pub fn CylinderShape3D.as_resource(this: godot.CylinderShape3D) -> view godot.Resource { this.parent.parent }
+
+pub fn CylinderShape3D.as_ref_counted(this: godot.CylinderShape3D) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn CylinderShape3D.as_object(this: godot.CylinderShape3D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn CylinderShape3D.is_null(this: godot.CylinderShape3D) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn CylinderShape3D.cast<T: ?Discard + godot.EngineObject>(this: godot.CylinderShape3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn CylinderShape3D.new() -> godot.CylinderShape3D needs { godot.Engine } {
+    godot.CylinderShape3D.from_address(godot.Classes.create("CylinderShape3D"))
+}
+
+pub fn CylinderShape3D.retain(this: godot.CylinderShape3D) -> godot.CylinderShape3D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.CylinderShape3D.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn CylinderShape3D.release(move this: godot.CylinderShape3D) needs { godot.Engine } {
+    let CylinderShape3D { parent } = move this
+    parent.release()
+}
+
+pub fn CylinderShape3D.set_radius(this: godot.CylinderShape3D, radius: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [radius.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3094, "CylinderShape3D", "set_radius", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CylinderShape3D.get_radius(this: godot.CylinderShape3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3095, "CylinderShape3D", "get_radius", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn CylinderShape3D.set_height(this: godot.CylinderShape3D, height: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [height.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3096, "CylinderShape3D", "set_height", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CylinderShape3D.get_height(this: godot.CylinderShape3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3097, "CylinderShape3D", "get_height", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}

@@ -1,0 +1,130 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct IP { priv pointer: u64 }
+
+impl godot.EngineObject for IP {
+    fn class_slot() -> u32 { 356 }
+    fn class_name() -> str { "IP" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> IP { godot.IP { pointer: address } }
+}
+
+impl godot.Handle for IP {
+    fn object_address(this: IP) -> u64 { this.pointer }
+}
+
+pub fn IP.as_object(this: godot.IP) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn IP.is_null(this: godot.IP) -> bool { this.pointer == 0 }
+
+pub fn IP.cast<T: ?Discard + godot.EngineObject>(this: godot.IP) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn IP.singleton() -> godot.IP needs { godot.Engine } {
+    godot.IP.from_address(godot.Classes.singleton(356, "IP"))
+}
+
+@derive(Copy, Eq)
+pub struct IP.ResolverStatus { pub value: i64 }
+
+pub const IP.RESOLVER_STATUS_NONE: godot.IP.ResolverStatus = godot.IP.ResolverStatus { value: 0 }
+pub const IP.RESOLVER_STATUS_WAITING: godot.IP.ResolverStatus = godot.IP.ResolverStatus { value: 1 }
+pub const IP.RESOLVER_STATUS_DONE: godot.IP.ResolverStatus = godot.IP.ResolverStatus { value: 2 }
+pub const IP.RESOLVER_STATUS_ERROR: godot.IP.ResolverStatus = godot.IP.ResolverStatus { value: 3 }
+
+@derive(Copy, Eq)
+pub struct IP.Type { pub value: i64 }
+
+pub const IP.TYPE_NONE: godot.IP.Type = godot.IP.Type { value: 0 }
+pub const IP.TYPE_IPV4: godot.IP.Type = godot.IP.Type { value: 1 }
+pub const IP.TYPE_IPV6: godot.IP.Type = godot.IP.Type { value: 2 }
+pub const IP.TYPE_ANY: godot.IP.Type = godot.IP.Type { value: 3 }
+
+pub const IP.RESOLVER_MAX_QUERIES: i64 = 256
+pub const IP.RESOLVER_INVALID_ID: i64 = -1
+
+pub fn IP.resolve_hostname<A: ?Discard + godot.Text>(this: godot.IP, host: A, ip_type: godot.IP.Type = godot.IP.TYPE_ANY) -> godot.GString needs { godot.Engine } {
+    let host_held = godot.Passed.text(4, host)
+    defer godot.Passed.drop(move host_held)
+    let engine_args: [u64; 2] = [host_held.word(0), ip_type.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5574, "IP", "resolve_hostname", 4283295457, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn IP.resolve_hostname_addresses<A: ?Discard + godot.Text>(this: godot.IP, host: A, ip_type: godot.IP.Type = godot.IP.TYPE_ANY) -> godot.PackedStringArray needs { godot.Engine } {
+    let host_held = godot.Passed.text(4, host)
+    defer godot.Passed.drop(move host_held)
+    let engine_args: [u64; 2] = [host_held.word(0), ip_type.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(5575, "IP", "resolve_hostname_addresses", 773767525, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn IP.resolve_hostname_queue_item<A: ?Discard + godot.Text>(this: godot.IP, host: A, ip_type: godot.IP.Type = godot.IP.TYPE_ANY) -> i64 needs { godot.Engine } {
+    let host_held = godot.Passed.text(4, host)
+    defer godot.Passed.drop(move host_held)
+    let engine_args: [u64; 2] = [host_held.word(0), ip_type.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5576, "IP", "resolve_hostname_queue_item", 1749894742, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn IP.get_resolve_item_status(this: godot.IP, id: i64) -> godot.IP.ResolverStatus needs { godot.Engine } {
+    let engine_args: [u64; 1] = [id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5577, "IP", "get_resolve_item_status", 3812250196, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.IP.ResolverStatus { value: engine_ret[0].to_i64() }
+}
+
+pub fn IP.get_resolve_item_address(this: godot.IP, id: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5578, "IP", "get_resolve_item_address", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn IP.get_resolve_item_addresses(this: godot.IP, id: i64) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5579, "IP", "get_resolve_item_addresses", 663333327, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn IP.erase_resolve_item(this: godot.IP, id: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5580, "IP", "erase_resolve_item", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn IP.get_local_addresses(this: godot.IP) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(5581, "IP", "get_local_addresses", 1139954409, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn IP.get_local_interfaces(this: godot.IP) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5582, "IP", "get_local_interfaces", 3995934104, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn IP.clear_cache(this: godot.IP, hostname: str = "") needs { godot.Engine } {
+    let hostname_held = godot.Passed.text(4, hostname)
+    defer godot.Passed.drop(move hostname_held)
+    let engine_args: [u64; 1] = [hostname_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5583, "IP", "clear_cache", 3005725572, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

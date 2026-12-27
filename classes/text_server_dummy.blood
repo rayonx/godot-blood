@@ -1,0 +1,42 @@
+namespace godot
+
+pub linear struct TextServerDummy { priv parent: godot.TextServerExtension }
+
+impl godot.EngineObject for TextServerDummy {
+    fn class_slot() -> u32 { 815 }
+    fn class_name() -> str { "TextServerDummy" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> TextServerDummy { godot.TextServerDummy { parent: godot.TextServerExtension { parent: godot.TextServer { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for TextServerDummy {
+    fn object_address(this: TextServerDummy) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsTextServer for TextServerDummy {}
+
+pub fn TextServerDummy.as_text_server_extension(this: godot.TextServerDummy) -> view godot.TextServerExtension { this.parent }
+
+pub fn TextServerDummy.as_text_server(this: godot.TextServerDummy) -> view godot.TextServer { this.parent.parent }
+
+pub fn TextServerDummy.as_ref_counted(this: godot.TextServerDummy) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn TextServerDummy.as_object(this: godot.TextServerDummy) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn TextServerDummy.is_null(this: godot.TextServerDummy) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn TextServerDummy.cast<T: ?Discard + godot.EngineObject>(this: godot.TextServerDummy) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn TextServerDummy.new() -> godot.TextServerDummy needs { godot.Engine } {
+    godot.TextServerDummy.from_address(godot.Classes.create("TextServerDummy"))
+}
+
+pub fn TextServerDummy.retain(this: godot.TextServerDummy) -> godot.TextServerDummy needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.TextServerDummy.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn TextServerDummy.release(move this: godot.TextServerDummy) needs { godot.Engine } {
+    let TextServerDummy { parent } = move this
+    parent.release()
+}

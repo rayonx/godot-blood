@@ -1,0 +1,137 @@
+namespace godot
+
+pub linear struct AudioStream { priv parent: godot.Resource }
+
+impl godot.EngineObject for AudioStream {
+    fn class_slot() -> u32 { 81 }
+    fn class_name() -> str { "AudioStream" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioStream { godot.AudioStream { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for AudioStream {
+    fn object_address(this: AudioStream) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsAudioStream {}
+
+impl IsAudioStream for godot.Null {}
+
+impl IsAudioStream for AudioStream {}
+impl IsResource for AudioStream {}
+
+pub fn AudioStream.as_resource(this: godot.AudioStream) -> view godot.Resource { this.parent }
+
+pub fn AudioStream.as_ref_counted(this: godot.AudioStream) -> view godot.RefCounted { this.parent.parent }
+
+pub fn AudioStream.as_object(this: godot.AudioStream) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn AudioStream.is_null(this: godot.AudioStream) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn AudioStream.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioStream) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioStream.new() -> godot.AudioStream needs { godot.Engine } {
+    godot.AudioStream.from_address(godot.Classes.create("AudioStream"))
+}
+
+pub fn AudioStream.retain(this: godot.AudioStream) -> godot.AudioStream needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.AudioStream.from_address(this.parent.parent.pointer)
+}
+
+pub fn AudioStream.release(move this: godot.AudioStream) needs { godot.Engine } {
+    let AudioStream { parent } = move this
+    parent.release()
+}
+
+pub fn AudioStream.get_length(this: godot.AudioStream) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1009, "AudioStream", "get_length", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn AudioStream.is_monophonic(this: godot.AudioStream) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1010, "AudioStream", "is_monophonic", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AudioStream.instantiate_playback(this: godot.AudioStream) -> godot.AudioStreamPlayback needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1011, "AudioStream", "instantiate_playback", 210135309, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.AudioStreamPlayback.from_address(engine_ret[0])
+}
+
+pub fn AudioStream.can_be_sampled(this: godot.AudioStream) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1012, "AudioStream", "can_be_sampled", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AudioStream.generate_sample(this: godot.AudioStream) -> godot.AudioSample needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1013, "AudioStream", "generate_sample", 2646048999, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.AudioSample.from_address(engine_ret[0])
+}
+
+pub fn AudioStream.is_meta_stream(this: godot.AudioStream) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1014, "AudioStream", "is_meta_stream", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AudioStream.on_instantiate_playback<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.AudioStreamPlayback) needs { godot.Engine } {
+    class.bind_virtual("_instantiate_playback", 3093715447, 24, 1) { instance, call =>
+        let result = body(mut instance)
+        call.write_ref(result)
+        result.release()
+    }
+}
+
+pub fn AudioStream.on_get_stream_name<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_stream_name", 201670096, 4, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn AudioStream.on_get_length<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> f64) needs { godot.Engine } {
+    class.bind_virtual("_get_length", 1740695150, 3, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn AudioStream.on_is_monophonic<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_is_monophonic", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn AudioStream.on_get_bpm<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> f64) needs { godot.Engine } {
+    class.bind_virtual("_get_bpm", 1740695150, 3, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn AudioStream.on_get_beat_count<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_beat_count", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn AudioStream.on_get_tags<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Dictionary) needs { godot.Engine } {
+    class.bind_virtual("_get_tags", 3102165223, 27, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn AudioStream.on_get_parameter_list<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Array) needs { godot.Engine } {
+    class.bind_virtual("_get_parameter_list", 3995934104, 28, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn AudioStream.on_has_loop<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_has_loop", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn AudioStream.on_get_bar_beats<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_bar_beats", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}

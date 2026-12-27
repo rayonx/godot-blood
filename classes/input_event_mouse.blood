@@ -1,0 +1,90 @@
+namespace godot
+
+pub linear struct InputEventMouse { priv parent: godot.InputEventWithModifiers }
+
+impl godot.EngineObject for InputEventMouse {
+    fn class_slot() -> u32 { 376 }
+    fn class_name() -> str { "InputEventMouse" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> InputEventMouse { godot.InputEventMouse { parent: godot.InputEventWithModifiers { parent: godot.InputEventFromWindow { parent: godot.InputEvent { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } } }
+}
+
+impl godot.Handle for InputEventMouse {
+    fn object_address(this: InputEventMouse) -> u64 { this.parent.parent.parent.parent.parent.pointer }
+}
+
+impl IsInputEvent for InputEventMouse {}
+impl IsResource for InputEventMouse {}
+
+pub fn InputEventMouse.as_input_event_with_modifiers(this: godot.InputEventMouse) -> view godot.InputEventWithModifiers { this.parent }
+
+pub fn InputEventMouse.as_input_event_from_window(this: godot.InputEventMouse) -> view godot.InputEventFromWindow { this.parent.parent }
+
+pub fn InputEventMouse.as_input_event(this: godot.InputEventMouse) -> view godot.InputEvent { this.parent.parent.parent }
+
+pub fn InputEventMouse.as_resource(this: godot.InputEventMouse) -> view godot.Resource { this.parent.parent.parent.parent }
+
+pub fn InputEventMouse.as_ref_counted(this: godot.InputEventMouse) -> view godot.RefCounted { this.parent.parent.parent.parent.parent }
+
+pub fn InputEventMouse.as_object(this: godot.InputEventMouse) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.parent.pointer) }
+
+pub fn InputEventMouse.is_null(this: godot.InputEventMouse) -> bool { this.parent.parent.parent.parent.parent.pointer == 0 }
+
+pub fn InputEventMouse.cast<T: ?Discard + godot.EngineObject>(this: godot.InputEventMouse) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn InputEventMouse.retain(this: godot.InputEventMouse) -> godot.InputEventMouse needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.parent.pointer)
+    godot.InputEventMouse.from_address(this.parent.parent.parent.parent.parent.pointer)
+}
+
+pub fn InputEventMouse.release(move this: godot.InputEventMouse) needs { godot.Engine } {
+    let InputEventMouse { parent } = move this
+    parent.release()
+}
+
+pub fn InputEventMouse.set_button_mask(this: godot.InputEventMouse, button_mask: godot.MouseButtonMask) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [button_mask.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5874, "InputEventMouse", "set_button_mask", 3950145251, this.parent.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn InputEventMouse.get_button_mask(this: godot.InputEventMouse) -> godot.MouseButtonMask needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5875, "InputEventMouse", "get_button_mask", 2512161324, this.parent.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.MouseButtonMask { value: engine_ret[0].to_i64() }
+}
+
+pub fn InputEventMouse.set_position(this: godot.InputEventMouse, position: godot.Vector2) needs { godot.Engine } {
+    let position_words = position.raw_words()
+    let engine_args: [u64; 1] = [position_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5876, "InputEventMouse", "set_position", 743155724, this.parent.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn InputEventMouse.get_position(this: godot.InputEventMouse) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5877, "InputEventMouse", "get_position", 3341600327, this.parent.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn InputEventMouse.set_global_position(this: godot.InputEventMouse, global_position: godot.Vector2) needs { godot.Engine } {
+    let global_position_words = global_position.raw_words()
+    let engine_args: [u64; 1] = [global_position_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5878, "InputEventMouse", "set_global_position", 743155724, this.parent.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn InputEventMouse.get_global_position(this: godot.InputEventMouse) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5879, "InputEventMouse", "get_global_position", 3341600327, this.parent.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}

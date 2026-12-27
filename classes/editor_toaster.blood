@@ -1,0 +1,58 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct EditorToaster { priv pointer: u64 }
+
+impl godot.EngineObject for EditorToaster {
+    fn class_slot() -> u32 { 263 }
+    fn class_name() -> str { "EditorToaster" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> EditorToaster { godot.EditorToaster { pointer: address } }
+}
+
+impl godot.Handle for EditorToaster {
+    fn object_address(this: EditorToaster) -> u64 { this.pointer }
+}
+
+impl IsControl for EditorToaster {}
+impl IsNode for EditorToaster {}
+
+pub fn EditorToaster.as_h_box_container(this: godot.EditorToaster) -> godot.HBoxContainer { godot.HBoxContainer.from_address(this.pointer) }
+
+pub fn EditorToaster.as_box_container(this: godot.EditorToaster) -> godot.BoxContainer { godot.BoxContainer.from_address(this.pointer) }
+
+pub fn EditorToaster.as_container(this: godot.EditorToaster) -> godot.Container { godot.Container.from_address(this.pointer) }
+
+pub fn EditorToaster.as_control(this: godot.EditorToaster) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn EditorToaster.as_canvas_item(this: godot.EditorToaster) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn EditorToaster.as_node(this: godot.EditorToaster) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn EditorToaster.as_object(this: godot.EditorToaster) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn EditorToaster.is_null(this: godot.EditorToaster) -> bool { this.pointer == 0 }
+
+pub fn EditorToaster.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorToaster) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorToaster.free(this: godot.EditorToaster) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct EditorToaster.Severity { pub value: i64 }
+
+pub const EditorToaster.SEVERITY_INFO: godot.EditorToaster.Severity = godot.EditorToaster.Severity { value: 0 }
+pub const EditorToaster.SEVERITY_WARNING: godot.EditorToaster.Severity = godot.EditorToaster.Severity { value: 1 }
+pub const EditorToaster.SEVERITY_ERROR: godot.EditorToaster.Severity = godot.EditorToaster.Severity { value: 2 }
+
+pub fn EditorToaster.push_toast<A: ?Discard + godot.Text>(this: godot.EditorToaster, message: A, severity: godot.EditorToaster.Severity = godot.EditorToaster.SEVERITY_INFO, tooltip: str = "") needs { godot.Engine } {
+    let message_held = godot.Passed.text(4, message)
+    defer godot.Passed.drop(move message_held)
+    let tooltip_held = godot.Passed.text(4, tooltip)
+    defer godot.Passed.drop(move tooltip_held)
+    let engine_args: [u64; 3] = [message_held.word(0), severity.value.to_u64(), tooltip_held.word(0)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3955, "EditorToaster", "push_toast", 1813923476, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

@@ -1,0 +1,59 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct AnimatableBody2D { priv pointer: u64 }
+
+impl godot.EngineObject for AnimatableBody2D {
+    fn class_slot() -> u32 { 7 }
+    fn class_name() -> str { "AnimatableBody2D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> AnimatableBody2D { godot.AnimatableBody2D { pointer: address } }
+}
+
+impl godot.Handle for AnimatableBody2D {
+    fn object_address(this: AnimatableBody2D) -> u64 { this.pointer }
+}
+
+impl IsCollisionObject2D for AnimatableBody2D {}
+impl IsNode for AnimatableBody2D {}
+
+pub fn AnimatableBody2D.as_static_body2d(this: godot.AnimatableBody2D) -> godot.StaticBody2D { godot.StaticBody2D.from_address(this.pointer) }
+
+pub fn AnimatableBody2D.as_physics_body2d(this: godot.AnimatableBody2D) -> godot.PhysicsBody2D { godot.PhysicsBody2D.from_address(this.pointer) }
+
+pub fn AnimatableBody2D.as_collision_object2d(this: godot.AnimatableBody2D) -> godot.CollisionObject2D { godot.CollisionObject2D.from_address(this.pointer) }
+
+pub fn AnimatableBody2D.as_node2d(this: godot.AnimatableBody2D) -> godot.Node2D { godot.Node2D.from_address(this.pointer) }
+
+pub fn AnimatableBody2D.as_canvas_item(this: godot.AnimatableBody2D) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn AnimatableBody2D.as_node(this: godot.AnimatableBody2D) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn AnimatableBody2D.as_object(this: godot.AnimatableBody2D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn AnimatableBody2D.is_null(this: godot.AnimatableBody2D) -> bool { this.pointer == 0 }
+
+pub fn AnimatableBody2D.cast<T: ?Discard + godot.EngineObject>(this: godot.AnimatableBody2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AnimatableBody2D.new() -> godot.AnimatableBody2D needs { godot.Engine } {
+    godot.AnimatableBody2D.from_address(godot.Classes.create("AnimatableBody2D"))
+}
+
+pub fn AnimatableBody2D.free(this: godot.AnimatableBody2D) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn AnimatableBody2D.set_sync_to_physics(this: godot.AnimatableBody2D, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(188, "AnimatableBody2D", "set_sync_to_physics", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AnimatableBody2D.is_sync_to_physics_enabled(this: godot.AnimatableBody2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(189, "AnimatableBody2D", "is_sync_to_physics_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

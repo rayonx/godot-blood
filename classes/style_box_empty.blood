@@ -1,0 +1,43 @@
+namespace godot
+
+pub linear struct StyleBoxEmpty { priv parent: godot.StyleBox }
+
+impl godot.EngineObject for StyleBoxEmpty {
+    fn class_slot() -> u32 { 795 }
+    fn class_name() -> str { "StyleBoxEmpty" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> StyleBoxEmpty { godot.StyleBoxEmpty { parent: godot.StyleBox { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for StyleBoxEmpty {
+    fn object_address(this: StyleBoxEmpty) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsStyleBox for StyleBoxEmpty {}
+impl IsResource for StyleBoxEmpty {}
+
+pub fn StyleBoxEmpty.as_style_box(this: godot.StyleBoxEmpty) -> view godot.StyleBox { this.parent }
+
+pub fn StyleBoxEmpty.as_resource(this: godot.StyleBoxEmpty) -> view godot.Resource { this.parent.parent }
+
+pub fn StyleBoxEmpty.as_ref_counted(this: godot.StyleBoxEmpty) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn StyleBoxEmpty.as_object(this: godot.StyleBoxEmpty) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn StyleBoxEmpty.is_null(this: godot.StyleBoxEmpty) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn StyleBoxEmpty.cast<T: ?Discard + godot.EngineObject>(this: godot.StyleBoxEmpty) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn StyleBoxEmpty.new() -> godot.StyleBoxEmpty needs { godot.Engine } {
+    godot.StyleBoxEmpty.from_address(godot.Classes.create("StyleBoxEmpty"))
+}
+
+pub fn StyleBoxEmpty.retain(this: godot.StyleBoxEmpty) -> godot.StyleBoxEmpty needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.StyleBoxEmpty.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn StyleBoxEmpty.release(move this: godot.StyleBoxEmpty) needs { godot.Engine } {
+    let StyleBoxEmpty { parent } = move this
+    parent.release()
+}

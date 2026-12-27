@@ -1,0 +1,87 @@
+namespace godot
+
+pub linear struct XRTracker { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for XRTracker {
+    fn class_slot() -> u32 { 1032 }
+    fn class_name() -> str { "XRTracker" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> XRTracker { godot.XRTracker { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for XRTracker {
+    fn object_address(this: XRTracker) -> u64 { this.parent.pointer }
+}
+
+pub trait IsXRTracker {}
+
+impl IsXRTracker for godot.Null {}
+
+impl IsXRTracker for XRTracker {}
+
+pub fn XRTracker.as_ref_counted(this: godot.XRTracker) -> view godot.RefCounted { this.parent }
+
+pub fn XRTracker.as_object(this: godot.XRTracker) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn XRTracker.is_null(this: godot.XRTracker) -> bool { this.parent.pointer == 0 }
+
+pub fn XRTracker.cast<T: ?Discard + godot.EngineObject>(this: godot.XRTracker) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn XRTracker.retain(this: godot.XRTracker) -> godot.XRTracker needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.XRTracker.from_address(this.parent.pointer)
+}
+
+pub fn XRTracker.release(move this: godot.XRTracker) needs { godot.Engine } {
+    let XRTracker { parent } = move this
+    parent.release()
+}
+
+pub fn XRTracker.get_tracker_type(this: godot.XRTracker) -> godot.XRServer.TrackerType needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15358, "XRTracker", "get_tracker_type", 2784508102, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.XRServer.TrackerType { value: engine_ret[0].to_i64() }
+}
+
+pub fn XRTracker.set_tracker_type(this: godot.XRTracker, r#type: godot.XRServer.TrackerType) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#type.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15359, "XRTracker", "set_tracker_type", 3055763575, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRTracker.get_tracker_name(this: godot.XRTracker) -> godot.StringName needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15360, "XRTracker", "get_tracker_name", 2002593661, this.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn XRTracker.set_tracker_name<A: ?Discard + godot.Text>(this: godot.XRTracker, name: A) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15361, "XRTracker", "set_tracker_name", 3304788590, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRTracker.get_tracker_desc(this: godot.XRTracker) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15362, "XRTracker", "get_tracker_desc", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn XRTracker.set_tracker_desc<A: ?Discard + godot.Text>(this: godot.XRTracker, description: A) needs { godot.Engine } {
+    let description_held = godot.Passed.text(4, description)
+    defer godot.Passed.drop(move description_held)
+    let engine_args: [u64; 1] = [description_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15363, "XRTracker", "set_tracker_desc", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

@@ -1,0 +1,122 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct MultiplayerSpawner { priv pointer: u64 }
+
+impl godot.EngineObject for MultiplayerSpawner {
+    fn class_slot() -> u32 { 449 }
+    fn class_name() -> str { "MultiplayerSpawner" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> MultiplayerSpawner { godot.MultiplayerSpawner { pointer: address } }
+}
+
+impl godot.Handle for MultiplayerSpawner {
+    fn object_address(this: MultiplayerSpawner) -> u64 { this.pointer }
+}
+
+impl IsNode for MultiplayerSpawner {}
+
+pub fn MultiplayerSpawner.as_node(this: godot.MultiplayerSpawner) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn MultiplayerSpawner.as_object(this: godot.MultiplayerSpawner) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn MultiplayerSpawner.is_null(this: godot.MultiplayerSpawner) -> bool { this.pointer == 0 }
+
+pub fn MultiplayerSpawner.cast<T: ?Discard + godot.EngineObject>(this: godot.MultiplayerSpawner) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn MultiplayerSpawner.new() -> godot.MultiplayerSpawner needs { godot.Engine } {
+    godot.MultiplayerSpawner.from_address(godot.Classes.create("MultiplayerSpawner"))
+}
+
+pub fn MultiplayerSpawner.free(this: godot.MultiplayerSpawner) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn MultiplayerSpawner.add_spawnable_scene<A: ?Discard + godot.Text>(this: godot.MultiplayerSpawner, path: A) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6944, "MultiplayerSpawner", "add_spawnable_scene", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiplayerSpawner.get_spawnable_scene_count(this: godot.MultiplayerSpawner) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6945, "MultiplayerSpawner", "get_spawnable_scene_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn MultiplayerSpawner.get_spawnable_scene(this: godot.MultiplayerSpawner, index: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6946, "MultiplayerSpawner", "get_spawnable_scene", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn MultiplayerSpawner.clear_spawnable_scenes(this: godot.MultiplayerSpawner) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6947, "MultiplayerSpawner", "clear_spawnable_scenes", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiplayerSpawner.r#spawn(this: godot.MultiplayerSpawner, data: Option<view godot.Variant> = .None) -> godot.Node needs { godot.Engine } {
+    let data_words: [u64; 3] = if data is .Some(given) { given.raw_words() } else { [0, 0, 0] }
+    let engine_args: [u64; 3] = [data_words[0], data_words[1], data_words[2]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6948, "MultiplayerSpawner", "spawn", 1991184589, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Node.from_address(engine_ret[0])
+}
+
+pub fn MultiplayerSpawner.get_spawn_path(this: godot.MultiplayerSpawner) -> godot.NodePath needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6949, "MultiplayerSpawner", "get_spawn_path", 4075236667, this.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    godot.NodePath.from_raw_words(engine_ret)
+}
+
+pub fn MultiplayerSpawner.set_spawn_path<A: ?Discard + godot.Text>(this: godot.MultiplayerSpawner, path: A) needs { godot.Engine } {
+    let path_held = godot.Passed.text(22, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6950, "MultiplayerSpawner", "set_spawn_path", 1348162250, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiplayerSpawner.get_spawn_limit(this: godot.MultiplayerSpawner) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6951, "MultiplayerSpawner", "get_spawn_limit", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn MultiplayerSpawner.set_spawn_limit(this: godot.MultiplayerSpawner, limit: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [limit.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6952, "MultiplayerSpawner", "set_spawn_limit", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiplayerSpawner.get_spawn_function(this: godot.MultiplayerSpawner) -> godot.Callable needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(6953, "MultiplayerSpawner", "get_spawn_function", 1307783378, this.pointer, engine_args, engine_offsets, 25, mut engine_ret)
+    godot.Callable.from_raw_words(engine_ret)
+}
+
+pub fn MultiplayerSpawner.set_spawn_function(this: godot.MultiplayerSpawner, spawn_function: godot.Callable) needs { godot.Engine } {
+    let spawn_function_words = spawn_function.raw_words()
+    let engine_args: [u64; 2] = [spawn_function_words[0], spawn_function_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6954, "MultiplayerSpawner", "set_spawn_function", 1611583062, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

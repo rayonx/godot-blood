@@ -1,0 +1,831 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct Timer { priv pointer: u64 }
+
+impl godot.EngineObject for Timer {
+    fn class_slot() -> u32 { 844 }
+    fn class_name() -> str { "Timer" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> Timer { godot.Timer { pointer: address } }
+}
+
+impl godot.Handle for Timer {
+    fn object_address(this: Timer) -> u64 { this.pointer }
+}
+
+impl IsNode for Timer {}
+
+pub fn Timer.as_node(this: godot.Timer) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn Timer.as_object(this: godot.Timer) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn Timer.is_null(this: godot.Timer) -> bool { this.pointer == 0 }
+
+pub fn Timer.cast<T: ?Discard + godot.EngineObject>(this: godot.Timer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Timer.new() -> godot.Timer needs { godot.Engine } {
+    godot.Timer.from_address(godot.Classes.create("Timer"))
+}
+
+pub fn Timer.free(this: godot.Timer) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct Timer.TimerProcessCallback { pub value: i64 }
+
+pub const Timer.TIMER_PROCESS_PHYSICS: godot.Timer.TimerProcessCallback = godot.Timer.TimerProcessCallback { value: 0 }
+pub const Timer.TIMER_PROCESS_IDLE: godot.Timer.TimerProcessCallback = godot.Timer.TimerProcessCallback { value: 1 }
+
+pub fn Timer.set_wait_time(this: godot.Timer, time_sec: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [time_sec.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13913, "Timer", "set_wait_time", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Timer.get_wait_time(this: godot.Timer) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13914, "Timer", "get_wait_time", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Timer.set_one_shot(this: godot.Timer, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13915, "Timer", "set_one_shot", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Timer.is_one_shot(this: godot.Timer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13916, "Timer", "is_one_shot", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Timer.set_autostart(this: godot.Timer, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13917, "Timer", "set_autostart", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Timer.has_autostart(this: godot.Timer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13918, "Timer", "has_autostart", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Timer.start(this: godot.Timer, time_sec: f64 = -1.0) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [time_sec.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13919, "Timer", "start", 1392008558, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Timer.stop(this: godot.Timer) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13920, "Timer", "stop", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Timer.set_paused(this: godot.Timer, paused: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if paused { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13921, "Timer", "set_paused", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Timer.is_paused(this: godot.Timer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13922, "Timer", "is_paused", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Timer.set_ignore_time_scale(this: godot.Timer, ignore: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if ignore { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13923, "Timer", "set_ignore_time_scale", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Timer.is_ignoring_time_scale(this: godot.Timer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13924, "Timer", "is_ignoring_time_scale", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Timer.is_stopped(this: godot.Timer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13925, "Timer", "is_stopped", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Timer.get_time_left(this: godot.Timer) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13926, "Timer", "get_time_left", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Timer.set_timer_process_callback(this: godot.Timer, callback: godot.Timer.TimerProcessCallback) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [callback.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13927, "Timer", "set_timer_process_callback", 3469495063, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Timer.get_timer_process_callback(this: godot.Timer) -> godot.Timer.TimerProcessCallback needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13928, "Timer", "get_timer_process_callback", 2672570227, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Timer.TimerProcessCallback { value: engine_ret[0].to_i64() }
+}
+
+pub fn Timer.add_sibling<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Timer, sibling: A, force_readable_name: bool = false) needs { godot.Engine } {
+    this.as_node().add_sibling(sibling, force_readable_name)
+}
+
+pub fn Timer.set_name<A: ?Discard + godot.Text>(this: godot.Timer, name: A) needs { godot.Engine } {
+    this.as_node().set_name(name)
+}
+
+pub fn Timer.get_name(this: godot.Timer) -> godot.StringName needs { godot.Engine } {
+    this.as_node().get_name()
+}
+
+pub fn Timer.add_child<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Timer, node: A, force_readable_name: bool = false, internal: godot.Node.InternalMode = godot.Node.INTERNAL_MODE_DISABLED) needs { godot.Engine } {
+    this.as_node().add_child(node, force_readable_name, internal)
+}
+
+pub fn Timer.remove_child<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Timer, node: A) needs { godot.Engine } {
+    this.as_node().remove_child(node)
+}
+
+pub fn Timer.reparent<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Timer, new_parent: A, keep_global_transform: bool = true) needs { godot.Engine } {
+    this.as_node().reparent(new_parent, keep_global_transform)
+}
+
+pub fn Timer.get_child_count(this: godot.Timer, include_internal: bool = false) -> i64 needs { godot.Engine } {
+    this.as_node().get_child_count(include_internal)
+}
+
+pub fn Timer.get_children(this: godot.Timer, include_internal: bool = false) -> godot.Array needs { godot.Engine } {
+    this.as_node().get_children(include_internal)
+}
+
+pub fn Timer.get_child(this: godot.Timer, idx: i64, include_internal: bool = false) -> godot.Node needs { godot.Engine } {
+    this.as_node().get_child(idx, include_internal)
+}
+
+pub fn Timer.has_node<A: ?Discard + godot.Text>(this: godot.Timer, path: A) -> bool needs { godot.Engine } {
+    this.as_node().has_node(path)
+}
+
+pub fn Timer.get_node<A: ?Discard + godot.Text>(this: godot.Timer, path: A) -> godot.Node needs { godot.Engine } {
+    this.as_node().get_node(path)
+}
+
+pub fn Timer.get_node_or_null<A: ?Discard + godot.Text>(this: godot.Timer, path: A) -> godot.Node needs { godot.Engine } {
+    this.as_node().get_node_or_null(path)
+}
+
+pub fn Timer.get_parent(this: godot.Timer) -> godot.Node needs { godot.Engine } {
+    this.as_node().get_parent()
+}
+
+pub fn Timer.find_child<A: ?Discard + godot.Text>(this: godot.Timer, pattern: A, recursive: bool = true, owned: bool = true) -> godot.Node needs { godot.Engine } {
+    this.as_node().find_child(pattern, recursive, owned)
+}
+
+pub fn Timer.find_children<A: ?Discard + godot.Text>(this: godot.Timer, pattern: A, r#type: str = "", recursive: bool = true, owned: bool = true) -> godot.Array needs { godot.Engine } {
+    this.as_node().find_children(pattern, r#type, recursive, owned)
+}
+
+pub fn Timer.find_parent<A: ?Discard + godot.Text>(this: godot.Timer, pattern: A) -> godot.Node needs { godot.Engine } {
+    this.as_node().find_parent(pattern)
+}
+
+pub fn Timer.has_node_and_resource<A: ?Discard + godot.Text>(this: godot.Timer, path: A) -> bool needs { godot.Engine } {
+    this.as_node().has_node_and_resource(path)
+}
+
+pub fn Timer.get_node_and_resource<A: ?Discard + godot.Text>(this: godot.Timer, path: A) -> godot.Array needs { godot.Engine } {
+    this.as_node().get_node_and_resource(path)
+}
+
+pub fn Timer.is_inside_tree(this: godot.Timer) -> bool needs { godot.Engine } {
+    this.as_node().is_inside_tree()
+}
+
+pub fn Timer.is_part_of_edited_scene(this: godot.Timer) -> bool needs { godot.Engine } {
+    this.as_node().is_part_of_edited_scene()
+}
+
+pub fn Timer.is_ancestor_of<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Timer, node: A) -> bool needs { godot.Engine } {
+    this.as_node().is_ancestor_of(node)
+}
+
+pub fn Timer.is_greater_than<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Timer, node: A) -> bool needs { godot.Engine } {
+    this.as_node().is_greater_than(node)
+}
+
+pub fn Timer.get_path(this: godot.Timer) -> godot.NodePath needs { godot.Engine } {
+    this.as_node().get_path()
+}
+
+pub fn Timer.get_path_to<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Timer, node: A, use_unique_path: bool = false) -> godot.NodePath needs { godot.Engine } {
+    this.as_node().get_path_to(node, use_unique_path)
+}
+
+pub fn Timer.add_to_group<A: ?Discard + godot.Text>(this: godot.Timer, group: A, persistent: bool = false) needs { godot.Engine } {
+    this.as_node().add_to_group(group, persistent)
+}
+
+pub fn Timer.remove_from_group<A: ?Discard + godot.Text>(this: godot.Timer, group: A) needs { godot.Engine } {
+    this.as_node().remove_from_group(group)
+}
+
+pub fn Timer.is_in_group<A: ?Discard + godot.Text>(this: godot.Timer, group: A) -> bool needs { godot.Engine } {
+    this.as_node().is_in_group(group)
+}
+
+pub fn Timer.move_child<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Timer, child_node: A, to_index: i64) needs { godot.Engine } {
+    this.as_node().move_child(child_node, to_index)
+}
+
+pub fn Timer.get_groups(this: godot.Timer) -> godot.Array needs { godot.Engine } {
+    this.as_node().get_groups()
+}
+
+pub fn Timer.set_owner<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Timer, owner: A) needs { godot.Engine } {
+    this.as_node().set_owner(owner)
+}
+
+pub fn Timer.get_owner(this: godot.Timer) -> godot.Node needs { godot.Engine } {
+    this.as_node().get_owner()
+}
+
+pub fn Timer.get_index(this: godot.Timer, include_internal: bool = false) -> i64 needs { godot.Engine } {
+    this.as_node().get_index(include_internal)
+}
+
+pub fn Timer.print_tree(this: godot.Timer) needs { godot.Engine } {
+    this.as_node().print_tree()
+}
+
+pub fn Timer.print_tree_pretty(this: godot.Timer) needs { godot.Engine } {
+    this.as_node().print_tree_pretty()
+}
+
+pub fn Timer.get_tree_string(this: godot.Timer) -> godot.GString needs { godot.Engine } {
+    this.as_node().get_tree_string()
+}
+
+pub fn Timer.get_tree_string_pretty(this: godot.Timer) -> godot.GString needs { godot.Engine } {
+    this.as_node().get_tree_string_pretty()
+}
+
+pub fn Timer.set_scene_file_path<A: ?Discard + godot.Text>(this: godot.Timer, scene_file_path: A) needs { godot.Engine } {
+    this.as_node().set_scene_file_path(scene_file_path)
+}
+
+pub fn Timer.get_scene_file_path(this: godot.Timer) -> godot.GString needs { godot.Engine } {
+    this.as_node().get_scene_file_path()
+}
+
+pub fn Timer.propagate_notification(this: godot.Timer, what: i64) needs { godot.Engine } {
+    this.as_node().propagate_notification(what)
+}
+
+pub fn Timer.propagate_call<A: ?Discard + godot.Text>(this: godot.Timer, method: A, args: Option<view godot.Array> = .None, parent_first: bool = false) needs { godot.Engine } {
+    this.as_node().propagate_call(method, args, parent_first)
+}
+
+pub fn Timer.set_physics_process(this: godot.Timer, enable: bool) needs { godot.Engine } {
+    this.as_node().set_physics_process(enable)
+}
+
+pub fn Timer.get_physics_process_delta_time(this: godot.Timer) -> f64 needs { godot.Engine } {
+    this.as_node().get_physics_process_delta_time()
+}
+
+pub fn Timer.is_physics_processing(this: godot.Timer) -> bool needs { godot.Engine } {
+    this.as_node().is_physics_processing()
+}
+
+pub fn Timer.get_process_delta_time(this: godot.Timer) -> f64 needs { godot.Engine } {
+    this.as_node().get_process_delta_time()
+}
+
+pub fn Timer.set_process(this: godot.Timer, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process(enable)
+}
+
+pub fn Timer.set_process_priority(this: godot.Timer, priority: i64) needs { godot.Engine } {
+    this.as_node().set_process_priority(priority)
+}
+
+pub fn Timer.get_process_priority(this: godot.Timer) -> i64 needs { godot.Engine } {
+    this.as_node().get_process_priority()
+}
+
+pub fn Timer.set_physics_process_priority(this: godot.Timer, priority: i64) needs { godot.Engine } {
+    this.as_node().set_physics_process_priority(priority)
+}
+
+pub fn Timer.get_physics_process_priority(this: godot.Timer) -> i64 needs { godot.Engine } {
+    this.as_node().get_physics_process_priority()
+}
+
+pub fn Timer.is_processing(this: godot.Timer) -> bool needs { godot.Engine } {
+    this.as_node().is_processing()
+}
+
+pub fn Timer.set_process_input(this: godot.Timer, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process_input(enable)
+}
+
+pub fn Timer.is_processing_input(this: godot.Timer) -> bool needs { godot.Engine } {
+    this.as_node().is_processing_input()
+}
+
+pub fn Timer.set_process_shortcut_input(this: godot.Timer, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process_shortcut_input(enable)
+}
+
+pub fn Timer.is_processing_shortcut_input(this: godot.Timer) -> bool needs { godot.Engine } {
+    this.as_node().is_processing_shortcut_input()
+}
+
+pub fn Timer.set_process_unhandled_input(this: godot.Timer, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process_unhandled_input(enable)
+}
+
+pub fn Timer.is_processing_unhandled_input(this: godot.Timer) -> bool needs { godot.Engine } {
+    this.as_node().is_processing_unhandled_input()
+}
+
+pub fn Timer.set_process_unhandled_key_input(this: godot.Timer, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process_unhandled_key_input(enable)
+}
+
+pub fn Timer.is_processing_unhandled_key_input(this: godot.Timer) -> bool needs { godot.Engine } {
+    this.as_node().is_processing_unhandled_key_input()
+}
+
+pub fn Timer.set_process_mode(this: godot.Timer, mode: godot.Node.ProcessMode) needs { godot.Engine } {
+    this.as_node().set_process_mode(mode)
+}
+
+pub fn Timer.get_process_mode(this: godot.Timer) -> godot.Node.ProcessMode needs { godot.Engine } {
+    this.as_node().get_process_mode()
+}
+
+pub fn Timer.can_process(this: godot.Timer) -> bool needs { godot.Engine } {
+    this.as_node().can_process()
+}
+
+pub fn Timer.set_process_thread_group(this: godot.Timer, mode: godot.Node.ProcessThreadGroup) needs { godot.Engine } {
+    this.as_node().set_process_thread_group(mode)
+}
+
+pub fn Timer.get_process_thread_group(this: godot.Timer) -> godot.Node.ProcessThreadGroup needs { godot.Engine } {
+    this.as_node().get_process_thread_group()
+}
+
+pub fn Timer.set_process_thread_messages(this: godot.Timer, flags: godot.Node.ProcessThreadMessages) needs { godot.Engine } {
+    this.as_node().set_process_thread_messages(flags)
+}
+
+pub fn Timer.get_process_thread_messages(this: godot.Timer) -> godot.Node.ProcessThreadMessages needs { godot.Engine } {
+    this.as_node().get_process_thread_messages()
+}
+
+pub fn Timer.set_process_thread_group_order(this: godot.Timer, order: i64) needs { godot.Engine } {
+    this.as_node().set_process_thread_group_order(order)
+}
+
+pub fn Timer.get_process_thread_group_order(this: godot.Timer) -> i64 needs { godot.Engine } {
+    this.as_node().get_process_thread_group_order()
+}
+
+pub fn Timer.queue_accessibility_update(this: godot.Timer) needs { godot.Engine } {
+    this.as_node().queue_accessibility_update()
+}
+
+pub fn Timer.get_accessibility_element(this: godot.Timer) -> godot.RID needs { godot.Engine } {
+    this.as_node().get_accessibility_element()
+}
+
+pub fn Timer.set_display_folded(this: godot.Timer, fold: bool) needs { godot.Engine } {
+    this.as_node().set_display_folded(fold)
+}
+
+pub fn Timer.is_displayed_folded(this: godot.Timer) -> bool needs { godot.Engine } {
+    this.as_node().is_displayed_folded()
+}
+
+pub fn Timer.set_process_internal(this: godot.Timer, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process_internal(enable)
+}
+
+pub fn Timer.is_processing_internal(this: godot.Timer) -> bool needs { godot.Engine } {
+    this.as_node().is_processing_internal()
+}
+
+pub fn Timer.set_physics_process_internal(this: godot.Timer, enable: bool) needs { godot.Engine } {
+    this.as_node().set_physics_process_internal(enable)
+}
+
+pub fn Timer.is_physics_processing_internal(this: godot.Timer) -> bool needs { godot.Engine } {
+    this.as_node().is_physics_processing_internal()
+}
+
+pub fn Timer.set_physics_interpolation_mode(this: godot.Timer, mode: godot.Node.PhysicsInterpolationMode) needs { godot.Engine } {
+    this.as_node().set_physics_interpolation_mode(mode)
+}
+
+pub fn Timer.get_physics_interpolation_mode(this: godot.Timer) -> godot.Node.PhysicsInterpolationMode needs { godot.Engine } {
+    this.as_node().get_physics_interpolation_mode()
+}
+
+pub fn Timer.is_physics_interpolated(this: godot.Timer) -> bool needs { godot.Engine } {
+    this.as_node().is_physics_interpolated()
+}
+
+pub fn Timer.is_physics_interpolated_and_enabled(this: godot.Timer) -> bool needs { godot.Engine } {
+    this.as_node().is_physics_interpolated_and_enabled()
+}
+
+pub fn Timer.reset_physics_interpolation(this: godot.Timer) needs { godot.Engine } {
+    this.as_node().reset_physics_interpolation()
+}
+
+pub fn Timer.set_auto_translate_mode(this: godot.Timer, mode: godot.Node.AutoTranslateMode) needs { godot.Engine } {
+    this.as_node().set_auto_translate_mode(mode)
+}
+
+pub fn Timer.get_auto_translate_mode(this: godot.Timer) -> godot.Node.AutoTranslateMode needs { godot.Engine } {
+    this.as_node().get_auto_translate_mode()
+}
+
+pub fn Timer.can_auto_translate(this: godot.Timer) -> bool needs { godot.Engine } {
+    this.as_node().can_auto_translate()
+}
+
+pub fn Timer.set_translation_domain_inherited(this: godot.Timer) needs { godot.Engine } {
+    this.as_node().set_translation_domain_inherited()
+}
+
+pub fn Timer.get_window(this: godot.Timer) -> godot.Window needs { godot.Engine } {
+    this.as_node().get_window()
+}
+
+pub fn Timer.get_last_exclusive_window(this: godot.Timer) -> godot.Window needs { godot.Engine } {
+    this.as_node().get_last_exclusive_window()
+}
+
+pub fn Timer.get_tree(this: godot.Timer) -> godot.SceneTree needs { godot.Engine } {
+    this.as_node().get_tree()
+}
+
+pub fn Timer.create_tween(this: godot.Timer) -> godot.Tween needs { godot.Engine } {
+    this.as_node().create_tween()
+}
+
+pub fn Timer.duplicate(this: godot.Timer, flags: i64 = 15) -> godot.Node needs { godot.Engine } {
+    this.as_node().duplicate(flags)
+}
+
+pub fn Timer.replace_by<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Timer, node: A, keep_groups: bool = false) needs { godot.Engine } {
+    this.as_node().replace_by(node, keep_groups)
+}
+
+pub fn Timer.set_scene_instance_load_placeholder(this: godot.Timer, load_placeholder: bool) needs { godot.Engine } {
+    this.as_node().set_scene_instance_load_placeholder(load_placeholder)
+}
+
+pub fn Timer.get_scene_instance_load_placeholder(this: godot.Timer) -> bool needs { godot.Engine } {
+    this.as_node().get_scene_instance_load_placeholder()
+}
+
+pub fn Timer.set_editable_instance<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Timer, node: A, is_editable: bool) needs { godot.Engine } {
+    this.as_node().set_editable_instance(node, is_editable)
+}
+
+pub fn Timer.is_editable_instance<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Timer, node: A) -> bool needs { godot.Engine } {
+    this.as_node().is_editable_instance(node)
+}
+
+pub fn Timer.get_viewport(this: godot.Timer) -> godot.Viewport needs { godot.Engine } {
+    this.as_node().get_viewport()
+}
+
+pub fn Timer.queue_free(this: godot.Timer) needs { godot.Engine } {
+    this.as_node().queue_free()
+}
+
+pub fn Timer.request_ready(this: godot.Timer) needs { godot.Engine } {
+    this.as_node().request_ready()
+}
+
+pub fn Timer.is_node_ready(this: godot.Timer) -> bool needs { godot.Engine } {
+    this.as_node().is_node_ready()
+}
+
+pub fn Timer.set_multiplayer_authority(this: godot.Timer, id: i64, recursive: bool = true) needs { godot.Engine } {
+    this.as_node().set_multiplayer_authority(id, recursive)
+}
+
+pub fn Timer.get_multiplayer_authority(this: godot.Timer) -> i64 needs { godot.Engine } {
+    this.as_node().get_multiplayer_authority()
+}
+
+pub fn Timer.is_multiplayer_authority(this: godot.Timer) -> bool needs { godot.Engine } {
+    this.as_node().is_multiplayer_authority()
+}
+
+pub fn Timer.get_multiplayer(this: godot.Timer) -> godot.MultiplayerAPI needs { godot.Engine } {
+    this.as_node().get_multiplayer()
+}
+
+pub fn Timer.rpc_config<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Timer, method: A, config: B) needs { godot.Engine } {
+    this.as_node().rpc_config(method, config)
+}
+
+pub fn Timer.get_node_rpc_config(this: godot.Timer) -> godot.Variant needs { godot.Engine } {
+    this.as_node().get_node_rpc_config()
+}
+
+pub fn Timer.set_editor_description<A: ?Discard + godot.Text>(this: godot.Timer, editor_description: A) needs { godot.Engine } {
+    this.as_node().set_editor_description(editor_description)
+}
+
+pub fn Timer.get_editor_description(this: godot.Timer) -> godot.GString needs { godot.Engine } {
+    this.as_node().get_editor_description()
+}
+
+pub fn Timer.set_unique_name_in_owner(this: godot.Timer, enable: bool) needs { godot.Engine } {
+    this.as_node().set_unique_name_in_owner(enable)
+}
+
+pub fn Timer.is_unique_name_in_owner(this: godot.Timer) -> bool needs { godot.Engine } {
+    this.as_node().is_unique_name_in_owner()
+}
+
+pub fn Timer.atr<A: ?Discard + godot.Text>(this: godot.Timer, message: A, context: str = "") -> godot.GString needs { godot.Engine } {
+    this.as_node().atr(message, context)
+}
+
+pub fn Timer.atr_n<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.Timer, message: A, plural_message: B, n: i64, context: str = "") -> godot.GString needs { godot.Engine } {
+    this.as_node().atr_n(message, plural_message, n, context)
+}
+
+pub fn Timer.rpc<A: ?Discard + godot.Argument>(this: godot.Timer, method: A, extra_args: [godot.Arg]) -> godot.Error needs { godot.Engine } {
+    this.as_node().rpc(method, extra_args)
+}
+
+pub fn Timer.rpc_id<A: ?Discard + godot.Argument, B: ?Discard + godot.Argument>(this: godot.Timer, peer_id: A, method: B, extra_args: [godot.Arg]) -> godot.Error needs { godot.Engine } {
+    this.as_node().rpc_id(peer_id, method, extra_args)
+}
+
+pub fn Timer.update_configuration_warnings(this: godot.Timer) needs { godot.Engine } {
+    this.as_node().update_configuration_warnings()
+}
+
+pub fn Timer.call_deferred_thread_group<A: ?Discard + godot.Argument>(this: godot.Timer, method: A, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    this.as_node().call_deferred_thread_group(method, extra_args)
+}
+
+pub fn Timer.set_deferred_thread_group<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Timer, property: A, value: B) needs { godot.Engine } {
+    this.as_node().set_deferred_thread_group(property, value)
+}
+
+pub fn Timer.notify_deferred_thread_group(this: godot.Timer, what: i64) needs { godot.Engine } {
+    this.as_node().notify_deferred_thread_group(what)
+}
+
+pub fn Timer.call_thread_safe<A: ?Discard + godot.Argument>(this: godot.Timer, method: A, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    this.as_node().call_thread_safe(method, extra_args)
+}
+
+pub fn Timer.set_thread_safe<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Timer, property: A, value: B) needs { godot.Engine } {
+    this.as_node().set_thread_safe(property, value)
+}
+
+pub fn Timer.notify_thread_safe(this: godot.Timer, what: i64) needs { godot.Engine } {
+    this.as_node().notify_thread_safe(what)
+}
+
+pub fn Timer.get_class(this: godot.Timer) -> godot.GString needs { godot.Engine } {
+    this.as_object().get_class()
+}
+
+pub fn Timer.is_class<A: ?Discard + godot.Text>(this: godot.Timer, class: A) -> bool needs { godot.Engine } {
+    this.as_object().is_class(class)
+}
+
+pub fn Timer.set<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Timer, property: A, value: B) needs { godot.Engine } {
+    this.as_object().set(property, value)
+}
+
+pub fn Timer.get<A: ?Discard + godot.Text>(this: godot.Timer, property: A) -> godot.Variant needs { godot.Engine } {
+    this.as_object().get(property)
+}
+
+pub fn Timer.set_indexed<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Timer, property_path: A, value: B) needs { godot.Engine } {
+    this.as_object().set_indexed(property_path, value)
+}
+
+pub fn Timer.get_indexed<A: ?Discard + godot.Text>(this: godot.Timer, property_path: A) -> godot.Variant needs { godot.Engine } {
+    this.as_object().get_indexed(property_path)
+}
+
+pub fn Timer.get_property_list(this: godot.Timer) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_property_list()
+}
+
+pub fn Timer.get_method_list(this: godot.Timer) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_method_list()
+}
+
+pub fn Timer.property_can_revert<A: ?Discard + godot.Text>(this: godot.Timer, property: A) -> bool needs { godot.Engine } {
+    this.as_object().property_can_revert(property)
+}
+
+pub fn Timer.property_get_revert<A: ?Discard + godot.Text>(this: godot.Timer, property: A) -> godot.Variant needs { godot.Engine } {
+    this.as_object().property_get_revert(property)
+}
+
+pub fn Timer.notification(this: godot.Timer, what: i64, reversed: bool = false) needs { godot.Engine } {
+    this.as_object().notification(what, reversed)
+}
+
+pub fn Timer.to_string(this: godot.Timer) -> godot.GString needs { godot.Engine } {
+    this.as_object().to_string()
+}
+
+pub fn Timer.get_instance_id(this: godot.Timer) -> i64 needs { godot.Engine } {
+    this.as_object().get_instance_id()
+}
+
+pub fn Timer.set_script<A: ?Discard + godot.Argument>(this: godot.Timer, script: A) needs { godot.Engine } {
+    this.as_object().set_script(script)
+}
+
+pub fn Timer.get_script(this: godot.Timer) -> godot.Variant needs { godot.Engine } {
+    this.as_object().get_script()
+}
+
+pub fn Timer.set_meta<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Timer, name: A, value: B) needs { godot.Engine } {
+    this.as_object().set_meta(name, value)
+}
+
+pub fn Timer.remove_meta<A: ?Discard + godot.Text>(this: godot.Timer, name: A) needs { godot.Engine } {
+    this.as_object().remove_meta(name)
+}
+
+pub fn Timer.get_meta<A: ?Discard + godot.Text>(this: godot.Timer, name: A, r#default: Option<view godot.Variant> = .None) -> godot.Variant needs { godot.Engine } {
+    this.as_object().get_meta(name, r#default)
+}
+
+pub fn Timer.has_meta<A: ?Discard + godot.Text>(this: godot.Timer, name: A) -> bool needs { godot.Engine } {
+    this.as_object().has_meta(name)
+}
+
+pub fn Timer.get_meta_list(this: godot.Timer) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_meta_list()
+}
+
+pub fn Timer.add_user_signal<A: ?Discard + godot.Text>(this: godot.Timer, signal: A, arguments: Option<view godot.Array> = .None) needs { godot.Engine } {
+    this.as_object().add_user_signal(signal, arguments)
+}
+
+pub fn Timer.has_user_signal<A: ?Discard + godot.Text>(this: godot.Timer, signal: A) -> bool needs { godot.Engine } {
+    this.as_object().has_user_signal(signal)
+}
+
+pub fn Timer.remove_user_signal<A: ?Discard + godot.Text>(this: godot.Timer, signal: A) needs { godot.Engine } {
+    this.as_object().remove_user_signal(signal)
+}
+
+pub fn Timer.emit_signal<A: ?Discard + godot.Argument>(this: godot.Timer, signal: A, extra_args: [godot.Arg]) -> godot.Error needs { godot.Engine } {
+    this.as_object().emit_signal(signal, extra_args)
+}
+
+pub fn Timer.call<A: ?Discard + godot.Argument>(this: godot.Timer, method: A, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    this.as_object().call(method, extra_args)
+}
+
+pub fn Timer.call_deferred<A: ?Discard + godot.Argument>(this: godot.Timer, method: A, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    this.as_object().call_deferred(method, extra_args)
+}
+
+pub fn Timer.set_deferred<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Timer, property: A, value: B) needs { godot.Engine } {
+    this.as_object().set_deferred(property, value)
+}
+
+pub fn Timer.callv<A: ?Discard + godot.Text>(this: godot.Timer, method: A, arg_array: godot.Array) -> godot.Variant needs { godot.Engine } {
+    this.as_object().callv(method, arg_array)
+}
+
+pub fn Timer.has_method<A: ?Discard + godot.Text>(this: godot.Timer, method: A) -> bool needs { godot.Engine } {
+    this.as_object().has_method(method)
+}
+
+pub fn Timer.get_method_argument_count<A: ?Discard + godot.Text>(this: godot.Timer, method: A) -> i64 needs { godot.Engine } {
+    this.as_object().get_method_argument_count(method)
+}
+
+pub fn Timer.has_signal<A: ?Discard + godot.Text>(this: godot.Timer, signal: A) -> bool needs { godot.Engine } {
+    this.as_object().has_signal(signal)
+}
+
+pub fn Timer.get_signal_list(this: godot.Timer) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_signal_list()
+}
+
+pub fn Timer.get_signal_connection_list<A: ?Discard + godot.Text>(this: godot.Timer, signal: A) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_signal_connection_list(signal)
+}
+
+pub fn Timer.get_incoming_connections(this: godot.Timer) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_incoming_connections()
+}
+
+pub fn Timer.connect<A: ?Discard + godot.Text>(this: godot.Timer, signal: A, callable: godot.Callable, flags: i64 = 0) -> godot.Error needs { godot.Engine } {
+    this.as_object().connect(signal, callable, flags)
+}
+
+pub fn Timer.disconnect<A: ?Discard + godot.Text>(this: godot.Timer, signal: A, callable: godot.Callable) needs { godot.Engine } {
+    this.as_object().disconnect(signal, callable)
+}
+
+pub fn Timer.is_connected<A: ?Discard + godot.Text>(this: godot.Timer, signal: A, callable: godot.Callable) -> bool needs { godot.Engine } {
+    this.as_object().is_connected(signal, callable)
+}
+
+pub fn Timer.has_connections<A: ?Discard + godot.Text>(this: godot.Timer, signal: A) -> bool needs { godot.Engine } {
+    this.as_object().has_connections(signal)
+}
+
+pub fn Timer.set_block_signals(this: godot.Timer, enable: bool) needs { godot.Engine } {
+    this.as_object().set_block_signals(enable)
+}
+
+pub fn Timer.is_blocking_signals(this: godot.Timer) -> bool needs { godot.Engine } {
+    this.as_object().is_blocking_signals()
+}
+
+pub fn Timer.notify_property_list_changed(this: godot.Timer) needs { godot.Engine } {
+    this.as_object().notify_property_list_changed()
+}
+
+pub fn Timer.set_message_translation(this: godot.Timer, enable: bool) needs { godot.Engine } {
+    this.as_object().set_message_translation(enable)
+}
+
+pub fn Timer.can_translate_messages(this: godot.Timer) -> bool needs { godot.Engine } {
+    this.as_object().can_translate_messages()
+}
+
+pub fn Timer.tr<A: ?Discard + godot.Text>(this: godot.Timer, message: A, context: str = "") -> godot.GString needs { godot.Engine } {
+    this.as_object().tr(message, context)
+}
+
+pub fn Timer.tr_n<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.Timer, message: A, plural_message: B, n: i64, context: str = "") -> godot.GString needs { godot.Engine } {
+    this.as_object().tr_n(message, plural_message, n, context)
+}
+
+pub fn Timer.get_translation_domain(this: godot.Timer) -> godot.StringName needs { godot.Engine } {
+    this.as_object().get_translation_domain()
+}
+
+pub fn Timer.set_translation_domain<A: ?Discard + godot.Text>(this: godot.Timer, domain: A) needs { godot.Engine } {
+    this.as_object().set_translation_domain(domain)
+}
+
+pub fn Timer.is_queued_for_deletion(this: godot.Timer) -> bool needs { godot.Engine } {
+    this.as_object().is_queued_for_deletion()
+}
+
+pub fn Timer.cancel_free(this: godot.Timer) needs { godot.Engine } {
+    this.as_object().cancel_free()
+}

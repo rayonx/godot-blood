@@ -1,0 +1,186 @@
+namespace godot
+
+pub linear struct MultiplayerPeer { priv parent: godot.PacketPeer }
+
+impl godot.EngineObject for MultiplayerPeer {
+    fn class_slot() -> u32 { 447 }
+    fn class_name() -> str { "MultiplayerPeer" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> MultiplayerPeer { godot.MultiplayerPeer { parent: godot.PacketPeer { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for MultiplayerPeer {
+    fn object_address(this: MultiplayerPeer) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsMultiplayerPeer {}
+
+impl IsMultiplayerPeer for godot.Null {}
+
+impl IsMultiplayerPeer for MultiplayerPeer {}
+
+pub fn MultiplayerPeer.as_packet_peer(this: godot.MultiplayerPeer) -> view godot.PacketPeer { this.parent }
+
+pub fn MultiplayerPeer.as_ref_counted(this: godot.MultiplayerPeer) -> view godot.RefCounted { this.parent.parent }
+
+pub fn MultiplayerPeer.as_object(this: godot.MultiplayerPeer) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn MultiplayerPeer.is_null(this: godot.MultiplayerPeer) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn MultiplayerPeer.cast<T: ?Discard + godot.EngineObject>(this: godot.MultiplayerPeer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn MultiplayerPeer.retain(this: godot.MultiplayerPeer) -> godot.MultiplayerPeer needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.MultiplayerPeer.from_address(this.parent.parent.pointer)
+}
+
+pub fn MultiplayerPeer.release(move this: godot.MultiplayerPeer) needs { godot.Engine } {
+    let MultiplayerPeer { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct MultiplayerPeer.ConnectionStatus { pub value: i64 }
+
+pub const MultiplayerPeer.CONNECTION_DISCONNECTED: godot.MultiplayerPeer.ConnectionStatus = godot.MultiplayerPeer.ConnectionStatus { value: 0 }
+pub const MultiplayerPeer.CONNECTION_CONNECTING: godot.MultiplayerPeer.ConnectionStatus = godot.MultiplayerPeer.ConnectionStatus { value: 1 }
+pub const MultiplayerPeer.CONNECTION_CONNECTED: godot.MultiplayerPeer.ConnectionStatus = godot.MultiplayerPeer.ConnectionStatus { value: 2 }
+
+@derive(Copy, Eq)
+pub struct MultiplayerPeer.TransferMode { pub value: i64 }
+
+pub const MultiplayerPeer.TRANSFER_MODE_UNRELIABLE: godot.MultiplayerPeer.TransferMode = godot.MultiplayerPeer.TransferMode { value: 0 }
+pub const MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED: godot.MultiplayerPeer.TransferMode = godot.MultiplayerPeer.TransferMode { value: 1 }
+pub const MultiplayerPeer.TRANSFER_MODE_RELIABLE: godot.MultiplayerPeer.TransferMode = godot.MultiplayerPeer.TransferMode { value: 2 }
+
+pub const MultiplayerPeer.TARGET_PEER_BROADCAST: i64 = 0
+pub const MultiplayerPeer.TARGET_PEER_SERVER: i64 = 1
+
+pub fn MultiplayerPeer.set_transfer_channel(this: godot.MultiplayerPeer, channel: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [channel.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6927, "MultiplayerPeer", "set_transfer_channel", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiplayerPeer.get_transfer_channel(this: godot.MultiplayerPeer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6928, "MultiplayerPeer", "get_transfer_channel", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn MultiplayerPeer.set_transfer_mode(this: godot.MultiplayerPeer, mode: godot.MultiplayerPeer.TransferMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6929, "MultiplayerPeer", "set_transfer_mode", 950411049, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiplayerPeer.get_transfer_mode(this: godot.MultiplayerPeer) -> godot.MultiplayerPeer.TransferMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6930, "MultiplayerPeer", "get_transfer_mode", 3369852622, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.MultiplayerPeer.TransferMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn MultiplayerPeer.set_target_peer(this: godot.MultiplayerPeer, id: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6931, "MultiplayerPeer", "set_target_peer", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiplayerPeer.get_packet_peer(this: godot.MultiplayerPeer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6932, "MultiplayerPeer", "get_packet_peer", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn MultiplayerPeer.get_packet_channel(this: godot.MultiplayerPeer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6933, "MultiplayerPeer", "get_packet_channel", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn MultiplayerPeer.get_packet_mode(this: godot.MultiplayerPeer) -> godot.MultiplayerPeer.TransferMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6934, "MultiplayerPeer", "get_packet_mode", 3369852622, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.MultiplayerPeer.TransferMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn MultiplayerPeer.poll(this: godot.MultiplayerPeer) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6935, "MultiplayerPeer", "poll", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiplayerPeer.close(this: godot.MultiplayerPeer) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6936, "MultiplayerPeer", "close", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiplayerPeer.disconnect_peer(this: godot.MultiplayerPeer, peer: i64, force: bool = false) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [peer.to_u64(), if force { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6937, "MultiplayerPeer", "disconnect_peer", 4023243586, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiplayerPeer.get_connection_status(this: godot.MultiplayerPeer) -> godot.MultiplayerPeer.ConnectionStatus needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6938, "MultiplayerPeer", "get_connection_status", 2147374275, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.MultiplayerPeer.ConnectionStatus { value: engine_ret[0].to_i64() }
+}
+
+pub fn MultiplayerPeer.get_unique_id(this: godot.MultiplayerPeer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6939, "MultiplayerPeer", "get_unique_id", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn MultiplayerPeer.generate_unique_id(this: godot.MultiplayerPeer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6940, "MultiplayerPeer", "generate_unique_id", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn MultiplayerPeer.set_refuse_new_connections(this: godot.MultiplayerPeer, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6941, "MultiplayerPeer", "set_refuse_new_connections", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiplayerPeer.is_refusing_new_connections(this: godot.MultiplayerPeer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6942, "MultiplayerPeer", "is_refusing_new_connections", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn MultiplayerPeer.is_server_relay_supported(this: godot.MultiplayerPeer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6943, "MultiplayerPeer", "is_server_relay_supported", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

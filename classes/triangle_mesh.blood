@@ -1,0 +1,79 @@
+namespace godot
+
+pub linear struct TriangleMesh { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for TriangleMesh {
+    fn class_slot() -> u32 { 852 }
+    fn class_name() -> str { "TriangleMesh" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> TriangleMesh { godot.TriangleMesh { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for TriangleMesh {
+    fn object_address(this: TriangleMesh) -> u64 { this.parent.pointer }
+}
+
+pub trait IsTriangleMesh {}
+
+impl IsTriangleMesh for godot.Null {}
+
+impl IsTriangleMesh for TriangleMesh {}
+
+pub fn TriangleMesh.as_ref_counted(this: godot.TriangleMesh) -> view godot.RefCounted { this.parent }
+
+pub fn TriangleMesh.as_object(this: godot.TriangleMesh) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn TriangleMesh.is_null(this: godot.TriangleMesh) -> bool { this.parent.pointer == 0 }
+
+pub fn TriangleMesh.cast<T: ?Discard + godot.EngineObject>(this: godot.TriangleMesh) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn TriangleMesh.new() -> godot.TriangleMesh needs { godot.Engine } {
+    godot.TriangleMesh.from_address(godot.Classes.create("TriangleMesh"))
+}
+
+pub fn TriangleMesh.retain(this: godot.TriangleMesh) -> godot.TriangleMesh needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.TriangleMesh.from_address(this.parent.pointer)
+}
+
+pub fn TriangleMesh.release(move this: godot.TriangleMesh) needs { godot.Engine } {
+    let TriangleMesh { parent } = move this
+    parent.release()
+}
+
+pub fn TriangleMesh.create_from_faces(this: godot.TriangleMesh, faces: godot.PackedVector3Array) -> bool needs { godot.Engine } {
+    let faces_words = faces.raw_words()
+    let engine_args: [u64; 2] = [faces_words[0], faces_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14232, "TriangleMesh", "create_from_faces", 2637816732, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TriangleMesh.get_faces(this: godot.TriangleMesh) -> godot.PackedVector3Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(14233, "TriangleMesh", "get_faces", 497664490, this.parent.pointer, engine_args, engine_offsets, 36, mut engine_ret)
+    godot.PackedVector3Array.from_raw_words(engine_ret)
+}
+
+pub fn TriangleMesh.intersect_segment(this: godot.TriangleMesh, begin: godot.Vector3, end: godot.Vector3) -> godot.Dictionary needs { godot.Engine } {
+    let begin_words = begin.raw_words()
+    let end_words = end.raw_words()
+    let engine_args: [u64; 4] = [begin_words[0], begin_words[1], end_words[0], end_words[1]]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14234, "TriangleMesh", "intersect_segment", 3648293151, this.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn TriangleMesh.intersect_ray(this: godot.TriangleMesh, begin: godot.Vector3, dir: godot.Vector3) -> godot.Dictionary needs { godot.Engine } {
+    let begin_words = begin.raw_words()
+    let dir_words = dir.raw_words()
+    let engine_args: [u64; 4] = [begin_words[0], begin_words[1], dir_words[0], dir_words[1]]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14235, "TriangleMesh", "intersect_ray", 3648293151, this.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}

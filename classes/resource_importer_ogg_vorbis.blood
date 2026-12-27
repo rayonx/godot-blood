@@ -1,0 +1,57 @@
+namespace godot
+
+pub linear struct ResourceImporterOggVorbis { priv parent: godot.ResourceImporter }
+
+impl godot.EngineObject for ResourceImporterOggVorbis {
+    fn class_slot() -> u32 { 695 }
+    fn class_name() -> str { "ResourceImporterOggVorbis" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ResourceImporterOggVorbis { godot.ResourceImporterOggVorbis { parent: godot.ResourceImporter { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for ResourceImporterOggVorbis {
+    fn object_address(this: ResourceImporterOggVorbis) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn ResourceImporterOggVorbis.as_resource_importer(this: godot.ResourceImporterOggVorbis) -> view godot.ResourceImporter { this.parent }
+
+pub fn ResourceImporterOggVorbis.as_ref_counted(this: godot.ResourceImporterOggVorbis) -> view godot.RefCounted { this.parent.parent }
+
+pub fn ResourceImporterOggVorbis.as_object(this: godot.ResourceImporterOggVorbis) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn ResourceImporterOggVorbis.is_null(this: godot.ResourceImporterOggVorbis) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn ResourceImporterOggVorbis.cast<T: ?Discard + godot.EngineObject>(this: godot.ResourceImporterOggVorbis) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ResourceImporterOggVorbis.new() -> godot.ResourceImporterOggVorbis needs { godot.Engine } {
+    godot.ResourceImporterOggVorbis.from_address(godot.Classes.create("ResourceImporterOggVorbis"))
+}
+
+pub fn ResourceImporterOggVorbis.retain(this: godot.ResourceImporterOggVorbis) -> godot.ResourceImporterOggVorbis needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.ResourceImporterOggVorbis.from_address(this.parent.parent.pointer)
+}
+
+pub fn ResourceImporterOggVorbis.release(move this: godot.ResourceImporterOggVorbis) needs { godot.Engine } {
+    let ResourceImporterOggVorbis { parent } = move this
+    parent.release()
+}
+
+pub fn ResourceImporterOggVorbis.load_from_buffer(stream_data: godot.PackedByteArray) -> godot.AudioStreamOggVorbis needs { godot.Engine } {
+    let stream_data_words = stream_data.raw_words()
+    let engine_args: [u64; 2] = [stream_data_words[0], stream_data_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(11134, "ResourceImporterOggVorbis", "load_from_buffer", 354904730, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.AudioStreamOggVorbis.from_address(engine_ret[0])
+}
+
+pub fn ResourceImporterOggVorbis.load_from_file<A: ?Discard + godot.Text>(path: A) -> godot.AudioStreamOggVorbis needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(11135, "ResourceImporterOggVorbis", "load_from_file", 797568536, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.AudioStreamOggVorbis.from_address(engine_ret[0])
+}

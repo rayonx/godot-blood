@@ -1,0 +1,42 @@
+namespace godot
+
+pub linear struct EditorExportPlatformIOS { priv parent: godot.EditorExportPlatformAppleEmbedded }
+
+impl godot.EngineObject for EditorExportPlatformIOS {
+    fn class_slot() -> u32 { 222 }
+    fn class_name() -> str { "EditorExportPlatformIOS" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> EditorExportPlatformIOS { godot.EditorExportPlatformIOS { parent: godot.EditorExportPlatformAppleEmbedded { parent: godot.EditorExportPlatform { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for EditorExportPlatformIOS {
+    fn object_address(this: EditorExportPlatformIOS) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsEditorExportPlatform for EditorExportPlatformIOS {}
+
+pub fn EditorExportPlatformIOS.as_editor_export_platform_apple_embedded(this: godot.EditorExportPlatformIOS) -> view godot.EditorExportPlatformAppleEmbedded { this.parent }
+
+pub fn EditorExportPlatformIOS.as_editor_export_platform(this: godot.EditorExportPlatformIOS) -> view godot.EditorExportPlatform { this.parent.parent }
+
+pub fn EditorExportPlatformIOS.as_ref_counted(this: godot.EditorExportPlatformIOS) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn EditorExportPlatformIOS.as_object(this: godot.EditorExportPlatformIOS) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn EditorExportPlatformIOS.is_null(this: godot.EditorExportPlatformIOS) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn EditorExportPlatformIOS.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorExportPlatformIOS) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorExportPlatformIOS.new() -> godot.EditorExportPlatformIOS needs { godot.Engine } {
+    godot.EditorExportPlatformIOS.from_address(godot.Classes.create("EditorExportPlatformIOS"))
+}
+
+pub fn EditorExportPlatformIOS.retain(this: godot.EditorExportPlatformIOS) -> godot.EditorExportPlatformIOS needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.EditorExportPlatformIOS.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn EditorExportPlatformIOS.release(move this: godot.EditorExportPlatformIOS) needs { godot.Engine } {
+    let EditorExportPlatformIOS { parent } = move this
+    parent.release()
+}

@@ -1,0 +1,62 @@
+namespace godot
+
+pub linear struct VisualShaderNodeVectorBase { priv parent: godot.VisualShaderNode }
+
+impl godot.EngineObject for VisualShaderNodeVectorBase {
+    fn class_slot() -> u32 { 986 }
+    fn class_name() -> str { "VisualShaderNodeVectorBase" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> VisualShaderNodeVectorBase { godot.VisualShaderNodeVectorBase { parent: godot.VisualShaderNode { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for VisualShaderNodeVectorBase {
+    fn object_address(this: VisualShaderNodeVectorBase) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsVisualShaderNode for VisualShaderNodeVectorBase {}
+impl IsResource for VisualShaderNodeVectorBase {}
+
+pub fn VisualShaderNodeVectorBase.as_visual_shader_node(this: godot.VisualShaderNodeVectorBase) -> view godot.VisualShaderNode { this.parent }
+
+pub fn VisualShaderNodeVectorBase.as_resource(this: godot.VisualShaderNodeVectorBase) -> view godot.Resource { this.parent.parent }
+
+pub fn VisualShaderNodeVectorBase.as_ref_counted(this: godot.VisualShaderNodeVectorBase) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn VisualShaderNodeVectorBase.as_object(this: godot.VisualShaderNodeVectorBase) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn VisualShaderNodeVectorBase.is_null(this: godot.VisualShaderNodeVectorBase) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn VisualShaderNodeVectorBase.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeVectorBase) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn VisualShaderNodeVectorBase.retain(this: godot.VisualShaderNodeVectorBase) -> godot.VisualShaderNodeVectorBase needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.VisualShaderNodeVectorBase.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn VisualShaderNodeVectorBase.release(move this: godot.VisualShaderNodeVectorBase) needs { godot.Engine } {
+    let VisualShaderNodeVectorBase { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct VisualShaderNodeVectorBase.OpType { pub value: i64 }
+
+pub const VisualShaderNodeVectorBase.OP_TYPE_VECTOR_2D: godot.VisualShaderNodeVectorBase.OpType = godot.VisualShaderNodeVectorBase.OpType { value: 0 }
+pub const VisualShaderNodeVectorBase.OP_TYPE_VECTOR_3D: godot.VisualShaderNodeVectorBase.OpType = godot.VisualShaderNodeVectorBase.OpType { value: 1 }
+pub const VisualShaderNodeVectorBase.OP_TYPE_VECTOR_4D: godot.VisualShaderNodeVectorBase.OpType = godot.VisualShaderNodeVectorBase.OpType { value: 2 }
+pub const VisualShaderNodeVectorBase.OP_TYPE_MAX: godot.VisualShaderNodeVectorBase.OpType = godot.VisualShaderNodeVectorBase.OpType { value: 3 }
+
+pub fn VisualShaderNodeVectorBase.set_op_type(this: godot.VisualShaderNodeVectorBase, r#type: godot.VisualShaderNodeVectorBase.OpType) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#type.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14895, "VisualShaderNodeVectorBase", "set_op_type", 1692596998, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShaderNodeVectorBase.get_op_type(this: godot.VisualShaderNodeVectorBase) -> godot.VisualShaderNodeVectorBase.OpType needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14896, "VisualShaderNodeVectorBase", "get_op_type", 2568738462, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.VisualShaderNodeVectorBase.OpType { value: engine_ret[0].to_i64() }
+}

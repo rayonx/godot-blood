@@ -1,0 +1,239 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct HTTPRequest { priv pointer: u64 }
+
+impl godot.EngineObject for HTTPRequest {
+    fn class_slot() -> u32 { 351 }
+    fn class_name() -> str { "HTTPRequest" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> HTTPRequest { godot.HTTPRequest { pointer: address } }
+}
+
+impl godot.Handle for HTTPRequest {
+    fn object_address(this: HTTPRequest) -> u64 { this.pointer }
+}
+
+impl IsNode for HTTPRequest {}
+
+pub fn HTTPRequest.as_node(this: godot.HTTPRequest) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn HTTPRequest.as_object(this: godot.HTTPRequest) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn HTTPRequest.is_null(this: godot.HTTPRequest) -> bool { this.pointer == 0 }
+
+pub fn HTTPRequest.cast<T: ?Discard + godot.EngineObject>(this: godot.HTTPRequest) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn HTTPRequest.new() -> godot.HTTPRequest needs { godot.Engine } {
+    godot.HTTPRequest.from_address(godot.Classes.create("HTTPRequest"))
+}
+
+pub fn HTTPRequest.free(this: godot.HTTPRequest) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct HTTPRequest.Result { pub value: i64 }
+
+pub const HTTPRequest.RESULT_SUCCESS: godot.HTTPRequest.Result = godot.HTTPRequest.Result { value: 0 }
+pub const HTTPRequest.RESULT_CHUNKED_BODY_SIZE_MISMATCH: godot.HTTPRequest.Result = godot.HTTPRequest.Result { value: 1 }
+pub const HTTPRequest.RESULT_CANT_CONNECT: godot.HTTPRequest.Result = godot.HTTPRequest.Result { value: 2 }
+pub const HTTPRequest.RESULT_CANT_RESOLVE: godot.HTTPRequest.Result = godot.HTTPRequest.Result { value: 3 }
+pub const HTTPRequest.RESULT_CONNECTION_ERROR: godot.HTTPRequest.Result = godot.HTTPRequest.Result { value: 4 }
+pub const HTTPRequest.RESULT_TLS_HANDSHAKE_ERROR: godot.HTTPRequest.Result = godot.HTTPRequest.Result { value: 5 }
+pub const HTTPRequest.RESULT_NO_RESPONSE: godot.HTTPRequest.Result = godot.HTTPRequest.Result { value: 6 }
+pub const HTTPRequest.RESULT_BODY_SIZE_LIMIT_EXCEEDED: godot.HTTPRequest.Result = godot.HTTPRequest.Result { value: 7 }
+pub const HTTPRequest.RESULT_BODY_DECOMPRESS_FAILED: godot.HTTPRequest.Result = godot.HTTPRequest.Result { value: 8 }
+pub const HTTPRequest.RESULT_REQUEST_FAILED: godot.HTTPRequest.Result = godot.HTTPRequest.Result { value: 9 }
+pub const HTTPRequest.RESULT_DOWNLOAD_FILE_CANT_OPEN: godot.HTTPRequest.Result = godot.HTTPRequest.Result { value: 10 }
+pub const HTTPRequest.RESULT_DOWNLOAD_FILE_WRITE_ERROR: godot.HTTPRequest.Result = godot.HTTPRequest.Result { value: 11 }
+pub const HTTPRequest.RESULT_REDIRECT_LIMIT_REACHED: godot.HTTPRequest.Result = godot.HTTPRequest.Result { value: 12 }
+pub const HTTPRequest.RESULT_TIMEOUT: godot.HTTPRequest.Result = godot.HTTPRequest.Result { value: 13 }
+
+pub fn HTTPRequest.request<A: ?Discard + godot.Text>(this: godot.HTTPRequest, url: A, custom_headers: Option<view godot.PackedStringArray> = .None, method: godot.HTTPClient.Method = godot.HTTPClient.METHOD_GET, request_data: str = "") -> godot.Error needs { godot.Engine } {
+    let url_held = godot.Passed.text(4, url)
+    defer godot.Passed.drop(move url_held)
+    let custom_headers_words: [u64; 2] = if custom_headers is .Some(given) { given.raw_words() } else { [0, 0] }
+    let request_data_held = godot.Passed.text(4, request_data)
+    defer godot.Passed.drop(move request_data_held)
+    let engine_args: [u64; 5] = [url_held.word(0), custom_headers_words[0], custom_headers_words[1], method.value.to_u64(), request_data_held.word(0)]
+    let engine_offsets: [u32; 4] = [0, 1, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5529, "HTTPRequest", "request", 3215244323, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn HTTPRequest.request_raw<A: ?Discard + godot.Text>(this: godot.HTTPRequest, url: A, custom_headers: Option<view godot.PackedStringArray> = .None, method: godot.HTTPClient.Method = godot.HTTPClient.METHOD_GET, request_data_raw: Option<view godot.PackedByteArray> = .None) -> godot.Error needs { godot.Engine } {
+    let url_held = godot.Passed.text(4, url)
+    defer godot.Passed.drop(move url_held)
+    let custom_headers_words: [u64; 2] = if custom_headers is .Some(given) { given.raw_words() } else { [0, 0] }
+    let request_data_raw_words: [u64; 2] = if request_data_raw is .Some(given) { given.raw_words() } else { [0, 0] }
+    let engine_args: [u64; 6] = [url_held.word(0), custom_headers_words[0], custom_headers_words[1], method.value.to_u64(), request_data_raw_words[0], request_data_raw_words[1]]
+    let engine_offsets: [u32; 4] = [0, 1, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5530, "HTTPRequest", "request_raw", 2714829993, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn HTTPRequest.cancel_request(this: godot.HTTPRequest) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5531, "HTTPRequest", "cancel_request", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn HTTPRequest.set_tls_options<A: ?Discard + godot.Handle + godot.IsTLSOptions>(this: godot.HTTPRequest, client_options: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [client_options.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5532, "HTTPRequest", "set_tls_options", 2210231844, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn HTTPRequest.get_http_client_status(this: godot.HTTPRequest) -> godot.HTTPClient.Status needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5533, "HTTPRequest", "get_http_client_status", 1426656811, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.HTTPClient.Status { value: engine_ret[0].to_i64() }
+}
+
+pub fn HTTPRequest.set_use_threads(this: godot.HTTPRequest, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5534, "HTTPRequest", "set_use_threads", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn HTTPRequest.is_using_threads(this: godot.HTTPRequest) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5535, "HTTPRequest", "is_using_threads", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn HTTPRequest.set_accept_gzip(this: godot.HTTPRequest, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5536, "HTTPRequest", "set_accept_gzip", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn HTTPRequest.is_accepting_gzip(this: godot.HTTPRequest) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5537, "HTTPRequest", "is_accepting_gzip", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn HTTPRequest.set_body_size_limit(this: godot.HTTPRequest, bytes: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bytes.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5538, "HTTPRequest", "set_body_size_limit", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn HTTPRequest.get_body_size_limit(this: godot.HTTPRequest) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5539, "HTTPRequest", "get_body_size_limit", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn HTTPRequest.set_max_redirects(this: godot.HTTPRequest, amount: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [amount.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5540, "HTTPRequest", "set_max_redirects", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn HTTPRequest.get_max_redirects(this: godot.HTTPRequest) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5541, "HTTPRequest", "get_max_redirects", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn HTTPRequest.set_download_file<A: ?Discard + godot.Text>(this: godot.HTTPRequest, path: A) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5542, "HTTPRequest", "set_download_file", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn HTTPRequest.get_download_file(this: godot.HTTPRequest) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5543, "HTTPRequest", "get_download_file", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn HTTPRequest.get_downloaded_bytes(this: godot.HTTPRequest) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5544, "HTTPRequest", "get_downloaded_bytes", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn HTTPRequest.get_body_size(this: godot.HTTPRequest) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5545, "HTTPRequest", "get_body_size", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn HTTPRequest.set_timeout(this: godot.HTTPRequest, timeout: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [timeout.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5546, "HTTPRequest", "set_timeout", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn HTTPRequest.get_timeout(this: godot.HTTPRequest) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5547, "HTTPRequest", "get_timeout", 191475506, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn HTTPRequest.set_download_chunk_size(this: godot.HTTPRequest, chunk_size: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [chunk_size.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5548, "HTTPRequest", "set_download_chunk_size", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn HTTPRequest.get_download_chunk_size(this: godot.HTTPRequest) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5549, "HTTPRequest", "get_download_chunk_size", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn HTTPRequest.set_http_proxy<A: ?Discard + godot.Text>(this: godot.HTTPRequest, host: A, port: i64) needs { godot.Engine } {
+    let host_held = godot.Passed.text(4, host)
+    defer godot.Passed.drop(move host_held)
+    let engine_args: [u64; 2] = [host_held.word(0), port.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5550, "HTTPRequest", "set_http_proxy", 2956805083, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn HTTPRequest.set_https_proxy<A: ?Discard + godot.Text>(this: godot.HTTPRequest, host: A, port: i64) needs { godot.Engine } {
+    let host_held = godot.Passed.text(4, host)
+    defer godot.Passed.drop(move host_held)
+    let engine_args: [u64; 2] = [host_held.word(0), port.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5551, "HTTPRequest", "set_https_proxy", 2956805083, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

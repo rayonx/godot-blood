@@ -1,0 +1,278 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct ReflectionProbe { priv pointer: u64 }
+
+impl godot.EngineObject for ReflectionProbe {
+    fn class_slot() -> u32 { 665 }
+    fn class_name() -> str { "ReflectionProbe" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> ReflectionProbe { godot.ReflectionProbe { pointer: address } }
+}
+
+impl godot.Handle for ReflectionProbe {
+    fn object_address(this: ReflectionProbe) -> u64 { this.pointer }
+}
+
+impl IsNode for ReflectionProbe {}
+
+pub fn ReflectionProbe.as_visual_instance3d(this: godot.ReflectionProbe) -> godot.VisualInstance3D { godot.VisualInstance3D.from_address(this.pointer) }
+
+pub fn ReflectionProbe.as_node3d(this: godot.ReflectionProbe) -> godot.Node3D { godot.Node3D.from_address(this.pointer) }
+
+pub fn ReflectionProbe.as_node(this: godot.ReflectionProbe) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn ReflectionProbe.as_object(this: godot.ReflectionProbe) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn ReflectionProbe.is_null(this: godot.ReflectionProbe) -> bool { this.pointer == 0 }
+
+pub fn ReflectionProbe.cast<T: ?Discard + godot.EngineObject>(this: godot.ReflectionProbe) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ReflectionProbe.new() -> godot.ReflectionProbe needs { godot.Engine } {
+    godot.ReflectionProbe.from_address(godot.Classes.create("ReflectionProbe"))
+}
+
+pub fn ReflectionProbe.free(this: godot.ReflectionProbe) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct ReflectionProbe.UpdateMode { pub value: i64 }
+
+pub const ReflectionProbe.UPDATE_ONCE: godot.ReflectionProbe.UpdateMode = godot.ReflectionProbe.UpdateMode { value: 0 }
+pub const ReflectionProbe.UPDATE_ALWAYS: godot.ReflectionProbe.UpdateMode = godot.ReflectionProbe.UpdateMode { value: 1 }
+
+@derive(Copy, Eq)
+pub struct ReflectionProbe.AmbientMode { pub value: i64 }
+
+pub const ReflectionProbe.AMBIENT_DISABLED: godot.ReflectionProbe.AmbientMode = godot.ReflectionProbe.AmbientMode { value: 0 }
+pub const ReflectionProbe.AMBIENT_ENVIRONMENT: godot.ReflectionProbe.AmbientMode = godot.ReflectionProbe.AmbientMode { value: 1 }
+pub const ReflectionProbe.AMBIENT_COLOR: godot.ReflectionProbe.AmbientMode = godot.ReflectionProbe.AmbientMode { value: 2 }
+
+pub fn ReflectionProbe.set_intensity(this: godot.ReflectionProbe, intensity: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [intensity.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10315, "ReflectionProbe", "set_intensity", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ReflectionProbe.get_intensity(this: godot.ReflectionProbe) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10316, "ReflectionProbe", "get_intensity", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn ReflectionProbe.set_blend_distance(this: godot.ReflectionProbe, blend_distance: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [blend_distance.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10317, "ReflectionProbe", "set_blend_distance", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ReflectionProbe.get_blend_distance(this: godot.ReflectionProbe) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10318, "ReflectionProbe", "get_blend_distance", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn ReflectionProbe.set_ambient_mode(this: godot.ReflectionProbe, ambient: godot.ReflectionProbe.AmbientMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [ambient.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10319, "ReflectionProbe", "set_ambient_mode", 1748981278, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ReflectionProbe.get_ambient_mode(this: godot.ReflectionProbe) -> godot.ReflectionProbe.AmbientMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10320, "ReflectionProbe", "get_ambient_mode", 1014607621, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.ReflectionProbe.AmbientMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn ReflectionProbe.set_ambient_color(this: godot.ReflectionProbe, ambient: godot.Color) needs { godot.Engine } {
+    let ambient_words = ambient.raw_words()
+    let engine_args: [u64; 2] = [ambient_words[0], ambient_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10321, "ReflectionProbe", "set_ambient_color", 2920490490, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ReflectionProbe.get_ambient_color(this: godot.ReflectionProbe) -> godot.Color needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(10322, "ReflectionProbe", "get_ambient_color", 3444240500, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    godot.Color.from_raw_words(engine_ret)
+}
+
+pub fn ReflectionProbe.set_ambient_color_energy(this: godot.ReflectionProbe, ambient_energy: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [ambient_energy.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10323, "ReflectionProbe", "set_ambient_color_energy", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ReflectionProbe.get_ambient_color_energy(this: godot.ReflectionProbe) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10324, "ReflectionProbe", "get_ambient_color_energy", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn ReflectionProbe.set_max_distance(this: godot.ReflectionProbe, max_distance: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [max_distance.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10325, "ReflectionProbe", "set_max_distance", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ReflectionProbe.get_max_distance(this: godot.ReflectionProbe) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10326, "ReflectionProbe", "get_max_distance", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn ReflectionProbe.set_mesh_lod_threshold(this: godot.ReflectionProbe, ratio: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [ratio.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10327, "ReflectionProbe", "set_mesh_lod_threshold", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ReflectionProbe.get_mesh_lod_threshold(this: godot.ReflectionProbe) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10328, "ReflectionProbe", "get_mesh_lod_threshold", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn ReflectionProbe.set_size(this: godot.ReflectionProbe, size: godot.Vector3) needs { godot.Engine } {
+    let size_words = size.raw_words()
+    let engine_args: [u64; 2] = [size_words[0], size_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10329, "ReflectionProbe", "set_size", 3460891852, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ReflectionProbe.get_size(this: godot.ReflectionProbe) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(10330, "ReflectionProbe", "get_size", 3360562783, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn ReflectionProbe.set_origin_offset(this: godot.ReflectionProbe, origin_offset: godot.Vector3) needs { godot.Engine } {
+    let origin_offset_words = origin_offset.raw_words()
+    let engine_args: [u64; 2] = [origin_offset_words[0], origin_offset_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10331, "ReflectionProbe", "set_origin_offset", 3460891852, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ReflectionProbe.get_origin_offset(this: godot.ReflectionProbe) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(10332, "ReflectionProbe", "get_origin_offset", 3360562783, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn ReflectionProbe.set_as_interior(this: godot.ReflectionProbe, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10333, "ReflectionProbe", "set_as_interior", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ReflectionProbe.is_set_as_interior(this: godot.ReflectionProbe) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10334, "ReflectionProbe", "is_set_as_interior", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ReflectionProbe.set_enable_box_projection(this: godot.ReflectionProbe, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10335, "ReflectionProbe", "set_enable_box_projection", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ReflectionProbe.is_box_projection_enabled(this: godot.ReflectionProbe) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10336, "ReflectionProbe", "is_box_projection_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ReflectionProbe.set_enable_shadows(this: godot.ReflectionProbe, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10337, "ReflectionProbe", "set_enable_shadows", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ReflectionProbe.are_shadows_enabled(this: godot.ReflectionProbe) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10338, "ReflectionProbe", "are_shadows_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ReflectionProbe.set_cull_mask(this: godot.ReflectionProbe, layers: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [layers.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10339, "ReflectionProbe", "set_cull_mask", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ReflectionProbe.get_cull_mask(this: godot.ReflectionProbe) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10340, "ReflectionProbe", "get_cull_mask", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn ReflectionProbe.set_reflection_mask(this: godot.ReflectionProbe, layers: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [layers.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10341, "ReflectionProbe", "set_reflection_mask", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ReflectionProbe.get_reflection_mask(this: godot.ReflectionProbe) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10342, "ReflectionProbe", "get_reflection_mask", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn ReflectionProbe.set_update_mode(this: godot.ReflectionProbe, mode: godot.ReflectionProbe.UpdateMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10343, "ReflectionProbe", "set_update_mode", 4090221187, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ReflectionProbe.get_update_mode(this: godot.ReflectionProbe) -> godot.ReflectionProbe.UpdateMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10344, "ReflectionProbe", "get_update_mode", 2367550552, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.ReflectionProbe.UpdateMode { value: engine_ret[0].to_i64() }
+}

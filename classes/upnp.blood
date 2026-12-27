@@ -1,0 +1,208 @@
+namespace godot
+
+pub linear struct UPNP { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for UPNP {
+    fn class_slot() -> u32 { 859 }
+    fn class_name() -> str { "UPNP" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> UPNP { godot.UPNP { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for UPNP {
+    fn object_address(this: UPNP) -> u64 { this.parent.pointer }
+}
+
+pub fn UPNP.as_ref_counted(this: godot.UPNP) -> view godot.RefCounted { this.parent }
+
+pub fn UPNP.as_object(this: godot.UPNP) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn UPNP.is_null(this: godot.UPNP) -> bool { this.parent.pointer == 0 }
+
+pub fn UPNP.cast<T: ?Discard + godot.EngineObject>(this: godot.UPNP) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn UPNP.new() -> godot.UPNP needs { godot.Engine } {
+    godot.UPNP.from_address(godot.Classes.create("UPNP"))
+}
+
+pub fn UPNP.retain(this: godot.UPNP) -> godot.UPNP needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.UPNP.from_address(this.parent.pointer)
+}
+
+pub fn UPNP.release(move this: godot.UPNP) needs { godot.Engine } {
+    let UPNP { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct UPNP.UPNPResult { pub value: i64 }
+
+pub const UPNP.UPNP_RESULT_SUCCESS: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 0 }
+pub const UPNP.UPNP_RESULT_NOT_AUTHORIZED: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 1 }
+pub const UPNP.UPNP_RESULT_PORT_MAPPING_NOT_FOUND: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 2 }
+pub const UPNP.UPNP_RESULT_INCONSISTENT_PARAMETERS: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 3 }
+pub const UPNP.UPNP_RESULT_NO_SUCH_ENTRY_IN_ARRAY: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 4 }
+pub const UPNP.UPNP_RESULT_ACTION_FAILED: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 5 }
+pub const UPNP.UPNP_RESULT_SRC_IP_WILDCARD_NOT_PERMITTED: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 6 }
+pub const UPNP.UPNP_RESULT_EXT_PORT_WILDCARD_NOT_PERMITTED: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 7 }
+pub const UPNP.UPNP_RESULT_INT_PORT_WILDCARD_NOT_PERMITTED: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 8 }
+pub const UPNP.UPNP_RESULT_REMOTE_HOST_MUST_BE_WILDCARD: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 9 }
+pub const UPNP.UPNP_RESULT_EXT_PORT_MUST_BE_WILDCARD: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 10 }
+pub const UPNP.UPNP_RESULT_NO_PORT_MAPS_AVAILABLE: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 11 }
+pub const UPNP.UPNP_RESULT_CONFLICT_WITH_OTHER_MECHANISM: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 12 }
+pub const UPNP.UPNP_RESULT_CONFLICT_WITH_OTHER_MAPPING: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 13 }
+pub const UPNP.UPNP_RESULT_SAME_PORT_VALUES_REQUIRED: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 14 }
+pub const UPNP.UPNP_RESULT_ONLY_PERMANENT_LEASE_SUPPORTED: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 15 }
+pub const UPNP.UPNP_RESULT_INVALID_GATEWAY: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 16 }
+pub const UPNP.UPNP_RESULT_INVALID_PORT: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 17 }
+pub const UPNP.UPNP_RESULT_INVALID_PROTOCOL: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 18 }
+pub const UPNP.UPNP_RESULT_INVALID_DURATION: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 19 }
+pub const UPNP.UPNP_RESULT_INVALID_ARGS: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 20 }
+pub const UPNP.UPNP_RESULT_INVALID_RESPONSE: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 21 }
+pub const UPNP.UPNP_RESULT_INVALID_PARAM: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 22 }
+pub const UPNP.UPNP_RESULT_HTTP_ERROR: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 23 }
+pub const UPNP.UPNP_RESULT_SOCKET_ERROR: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 24 }
+pub const UPNP.UPNP_RESULT_MEM_ALLOC_ERROR: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 25 }
+pub const UPNP.UPNP_RESULT_NO_GATEWAY: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 26 }
+pub const UPNP.UPNP_RESULT_NO_DEVICES: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 27 }
+pub const UPNP.UPNP_RESULT_UNKNOWN_ERROR: godot.UPNP.UPNPResult = godot.UPNP.UPNPResult { value: 28 }
+
+pub fn UPNP.get_device_count(this: godot.UPNP) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14319, "UPNP", "get_device_count", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn UPNP.get_device(this: godot.UPNP, index: i64) -> godot.UPNPDevice needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14320, "UPNP", "get_device", 2193290270, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.UPNPDevice.from_address(engine_ret[0])
+}
+
+pub fn UPNP.add_device<A: ?Discard + godot.Handle + godot.IsUPNPDevice>(this: godot.UPNP, device: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [device.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14321, "UPNP", "add_device", 986715920, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn UPNP.set_device<B: ?Discard + godot.Handle + godot.IsUPNPDevice>(this: godot.UPNP, index: i64, device: B) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [index.to_u64(), device.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14322, "UPNP", "set_device", 3015133723, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn UPNP.remove_device(this: godot.UPNP, index: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14323, "UPNP", "remove_device", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn UPNP.clear_devices(this: godot.UPNP) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14324, "UPNP", "clear_devices", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn UPNP.get_gateway(this: godot.UPNP) -> godot.UPNPDevice needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14325, "UPNP", "get_gateway", 2276800779, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.UPNPDevice.from_address(engine_ret[0])
+}
+
+pub fn UPNP.discover(this: godot.UPNP, timeout: i64 = 2000, ttl: i64 = 2, device_filter: str = "InternetGatewayDevice") -> i64 needs { godot.Engine } {
+    let device_filter_held = godot.Passed.text(4, device_filter)
+    defer godot.Passed.drop(move device_filter_held)
+    let engine_args: [u64; 3] = [timeout.to_u64(), ttl.to_u64(), device_filter_held.word(0)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14326, "UPNP", "discover", 1575334765, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn UPNP.query_external_address(this: godot.UPNP) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14327, "UPNP", "query_external_address", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn UPNP.add_port_mapping(this: godot.UPNP, port: i64, port_internal: i64 = 0, desc: str = "", proto: str = "UDP", duration: i64 = 0) -> i64 needs { godot.Engine } {
+    let desc_held = godot.Passed.text(4, desc)
+    defer godot.Passed.drop(move desc_held)
+    let proto_held = godot.Passed.text(4, proto)
+    defer godot.Passed.drop(move proto_held)
+    let engine_args: [u64; 5] = [port.to_u64(), port_internal.to_u64(), desc_held.word(0), proto_held.word(0), duration.to_u64()]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14328, "UPNP", "add_port_mapping", 818314583, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn UPNP.delete_port_mapping(this: godot.UPNP, port: i64, proto: str = "UDP") -> i64 needs { godot.Engine } {
+    let proto_held = godot.Passed.text(4, proto)
+    defer godot.Passed.drop(move proto_held)
+    let engine_args: [u64; 2] = [port.to_u64(), proto_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14329, "UPNP", "delete_port_mapping", 3444187325, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn UPNP.set_discover_multicast_if<A: ?Discard + godot.Text>(this: godot.UPNP, m_if: A) needs { godot.Engine } {
+    let m_if_held = godot.Passed.text(4, m_if)
+    defer godot.Passed.drop(move m_if_held)
+    let engine_args: [u64; 1] = [m_if_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14330, "UPNP", "set_discover_multicast_if", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn UPNP.get_discover_multicast_if(this: godot.UPNP) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14331, "UPNP", "get_discover_multicast_if", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn UPNP.set_discover_local_port(this: godot.UPNP, port: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [port.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14332, "UPNP", "set_discover_local_port", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn UPNP.get_discover_local_port(this: godot.UPNP) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14333, "UPNP", "get_discover_local_port", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn UPNP.set_discover_ipv6(this: godot.UPNP, ipv6: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if ipv6 { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14334, "UPNP", "set_discover_ipv6", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn UPNP.is_discover_ipv6(this: godot.UPNP) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14335, "UPNP", "is_discover_ipv6", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

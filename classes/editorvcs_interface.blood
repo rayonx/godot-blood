@@ -1,0 +1,303 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct EditorVCSInterface { priv pointer: u64 }
+
+impl godot.EngineObject for EditorVCSInterface {
+    fn class_slot() -> u32 { 266 }
+    fn class_name() -> str { "EditorVCSInterface" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> EditorVCSInterface { godot.EditorVCSInterface { pointer: address } }
+}
+
+impl godot.Handle for EditorVCSInterface {
+    fn object_address(this: EditorVCSInterface) -> u64 { this.pointer }
+}
+
+pub fn EditorVCSInterface.as_object(this: godot.EditorVCSInterface) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn EditorVCSInterface.is_null(this: godot.EditorVCSInterface) -> bool { this.pointer == 0 }
+
+pub fn EditorVCSInterface.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorVCSInterface) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorVCSInterface.new() -> godot.EditorVCSInterface needs { godot.Engine } {
+    godot.EditorVCSInterface.from_address(godot.Classes.create("EditorVCSInterface"))
+}
+
+pub fn EditorVCSInterface.free(this: godot.EditorVCSInterface) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct EditorVCSInterface.ChangeType { pub value: i64 }
+
+pub const EditorVCSInterface.CHANGE_TYPE_NEW: godot.EditorVCSInterface.ChangeType = godot.EditorVCSInterface.ChangeType { value: 0 }
+pub const EditorVCSInterface.CHANGE_TYPE_MODIFIED: godot.EditorVCSInterface.ChangeType = godot.EditorVCSInterface.ChangeType { value: 1 }
+pub const EditorVCSInterface.CHANGE_TYPE_RENAMED: godot.EditorVCSInterface.ChangeType = godot.EditorVCSInterface.ChangeType { value: 2 }
+pub const EditorVCSInterface.CHANGE_TYPE_DELETED: godot.EditorVCSInterface.ChangeType = godot.EditorVCSInterface.ChangeType { value: 3 }
+pub const EditorVCSInterface.CHANGE_TYPE_TYPECHANGE: godot.EditorVCSInterface.ChangeType = godot.EditorVCSInterface.ChangeType { value: 4 }
+pub const EditorVCSInterface.CHANGE_TYPE_UNMERGED: godot.EditorVCSInterface.ChangeType = godot.EditorVCSInterface.ChangeType { value: 5 }
+
+@derive(Copy, Eq)
+pub struct EditorVCSInterface.TreeArea { pub value: i64 }
+
+pub const EditorVCSInterface.TREE_AREA_COMMIT: godot.EditorVCSInterface.TreeArea = godot.EditorVCSInterface.TreeArea { value: 0 }
+pub const EditorVCSInterface.TREE_AREA_STAGED: godot.EditorVCSInterface.TreeArea = godot.EditorVCSInterface.TreeArea { value: 1 }
+pub const EditorVCSInterface.TREE_AREA_UNSTAGED: godot.EditorVCSInterface.TreeArea = godot.EditorVCSInterface.TreeArea { value: 2 }
+
+pub fn EditorVCSInterface.create_diff_line<C: ?Discard + godot.Text, D: ?Discard + godot.Text>(this: godot.EditorVCSInterface, new_line_no: i64, old_line_no: i64, content: C, status: D) -> godot.Dictionary needs { godot.Engine } {
+    let content_held = godot.Passed.text(4, content)
+    defer godot.Passed.drop(move content_held)
+    let status_held = godot.Passed.text(4, status)
+    defer godot.Passed.drop(move status_held)
+    let engine_args: [u64; 4] = [new_line_no.to_u64(), old_line_no.to_u64(), content_held.word(0), status_held.word(0)]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3969, "EditorVCSInterface", "create_diff_line", 2901184053, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn EditorVCSInterface.create_diff_hunk(this: godot.EditorVCSInterface, old_start: i64, new_start: i64, old_lines: i64, new_lines: i64) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 4] = [old_start.to_u64(), new_start.to_u64(), old_lines.to_u64(), new_lines.to_u64()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3970, "EditorVCSInterface", "create_diff_hunk", 3784842090, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn EditorVCSInterface.create_diff_file<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.EditorVCSInterface, new_file: A, old_file: B) -> godot.Dictionary needs { godot.Engine } {
+    let new_file_held = godot.Passed.text(4, new_file)
+    defer godot.Passed.drop(move new_file_held)
+    let old_file_held = godot.Passed.text(4, old_file)
+    defer godot.Passed.drop(move old_file_held)
+    let engine_args: [u64; 2] = [new_file_held.word(0), old_file_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3971, "EditorVCSInterface", "create_diff_file", 2723227684, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn EditorVCSInterface.create_commit<A: ?Discard + godot.Text, B: ?Discard + godot.Text, C: ?Discard + godot.Text>(this: godot.EditorVCSInterface, msg: A, author: B, id: C, unix_timestamp: i64, offset_minutes: i64) -> godot.Dictionary needs { godot.Engine } {
+    let msg_held = godot.Passed.text(4, msg)
+    defer godot.Passed.drop(move msg_held)
+    let author_held = godot.Passed.text(4, author)
+    defer godot.Passed.drop(move author_held)
+    let id_held = godot.Passed.text(4, id)
+    defer godot.Passed.drop(move id_held)
+    let engine_args: [u64; 5] = [msg_held.word(0), author_held.word(0), id_held.word(0), unix_timestamp.to_u64(), offset_minutes.to_u64()]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3972, "EditorVCSInterface", "create_commit", 1075983584, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn EditorVCSInterface.create_status_file<A: ?Discard + godot.Text>(this: godot.EditorVCSInterface, file_path: A, change_type: godot.EditorVCSInterface.ChangeType, area: godot.EditorVCSInterface.TreeArea) -> godot.Dictionary needs { godot.Engine } {
+    let file_path_held = godot.Passed.text(4, file_path)
+    defer godot.Passed.drop(move file_path_held)
+    let engine_args: [u64; 3] = [file_path_held.word(0), change_type.value.to_u64(), area.value.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3973, "EditorVCSInterface", "create_status_file", 1083471673, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn EditorVCSInterface.add_diff_hunks_into_diff_file(this: godot.EditorVCSInterface, diff_file: godot.Dictionary, diff_hunks: godot.Array) -> godot.Dictionary needs { godot.Engine } {
+    let diff_file_words = diff_file.raw_words()
+    let diff_hunks_words = diff_hunks.raw_words()
+    let engine_args: [u64; 2] = [diff_file_words[0], diff_hunks_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3974, "EditorVCSInterface", "add_diff_hunks_into_diff_file", 4015243225, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn EditorVCSInterface.add_line_diffs_into_diff_hunk(this: godot.EditorVCSInterface, diff_hunk: godot.Dictionary, line_diffs: godot.Array) -> godot.Dictionary needs { godot.Engine } {
+    let diff_hunk_words = diff_hunk.raw_words()
+    let line_diffs_words = line_diffs.raw_words()
+    let engine_args: [u64; 2] = [diff_hunk_words[0], line_diffs_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3975, "EditorVCSInterface", "add_line_diffs_into_diff_hunk", 4015243225, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn EditorVCSInterface.popup_error<A: ?Discard + godot.Text>(this: godot.EditorVCSInterface, msg: A) needs { godot.Engine } {
+    let msg_held = godot.Passed.text(4, msg)
+    defer godot.Passed.drop(move msg_held)
+    let engine_args: [u64; 1] = [msg_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3976, "EditorVCSInterface", "popup_error", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorVCSInterface.on_initialize<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_initialize", 2323990056, 1, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn EditorVCSInterface.on_set_credentials<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, godot.GString, godot.GString, godot.GString, godot.GString) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_set_credentials", 1336744649, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg1 = call.read<godot.GString>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        let arg2 = call.read<godot.GString>(2)
+        defer godot.VirtualCall.drop(move arg2)
+        let arg3 = call.read<godot.GString>(3)
+        defer godot.VirtualCall.drop(move arg3)
+        let arg4 = call.read<godot.GString>(4)
+        defer godot.VirtualCall.drop(move arg4)
+        body(mut instance, arg0, arg1, arg2, arg3, arg4)
+    }
+}
+
+pub fn EditorVCSInterface.on_get_modified_files_data<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Array) needs { godot.Engine } {
+    class.bind_virtual("_get_modified_files_data", 2915620761, 28, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorVCSInterface.on_stage_file<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_stage_file", 83702148, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        body(mut instance, arg0)
+    }
+}
+
+pub fn EditorVCSInterface.on_unstage_file<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_unstage_file", 83702148, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        body(mut instance, arg0)
+    }
+}
+
+pub fn EditorVCSInterface.on_discard_file<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_discard_file", 83702148, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        body(mut instance, arg0)
+    }
+}
+
+pub fn EditorVCSInterface.on_commit<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, bool) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_commit", 2678287736, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        body(mut instance, arg0, call.read<bool>(1))
+    }
+}
+
+pub fn EditorVCSInterface.on_allow_amends<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_allow_amends", 2240911060, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorVCSInterface.on_get_diff<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, i64) -> godot.Array) needs { godot.Engine } {
+    class.bind_virtual("_get_diff", 1366379175, 28, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0, call.read<i64>(1)))
+    }
+}
+
+pub fn EditorVCSInterface.on_shut_down<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_shut_down", 2240911060, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorVCSInterface.on_get_vcs_name<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_vcs_name", 2841200299, 4, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorVCSInterface.on_get_previous_commits<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64) -> godot.Array) needs { godot.Engine } {
+    class.bind_virtual("_get_previous_commits", 1171824711, 28, 0) { instance, call => call.write(body(mut instance, call.read<i64>(0))) }
+}
+
+pub fn EditorVCSInterface.on_get_branch_list<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Array) needs { godot.Engine } {
+    class.bind_virtual("_get_branch_list", 2915620761, 28, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorVCSInterface.on_get_remotes<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Array) needs { godot.Engine } {
+    class.bind_virtual("_get_remotes", 2915620761, 28, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorVCSInterface.on_create_branch<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_create_branch", 83702148, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        body(mut instance, arg0)
+    }
+}
+
+pub fn EditorVCSInterface.on_remove_branch<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_remove_branch", 83702148, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        body(mut instance, arg0)
+    }
+}
+
+pub fn EditorVCSInterface.on_create_remote<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, godot.GString) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_create_remote", 3186203200, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg1 = call.read<godot.GString>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        body(mut instance, arg0, arg1)
+    }
+}
+
+pub fn EditorVCSInterface.on_remove_remote<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_remove_remote", 83702148, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        body(mut instance, arg0)
+    }
+}
+
+pub fn EditorVCSInterface.on_get_current_branch_name<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_current_branch_name", 2841200299, 4, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorVCSInterface.on_checkout_branch<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_checkout_branch", 2323990056, 1, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn EditorVCSInterface.on_pull<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_pull", 83702148, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        body(mut instance, arg0)
+    }
+}
+
+pub fn EditorVCSInterface.on_push<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, bool) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_push", 2678287736, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        body(mut instance, arg0, call.read<bool>(1))
+    }
+}
+
+pub fn EditorVCSInterface.on_fetch<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_fetch", 83702148, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        body(mut instance, arg0)
+    }
+}
+
+pub fn EditorVCSInterface.on_get_line_diff<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, godot.GString) -> godot.Array) needs { godot.Engine } {
+    class.bind_virtual("_get_line_diff", 2796572089, 28, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg1 = call.read<godot.GString>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        call.write(body(mut instance, arg0, arg1))
+    }
+}

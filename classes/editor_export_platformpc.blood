@@ -1,0 +1,36 @@
+namespace godot
+
+pub linear struct EditorExportPlatformPC { priv parent: godot.EditorExportPlatform }
+
+impl godot.EngineObject for EditorExportPlatformPC {
+    fn class_slot() -> u32 { 225 }
+    fn class_name() -> str { "EditorExportPlatformPC" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> EditorExportPlatformPC { godot.EditorExportPlatformPC { parent: godot.EditorExportPlatform { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for EditorExportPlatformPC {
+    fn object_address(this: EditorExportPlatformPC) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsEditorExportPlatform for EditorExportPlatformPC {}
+
+pub fn EditorExportPlatformPC.as_editor_export_platform(this: godot.EditorExportPlatformPC) -> view godot.EditorExportPlatform { this.parent }
+
+pub fn EditorExportPlatformPC.as_ref_counted(this: godot.EditorExportPlatformPC) -> view godot.RefCounted { this.parent.parent }
+
+pub fn EditorExportPlatformPC.as_object(this: godot.EditorExportPlatformPC) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn EditorExportPlatformPC.is_null(this: godot.EditorExportPlatformPC) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn EditorExportPlatformPC.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorExportPlatformPC) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorExportPlatformPC.retain(this: godot.EditorExportPlatformPC) -> godot.EditorExportPlatformPC needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.EditorExportPlatformPC.from_address(this.parent.parent.pointer)
+}
+
+pub fn EditorExportPlatformPC.release(move this: godot.EditorExportPlatformPC) needs { godot.Engine } {
+    let EditorExportPlatformPC { parent } = move this
+    parent.release()
+}

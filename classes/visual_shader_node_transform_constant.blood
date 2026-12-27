@@ -1,0 +1,61 @@
+namespace godot
+
+pub linear struct VisualShaderNodeTransformConstant { priv parent: godot.VisualShaderNodeConstant }
+
+impl godot.EngineObject for VisualShaderNodeTransformConstant {
+    fn class_slot() -> u32 { 965 }
+    fn class_name() -> str { "VisualShaderNodeTransformConstant" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> VisualShaderNodeTransformConstant { godot.VisualShaderNodeTransformConstant { parent: godot.VisualShaderNodeConstant { parent: godot.VisualShaderNode { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for VisualShaderNodeTransformConstant {
+    fn object_address(this: VisualShaderNodeTransformConstant) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsVisualShaderNode for VisualShaderNodeTransformConstant {}
+impl IsResource for VisualShaderNodeTransformConstant {}
+
+pub fn VisualShaderNodeTransformConstant.as_visual_shader_node_constant(this: godot.VisualShaderNodeTransformConstant) -> view godot.VisualShaderNodeConstant { this.parent }
+
+pub fn VisualShaderNodeTransformConstant.as_visual_shader_node(this: godot.VisualShaderNodeTransformConstant) -> view godot.VisualShaderNode { this.parent.parent }
+
+pub fn VisualShaderNodeTransformConstant.as_resource(this: godot.VisualShaderNodeTransformConstant) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn VisualShaderNodeTransformConstant.as_ref_counted(this: godot.VisualShaderNodeTransformConstant) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn VisualShaderNodeTransformConstant.as_object(this: godot.VisualShaderNodeTransformConstant) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn VisualShaderNodeTransformConstant.is_null(this: godot.VisualShaderNodeTransformConstant) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn VisualShaderNodeTransformConstant.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeTransformConstant) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn VisualShaderNodeTransformConstant.new() -> godot.VisualShaderNodeTransformConstant needs { godot.Engine } {
+    godot.VisualShaderNodeTransformConstant.from_address(godot.Classes.create("VisualShaderNodeTransformConstant"))
+}
+
+pub fn VisualShaderNodeTransformConstant.retain(this: godot.VisualShaderNodeTransformConstant) -> godot.VisualShaderNodeTransformConstant needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.VisualShaderNodeTransformConstant.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn VisualShaderNodeTransformConstant.release(move this: godot.VisualShaderNodeTransformConstant) needs { godot.Engine } {
+    let VisualShaderNodeTransformConstant { parent } = move this
+    parent.release()
+}
+
+pub fn VisualShaderNodeTransformConstant.set_constant(this: godot.VisualShaderNodeTransformConstant, constant: godot.Transform3D) needs { godot.Engine } {
+    let constant_words = constant.raw_words()
+    let engine_args: [u64; 6] = [constant_words[0], constant_words[1], constant_words[2], constant_words[3], constant_words[4], constant_words[5]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14849, "VisualShaderNodeTransformConstant", "set_constant", 2952846383, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShaderNodeTransformConstant.get_constant(this: godot.VisualShaderNodeTransformConstant) -> godot.Transform3D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 6] = [0, 0, 0, 0, 0, 0]
+    godot.Classes.call(14850, "VisualShaderNodeTransformConstant", "get_constant", 3229777777, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 18, mut engine_ret)
+    godot.Transform3D.from_raw_words(engine_ret)
+}

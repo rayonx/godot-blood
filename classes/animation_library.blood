@@ -1,0 +1,111 @@
+namespace godot
+
+pub linear struct AnimationLibrary { priv parent: godot.Resource }
+
+impl godot.EngineObject for AnimationLibrary {
+    fn class_slot() -> u32 { 13 }
+    fn class_name() -> str { "AnimationLibrary" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AnimationLibrary { godot.AnimationLibrary { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for AnimationLibrary {
+    fn object_address(this: AnimationLibrary) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsAnimationLibrary {}
+
+impl IsAnimationLibrary for godot.Null {}
+
+impl IsAnimationLibrary for AnimationLibrary {}
+impl IsResource for AnimationLibrary {}
+
+pub fn AnimationLibrary.as_resource(this: godot.AnimationLibrary) -> view godot.Resource { this.parent }
+
+pub fn AnimationLibrary.as_ref_counted(this: godot.AnimationLibrary) -> view godot.RefCounted { this.parent.parent }
+
+pub fn AnimationLibrary.as_object(this: godot.AnimationLibrary) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn AnimationLibrary.is_null(this: godot.AnimationLibrary) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn AnimationLibrary.cast<T: ?Discard + godot.EngineObject>(this: godot.AnimationLibrary) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AnimationLibrary.new() -> godot.AnimationLibrary needs { godot.Engine } {
+    godot.AnimationLibrary.from_address(godot.Classes.create("AnimationLibrary"))
+}
+
+pub fn AnimationLibrary.retain(this: godot.AnimationLibrary) -> godot.AnimationLibrary needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.AnimationLibrary.from_address(this.parent.parent.pointer)
+}
+
+pub fn AnimationLibrary.release(move this: godot.AnimationLibrary) needs { godot.Engine } {
+    let AnimationLibrary { parent } = move this
+    parent.release()
+}
+
+pub fn AnimationLibrary.add_animation<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsAnimation>(this: godot.AnimationLibrary, name: A, animation: B) -> godot.Error needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [name_held.word(0), animation.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(337, "AnimationLibrary", "add_animation", 1811855551, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn AnimationLibrary.remove_animation<A: ?Discard + godot.Text>(this: godot.AnimationLibrary, name: A) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(338, "AnimationLibrary", "remove_animation", 3304788590, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AnimationLibrary.rename_animation<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.AnimationLibrary, name: A, newname: B) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let newname_held = godot.Passed.text(21, newname)
+    defer godot.Passed.drop(move newname_held)
+    let engine_args: [u64; 2] = [name_held.word(0), newname_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(339, "AnimationLibrary", "rename_animation", 3740211285, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AnimationLibrary.has_animation<A: ?Discard + godot.Text>(this: godot.AnimationLibrary, name: A) -> bool needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(340, "AnimationLibrary", "has_animation", 2619796661, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AnimationLibrary.get_animation<A: ?Discard + godot.Text>(this: godot.AnimationLibrary, name: A) -> godot.Animation needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(341, "AnimationLibrary", "get_animation", 2933122410, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Animation.from_address(engine_ret[0])
+}
+
+pub fn AnimationLibrary.get_animation_list(this: godot.AnimationLibrary) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(342, "AnimationLibrary", "get_animation_list", 3995934104, this.parent.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn AnimationLibrary.get_animation_list_size(this: godot.AnimationLibrary) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(343, "AnimationLibrary", "get_animation_list_size", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

@@ -1,0 +1,92 @@
+namespace godot
+
+pub linear struct MeshTexture { priv parent: godot.Texture2D }
+
+impl godot.EngineObject for MeshTexture {
+    fn class_slot() -> u32 { 435 }
+    fn class_name() -> str { "MeshTexture" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> MeshTexture { godot.MeshTexture { parent: godot.Texture2D { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for MeshTexture {
+    fn object_address(this: MeshTexture) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsTexture2D for MeshTexture {}
+impl IsTexture for MeshTexture {}
+impl IsResource for MeshTexture {}
+
+pub fn MeshTexture.as_texture2d(this: godot.MeshTexture) -> view godot.Texture2D { this.parent }
+
+pub fn MeshTexture.as_texture(this: godot.MeshTexture) -> view godot.Texture { this.parent.parent }
+
+pub fn MeshTexture.as_resource(this: godot.MeshTexture) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn MeshTexture.as_ref_counted(this: godot.MeshTexture) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn MeshTexture.as_object(this: godot.MeshTexture) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn MeshTexture.is_null(this: godot.MeshTexture) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn MeshTexture.cast<T: ?Discard + godot.EngineObject>(this: godot.MeshTexture) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn MeshTexture.new() -> godot.MeshTexture needs { godot.Engine } {
+    godot.MeshTexture.from_address(godot.Classes.create("MeshTexture"))
+}
+
+pub fn MeshTexture.retain(this: godot.MeshTexture) -> godot.MeshTexture needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.MeshTexture.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn MeshTexture.release(move this: godot.MeshTexture) needs { godot.Engine } {
+    let MeshTexture { parent } = move this
+    parent.release()
+}
+
+pub fn MeshTexture.set_mesh<A: ?Discard + godot.Handle + godot.IsMesh>(this: godot.MeshTexture, mesh: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mesh.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6831, "MeshTexture", "set_mesh", 194775623, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MeshTexture.get_mesh(this: godot.MeshTexture) -> godot.Mesh needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6832, "MeshTexture", "get_mesh", 1808005922, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Mesh.from_address(engine_ret[0])
+}
+
+pub fn MeshTexture.set_image_size(this: godot.MeshTexture, size: godot.Vector2) needs { godot.Engine } {
+    let size_words = size.raw_words()
+    let engine_args: [u64; 1] = [size_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6833, "MeshTexture", "set_image_size", 743155724, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MeshTexture.get_image_size(this: godot.MeshTexture) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6834, "MeshTexture", "get_image_size", 3341600327, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn MeshTexture.set_base_texture<A: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.MeshTexture, texture: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [texture.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6835, "MeshTexture", "set_base_texture", 4051416890, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MeshTexture.get_base_texture(this: godot.MeshTexture) -> godot.Texture2D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6836, "MeshTexture", "get_base_texture", 3635182373, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Texture2D.from_address(engine_ret[0])
+}

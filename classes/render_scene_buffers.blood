@@ -1,0 +1,39 @@
+namespace godot
+
+pub linear struct RenderSceneBuffers { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for RenderSceneBuffers {
+    fn class_slot() -> u32 { 673 }
+    fn class_name() -> str { "RenderSceneBuffers" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> RenderSceneBuffers { godot.RenderSceneBuffers { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for RenderSceneBuffers {
+    fn object_address(this: RenderSceneBuffers) -> u64 { this.parent.pointer }
+}
+
+pub fn RenderSceneBuffers.as_ref_counted(this: godot.RenderSceneBuffers) -> view godot.RefCounted { this.parent }
+
+pub fn RenderSceneBuffers.as_object(this: godot.RenderSceneBuffers) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn RenderSceneBuffers.is_null(this: godot.RenderSceneBuffers) -> bool { this.parent.pointer == 0 }
+
+pub fn RenderSceneBuffers.cast<T: ?Discard + godot.EngineObject>(this: godot.RenderSceneBuffers) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn RenderSceneBuffers.retain(this: godot.RenderSceneBuffers) -> godot.RenderSceneBuffers needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.RenderSceneBuffers.from_address(this.parent.pointer)
+}
+
+pub fn RenderSceneBuffers.release(move this: godot.RenderSceneBuffers) needs { godot.Engine } {
+    let RenderSceneBuffers { parent } = move this
+    parent.release()
+}
+
+pub fn RenderSceneBuffers.configure<A: ?Discard + godot.Handle + godot.IsRenderSceneBuffersConfiguration>(this: godot.RenderSceneBuffers, config: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [config.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10388, "RenderSceneBuffers", "configure", 3072623270, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

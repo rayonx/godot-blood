@@ -1,0 +1,52 @@
+namespace godot
+
+pub linear struct DTLSServer { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for DTLSServer {
+    fn class_slot() -> u32 { 202 }
+    fn class_name() -> str { "DTLSServer" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> DTLSServer { godot.DTLSServer { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for DTLSServer {
+    fn object_address(this: DTLSServer) -> u64 { this.parent.pointer }
+}
+
+pub fn DTLSServer.as_ref_counted(this: godot.DTLSServer) -> view godot.RefCounted { this.parent }
+
+pub fn DTLSServer.as_object(this: godot.DTLSServer) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn DTLSServer.is_null(this: godot.DTLSServer) -> bool { this.parent.pointer == 0 }
+
+pub fn DTLSServer.cast<T: ?Discard + godot.EngineObject>(this: godot.DTLSServer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn DTLSServer.new() -> godot.DTLSServer needs { godot.Engine } {
+    godot.DTLSServer.from_address(godot.Classes.create("DTLSServer"))
+}
+
+pub fn DTLSServer.retain(this: godot.DTLSServer) -> godot.DTLSServer needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.DTLSServer.from_address(this.parent.pointer)
+}
+
+pub fn DTLSServer.release(move this: godot.DTLSServer) needs { godot.Engine } {
+    let DTLSServer { parent } = move this
+    parent.release()
+}
+
+pub fn DTLSServer.setup<A: ?Discard + godot.Handle + godot.IsTLSOptions>(this: godot.DTLSServer, server_options: A) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [server_options.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3113, "DTLSServer", "setup", 1262296096, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn DTLSServer.take_connection<A: ?Discard + godot.Handle + godot.IsPacketPeerUDP>(this: godot.DTLSServer, udp_peer: A) -> godot.PacketPeerDTLS needs { godot.Engine } {
+    let engine_args: [u64; 1] = [udp_peer.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3114, "DTLSServer", "take_connection", 3946580474, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.PacketPeerDTLS.from_address(engine_ret[0])
+}

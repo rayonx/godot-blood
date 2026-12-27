@@ -1,0 +1,48 @@
+namespace godot
+
+pub linear struct CompressedCubemapArray { priv parent: godot.CompressedTextureLayered }
+
+impl godot.EngineObject for CompressedCubemapArray {
+    fn class_slot() -> u32 { 174 }
+    fn class_name() -> str { "CompressedCubemapArray" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> CompressedCubemapArray { godot.CompressedCubemapArray { parent: godot.CompressedTextureLayered { parent: godot.TextureLayered { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } } }
+}
+
+impl godot.Handle for CompressedCubemapArray {
+    fn object_address(this: CompressedCubemapArray) -> u64 { this.parent.parent.parent.parent.parent.pointer }
+}
+
+impl IsTextureLayered for CompressedCubemapArray {}
+impl IsTexture for CompressedCubemapArray {}
+impl IsResource for CompressedCubemapArray {}
+
+pub fn CompressedCubemapArray.as_compressed_texture_layered(this: godot.CompressedCubemapArray) -> view godot.CompressedTextureLayered { this.parent }
+
+pub fn CompressedCubemapArray.as_texture_layered(this: godot.CompressedCubemapArray) -> view godot.TextureLayered { this.parent.parent }
+
+pub fn CompressedCubemapArray.as_texture(this: godot.CompressedCubemapArray) -> view godot.Texture { this.parent.parent.parent }
+
+pub fn CompressedCubemapArray.as_resource(this: godot.CompressedCubemapArray) -> view godot.Resource { this.parent.parent.parent.parent }
+
+pub fn CompressedCubemapArray.as_ref_counted(this: godot.CompressedCubemapArray) -> view godot.RefCounted { this.parent.parent.parent.parent.parent }
+
+pub fn CompressedCubemapArray.as_object(this: godot.CompressedCubemapArray) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.parent.pointer) }
+
+pub fn CompressedCubemapArray.is_null(this: godot.CompressedCubemapArray) -> bool { this.parent.parent.parent.parent.parent.pointer == 0 }
+
+pub fn CompressedCubemapArray.cast<T: ?Discard + godot.EngineObject>(this: godot.CompressedCubemapArray) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn CompressedCubemapArray.new() -> godot.CompressedCubemapArray needs { godot.Engine } {
+    godot.CompressedCubemapArray.from_address(godot.Classes.create("CompressedCubemapArray"))
+}
+
+pub fn CompressedCubemapArray.retain(this: godot.CompressedCubemapArray) -> godot.CompressedCubemapArray needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.parent.pointer)
+    godot.CompressedCubemapArray.from_address(this.parent.parent.parent.parent.parent.pointer)
+}
+
+pub fn CompressedCubemapArray.release(move this: godot.CompressedCubemapArray) needs { godot.Engine } {
+    let CompressedCubemapArray { parent } = move this
+    parent.release()
+}

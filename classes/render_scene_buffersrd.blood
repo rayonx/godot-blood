@@ -1,0 +1,294 @@
+namespace godot
+
+pub linear struct RenderSceneBuffersRD { priv parent: godot.RenderSceneBuffers }
+
+impl godot.EngineObject for RenderSceneBuffersRD {
+    fn class_slot() -> u32 { 676 }
+    fn class_name() -> str { "RenderSceneBuffersRD" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> RenderSceneBuffersRD { godot.RenderSceneBuffersRD { parent: godot.RenderSceneBuffers { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for RenderSceneBuffersRD {
+    fn object_address(this: RenderSceneBuffersRD) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn RenderSceneBuffersRD.as_render_scene_buffers(this: godot.RenderSceneBuffersRD) -> view godot.RenderSceneBuffers { this.parent }
+
+pub fn RenderSceneBuffersRD.as_ref_counted(this: godot.RenderSceneBuffersRD) -> view godot.RefCounted { this.parent.parent }
+
+pub fn RenderSceneBuffersRD.as_object(this: godot.RenderSceneBuffersRD) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn RenderSceneBuffersRD.is_null(this: godot.RenderSceneBuffersRD) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn RenderSceneBuffersRD.cast<T: ?Discard + godot.EngineObject>(this: godot.RenderSceneBuffersRD) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn RenderSceneBuffersRD.new() -> godot.RenderSceneBuffersRD needs { godot.Engine } {
+    godot.RenderSceneBuffersRD.from_address(godot.Classes.create("RenderSceneBuffersRD"))
+}
+
+pub fn RenderSceneBuffersRD.retain(this: godot.RenderSceneBuffersRD) -> godot.RenderSceneBuffersRD needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.RenderSceneBuffersRD.from_address(this.parent.parent.pointer)
+}
+
+pub fn RenderSceneBuffersRD.release(move this: godot.RenderSceneBuffersRD) needs { godot.Engine } {
+    let RenderSceneBuffersRD { parent } = move this
+    parent.release()
+}
+
+pub fn RenderSceneBuffersRD.has_texture<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.RenderSceneBuffersRD, context: A, name: B) -> bool needs { godot.Engine } {
+    let context_held = godot.Passed.text(21, context)
+    defer godot.Passed.drop(move context_held)
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [context_held.word(0), name_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10409, "RenderSceneBuffersRD", "has_texture", 471820014, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RenderSceneBuffersRD.create_texture<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.RenderSceneBuffersRD, context: A, name: B, data_format: godot.RenderingDevice.DataFormat, usage_bits: i64, texture_samples: godot.RenderingDevice.TextureSamples, size: godot.Vector2i, layers: i64, mipmaps: i64, unique: bool, discardable: bool) -> godot.RID needs { godot.Engine } {
+    let context_held = godot.Passed.text(21, context)
+    defer godot.Passed.drop(move context_held)
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let size_words = size.raw_words()
+    let engine_args: [u64; 10] = [context_held.word(0), name_held.word(0), data_format.value.to_u64(), usage_bits.to_u64(), texture_samples.value.to_u64(), size_words[0], layers.to_u64(), mipmaps.to_u64(), if unique { 1 } else { 0 }, if discardable { 1 } else { 0 }]
+    let engine_offsets: [u32; 10] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10410, "RenderSceneBuffersRD", "create_texture", 2950875024, this.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn RenderSceneBuffersRD.create_texture_from_format<A: ?Discard + godot.Text, B: ?Discard + godot.Text, C: ?Discard + godot.Handle + godot.IsRDTextureFormat, D: ?Discard + godot.Handle + godot.IsRDTextureView>(this: godot.RenderSceneBuffersRD, context: A, name: B, format: C, r#view: D, unique: bool) -> godot.RID needs { godot.Engine } {
+    let context_held = godot.Passed.text(21, context)
+    defer godot.Passed.drop(move context_held)
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 5] = [context_held.word(0), name_held.word(0), format.object_address(), r#view.object_address(), if unique { 1 } else { 0 }]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10411, "RenderSceneBuffersRD", "create_texture_from_format", 3344669382, this.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn RenderSceneBuffersRD.create_texture_view<A: ?Discard + godot.Text, B: ?Discard + godot.Text, C: ?Discard + godot.Text, D: ?Discard + godot.Handle + godot.IsRDTextureView>(this: godot.RenderSceneBuffersRD, context: A, name: B, view_name: C, r#view: D) -> godot.RID needs { godot.Engine } {
+    let context_held = godot.Passed.text(21, context)
+    defer godot.Passed.drop(move context_held)
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let view_name_held = godot.Passed.text(21, view_name)
+    defer godot.Passed.drop(move view_name_held)
+    let engine_args: [u64; 4] = [context_held.word(0), name_held.word(0), view_name_held.word(0), r#view.object_address()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10412, "RenderSceneBuffersRD", "create_texture_view", 283055834, this.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn RenderSceneBuffersRD.get_texture<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.RenderSceneBuffersRD, context: A, name: B) -> godot.RID needs { godot.Engine } {
+    let context_held = godot.Passed.text(21, context)
+    defer godot.Passed.drop(move context_held)
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [context_held.word(0), name_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10413, "RenderSceneBuffersRD", "get_texture", 750006389, this.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn RenderSceneBuffersRD.get_texture_format<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.RenderSceneBuffersRD, context: A, name: B) -> godot.RDTextureFormat needs { godot.Engine } {
+    let context_held = godot.Passed.text(21, context)
+    defer godot.Passed.drop(move context_held)
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [context_held.word(0), name_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10414, "RenderSceneBuffersRD", "get_texture_format", 371461758, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.RDTextureFormat.from_address(engine_ret[0])
+}
+
+pub fn RenderSceneBuffersRD.get_texture_slice<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.RenderSceneBuffersRD, context: A, name: B, r#layer: i64, mipmap: i64, layers: i64, mipmaps: i64) -> godot.RID needs { godot.Engine } {
+    let context_held = godot.Passed.text(21, context)
+    defer godot.Passed.drop(move context_held)
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 6] = [context_held.word(0), name_held.word(0), r#layer.to_u64(), mipmap.to_u64(), layers.to_u64(), mipmaps.to_u64()]
+    let engine_offsets: [u32; 6] = [0, 1, 2, 3, 4, 5]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10415, "RenderSceneBuffersRD", "get_texture_slice", 588440706, this.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn RenderSceneBuffersRD.get_texture_slice_view<A: ?Discard + godot.Text, B: ?Discard + godot.Text, G: ?Discard + godot.Handle + godot.IsRDTextureView>(this: godot.RenderSceneBuffersRD, context: A, name: B, r#layer: i64, mipmap: i64, layers: i64, mipmaps: i64, r#view: G) -> godot.RID needs { godot.Engine } {
+    let context_held = godot.Passed.text(21, context)
+    defer godot.Passed.drop(move context_held)
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 7] = [context_held.word(0), name_held.word(0), r#layer.to_u64(), mipmap.to_u64(), layers.to_u64(), mipmaps.to_u64(), r#view.object_address()]
+    let engine_offsets: [u32; 7] = [0, 1, 2, 3, 4, 5, 6]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10416, "RenderSceneBuffersRD", "get_texture_slice_view", 682451778, this.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn RenderSceneBuffersRD.get_texture_slice_size<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.RenderSceneBuffersRD, context: A, name: B, mipmap: i64) -> godot.Vector2i needs { godot.Engine } {
+    let context_held = godot.Passed.text(21, context)
+    defer godot.Passed.drop(move context_held)
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 3] = [context_held.word(0), name_held.word(0), mipmap.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10417, "RenderSceneBuffersRD", "get_texture_slice_size", 2617625368, this.parent.parent.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    godot.Vector2i.from_raw_words(engine_ret)
+}
+
+pub fn RenderSceneBuffersRD.clear_context<A: ?Discard + godot.Text>(this: godot.RenderSceneBuffersRD, context: A) needs { godot.Engine } {
+    let context_held = godot.Passed.text(21, context)
+    defer godot.Passed.drop(move context_held)
+    let engine_args: [u64; 1] = [context_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10418, "RenderSceneBuffersRD", "clear_context", 3304788590, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RenderSceneBuffersRD.get_color_texture(this: godot.RenderSceneBuffersRD, msaa: bool = false) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if msaa { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10419, "RenderSceneBuffersRD", "get_color_texture", 3050822880, this.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn RenderSceneBuffersRD.get_color_layer(this: godot.RenderSceneBuffersRD, r#layer: i64, msaa: bool = false) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 2] = [r#layer.to_u64(), if msaa { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10420, "RenderSceneBuffersRD", "get_color_layer", 3087988589, this.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn RenderSceneBuffersRD.get_depth_texture(this: godot.RenderSceneBuffersRD, msaa: bool = false) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if msaa { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10421, "RenderSceneBuffersRD", "get_depth_texture", 3050822880, this.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn RenderSceneBuffersRD.get_depth_layer(this: godot.RenderSceneBuffersRD, r#layer: i64, msaa: bool = false) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 2] = [r#layer.to_u64(), if msaa { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10422, "RenderSceneBuffersRD", "get_depth_layer", 3087988589, this.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn RenderSceneBuffersRD.get_velocity_texture(this: godot.RenderSceneBuffersRD, msaa: bool = false) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if msaa { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10423, "RenderSceneBuffersRD", "get_velocity_texture", 3050822880, this.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn RenderSceneBuffersRD.get_velocity_layer(this: godot.RenderSceneBuffersRD, r#layer: i64, msaa: bool = false) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 2] = [r#layer.to_u64(), if msaa { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10424, "RenderSceneBuffersRD", "get_velocity_layer", 3087988589, this.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn RenderSceneBuffersRD.get_render_target(this: godot.RenderSceneBuffersRD) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10425, "RenderSceneBuffersRD", "get_render_target", 2944877500, this.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn RenderSceneBuffersRD.get_view_count(this: godot.RenderSceneBuffersRD) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10426, "RenderSceneBuffersRD", "get_view_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn RenderSceneBuffersRD.get_internal_size(this: godot.RenderSceneBuffersRD) -> godot.Vector2i needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10427, "RenderSceneBuffersRD", "get_internal_size", 3690982128, this.parent.parent.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    godot.Vector2i.from_raw_words(engine_ret)
+}
+
+pub fn RenderSceneBuffersRD.get_target_size(this: godot.RenderSceneBuffersRD) -> godot.Vector2i needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10428, "RenderSceneBuffersRD", "get_target_size", 3690982128, this.parent.parent.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    godot.Vector2i.from_raw_words(engine_ret)
+}
+
+pub fn RenderSceneBuffersRD.get_scaling_3d_mode(this: godot.RenderSceneBuffersRD) -> godot.RenderingServer.ViewportScaling3DMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10429, "RenderSceneBuffersRD", "get_scaling_3d_mode", 976778074, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.RenderingServer.ViewportScaling3DMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn RenderSceneBuffersRD.get_fsr_sharpness(this: godot.RenderSceneBuffersRD) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10430, "RenderSceneBuffersRD", "get_fsr_sharpness", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn RenderSceneBuffersRD.get_msaa_3d(this: godot.RenderSceneBuffersRD) -> godot.RenderingServer.ViewportMSAA needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10431, "RenderSceneBuffersRD", "get_msaa_3d", 3109158617, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.RenderingServer.ViewportMSAA { value: engine_ret[0].to_i64() }
+}
+
+pub fn RenderSceneBuffersRD.get_texture_samples(this: godot.RenderSceneBuffersRD) -> godot.RenderingDevice.TextureSamples needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10432, "RenderSceneBuffersRD", "get_texture_samples", 407791724, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.RenderingDevice.TextureSamples { value: engine_ret[0].to_i64() }
+}
+
+pub fn RenderSceneBuffersRD.get_screen_space_aa(this: godot.RenderSceneBuffersRD) -> godot.RenderingServer.ViewportScreenSpaceAA needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10433, "RenderSceneBuffersRD", "get_screen_space_aa", 641513172, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.RenderingServer.ViewportScreenSpaceAA { value: engine_ret[0].to_i64() }
+}
+
+pub fn RenderSceneBuffersRD.get_use_taa(this: godot.RenderSceneBuffersRD) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10434, "RenderSceneBuffersRD", "get_use_taa", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RenderSceneBuffersRD.get_use_debanding(this: godot.RenderSceneBuffersRD) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10435, "RenderSceneBuffersRD", "get_use_debanding", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

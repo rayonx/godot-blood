@@ -1,0 +1,58 @@
+namespace godot
+
+pub linear struct AudioStreamPolyphonic { priv parent: godot.AudioStream }
+
+impl godot.EngineObject for AudioStreamPolyphonic {
+    fn class_slot() -> u32 { 99 }
+    fn class_name() -> str { "AudioStreamPolyphonic" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioStreamPolyphonic { godot.AudioStreamPolyphonic { parent: godot.AudioStream { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for AudioStreamPolyphonic {
+    fn object_address(this: AudioStreamPolyphonic) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsAudioStream for AudioStreamPolyphonic {}
+impl IsResource for AudioStreamPolyphonic {}
+
+pub fn AudioStreamPolyphonic.as_audio_stream(this: godot.AudioStreamPolyphonic) -> view godot.AudioStream { this.parent }
+
+pub fn AudioStreamPolyphonic.as_resource(this: godot.AudioStreamPolyphonic) -> view godot.Resource { this.parent.parent }
+
+pub fn AudioStreamPolyphonic.as_ref_counted(this: godot.AudioStreamPolyphonic) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn AudioStreamPolyphonic.as_object(this: godot.AudioStreamPolyphonic) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn AudioStreamPolyphonic.is_null(this: godot.AudioStreamPolyphonic) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn AudioStreamPolyphonic.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioStreamPolyphonic) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioStreamPolyphonic.new() -> godot.AudioStreamPolyphonic needs { godot.Engine } {
+    godot.AudioStreamPolyphonic.from_address(godot.Classes.create("AudioStreamPolyphonic"))
+}
+
+pub fn AudioStreamPolyphonic.retain(this: godot.AudioStreamPolyphonic) -> godot.AudioStreamPolyphonic needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.AudioStreamPolyphonic.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn AudioStreamPolyphonic.release(move this: godot.AudioStreamPolyphonic) needs { godot.Engine } {
+    let AudioStreamPolyphonic { parent } = move this
+    parent.release()
+}
+
+pub fn AudioStreamPolyphonic.set_polyphony(this: godot.AudioStreamPolyphonic, voices: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [voices.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1221, "AudioStreamPolyphonic", "set_polyphony", 1286410249, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPolyphonic.get_polyphony(this: godot.AudioStreamPolyphonic) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1222, "AudioStreamPolyphonic", "get_polyphony", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

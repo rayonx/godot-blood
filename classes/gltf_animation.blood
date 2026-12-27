@@ -1,0 +1,93 @@
+namespace godot
+
+pub linear struct GLTFAnimation { priv parent: godot.Resource }
+
+impl godot.EngineObject for GLTFAnimation {
+    fn class_slot() -> u32 { 298 }
+    fn class_name() -> str { "GLTFAnimation" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> GLTFAnimation { godot.GLTFAnimation { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for GLTFAnimation {
+    fn object_address(this: GLTFAnimation) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsResource for GLTFAnimation {}
+
+pub fn GLTFAnimation.as_resource(this: godot.GLTFAnimation) -> view godot.Resource { this.parent }
+
+pub fn GLTFAnimation.as_ref_counted(this: godot.GLTFAnimation) -> view godot.RefCounted { this.parent.parent }
+
+pub fn GLTFAnimation.as_object(this: godot.GLTFAnimation) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn GLTFAnimation.is_null(this: godot.GLTFAnimation) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn GLTFAnimation.cast<T: ?Discard + godot.EngineObject>(this: godot.GLTFAnimation) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn GLTFAnimation.new() -> godot.GLTFAnimation needs { godot.Engine } {
+    godot.GLTFAnimation.from_address(godot.Classes.create("GLTFAnimation"))
+}
+
+pub fn GLTFAnimation.retain(this: godot.GLTFAnimation) -> godot.GLTFAnimation needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.GLTFAnimation.from_address(this.parent.parent.pointer)
+}
+
+pub fn GLTFAnimation.release(move this: godot.GLTFAnimation) needs { godot.Engine } {
+    let GLTFAnimation { parent } = move this
+    parent.release()
+}
+
+pub fn GLTFAnimation.get_original_name(this: godot.GLTFAnimation) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4696, "GLTFAnimation", "get_original_name", 2841200299, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn GLTFAnimation.set_original_name<A: ?Discard + godot.Text>(this: godot.GLTFAnimation, original_name: A) needs { godot.Engine } {
+    let original_name_held = godot.Passed.text(4, original_name)
+    defer godot.Passed.drop(move original_name_held)
+    let engine_args: [u64; 1] = [original_name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4697, "GLTFAnimation", "set_original_name", 83702148, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GLTFAnimation.get_loop(this: godot.GLTFAnimation) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4698, "GLTFAnimation", "get_loop", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GLTFAnimation.set_loop(this: godot.GLTFAnimation, r#loop: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if r#loop { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4699, "GLTFAnimation", "set_loop", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GLTFAnimation.get_additional_data<A: ?Discard + godot.Text>(this: godot.GLTFAnimation, extension_name: A) -> godot.Variant needs { godot.Engine } {
+    let extension_name_held = godot.Passed.text(21, extension_name)
+    defer godot.Passed.drop(move extension_name_held)
+    let engine_args: [u64; 1] = [extension_name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(4700, "GLTFAnimation", "get_additional_data", 2138907829, this.parent.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn GLTFAnimation.set_additional_data<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.GLTFAnimation, extension_name: A, additional_data: B) needs { godot.Engine } {
+    let extension_name_held = godot.Passed.text(21, extension_name)
+    defer godot.Passed.drop(move extension_name_held)
+    let additional_data_held = godot.Passed.variant(additional_data)
+    defer godot.Passed.drop(move additional_data_held)
+    let engine_args: [u64; 4] = [extension_name_held.word(0), additional_data_held.word(0), additional_data_held.word(1), additional_data_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4701, "GLTFAnimation", "set_additional_data", 3776071444, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

@@ -1,0 +1,46 @@
+namespace godot
+
+pub linear struct ResourceImporter { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for ResourceImporter {
+    fn class_slot() -> u32 { 685 }
+    fn class_name() -> str { "ResourceImporter" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ResourceImporter { godot.ResourceImporter { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for ResourceImporter {
+    fn object_address(this: ResourceImporter) -> u64 { this.parent.pointer }
+}
+
+pub fn ResourceImporter.as_ref_counted(this: godot.ResourceImporter) -> view godot.RefCounted { this.parent }
+
+pub fn ResourceImporter.as_object(this: godot.ResourceImporter) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn ResourceImporter.is_null(this: godot.ResourceImporter) -> bool { this.parent.pointer == 0 }
+
+pub fn ResourceImporter.cast<T: ?Discard + godot.EngineObject>(this: godot.ResourceImporter) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ResourceImporter.retain(this: godot.ResourceImporter) -> godot.ResourceImporter needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.ResourceImporter.from_address(this.parent.pointer)
+}
+
+pub fn ResourceImporter.release(move this: godot.ResourceImporter) needs { godot.Engine } {
+    let ResourceImporter { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct ResourceImporter.ImportOrder { pub value: i64 }
+
+pub const ResourceImporter.IMPORT_ORDER_DEFAULT: godot.ResourceImporter.ImportOrder = godot.ResourceImporter.ImportOrder { value: 0 }
+pub const ResourceImporter.IMPORT_ORDER_SCENE: godot.ResourceImporter.ImportOrder = godot.ResourceImporter.ImportOrder { value: 100 }
+
+pub fn ResourceImporter.on_get_build_dependencies<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> godot.PackedStringArray) needs { godot.Engine } {
+    class.bind_virtual("_get_build_dependencies", 4291131558, 34, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}

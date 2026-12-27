@@ -1,0 +1,63 @@
+namespace godot
+
+pub linear struct ViewportTexture { priv parent: godot.Texture2D }
+
+impl godot.EngineObject for ViewportTexture {
+    fn class_slot() -> u32 { 876 }
+    fn class_name() -> str { "ViewportTexture" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ViewportTexture { godot.ViewportTexture { parent: godot.Texture2D { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for ViewportTexture {
+    fn object_address(this: ViewportTexture) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsTexture2D for ViewportTexture {}
+impl IsTexture for ViewportTexture {}
+impl IsResource for ViewportTexture {}
+
+pub fn ViewportTexture.as_texture2d(this: godot.ViewportTexture) -> view godot.Texture2D { this.parent }
+
+pub fn ViewportTexture.as_texture(this: godot.ViewportTexture) -> view godot.Texture { this.parent.parent }
+
+pub fn ViewportTexture.as_resource(this: godot.ViewportTexture) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn ViewportTexture.as_ref_counted(this: godot.ViewportTexture) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn ViewportTexture.as_object(this: godot.ViewportTexture) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn ViewportTexture.is_null(this: godot.ViewportTexture) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn ViewportTexture.cast<T: ?Discard + godot.EngineObject>(this: godot.ViewportTexture) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ViewportTexture.new() -> godot.ViewportTexture needs { godot.Engine } {
+    godot.ViewportTexture.from_address(godot.Classes.create("ViewportTexture"))
+}
+
+pub fn ViewportTexture.retain(this: godot.ViewportTexture) -> godot.ViewportTexture needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.ViewportTexture.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn ViewportTexture.release(move this: godot.ViewportTexture) needs { godot.Engine } {
+    let ViewportTexture { parent } = move this
+    parent.release()
+}
+
+pub fn ViewportTexture.set_viewport_path_in_scene<A: ?Discard + godot.Text>(this: godot.ViewportTexture, path: A) needs { godot.Engine } {
+    let path_held = godot.Passed.text(22, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14579, "ViewportTexture", "set_viewport_path_in_scene", 1348162250, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ViewportTexture.get_viewport_path_in_scene(this: godot.ViewportTexture) -> godot.NodePath needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14580, "ViewportTexture", "get_viewport_path_in_scene", 4075236667, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    godot.NodePath.from_raw_words(engine_ret)
+}

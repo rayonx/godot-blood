@@ -1,0 +1,113 @@
+namespace godot
+
+pub linear struct AudioEffectCapture { priv parent: godot.AudioEffect }
+
+impl godot.EngineObject for AudioEffectCapture {
+    fn class_slot() -> u32 { 50 }
+    fn class_name() -> str { "AudioEffectCapture" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioEffectCapture { godot.AudioEffectCapture { parent: godot.AudioEffect { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for AudioEffectCapture {
+    fn object_address(this: AudioEffectCapture) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsAudioEffect for AudioEffectCapture {}
+impl IsResource for AudioEffectCapture {}
+
+pub fn AudioEffectCapture.as_audio_effect(this: godot.AudioEffectCapture) -> view godot.AudioEffect { this.parent }
+
+pub fn AudioEffectCapture.as_resource(this: godot.AudioEffectCapture) -> view godot.Resource { this.parent.parent }
+
+pub fn AudioEffectCapture.as_ref_counted(this: godot.AudioEffectCapture) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn AudioEffectCapture.as_object(this: godot.AudioEffectCapture) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn AudioEffectCapture.is_null(this: godot.AudioEffectCapture) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn AudioEffectCapture.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioEffectCapture) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioEffectCapture.new() -> godot.AudioEffectCapture needs { godot.Engine } {
+    godot.AudioEffectCapture.from_address(godot.Classes.create("AudioEffectCapture"))
+}
+
+pub fn AudioEffectCapture.retain(this: godot.AudioEffectCapture) -> godot.AudioEffectCapture needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.AudioEffectCapture.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn AudioEffectCapture.release(move this: godot.AudioEffectCapture) needs { godot.Engine } {
+    let AudioEffectCapture { parent } = move this
+    parent.release()
+}
+
+pub fn AudioEffectCapture.can_get_buffer(this: godot.AudioEffectCapture, frames: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [frames.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(791, "AudioEffectCapture", "can_get_buffer", 1116898809, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AudioEffectCapture.get_buffer(this: godot.AudioEffectCapture, frames: i64) -> godot.PackedVector2Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [frames.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(792, "AudioEffectCapture", "get_buffer", 2649534757, this.parent.parent.parent.pointer, engine_args, engine_offsets, 35, mut engine_ret)
+    godot.PackedVector2Array.from_raw_words(engine_ret)
+}
+
+pub fn AudioEffectCapture.clear_buffer(this: godot.AudioEffectCapture) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(793, "AudioEffectCapture", "clear_buffer", 3218959716, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioEffectCapture.set_buffer_length(this: godot.AudioEffectCapture, buffer_length_seconds: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [buffer_length_seconds.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(794, "AudioEffectCapture", "set_buffer_length", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioEffectCapture.get_buffer_length(this: godot.AudioEffectCapture) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(795, "AudioEffectCapture", "get_buffer_length", 191475506, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn AudioEffectCapture.get_frames_available(this: godot.AudioEffectCapture) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(796, "AudioEffectCapture", "get_frames_available", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AudioEffectCapture.get_discarded_frames(this: godot.AudioEffectCapture) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(797, "AudioEffectCapture", "get_discarded_frames", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AudioEffectCapture.get_buffer_length_frames(this: godot.AudioEffectCapture) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(798, "AudioEffectCapture", "get_buffer_length_frames", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AudioEffectCapture.get_pushed_frames(this: godot.AudioEffectCapture) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(799, "AudioEffectCapture", "get_pushed_frames", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

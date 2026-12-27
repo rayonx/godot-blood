@@ -1,0 +1,38 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct XRCamera3D { priv pointer: u64 }
+
+impl godot.EngineObject for XRCamera3D {
+    fn class_slot() -> u32 { 1018 }
+    fn class_name() -> str { "XRCamera3D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> XRCamera3D { godot.XRCamera3D { pointer: address } }
+}
+
+impl godot.Handle for XRCamera3D {
+    fn object_address(this: XRCamera3D) -> u64 { this.pointer }
+}
+
+impl IsCamera3D for XRCamera3D {}
+impl IsNode for XRCamera3D {}
+
+pub fn XRCamera3D.as_camera3d(this: godot.XRCamera3D) -> godot.Camera3D { godot.Camera3D.from_address(this.pointer) }
+
+pub fn XRCamera3D.as_node3d(this: godot.XRCamera3D) -> godot.Node3D { godot.Node3D.from_address(this.pointer) }
+
+pub fn XRCamera3D.as_node(this: godot.XRCamera3D) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn XRCamera3D.as_object(this: godot.XRCamera3D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn XRCamera3D.is_null(this: godot.XRCamera3D) -> bool { this.pointer == 0 }
+
+pub fn XRCamera3D.cast<T: ?Discard + godot.EngineObject>(this: godot.XRCamera3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn XRCamera3D.new() -> godot.XRCamera3D needs { godot.Engine } {
+    godot.XRCamera3D.from_address(godot.Classes.create("XRCamera3D"))
+}
+
+pub fn XRCamera3D.free(this: godot.XRCamera3D) needs { godot.Engine } {
+    this.as_object().free()
+}

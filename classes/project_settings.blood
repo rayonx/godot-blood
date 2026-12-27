@@ -1,0 +1,226 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct ProjectSettings { priv pointer: u64 }
+
+impl godot.EngineObject for ProjectSettings {
+    fn class_slot() -> u32 { 634 }
+    fn class_name() -> str { "ProjectSettings" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> ProjectSettings { godot.ProjectSettings { pointer: address } }
+}
+
+impl godot.Handle for ProjectSettings {
+    fn object_address(this: ProjectSettings) -> u64 { this.pointer }
+}
+
+pub fn ProjectSettings.as_object(this: godot.ProjectSettings) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn ProjectSettings.is_null(this: godot.ProjectSettings) -> bool { this.pointer == 0 }
+
+pub fn ProjectSettings.cast<T: ?Discard + godot.EngineObject>(this: godot.ProjectSettings) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ProjectSettings.singleton() -> godot.ProjectSettings needs { godot.Engine } {
+    godot.ProjectSettings.from_address(godot.Classes.singleton(634, "ProjectSettings"))
+}
+
+pub fn ProjectSettings.has_setting<A: ?Discard + godot.Text>(this: godot.ProjectSettings, name: A) -> bool needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9913, "ProjectSettings", "has_setting", 3927539163, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ProjectSettings.set_setting<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.ProjectSettings, name: A, value: B) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let engine_args: [u64; 4] = [name_held.word(0), value_held.word(0), value_held.word(1), value_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9914, "ProjectSettings", "set_setting", 402577236, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ProjectSettings.get_setting<A: ?Discard + godot.Text>(this: godot.ProjectSettings, name: A, default_value: Option<view godot.Variant> = .None) -> godot.Variant needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let default_value_words: [u64; 3] = if default_value is .Some(given) { given.raw_words() } else { [0, 0, 0] }
+    let engine_args: [u64; 4] = [name_held.word(0), default_value_words[0], default_value_words[1], default_value_words[2]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(9915, "ProjectSettings", "get_setting", 223050753, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn ProjectSettings.get_setting_with_override<A: ?Discard + godot.Text>(this: godot.ProjectSettings, name: A) -> godot.Variant needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(9916, "ProjectSettings", "get_setting_with_override", 2760726917, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn ProjectSettings.get_global_class_list(this: godot.ProjectSettings) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9917, "ProjectSettings", "get_global_class_list", 2915620761, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn ProjectSettings.get_setting_with_override_and_custom_features<A: ?Discard + godot.Text>(this: godot.ProjectSettings, name: A, features: godot.PackedStringArray) -> godot.Variant needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let features_words = features.raw_words()
+    let engine_args: [u64; 3] = [name_held.word(0), features_words[0], features_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(9918, "ProjectSettings", "get_setting_with_override_and_custom_features", 2434817427, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn ProjectSettings.set_order<A: ?Discard + godot.Text>(this: godot.ProjectSettings, name: A, position: i64) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [name_held.word(0), position.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9919, "ProjectSettings", "set_order", 2956805083, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ProjectSettings.get_order<A: ?Discard + godot.Text>(this: godot.ProjectSettings, name: A) -> i64 needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9920, "ProjectSettings", "get_order", 1321353865, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn ProjectSettings.set_initial_value<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.ProjectSettings, name: A, value: B) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let engine_args: [u64; 4] = [name_held.word(0), value_held.word(0), value_held.word(1), value_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9921, "ProjectSettings", "set_initial_value", 402577236, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ProjectSettings.set_as_basic<A: ?Discard + godot.Text>(this: godot.ProjectSettings, name: A, basic: bool) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [name_held.word(0), if basic { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9922, "ProjectSettings", "set_as_basic", 2678287736, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ProjectSettings.set_as_internal<A: ?Discard + godot.Text>(this: godot.ProjectSettings, name: A, internal: bool) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [name_held.word(0), if internal { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9923, "ProjectSettings", "set_as_internal", 2678287736, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ProjectSettings.add_property_info(this: godot.ProjectSettings, hint: godot.Dictionary) needs { godot.Engine } {
+    let hint_words = hint.raw_words()
+    let engine_args: [u64; 1] = [hint_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9924, "ProjectSettings", "add_property_info", 4155329257, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ProjectSettings.set_restart_if_changed<A: ?Discard + godot.Text>(this: godot.ProjectSettings, name: A, restart: bool) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [name_held.word(0), if restart { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9925, "ProjectSettings", "set_restart_if_changed", 2678287736, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ProjectSettings.clear<A: ?Discard + godot.Text>(this: godot.ProjectSettings, name: A) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9926, "ProjectSettings", "clear", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ProjectSettings.localize_path<A: ?Discard + godot.Text>(this: godot.ProjectSettings, path: A) -> godot.GString needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9927, "ProjectSettings", "localize_path", 3135753539, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn ProjectSettings.globalize_path<A: ?Discard + godot.Text>(this: godot.ProjectSettings, path: A) -> godot.GString needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9928, "ProjectSettings", "globalize_path", 3135753539, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn ProjectSettings.save(this: godot.ProjectSettings) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9929, "ProjectSettings", "save", 166280745, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn ProjectSettings.load_resource_pack<A: ?Discard + godot.Text>(this: godot.ProjectSettings, pack: A, replace_files: bool = true, offset: i64 = 0) -> bool needs { godot.Engine } {
+    let pack_held = godot.Passed.text(4, pack)
+    defer godot.Passed.drop(move pack_held)
+    let engine_args: [u64; 3] = [pack_held.word(0), if replace_files { 1 } else { 0 }, offset.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9930, "ProjectSettings", "load_resource_pack", 708980503, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ProjectSettings.save_custom<A: ?Discard + godot.Text>(this: godot.ProjectSettings, file: A) -> godot.Error needs { godot.Engine } {
+    let file_held = godot.Passed.text(4, file)
+    defer godot.Passed.drop(move file_held)
+    let engine_args: [u64; 1] = [file_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9931, "ProjectSettings", "save_custom", 166001499, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn ProjectSettings.get_changed_settings(this: godot.ProjectSettings) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(9932, "ProjectSettings", "get_changed_settings", 1139954409, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn ProjectSettings.check_changed_settings_in_group<A: ?Discard + godot.Text>(this: godot.ProjectSettings, setting_prefix: A) -> bool needs { godot.Engine } {
+    let setting_prefix_held = godot.Passed.text(4, setting_prefix)
+    defer godot.Passed.drop(move setting_prefix_held)
+    let engine_args: [u64; 1] = [setting_prefix_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9933, "ProjectSettings", "check_changed_settings_in_group", 3927539163, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

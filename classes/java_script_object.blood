@@ -1,0 +1,38 @@
+namespace godot
+
+pub linear struct JavaScriptObject { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for JavaScriptObject {
+    fn class_slot() -> u32 { 397 }
+    fn class_name() -> str { "JavaScriptObject" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> JavaScriptObject { godot.JavaScriptObject { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for JavaScriptObject {
+    fn object_address(this: JavaScriptObject) -> u64 { this.parent.pointer }
+}
+
+pub trait IsJavaScriptObject {}
+
+impl IsJavaScriptObject for godot.Null {}
+
+impl IsJavaScriptObject for JavaScriptObject {}
+
+pub fn JavaScriptObject.as_ref_counted(this: godot.JavaScriptObject) -> view godot.RefCounted { this.parent }
+
+pub fn JavaScriptObject.as_object(this: godot.JavaScriptObject) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn JavaScriptObject.is_null(this: godot.JavaScriptObject) -> bool { this.parent.pointer == 0 }
+
+pub fn JavaScriptObject.cast<T: ?Discard + godot.EngineObject>(this: godot.JavaScriptObject) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn JavaScriptObject.retain(this: godot.JavaScriptObject) -> godot.JavaScriptObject needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.JavaScriptObject.from_address(this.parent.pointer)
+}
+
+pub fn JavaScriptObject.release(move this: godot.JavaScriptObject) needs { godot.Engine } {
+    let JavaScriptObject { parent } = move this
+    parent.release()
+}

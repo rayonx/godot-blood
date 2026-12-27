@@ -1,0 +1,65 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct ConfirmationDialog { priv pointer: u64 }
+
+impl godot.EngineObject for ConfirmationDialog {
+    fn class_slot() -> u32 { 183 }
+    fn class_name() -> str { "ConfirmationDialog" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> ConfirmationDialog { godot.ConfirmationDialog { pointer: address } }
+}
+
+impl godot.Handle for ConfirmationDialog {
+    fn object_address(this: ConfirmationDialog) -> u64 { this.pointer }
+}
+
+impl IsWindow for ConfirmationDialog {}
+impl IsNode for ConfirmationDialog {}
+
+pub fn ConfirmationDialog.as_accept_dialog(this: godot.ConfirmationDialog) -> godot.AcceptDialog { godot.AcceptDialog.from_address(this.pointer) }
+
+pub fn ConfirmationDialog.as_window(this: godot.ConfirmationDialog) -> godot.Window { godot.Window.from_address(this.pointer) }
+
+pub fn ConfirmationDialog.as_viewport(this: godot.ConfirmationDialog) -> godot.Viewport { godot.Viewport.from_address(this.pointer) }
+
+pub fn ConfirmationDialog.as_node(this: godot.ConfirmationDialog) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn ConfirmationDialog.as_object(this: godot.ConfirmationDialog) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn ConfirmationDialog.is_null(this: godot.ConfirmationDialog) -> bool { this.pointer == 0 }
+
+pub fn ConfirmationDialog.cast<T: ?Discard + godot.EngineObject>(this: godot.ConfirmationDialog) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ConfirmationDialog.new() -> godot.ConfirmationDialog needs { godot.Engine } {
+    godot.ConfirmationDialog.from_address(godot.Classes.create("ConfirmationDialog"))
+}
+
+pub fn ConfirmationDialog.free(this: godot.ConfirmationDialog) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn ConfirmationDialog.get_cancel_button(this: godot.ConfirmationDialog) -> godot.Button needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2724, "ConfirmationDialog", "get_cancel_button", 1856205918, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Button.from_address(engine_ret[0])
+}
+
+pub fn ConfirmationDialog.set_cancel_button_text<A: ?Discard + godot.Text>(this: godot.ConfirmationDialog, text: A) needs { godot.Engine } {
+    let text_held = godot.Passed.text(4, text)
+    defer godot.Passed.drop(move text_held)
+    let engine_args: [u64; 1] = [text_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2725, "ConfirmationDialog", "set_cancel_button_text", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ConfirmationDialog.get_cancel_button_text(this: godot.ConfirmationDialog) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2726, "ConfirmationDialog", "get_cancel_button_text", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}

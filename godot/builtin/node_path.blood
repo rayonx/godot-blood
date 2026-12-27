@@ -1,0 +1,200 @@
+namespace godot
+
+pub fn NodePath.new() -> NodePath needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(1383, TYPE_NODE_PATH, 0)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    nodepath_from_words(ret)
+}
+
+pub fn NodePath.from_node_path<A: ?Discard + Text>(from: A) -> NodePath needs { Engine } {
+    let from_held = hold_text(TYPE_NODE_PATH, from)
+    defer drop_held(move from_held)
+    let args: [u64; 1] = [from_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(1384, TYPE_NODE_PATH, 1)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    nodepath_from_words(ret)
+}
+
+pub fn NodePath.from_string<A: ?Discard + Text>(from: A) -> NodePath needs { Engine } {
+    let from_held = hold_text(TYPE_STRING, from)
+    defer drop_held(move from_held)
+    let args: [u64; 1] = [from_held.words[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(1385, TYPE_NODE_PATH, 2)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    nodepath_from_words(ret)
+}
+
+pub fn NodePath.is_absolute(value: NodePath) -> bool needs { Engine } {
+    let base: [u64; 1] = nodepath_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1386, TYPE_NODE_PATH, "is_absolute", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn NodePath.get_name_count(value: NodePath) -> i64 needs { Engine } {
+    let base: [u64; 1] = nodepath_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1387, TYPE_NODE_PATH, "get_name_count", 3173160232)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn NodePath.get_name(value: NodePath, idx: i64) -> StringName needs { Engine } {
+    let base: [u64; 1] = nodepath_words(value)
+    let args: [u64; 1] = [idx.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1388, TYPE_NODE_PATH, "get_name", 2948586938)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    stringname_from_words(ret)
+}
+
+pub fn NodePath.get_subname_count(value: NodePath) -> i64 needs { Engine } {
+    let base: [u64; 1] = nodepath_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1389, TYPE_NODE_PATH, "get_subname_count", 3173160232)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn NodePath.hash(value: NodePath) -> i64 needs { Engine } {
+    let base: [u64; 1] = nodepath_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1390, TYPE_NODE_PATH, "hash", 3173160232)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn NodePath.get_subname(value: NodePath, idx: i64) -> StringName needs { Engine } {
+    let base: [u64; 1] = nodepath_words(value)
+    let args: [u64; 1] = [idx.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1391, TYPE_NODE_PATH, "get_subname", 2948586938)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    stringname_from_words(ret)
+}
+
+pub fn NodePath.get_concatenated_names(value: NodePath) -> StringName needs { Engine } {
+    let base: [u64; 1] = nodepath_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1392, TYPE_NODE_PATH, "get_concatenated_names", 1825232092)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    stringname_from_words(ret)
+}
+
+pub fn NodePath.get_concatenated_subnames(value: NodePath) -> StringName needs { Engine } {
+    let base: [u64; 1] = nodepath_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1393, TYPE_NODE_PATH, "get_concatenated_subnames", 1825232092)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    stringname_from_words(ret)
+}
+
+pub fn NodePath.slice(value: NodePath, begin: i64, end: i64 = 2147483647) -> NodePath needs { Engine } {
+    let base: [u64; 1] = nodepath_words(value)
+    let args: [u64; 2] = [begin.to_u64(), end.to_u64()]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1394, TYPE_NODE_PATH, "slice", 421628484)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    nodepath_from_words(ret)
+}
+
+pub fn NodePath.get_as_property_path(value: NodePath) -> NodePath needs { Engine } {
+    let base: [u64; 1] = nodepath_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1395, TYPE_NODE_PATH, "get_as_property_path", 1598598043)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    nodepath_from_words(ret)
+}
+
+pub fn NodePath.is_empty(value: NodePath) -> bool needs { Engine } {
+    let base: [u64; 1] = nodepath_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1396, TYPE_NODE_PATH, "is_empty", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn NodePath.equal_variant<A: ?Discard + Argument>(value: NodePath, right: A) -> bool needs { Engine } {
+    evaluate(0, value, right).into<bool>()
+}
+
+pub fn NodePath.not_equal_variant<A: ?Discard + Argument>(value: NodePath, right: A) -> bool needs { Engine } {
+    evaluate(1, value, right).into<bool>()
+}
+
+pub fn NodePath.not(value: NodePath) -> bool needs { Engine } {
+    let base: [u64; 1] = nodepath_words(value)
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1397, 23, TYPE_NODE_PATH, TYPE_NIL)
+    Builtin.operator_call(function, base, [0], mut ret)
+    ret[0] != 0
+}
+
+pub fn NodePath.equal<A: ?Discard + Text>(value: NodePath, right: A) -> bool needs { Engine } {
+    let right_held = hold_text(TYPE_NODE_PATH, right)
+    defer drop_held(move right_held)
+    let base: [u64; 1] = nodepath_words(value)
+    let args: [u64; 1] = [right_held.words[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1398, 0, TYPE_NODE_PATH, TYPE_NODE_PATH)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn NodePath.not_equal<A: ?Discard + Text>(value: NodePath, right: A) -> bool needs { Engine } {
+    let right_held = hold_text(TYPE_NODE_PATH, right)
+    defer drop_held(move right_held)
+    let base: [u64; 1] = nodepath_words(value)
+    let args: [u64; 1] = [right_held.words[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1399, 1, TYPE_NODE_PATH, TYPE_NODE_PATH)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn NodePath.in_dictionary(value: NodePath, right: Dictionary) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = dictionary_words(right)
+    let base: [u64; 1] = nodepath_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1400, 24, TYPE_NODE_PATH, TYPE_DICTIONARY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn NodePath.in_array(value: NodePath, right: Array) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = array_words(right)
+    let base: [u64; 1] = nodepath_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1401, 24, TYPE_NODE_PATH, TYPE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}

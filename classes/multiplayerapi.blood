@@ -1,0 +1,166 @@
+namespace godot
+
+pub linear struct MultiplayerAPI { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for MultiplayerAPI {
+    fn class_slot() -> u32 { 445 }
+    fn class_name() -> str { "MultiplayerAPI" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> MultiplayerAPI { godot.MultiplayerAPI { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for MultiplayerAPI {
+    fn object_address(this: MultiplayerAPI) -> u64 { this.parent.pointer }
+}
+
+pub trait IsMultiplayerAPI {}
+
+impl IsMultiplayerAPI for godot.Null {}
+
+impl IsMultiplayerAPI for MultiplayerAPI {}
+
+pub fn MultiplayerAPI.as_ref_counted(this: godot.MultiplayerAPI) -> view godot.RefCounted { this.parent }
+
+pub fn MultiplayerAPI.as_object(this: godot.MultiplayerAPI) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn MultiplayerAPI.is_null(this: godot.MultiplayerAPI) -> bool { this.parent.pointer == 0 }
+
+pub fn MultiplayerAPI.cast<T: ?Discard + godot.EngineObject>(this: godot.MultiplayerAPI) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn MultiplayerAPI.retain(this: godot.MultiplayerAPI) -> godot.MultiplayerAPI needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.MultiplayerAPI.from_address(this.parent.pointer)
+}
+
+pub fn MultiplayerAPI.release(move this: godot.MultiplayerAPI) needs { godot.Engine } {
+    let MultiplayerAPI { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct MultiplayerAPI.RPCMode { pub value: i64 }
+
+pub const MultiplayerAPI.RPC_MODE_DISABLED: godot.MultiplayerAPI.RPCMode = godot.MultiplayerAPI.RPCMode { value: 0 }
+pub const MultiplayerAPI.RPC_MODE_ANY_PEER: godot.MultiplayerAPI.RPCMode = godot.MultiplayerAPI.RPCMode { value: 1 }
+pub const MultiplayerAPI.RPC_MODE_AUTHORITY: godot.MultiplayerAPI.RPCMode = godot.MultiplayerAPI.RPCMode { value: 2 }
+
+pub fn MultiplayerAPI.has_multiplayer_peer(this: godot.MultiplayerAPI) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6913, "MultiplayerAPI", "has_multiplayer_peer", 2240911060, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn MultiplayerAPI.get_multiplayer_peer(this: godot.MultiplayerAPI) -> godot.MultiplayerPeer needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6914, "MultiplayerAPI", "get_multiplayer_peer", 3223692825, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.MultiplayerPeer.from_address(engine_ret[0])
+}
+
+pub fn MultiplayerAPI.set_multiplayer_peer<A: ?Discard + godot.Handle + godot.IsMultiplayerPeer>(this: godot.MultiplayerAPI, peer: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [peer.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6915, "MultiplayerAPI", "set_multiplayer_peer", 3694835298, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiplayerAPI.get_unique_id(this: godot.MultiplayerAPI) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6916, "MultiplayerAPI", "get_unique_id", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn MultiplayerAPI.is_server(this: godot.MultiplayerAPI) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6917, "MultiplayerAPI", "is_server", 2240911060, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn MultiplayerAPI.get_remote_sender_id(this: godot.MultiplayerAPI) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6918, "MultiplayerAPI", "get_remote_sender_id", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn MultiplayerAPI.poll(this: godot.MultiplayerAPI) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6919, "MultiplayerAPI", "poll", 166280745, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn MultiplayerAPI.rpc<B: ?Discard + godot.Handle, C: ?Discard + godot.Text>(this: godot.MultiplayerAPI, peer: i64, object: B, method: C, arguments: Option<view godot.Array> = .None) -> godot.Error needs { godot.Engine } {
+    let method_held = godot.Passed.text(21, method)
+    defer godot.Passed.drop(move method_held)
+    let arguments_held = godot.Passed.empty(28)
+    defer godot.Passed.drop(move arguments_held)
+    let arguments_words: [u64; 1] = if arguments is .Some(given) { given.raw_words() } else { [arguments_held.word(0)] }
+    let engine_args: [u64; 4] = [peer.to_u64(), object.object_address(), method_held.word(0), arguments_words[0]]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6920, "MultiplayerAPI", "rpc", 2077486355, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn MultiplayerAPI.object_configuration_add<A: ?Discard + godot.Handle, B: ?Discard + godot.Argument>(this: godot.MultiplayerAPI, object: A, configuration: B) -> godot.Error needs { godot.Engine } {
+    let configuration_held = godot.Passed.variant(configuration)
+    defer godot.Passed.drop(move configuration_held)
+    let engine_args: [u64; 4] = [object.object_address(), configuration_held.word(0), configuration_held.word(1), configuration_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6921, "MultiplayerAPI", "object_configuration_add", 1171879464, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn MultiplayerAPI.object_configuration_remove<A: ?Discard + godot.Handle, B: ?Discard + godot.Argument>(this: godot.MultiplayerAPI, object: A, configuration: B) -> godot.Error needs { godot.Engine } {
+    let configuration_held = godot.Passed.variant(configuration)
+    defer godot.Passed.drop(move configuration_held)
+    let engine_args: [u64; 4] = [object.object_address(), configuration_held.word(0), configuration_held.word(1), configuration_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6922, "MultiplayerAPI", "object_configuration_remove", 1171879464, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn MultiplayerAPI.get_peers(this: godot.MultiplayerAPI) -> godot.PackedInt32Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(6923, "MultiplayerAPI", "get_peers", 969006518, this.parent.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    godot.PackedInt32Array.from_raw_words(engine_ret)
+}
+
+pub fn MultiplayerAPI.set_default_interface<A: ?Discard + godot.Text>(interface_name: A) needs { godot.Engine } {
+    let interface_name_held = godot.Passed.text(21, interface_name)
+    defer godot.Passed.drop(move interface_name_held)
+    let engine_args: [u64; 1] = [interface_name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(6924, "MultiplayerAPI", "set_default_interface", 3304788590, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiplayerAPI.get_default_interface() -> godot.StringName needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(6925, "MultiplayerAPI", "get_default_interface", 2737447660, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn MultiplayerAPI.create_default_interface() -> godot.MultiplayerAPI needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(6926, "MultiplayerAPI", "create_default_interface", 3294156723, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.MultiplayerAPI.from_address(engine_ret[0])
+}

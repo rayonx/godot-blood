@@ -1,0 +1,617 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct Tree { priv pointer: u64 }
+
+impl godot.EngineObject for Tree {
+    fn class_slot() -> u32 { 850 }
+    fn class_name() -> str { "Tree" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> Tree { godot.Tree { pointer: address } }
+}
+
+impl godot.Handle for Tree {
+    fn object_address(this: Tree) -> u64 { this.pointer }
+}
+
+impl IsControl for Tree {}
+impl IsNode for Tree {}
+
+pub fn Tree.as_control(this: godot.Tree) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn Tree.as_canvas_item(this: godot.Tree) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn Tree.as_node(this: godot.Tree) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn Tree.as_object(this: godot.Tree) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn Tree.is_null(this: godot.Tree) -> bool { this.pointer == 0 }
+
+pub fn Tree.cast<T: ?Discard + godot.EngineObject>(this: godot.Tree) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Tree.new() -> godot.Tree needs { godot.Engine } {
+    godot.Tree.from_address(godot.Classes.create("Tree"))
+}
+
+pub fn Tree.free(this: godot.Tree) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct Tree.SelectMode { pub value: i64 }
+
+pub const Tree.SELECT_SINGLE: godot.Tree.SelectMode = godot.Tree.SelectMode { value: 0 }
+pub const Tree.SELECT_ROW: godot.Tree.SelectMode = godot.Tree.SelectMode { value: 1 }
+pub const Tree.SELECT_MULTI: godot.Tree.SelectMode = godot.Tree.SelectMode { value: 2 }
+
+@derive(Copy, Eq)
+pub struct Tree.DropModeFlags { pub value: i64 }
+
+pub const Tree.DROP_MODE_DISABLED: godot.Tree.DropModeFlags = godot.Tree.DropModeFlags { value: 0 }
+pub const Tree.DROP_MODE_ON_ITEM: godot.Tree.DropModeFlags = godot.Tree.DropModeFlags { value: 1 }
+pub const Tree.DROP_MODE_INBETWEEN: godot.Tree.DropModeFlags = godot.Tree.DropModeFlags { value: 2 }
+
+@derive(Copy, Eq)
+pub struct Tree.ScrollHintMode { pub value: i64 }
+
+pub const Tree.SCROLL_HINT_MODE_DISABLED: godot.Tree.ScrollHintMode = godot.Tree.ScrollHintMode { value: 0 }
+pub const Tree.SCROLL_HINT_MODE_BOTH: godot.Tree.ScrollHintMode = godot.Tree.ScrollHintMode { value: 1 }
+pub const Tree.SCROLL_HINT_MODE_TOP: godot.Tree.ScrollHintMode = godot.Tree.ScrollHintMode { value: 2 }
+pub const Tree.SCROLL_HINT_MODE_BOTTOM: godot.Tree.ScrollHintMode = godot.Tree.ScrollHintMode { value: 3 }
+
+pub fn Tree.clear(this: godot.Tree) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14035, "Tree", "clear", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.create_item(this: godot.Tree, parent: Option<view godot.TreeItem> = .None, index: i64 = -1) -> godot.TreeItem needs { godot.Engine } {
+    let parent_address: u64 = if parent is .Some(given) { given.object_address() } else { 0 }
+    let engine_args: [u64; 2] = [parent_address, index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14036, "Tree", "create_item", 528467046, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.TreeItem.from_address(engine_ret[0])
+}
+
+pub fn Tree.get_root(this: godot.Tree) -> godot.TreeItem needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14037, "Tree", "get_root", 1514277247, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.TreeItem.from_address(engine_ret[0])
+}
+
+pub fn Tree.set_column_custom_minimum_width(this: godot.Tree, column: i64, min_width: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [column.to_u64(), min_width.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14038, "Tree", "set_column_custom_minimum_width", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.set_column_expand(this: godot.Tree, column: i64, expand: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [column.to_u64(), if expand { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14039, "Tree", "set_column_expand", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.set_column_expand_ratio(this: godot.Tree, column: i64, ratio: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [column.to_u64(), ratio.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14040, "Tree", "set_column_expand_ratio", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.set_column_clip_content(this: godot.Tree, column: i64, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [column.to_u64(), if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14041, "Tree", "set_column_clip_content", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.is_column_expanding(this: godot.Tree, column: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [column.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14042, "Tree", "is_column_expanding", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Tree.is_column_clipping_content(this: godot.Tree, column: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [column.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14043, "Tree", "is_column_clipping_content", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Tree.get_column_expand_ratio(this: godot.Tree, column: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [column.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14044, "Tree", "get_column_expand_ratio", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Tree.get_column_width(this: godot.Tree, column: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [column.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14045, "Tree", "get_column_width", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Tree.get_custom_drawing_canvas_item(this: godot.Tree) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14046, "Tree", "get_custom_drawing_canvas_item", 2944877500, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn Tree.set_hide_root(this: godot.Tree, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14047, "Tree", "set_hide_root", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.is_root_hidden(this: godot.Tree) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14048, "Tree", "is_root_hidden", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Tree.get_next_selected<A: ?Discard + godot.Handle + godot.IsTreeItem>(this: godot.Tree, r#from: A) -> godot.TreeItem needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#from.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14049, "Tree", "get_next_selected", 873446299, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.TreeItem.from_address(engine_ret[0])
+}
+
+pub fn Tree.get_selected(this: godot.Tree) -> godot.TreeItem needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14050, "Tree", "get_selected", 1514277247, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.TreeItem.from_address(engine_ret[0])
+}
+
+pub fn Tree.set_selected<A: ?Discard + godot.Handle + godot.IsTreeItem>(this: godot.Tree, item: A, column: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [item.object_address(), column.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14051, "Tree", "set_selected", 2662547442, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.get_selected_column(this: godot.Tree) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14052, "Tree", "get_selected_column", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Tree.get_pressed_button(this: godot.Tree) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14053, "Tree", "get_pressed_button", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Tree.set_select_mode(this: godot.Tree, mode: godot.Tree.SelectMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14054, "Tree", "set_select_mode", 3223887270, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.get_select_mode(this: godot.Tree) -> godot.Tree.SelectMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14055, "Tree", "get_select_mode", 100748571, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Tree.SelectMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn Tree.deselect_all(this: godot.Tree) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14056, "Tree", "deselect_all", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.set_columns(this: godot.Tree, amount: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [amount.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14057, "Tree", "set_columns", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.get_columns(this: godot.Tree) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14058, "Tree", "get_columns", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Tree.get_edited(this: godot.Tree) -> godot.TreeItem needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14059, "Tree", "get_edited", 1514277247, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.TreeItem.from_address(engine_ret[0])
+}
+
+pub fn Tree.get_edited_column(this: godot.Tree) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14060, "Tree", "get_edited_column", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Tree.edit_selected(this: godot.Tree, force_edit: bool = false) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if force_edit { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14061, "Tree", "edit_selected", 2595650253, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Tree.get_custom_popup_rect(this: godot.Tree) -> godot.Rect2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(14062, "Tree", "get_custom_popup_rect", 1639390495, this.pointer, engine_args, engine_offsets, 7, mut engine_ret)
+    godot.Rect2.from_raw_words(engine_ret)
+}
+
+pub fn Tree.get_item_area_rect<A: ?Discard + godot.Handle + godot.IsTreeItem>(this: godot.Tree, item: A, column: i64 = -1, button_index: i64 = -1) -> godot.Rect2 needs { godot.Engine } {
+    let engine_args: [u64; 3] = [item.object_address(), column.to_u64(), button_index.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(14063, "Tree", "get_item_area_rect", 47968679, this.pointer, engine_args, engine_offsets, 7, mut engine_ret)
+    godot.Rect2.from_raw_words(engine_ret)
+}
+
+pub fn Tree.get_item_at_position(this: godot.Tree, position: godot.Vector2) -> godot.TreeItem needs { godot.Engine } {
+    let position_words = position.raw_words()
+    let engine_args: [u64; 1] = [position_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14064, "Tree", "get_item_at_position", 4193340126, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.TreeItem.from_address(engine_ret[0])
+}
+
+pub fn Tree.get_column_at_position(this: godot.Tree, position: godot.Vector2) -> i64 needs { godot.Engine } {
+    let position_words = position.raw_words()
+    let engine_args: [u64; 1] = [position_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14065, "Tree", "get_column_at_position", 3820158470, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Tree.get_drop_section_at_position(this: godot.Tree, position: godot.Vector2) -> i64 needs { godot.Engine } {
+    let position_words = position.raw_words()
+    let engine_args: [u64; 1] = [position_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14066, "Tree", "get_drop_section_at_position", 3820158470, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Tree.get_button_id_at_position(this: godot.Tree, position: godot.Vector2) -> i64 needs { godot.Engine } {
+    let position_words = position.raw_words()
+    let engine_args: [u64; 1] = [position_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14067, "Tree", "get_button_id_at_position", 3820158470, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Tree.ensure_cursor_is_visible(this: godot.Tree) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14068, "Tree", "ensure_cursor_is_visible", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.set_column_titles_visible(this: godot.Tree, visible: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if visible { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14069, "Tree", "set_column_titles_visible", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.are_column_titles_visible(this: godot.Tree) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14070, "Tree", "are_column_titles_visible", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Tree.set_column_title<B: ?Discard + godot.Text>(this: godot.Tree, column: i64, title: B) needs { godot.Engine } {
+    let title_held = godot.Passed.text(4, title)
+    defer godot.Passed.drop(move title_held)
+    let engine_args: [u64; 2] = [column.to_u64(), title_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14071, "Tree", "set_column_title", 501894301, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.get_column_title(this: godot.Tree, column: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [column.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14072, "Tree", "get_column_title", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Tree.set_column_title_tooltip_text<B: ?Discard + godot.Text>(this: godot.Tree, column: i64, tooltip_text: B) needs { godot.Engine } {
+    let tooltip_text_held = godot.Passed.text(4, tooltip_text)
+    defer godot.Passed.drop(move tooltip_text_held)
+    let engine_args: [u64; 2] = [column.to_u64(), tooltip_text_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14073, "Tree", "set_column_title_tooltip_text", 501894301, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.get_column_title_tooltip_text(this: godot.Tree, column: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [column.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14074, "Tree", "get_column_title_tooltip_text", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Tree.set_column_title_alignment(this: godot.Tree, column: i64, title_alignment: godot.HorizontalAlignment) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [column.to_u64(), title_alignment.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14075, "Tree", "set_column_title_alignment", 3276431499, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.get_column_title_alignment(this: godot.Tree, column: i64) -> godot.HorizontalAlignment needs { godot.Engine } {
+    let engine_args: [u64; 1] = [column.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14076, "Tree", "get_column_title_alignment", 4171562184, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.HorizontalAlignment { value: engine_ret[0].to_i64() }
+}
+
+pub fn Tree.set_column_title_direction(this: godot.Tree, column: i64, direction: godot.Control.TextDirection) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [column.to_u64(), direction.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14077, "Tree", "set_column_title_direction", 1707680378, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.get_column_title_direction(this: godot.Tree, column: i64) -> godot.Control.TextDirection needs { godot.Engine } {
+    let engine_args: [u64; 1] = [column.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14078, "Tree", "get_column_title_direction", 4235602388, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Control.TextDirection { value: engine_ret[0].to_i64() }
+}
+
+pub fn Tree.set_column_title_language<B: ?Discard + godot.Text>(this: godot.Tree, column: i64, language: B) needs { godot.Engine } {
+    let language_held = godot.Passed.text(4, language)
+    defer godot.Passed.drop(move language_held)
+    let engine_args: [u64; 2] = [column.to_u64(), language_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14079, "Tree", "set_column_title_language", 501894301, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.get_column_title_language(this: godot.Tree, column: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [column.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14080, "Tree", "get_column_title_language", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Tree.get_scroll(this: godot.Tree) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14081, "Tree", "get_scroll", 3341600327, this.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn Tree.scroll_to_item<A: ?Discard + godot.Handle + godot.IsTreeItem>(this: godot.Tree, item: A, center_on_item: bool = false) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [item.object_address(), if center_on_item { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14082, "Tree", "scroll_to_item", 1314737213, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.set_h_scroll_enabled(this: godot.Tree, h_scroll: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if h_scroll { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14083, "Tree", "set_h_scroll_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.is_h_scroll_enabled(this: godot.Tree) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14084, "Tree", "is_h_scroll_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Tree.set_v_scroll_enabled(this: godot.Tree, h_scroll: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if h_scroll { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14085, "Tree", "set_v_scroll_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.is_v_scroll_enabled(this: godot.Tree) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14086, "Tree", "is_v_scroll_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Tree.set_scroll_hint_mode(this: godot.Tree, scroll_hint_mode: godot.Tree.ScrollHintMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [scroll_hint_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14087, "Tree", "set_scroll_hint_mode", 415911924, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.get_scroll_hint_mode(this: godot.Tree) -> godot.Tree.ScrollHintMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14088, "Tree", "get_scroll_hint_mode", 553087187, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Tree.ScrollHintMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn Tree.set_tile_scroll_hint(this: godot.Tree, tile_scroll_hint: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if tile_scroll_hint { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14089, "Tree", "set_tile_scroll_hint", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.is_scroll_hint_tiled(this: godot.Tree) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14090, "Tree", "is_scroll_hint_tiled", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Tree.set_hide_folding(this: godot.Tree, hide: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if hide { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14091, "Tree", "set_hide_folding", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.is_folding_hidden(this: godot.Tree) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14092, "Tree", "is_folding_hidden", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Tree.set_enable_recursive_folding(this: godot.Tree, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14093, "Tree", "set_enable_recursive_folding", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.is_recursive_folding_enabled(this: godot.Tree) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14094, "Tree", "is_recursive_folding_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Tree.set_enable_drag_unfolding(this: godot.Tree, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14095, "Tree", "set_enable_drag_unfolding", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.is_drag_unfolding_enabled(this: godot.Tree) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14096, "Tree", "is_drag_unfolding_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Tree.set_drop_mode_flags(this: godot.Tree, flags: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [flags.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14097, "Tree", "set_drop_mode_flags", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.get_drop_mode_flags(this: godot.Tree) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14098, "Tree", "get_drop_mode_flags", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Tree.set_allow_rmb_select(this: godot.Tree, allow: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if allow { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14099, "Tree", "set_allow_rmb_select", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.get_allow_rmb_select(this: godot.Tree) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14100, "Tree", "get_allow_rmb_select", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Tree.set_allow_reselect(this: godot.Tree, allow: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if allow { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14101, "Tree", "set_allow_reselect", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.get_allow_reselect(this: godot.Tree) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14102, "Tree", "get_allow_reselect", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Tree.set_allow_search(this: godot.Tree, allow: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if allow { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14103, "Tree", "set_allow_search", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.get_allow_search(this: godot.Tree) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14104, "Tree", "get_allow_search", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Tree.set_auto_tooltip(this: godot.Tree, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14105, "Tree", "set_auto_tooltip", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Tree.is_auto_tooltip_enabled(this: godot.Tree) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14106, "Tree", "is_auto_tooltip_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

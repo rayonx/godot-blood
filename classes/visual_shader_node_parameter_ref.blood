@@ -1,0 +1,60 @@
+namespace godot
+
+pub linear struct VisualShaderNodeParameterRef { priv parent: godot.VisualShaderNode }
+
+impl godot.EngineObject for VisualShaderNodeParameterRef {
+    fn class_slot() -> u32 { 928 }
+    fn class_name() -> str { "VisualShaderNodeParameterRef" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> VisualShaderNodeParameterRef { godot.VisualShaderNodeParameterRef { parent: godot.VisualShaderNode { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for VisualShaderNodeParameterRef {
+    fn object_address(this: VisualShaderNodeParameterRef) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsVisualShaderNode for VisualShaderNodeParameterRef {}
+impl IsResource for VisualShaderNodeParameterRef {}
+
+pub fn VisualShaderNodeParameterRef.as_visual_shader_node(this: godot.VisualShaderNodeParameterRef) -> view godot.VisualShaderNode { this.parent }
+
+pub fn VisualShaderNodeParameterRef.as_resource(this: godot.VisualShaderNodeParameterRef) -> view godot.Resource { this.parent.parent }
+
+pub fn VisualShaderNodeParameterRef.as_ref_counted(this: godot.VisualShaderNodeParameterRef) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn VisualShaderNodeParameterRef.as_object(this: godot.VisualShaderNodeParameterRef) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn VisualShaderNodeParameterRef.is_null(this: godot.VisualShaderNodeParameterRef) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn VisualShaderNodeParameterRef.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeParameterRef) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn VisualShaderNodeParameterRef.new() -> godot.VisualShaderNodeParameterRef needs { godot.Engine } {
+    godot.VisualShaderNodeParameterRef.from_address(godot.Classes.create("VisualShaderNodeParameterRef"))
+}
+
+pub fn VisualShaderNodeParameterRef.retain(this: godot.VisualShaderNodeParameterRef) -> godot.VisualShaderNodeParameterRef needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.VisualShaderNodeParameterRef.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn VisualShaderNodeParameterRef.release(move this: godot.VisualShaderNodeParameterRef) needs { godot.Engine } {
+    let VisualShaderNodeParameterRef { parent } = move this
+    parent.release()
+}
+
+pub fn VisualShaderNodeParameterRef.set_parameter_name<A: ?Discard + godot.Text>(this: godot.VisualShaderNodeParameterRef, name: A) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14798, "VisualShaderNodeParameterRef", "set_parameter_name", 83702148, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShaderNodeParameterRef.get_parameter_name(this: godot.VisualShaderNodeParameterRef) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14799, "VisualShaderNodeParameterRef", "get_parameter_name", 201670096, this.parent.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}

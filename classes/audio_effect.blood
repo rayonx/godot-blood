@@ -1,0 +1,53 @@
+namespace godot
+
+pub linear struct AudioEffect { priv parent: godot.Resource }
+
+impl godot.EngineObject for AudioEffect {
+    fn class_slot() -> u32 { 46 }
+    fn class_name() -> str { "AudioEffect" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioEffect { godot.AudioEffect { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for AudioEffect {
+    fn object_address(this: AudioEffect) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsAudioEffect {}
+
+impl IsAudioEffect for godot.Null {}
+
+impl IsAudioEffect for AudioEffect {}
+impl IsResource for AudioEffect {}
+
+pub fn AudioEffect.as_resource(this: godot.AudioEffect) -> view godot.Resource { this.parent }
+
+pub fn AudioEffect.as_ref_counted(this: godot.AudioEffect) -> view godot.RefCounted { this.parent.parent }
+
+pub fn AudioEffect.as_object(this: godot.AudioEffect) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn AudioEffect.is_null(this: godot.AudioEffect) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn AudioEffect.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioEffect) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioEffect.new() -> godot.AudioEffect needs { godot.Engine } {
+    godot.AudioEffect.from_address(godot.Classes.create("AudioEffect"))
+}
+
+pub fn AudioEffect.retain(this: godot.AudioEffect) -> godot.AudioEffect needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.AudioEffect.from_address(this.parent.parent.pointer)
+}
+
+pub fn AudioEffect.release(move this: godot.AudioEffect) needs { godot.Engine } {
+    let AudioEffect { parent } = move this
+    parent.release()
+}
+
+pub fn AudioEffect.on_instantiate<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.AudioEffectInstance) needs { godot.Engine } {
+    class.bind_virtual("_instantiate", 1659796816, 24, 1) { instance, call =>
+        let result = body(mut instance)
+        call.write_ref(result)
+        result.release()
+    }
+}

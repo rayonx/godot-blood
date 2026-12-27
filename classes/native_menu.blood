@@ -1,0 +1,691 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct NativeMenu { priv pointer: u64 }
+
+impl godot.EngineObject for NativeMenu {
+    fn class_slot() -> u32 { 452 }
+    fn class_name() -> str { "NativeMenu" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> NativeMenu { godot.NativeMenu { pointer: address } }
+}
+
+impl godot.Handle for NativeMenu {
+    fn object_address(this: NativeMenu) -> u64 { this.pointer }
+}
+
+pub fn NativeMenu.as_object(this: godot.NativeMenu) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn NativeMenu.is_null(this: godot.NativeMenu) -> bool { this.pointer == 0 }
+
+pub fn NativeMenu.cast<T: ?Discard + godot.EngineObject>(this: godot.NativeMenu) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn NativeMenu.singleton() -> godot.NativeMenu needs { godot.Engine } {
+    godot.NativeMenu.from_address(godot.Classes.singleton(452, "NativeMenu"))
+}
+
+@derive(Copy, Eq)
+pub struct NativeMenu.Feature { pub value: i64 }
+
+pub const NativeMenu.FEATURE_GLOBAL_MENU: godot.NativeMenu.Feature = godot.NativeMenu.Feature { value: 0 }
+pub const NativeMenu.FEATURE_POPUP_MENU: godot.NativeMenu.Feature = godot.NativeMenu.Feature { value: 1 }
+pub const NativeMenu.FEATURE_OPEN_CLOSE_CALLBACK: godot.NativeMenu.Feature = godot.NativeMenu.Feature { value: 2 }
+pub const NativeMenu.FEATURE_HOVER_CALLBACK: godot.NativeMenu.Feature = godot.NativeMenu.Feature { value: 3 }
+pub const NativeMenu.FEATURE_KEY_CALLBACK: godot.NativeMenu.Feature = godot.NativeMenu.Feature { value: 4 }
+
+@derive(Copy, Eq)
+pub struct NativeMenu.SystemMenus { pub value: i64 }
+
+pub const NativeMenu.INVALID_MENU_ID: godot.NativeMenu.SystemMenus = godot.NativeMenu.SystemMenus { value: 0 }
+pub const NativeMenu.MAIN_MENU_ID: godot.NativeMenu.SystemMenus = godot.NativeMenu.SystemMenus { value: 1 }
+pub const NativeMenu.APPLICATION_MENU_ID: godot.NativeMenu.SystemMenus = godot.NativeMenu.SystemMenus { value: 2 }
+pub const NativeMenu.WINDOW_MENU_ID: godot.NativeMenu.SystemMenus = godot.NativeMenu.SystemMenus { value: 3 }
+pub const NativeMenu.HELP_MENU_ID: godot.NativeMenu.SystemMenus = godot.NativeMenu.SystemMenus { value: 4 }
+pub const NativeMenu.DOCK_MENU_ID: godot.NativeMenu.SystemMenus = godot.NativeMenu.SystemMenus { value: 5 }
+
+pub fn NativeMenu.has_feature(this: godot.NativeMenu, feature: godot.NativeMenu.Feature) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [feature.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6975, "NativeMenu", "has_feature", 1708975490, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn NativeMenu.has_system_menu(this: godot.NativeMenu, menu_id: godot.NativeMenu.SystemMenus) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [menu_id.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6976, "NativeMenu", "has_system_menu", 718213027, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn NativeMenu.get_system_menu(this: godot.NativeMenu, menu_id: godot.NativeMenu.SystemMenus) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [menu_id.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6977, "NativeMenu", "get_system_menu", 469707506, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn NativeMenu.get_system_menu_name(this: godot.NativeMenu, menu_id: godot.NativeMenu.SystemMenus) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [menu_id.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6978, "NativeMenu", "get_system_menu_name", 1281499290, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn NativeMenu.get_system_menu_text(this: godot.NativeMenu, menu_id: godot.NativeMenu.SystemMenus) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [menu_id.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6979, "NativeMenu", "get_system_menu_text", 1281499290, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn NativeMenu.set_system_menu_text<B: ?Discard + godot.Text>(this: godot.NativeMenu, menu_id: godot.NativeMenu.SystemMenus, name: B) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [menu_id.value.to_u64(), name_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6980, "NativeMenu", "set_system_menu_text", 3925225603, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.create_menu(this: godot.NativeMenu) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6981, "NativeMenu", "create_menu", 529393457, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn NativeMenu.has_menu(this: godot.NativeMenu, rid: godot.RID) -> bool needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 1] = [rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6982, "NativeMenu", "has_menu", 4155700596, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn NativeMenu.free_menu(this: godot.NativeMenu, rid: godot.RID) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 1] = [rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6983, "NativeMenu", "free_menu", 2722037293, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.get_size(this: godot.NativeMenu, rid: godot.RID) -> godot.Vector2 needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 1] = [rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6984, "NativeMenu", "get_size", 2440833711, this.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn NativeMenu.popup(this: godot.NativeMenu, rid: godot.RID, position: godot.Vector2i) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let position_words = position.raw_words()
+    let engine_args: [u64; 2] = [rid_words[0], position_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6985, "NativeMenu", "popup", 2450610377, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.set_interface_direction(this: godot.NativeMenu, rid: godot.RID, is_rtl: bool) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 2] = [rid_words[0], if is_rtl { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6986, "NativeMenu", "set_interface_direction", 1265174801, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.set_popup_open_callback(this: godot.NativeMenu, rid: godot.RID, callback: godot.Callable) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let callback_words = callback.raw_words()
+    let engine_args: [u64; 3] = [rid_words[0], callback_words[0], callback_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6987, "NativeMenu", "set_popup_open_callback", 3379118538, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.get_popup_open_callback(this: godot.NativeMenu, rid: godot.RID) -> godot.Callable needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 1] = [rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(6988, "NativeMenu", "get_popup_open_callback", 3170603026, this.pointer, engine_args, engine_offsets, 25, mut engine_ret)
+    godot.Callable.from_raw_words(engine_ret)
+}
+
+pub fn NativeMenu.set_popup_close_callback(this: godot.NativeMenu, rid: godot.RID, callback: godot.Callable) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let callback_words = callback.raw_words()
+    let engine_args: [u64; 3] = [rid_words[0], callback_words[0], callback_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6989, "NativeMenu", "set_popup_close_callback", 3379118538, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.get_popup_close_callback(this: godot.NativeMenu, rid: godot.RID) -> godot.Callable needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 1] = [rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(6990, "NativeMenu", "get_popup_close_callback", 3170603026, this.pointer, engine_args, engine_offsets, 25, mut engine_ret)
+    godot.Callable.from_raw_words(engine_ret)
+}
+
+pub fn NativeMenu.set_minimum_width(this: godot.NativeMenu, rid: godot.RID, width: f64) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 2] = [rid_words[0], width.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6991, "NativeMenu", "set_minimum_width", 1794382983, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.get_minimum_width(this: godot.NativeMenu, rid: godot.RID) -> f64 needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 1] = [rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6992, "NativeMenu", "get_minimum_width", 866169185, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn NativeMenu.is_opened(this: godot.NativeMenu, rid: godot.RID) -> bool needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 1] = [rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6993, "NativeMenu", "is_opened", 4155700596, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn NativeMenu.add_submenu_item<B: ?Discard + godot.Text>(this: godot.NativeMenu, rid: godot.RID, label: B, submenu_rid: godot.RID, tag: Option<view godot.Variant> = .None, index: i64 = -1) -> i64 needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let label_held = godot.Passed.text(4, label)
+    defer godot.Passed.drop(move label_held)
+    let submenu_rid_words = submenu_rid.raw_words()
+    let tag_words: [u64; 3] = if tag is .Some(given) { given.raw_words() } else { [0, 0, 0] }
+    let engine_args: [u64; 7] = [rid_words[0], label_held.word(0), submenu_rid_words[0], tag_words[0], tag_words[1], tag_words[2], index.to_u64()]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 6]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6994, "NativeMenu", "add_submenu_item", 1002030223, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn NativeMenu.add_item<B: ?Discard + godot.Text>(this: godot.NativeMenu, rid: godot.RID, label: B, callback: Option<view godot.Callable> = .None, key_callback: Option<view godot.Callable> = .None, tag: Option<view godot.Variant> = .None, accelerator: godot.Key = godot.KEY_NONE, index: i64 = -1) -> i64 needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let label_held = godot.Passed.text(4, label)
+    defer godot.Passed.drop(move label_held)
+    let callback_words: [u64; 2] = if callback is .Some(given) { given.raw_words() } else { [0, 0] }
+    let key_callback_words: [u64; 2] = if key_callback is .Some(given) { given.raw_words() } else { [0, 0] }
+    let tag_words: [u64; 3] = if tag is .Some(given) { given.raw_words() } else { [0, 0, 0] }
+    let engine_args: [u64; 11] = [rid_words[0], label_held.word(0), callback_words[0], callback_words[1], key_callback_words[0], key_callback_words[1], tag_words[0], tag_words[1], tag_words[2], accelerator.value.to_u64(), index.to_u64()]
+    let engine_offsets: [u32; 7] = [0, 1, 2, 4, 6, 9, 10]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6995, "NativeMenu", "add_item", 980552939, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn NativeMenu.add_check_item<B: ?Discard + godot.Text>(this: godot.NativeMenu, rid: godot.RID, label: B, callback: Option<view godot.Callable> = .None, key_callback: Option<view godot.Callable> = .None, tag: Option<view godot.Variant> = .None, accelerator: godot.Key = godot.KEY_NONE, index: i64 = -1) -> i64 needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let label_held = godot.Passed.text(4, label)
+    defer godot.Passed.drop(move label_held)
+    let callback_words: [u64; 2] = if callback is .Some(given) { given.raw_words() } else { [0, 0] }
+    let key_callback_words: [u64; 2] = if key_callback is .Some(given) { given.raw_words() } else { [0, 0] }
+    let tag_words: [u64; 3] = if tag is .Some(given) { given.raw_words() } else { [0, 0, 0] }
+    let engine_args: [u64; 11] = [rid_words[0], label_held.word(0), callback_words[0], callback_words[1], key_callback_words[0], key_callback_words[1], tag_words[0], tag_words[1], tag_words[2], accelerator.value.to_u64(), index.to_u64()]
+    let engine_offsets: [u32; 7] = [0, 1, 2, 4, 6, 9, 10]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6996, "NativeMenu", "add_check_item", 980552939, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn NativeMenu.add_icon_item<B: ?Discard + godot.Handle + godot.IsTexture2D, C: ?Discard + godot.Text>(this: godot.NativeMenu, rid: godot.RID, icon: B, label: C, callback: Option<view godot.Callable> = .None, key_callback: Option<view godot.Callable> = .None, tag: Option<view godot.Variant> = .None, accelerator: godot.Key = godot.KEY_NONE, index: i64 = -1) -> i64 needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let label_held = godot.Passed.text(4, label)
+    defer godot.Passed.drop(move label_held)
+    let callback_words: [u64; 2] = if callback is .Some(given) { given.raw_words() } else { [0, 0] }
+    let key_callback_words: [u64; 2] = if key_callback is .Some(given) { given.raw_words() } else { [0, 0] }
+    let tag_words: [u64; 3] = if tag is .Some(given) { given.raw_words() } else { [0, 0, 0] }
+    let engine_args: [u64; 12] = [rid_words[0], icon.object_address(), label_held.word(0), callback_words[0], callback_words[1], key_callback_words[0], key_callback_words[1], tag_words[0], tag_words[1], tag_words[2], accelerator.value.to_u64(), index.to_u64()]
+    let engine_offsets: [u32; 8] = [0, 1, 2, 3, 5, 7, 10, 11]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6997, "NativeMenu", "add_icon_item", 1372188274, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn NativeMenu.add_icon_check_item<B: ?Discard + godot.Handle + godot.IsTexture2D, C: ?Discard + godot.Text>(this: godot.NativeMenu, rid: godot.RID, icon: B, label: C, callback: Option<view godot.Callable> = .None, key_callback: Option<view godot.Callable> = .None, tag: Option<view godot.Variant> = .None, accelerator: godot.Key = godot.KEY_NONE, index: i64 = -1) -> i64 needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let label_held = godot.Passed.text(4, label)
+    defer godot.Passed.drop(move label_held)
+    let callback_words: [u64; 2] = if callback is .Some(given) { given.raw_words() } else { [0, 0] }
+    let key_callback_words: [u64; 2] = if key_callback is .Some(given) { given.raw_words() } else { [0, 0] }
+    let tag_words: [u64; 3] = if tag is .Some(given) { given.raw_words() } else { [0, 0, 0] }
+    let engine_args: [u64; 12] = [rid_words[0], icon.object_address(), label_held.word(0), callback_words[0], callback_words[1], key_callback_words[0], key_callback_words[1], tag_words[0], tag_words[1], tag_words[2], accelerator.value.to_u64(), index.to_u64()]
+    let engine_offsets: [u32; 8] = [0, 1, 2, 3, 5, 7, 10, 11]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6998, "NativeMenu", "add_icon_check_item", 1372188274, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn NativeMenu.add_radio_check_item<B: ?Discard + godot.Text>(this: godot.NativeMenu, rid: godot.RID, label: B, callback: Option<view godot.Callable> = .None, key_callback: Option<view godot.Callable> = .None, tag: Option<view godot.Variant> = .None, accelerator: godot.Key = godot.KEY_NONE, index: i64 = -1) -> i64 needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let label_held = godot.Passed.text(4, label)
+    defer godot.Passed.drop(move label_held)
+    let callback_words: [u64; 2] = if callback is .Some(given) { given.raw_words() } else { [0, 0] }
+    let key_callback_words: [u64; 2] = if key_callback is .Some(given) { given.raw_words() } else { [0, 0] }
+    let tag_words: [u64; 3] = if tag is .Some(given) { given.raw_words() } else { [0, 0, 0] }
+    let engine_args: [u64; 11] = [rid_words[0], label_held.word(0), callback_words[0], callback_words[1], key_callback_words[0], key_callback_words[1], tag_words[0], tag_words[1], tag_words[2], accelerator.value.to_u64(), index.to_u64()]
+    let engine_offsets: [u32; 7] = [0, 1, 2, 4, 6, 9, 10]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6999, "NativeMenu", "add_radio_check_item", 980552939, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn NativeMenu.add_icon_radio_check_item<B: ?Discard + godot.Handle + godot.IsTexture2D, C: ?Discard + godot.Text>(this: godot.NativeMenu, rid: godot.RID, icon: B, label: C, callback: Option<view godot.Callable> = .None, key_callback: Option<view godot.Callable> = .None, tag: Option<view godot.Variant> = .None, accelerator: godot.Key = godot.KEY_NONE, index: i64 = -1) -> i64 needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let label_held = godot.Passed.text(4, label)
+    defer godot.Passed.drop(move label_held)
+    let callback_words: [u64; 2] = if callback is .Some(given) { given.raw_words() } else { [0, 0] }
+    let key_callback_words: [u64; 2] = if key_callback is .Some(given) { given.raw_words() } else { [0, 0] }
+    let tag_words: [u64; 3] = if tag is .Some(given) { given.raw_words() } else { [0, 0, 0] }
+    let engine_args: [u64; 12] = [rid_words[0], icon.object_address(), label_held.word(0), callback_words[0], callback_words[1], key_callback_words[0], key_callback_words[1], tag_words[0], tag_words[1], tag_words[2], accelerator.value.to_u64(), index.to_u64()]
+    let engine_offsets: [u32; 8] = [0, 1, 2, 3, 5, 7, 10, 11]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7000, "NativeMenu", "add_icon_radio_check_item", 1372188274, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn NativeMenu.add_multistate_item<B: ?Discard + godot.Text>(this: godot.NativeMenu, rid: godot.RID, label: B, max_states: i64, default_state: i64, callback: Option<view godot.Callable> = .None, key_callback: Option<view godot.Callable> = .None, tag: Option<view godot.Variant> = .None, accelerator: godot.Key = godot.KEY_NONE, index: i64 = -1) -> i64 needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let label_held = godot.Passed.text(4, label)
+    defer godot.Passed.drop(move label_held)
+    let callback_words: [u64; 2] = if callback is .Some(given) { given.raw_words() } else { [0, 0] }
+    let key_callback_words: [u64; 2] = if key_callback is .Some(given) { given.raw_words() } else { [0, 0] }
+    let tag_words: [u64; 3] = if tag is .Some(given) { given.raw_words() } else { [0, 0, 0] }
+    let engine_args: [u64; 13] = [rid_words[0], label_held.word(0), max_states.to_u64(), default_state.to_u64(), callback_words[0], callback_words[1], key_callback_words[0], key_callback_words[1], tag_words[0], tag_words[1], tag_words[2], accelerator.value.to_u64(), index.to_u64()]
+    let engine_offsets: [u32; 9] = [0, 1, 2, 3, 4, 6, 8, 11, 12]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7001, "NativeMenu", "add_multistate_item", 2674635658, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn NativeMenu.add_separator(this: godot.NativeMenu, rid: godot.RID, index: i64 = -1) -> i64 needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 2] = [rid_words[0], index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7002, "NativeMenu", "add_separator", 448810126, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn NativeMenu.find_item_index_with_text<B: ?Discard + godot.Text>(this: godot.NativeMenu, rid: godot.RID, text: B) -> i64 needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let text_held = godot.Passed.text(4, text)
+    defer godot.Passed.drop(move text_held)
+    let engine_args: [u64; 2] = [rid_words[0], text_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7003, "NativeMenu", "find_item_index_with_text", 1362438794, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn NativeMenu.find_item_index_with_tag<B: ?Discard + godot.Argument>(this: godot.NativeMenu, rid: godot.RID, tag: B) -> i64 needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let tag_held = godot.Passed.variant(tag)
+    defer godot.Passed.drop(move tag_held)
+    let engine_args: [u64; 4] = [rid_words[0], tag_held.word(0), tag_held.word(1), tag_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7004, "NativeMenu", "find_item_index_with_tag", 1260085030, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn NativeMenu.find_item_index_with_submenu(this: godot.NativeMenu, rid: godot.RID, submenu_rid: godot.RID) -> i64 needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let submenu_rid_words = submenu_rid.raw_words()
+    let engine_args: [u64; 2] = [rid_words[0], submenu_rid_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7005, "NativeMenu", "find_item_index_with_submenu", 893635918, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn NativeMenu.is_item_checked(this: godot.NativeMenu, rid: godot.RID, idx: i64) -> bool needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 2] = [rid_words[0], idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7006, "NativeMenu", "is_item_checked", 3120086654, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn NativeMenu.is_item_checkable(this: godot.NativeMenu, rid: godot.RID, idx: i64) -> bool needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 2] = [rid_words[0], idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7007, "NativeMenu", "is_item_checkable", 3120086654, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn NativeMenu.is_item_radio_checkable(this: godot.NativeMenu, rid: godot.RID, idx: i64) -> bool needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 2] = [rid_words[0], idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7008, "NativeMenu", "is_item_radio_checkable", 3120086654, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn NativeMenu.get_item_callback(this: godot.NativeMenu, rid: godot.RID, idx: i64) -> godot.Callable needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 2] = [rid_words[0], idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(7009, "NativeMenu", "get_item_callback", 1639989698, this.pointer, engine_args, engine_offsets, 25, mut engine_ret)
+    godot.Callable.from_raw_words(engine_ret)
+}
+
+pub fn NativeMenu.get_item_key_callback(this: godot.NativeMenu, rid: godot.RID, idx: i64) -> godot.Callable needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 2] = [rid_words[0], idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(7010, "NativeMenu", "get_item_key_callback", 1639989698, this.pointer, engine_args, engine_offsets, 25, mut engine_ret)
+    godot.Callable.from_raw_words(engine_ret)
+}
+
+pub fn NativeMenu.get_item_tag(this: godot.NativeMenu, rid: godot.RID, idx: i64) -> godot.Variant needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 2] = [rid_words[0], idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(7011, "NativeMenu", "get_item_tag", 4069510997, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn NativeMenu.get_item_text(this: godot.NativeMenu, rid: godot.RID, idx: i64) -> godot.GString needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 2] = [rid_words[0], idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7012, "NativeMenu", "get_item_text", 1464764419, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn NativeMenu.get_item_submenu(this: godot.NativeMenu, rid: godot.RID, idx: i64) -> godot.RID needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 2] = [rid_words[0], idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7013, "NativeMenu", "get_item_submenu", 1066463050, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn NativeMenu.get_item_accelerator(this: godot.NativeMenu, rid: godot.RID, idx: i64) -> godot.Key needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 2] = [rid_words[0], idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7014, "NativeMenu", "get_item_accelerator", 316800700, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Key { value: engine_ret[0].to_i64() }
+}
+
+pub fn NativeMenu.is_item_disabled(this: godot.NativeMenu, rid: godot.RID, idx: i64) -> bool needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 2] = [rid_words[0], idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7015, "NativeMenu", "is_item_disabled", 3120086654, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn NativeMenu.is_item_hidden(this: godot.NativeMenu, rid: godot.RID, idx: i64) -> bool needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 2] = [rid_words[0], idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7016, "NativeMenu", "is_item_hidden", 3120086654, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn NativeMenu.get_item_tooltip(this: godot.NativeMenu, rid: godot.RID, idx: i64) -> godot.GString needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 2] = [rid_words[0], idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7017, "NativeMenu", "get_item_tooltip", 1464764419, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn NativeMenu.get_item_state(this: godot.NativeMenu, rid: godot.RID, idx: i64) -> i64 needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 2] = [rid_words[0], idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7018, "NativeMenu", "get_item_state", 1120910005, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn NativeMenu.get_item_max_states(this: godot.NativeMenu, rid: godot.RID, idx: i64) -> i64 needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 2] = [rid_words[0], idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7019, "NativeMenu", "get_item_max_states", 1120910005, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn NativeMenu.get_item_icon(this: godot.NativeMenu, rid: godot.RID, idx: i64) -> godot.Texture2D needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 2] = [rid_words[0], idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7020, "NativeMenu", "get_item_icon", 3391850701, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Texture2D.from_address(engine_ret[0])
+}
+
+pub fn NativeMenu.get_item_indentation_level(this: godot.NativeMenu, rid: godot.RID, idx: i64) -> i64 needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 2] = [rid_words[0], idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7021, "NativeMenu", "get_item_indentation_level", 1120910005, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn NativeMenu.set_item_checked(this: godot.NativeMenu, rid: godot.RID, idx: i64, checked: bool) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 3] = [rid_words[0], idx.to_u64(), if checked { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7022, "NativeMenu", "set_item_checked", 2658558584, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.set_item_checkable(this: godot.NativeMenu, rid: godot.RID, idx: i64, checkable: bool) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 3] = [rid_words[0], idx.to_u64(), if checkable { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7023, "NativeMenu", "set_item_checkable", 2658558584, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.set_item_radio_checkable(this: godot.NativeMenu, rid: godot.RID, idx: i64, checkable: bool) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 3] = [rid_words[0], idx.to_u64(), if checkable { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7024, "NativeMenu", "set_item_radio_checkable", 2658558584, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.set_item_callback(this: godot.NativeMenu, rid: godot.RID, idx: i64, callback: godot.Callable) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let callback_words = callback.raw_words()
+    let engine_args: [u64; 4] = [rid_words[0], idx.to_u64(), callback_words[0], callback_words[1]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7025, "NativeMenu", "set_item_callback", 2779810226, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.set_item_hover_callbacks(this: godot.NativeMenu, rid: godot.RID, idx: i64, callback: godot.Callable) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let callback_words = callback.raw_words()
+    let engine_args: [u64; 4] = [rid_words[0], idx.to_u64(), callback_words[0], callback_words[1]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7026, "NativeMenu", "set_item_hover_callbacks", 2779810226, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.set_item_key_callback(this: godot.NativeMenu, rid: godot.RID, idx: i64, key_callback: godot.Callable) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let key_callback_words = key_callback.raw_words()
+    let engine_args: [u64; 4] = [rid_words[0], idx.to_u64(), key_callback_words[0], key_callback_words[1]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7027, "NativeMenu", "set_item_key_callback", 2779810226, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.set_item_tag<C: ?Discard + godot.Argument>(this: godot.NativeMenu, rid: godot.RID, idx: i64, tag: C) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let tag_held = godot.Passed.variant(tag)
+    defer godot.Passed.drop(move tag_held)
+    let engine_args: [u64; 5] = [rid_words[0], idx.to_u64(), tag_held.word(0), tag_held.word(1), tag_held.word(2)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7028, "NativeMenu", "set_item_tag", 2706844827, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.set_item_text<C: ?Discard + godot.Text>(this: godot.NativeMenu, rid: godot.RID, idx: i64, text: C) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let text_held = godot.Passed.text(4, text)
+    defer godot.Passed.drop(move text_held)
+    let engine_args: [u64; 3] = [rid_words[0], idx.to_u64(), text_held.word(0)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7029, "NativeMenu", "set_item_text", 4153150897, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.set_item_submenu(this: godot.NativeMenu, rid: godot.RID, idx: i64, submenu_rid: godot.RID) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let submenu_rid_words = submenu_rid.raw_words()
+    let engine_args: [u64; 3] = [rid_words[0], idx.to_u64(), submenu_rid_words[0]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7030, "NativeMenu", "set_item_submenu", 2310537182, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.set_item_accelerator(this: godot.NativeMenu, rid: godot.RID, idx: i64, keycode: godot.Key) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 3] = [rid_words[0], idx.to_u64(), keycode.value.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7031, "NativeMenu", "set_item_accelerator", 786300043, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.set_item_disabled(this: godot.NativeMenu, rid: godot.RID, idx: i64, disabled: bool) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 3] = [rid_words[0], idx.to_u64(), if disabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7032, "NativeMenu", "set_item_disabled", 2658558584, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.set_item_hidden(this: godot.NativeMenu, rid: godot.RID, idx: i64, hidden: bool) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 3] = [rid_words[0], idx.to_u64(), if hidden { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7033, "NativeMenu", "set_item_hidden", 2658558584, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.set_item_tooltip<C: ?Discard + godot.Text>(this: godot.NativeMenu, rid: godot.RID, idx: i64, tooltip: C) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let tooltip_held = godot.Passed.text(4, tooltip)
+    defer godot.Passed.drop(move tooltip_held)
+    let engine_args: [u64; 3] = [rid_words[0], idx.to_u64(), tooltip_held.word(0)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7034, "NativeMenu", "set_item_tooltip", 4153150897, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.set_item_state(this: godot.NativeMenu, rid: godot.RID, idx: i64, state: i64) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 3] = [rid_words[0], idx.to_u64(), state.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7035, "NativeMenu", "set_item_state", 4288446313, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.set_item_max_states(this: godot.NativeMenu, rid: godot.RID, idx: i64, max_states: i64) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 3] = [rid_words[0], idx.to_u64(), max_states.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7036, "NativeMenu", "set_item_max_states", 4288446313, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.set_item_icon<C: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.NativeMenu, rid: godot.RID, idx: i64, icon: C) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 3] = [rid_words[0], idx.to_u64(), icon.object_address()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7037, "NativeMenu", "set_item_icon", 1388763257, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.set_item_indentation_level(this: godot.NativeMenu, rid: godot.RID, idx: i64, level: i64) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 3] = [rid_words[0], idx.to_u64(), level.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7038, "NativeMenu", "set_item_indentation_level", 4288446313, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.set_item_index(this: godot.NativeMenu, rid: godot.RID, idx: i64, target_idx: i64) -> i64 needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 3] = [rid_words[0], idx.to_u64(), target_idx.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7039, "NativeMenu", "set_item_index", 23951185, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn NativeMenu.get_item_count(this: godot.NativeMenu, rid: godot.RID) -> i64 needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 1] = [rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7040, "NativeMenu", "get_item_count", 2198884583, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn NativeMenu.is_system_menu(this: godot.NativeMenu, rid: godot.RID) -> bool needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 1] = [rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7041, "NativeMenu", "is_system_menu", 4155700596, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn NativeMenu.remove_item(this: godot.NativeMenu, rid: godot.RID, idx: i64) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 2] = [rid_words[0], idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7042, "NativeMenu", "remove_item", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NativeMenu.clear(this: godot.NativeMenu, rid: godot.RID) needs { godot.Engine } {
+    let rid_words = rid.raw_words()
+    let engine_args: [u64; 1] = [rid_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7043, "NativeMenu", "clear", 2722037293, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

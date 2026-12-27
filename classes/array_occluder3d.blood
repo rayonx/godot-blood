@@ -1,0 +1,68 @@
+namespace godot
+
+pub linear struct ArrayOccluder3D { priv parent: godot.Occluder3D }
+
+impl godot.EngineObject for ArrayOccluder3D {
+    fn class_slot() -> u32 { 42 }
+    fn class_name() -> str { "ArrayOccluder3D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ArrayOccluder3D { godot.ArrayOccluder3D { parent: godot.Occluder3D { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for ArrayOccluder3D {
+    fn object_address(this: ArrayOccluder3D) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsOccluder3D for ArrayOccluder3D {}
+impl IsResource for ArrayOccluder3D {}
+
+pub fn ArrayOccluder3D.as_occluder3d(this: godot.ArrayOccluder3D) -> view godot.Occluder3D { this.parent }
+
+pub fn ArrayOccluder3D.as_resource(this: godot.ArrayOccluder3D) -> view godot.Resource { this.parent.parent }
+
+pub fn ArrayOccluder3D.as_ref_counted(this: godot.ArrayOccluder3D) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn ArrayOccluder3D.as_object(this: godot.ArrayOccluder3D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn ArrayOccluder3D.is_null(this: godot.ArrayOccluder3D) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn ArrayOccluder3D.cast<T: ?Discard + godot.EngineObject>(this: godot.ArrayOccluder3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ArrayOccluder3D.new() -> godot.ArrayOccluder3D needs { godot.Engine } {
+    godot.ArrayOccluder3D.from_address(godot.Classes.create("ArrayOccluder3D"))
+}
+
+pub fn ArrayOccluder3D.retain(this: godot.ArrayOccluder3D) -> godot.ArrayOccluder3D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.ArrayOccluder3D.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn ArrayOccluder3D.release(move this: godot.ArrayOccluder3D) needs { godot.Engine } {
+    let ArrayOccluder3D { parent } = move this
+    parent.release()
+}
+
+pub fn ArrayOccluder3D.set_arrays(this: godot.ArrayOccluder3D, vertices: godot.PackedVector3Array, indices: godot.PackedInt32Array) needs { godot.Engine } {
+    let vertices_words = vertices.raw_words()
+    let indices_words = indices.raw_words()
+    let engine_args: [u64; 4] = [vertices_words[0], vertices_words[1], indices_words[0], indices_words[1]]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(768, "ArrayOccluder3D", "set_arrays", 3233972621, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ArrayOccluder3D.set_vertices(this: godot.ArrayOccluder3D, vertices: godot.PackedVector3Array) needs { godot.Engine } {
+    let vertices_words = vertices.raw_words()
+    let engine_args: [u64; 2] = [vertices_words[0], vertices_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(769, "ArrayOccluder3D", "set_vertices", 334873810, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ArrayOccluder3D.set_indices(this: godot.ArrayOccluder3D, indices: godot.PackedInt32Array) needs { godot.Engine } {
+    let indices_words = indices.raw_words()
+    let engine_args: [u64; 2] = [indices_words[0], indices_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(770, "ArrayOccluder3D", "set_indices", 3614634198, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

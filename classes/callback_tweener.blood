@@ -1,0 +1,46 @@
+namespace godot
+
+pub linear struct CallbackTweener { priv parent: godot.Tweener }
+
+impl godot.EngineObject for CallbackTweener {
+    fn class_slot() -> u32 { 132 }
+    fn class_name() -> str { "CallbackTweener" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> CallbackTweener { godot.CallbackTweener { parent: godot.Tweener { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for CallbackTweener {
+    fn object_address(this: CallbackTweener) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn CallbackTweener.as_tweener(this: godot.CallbackTweener) -> view godot.Tweener { this.parent }
+
+pub fn CallbackTweener.as_ref_counted(this: godot.CallbackTweener) -> view godot.RefCounted { this.parent.parent }
+
+pub fn CallbackTweener.as_object(this: godot.CallbackTweener) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn CallbackTweener.is_null(this: godot.CallbackTweener) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn CallbackTweener.cast<T: ?Discard + godot.EngineObject>(this: godot.CallbackTweener) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn CallbackTweener.new() -> godot.CallbackTweener needs { godot.Engine } {
+    godot.CallbackTweener.from_address(godot.Classes.create("CallbackTweener"))
+}
+
+pub fn CallbackTweener.retain(this: godot.CallbackTweener) -> godot.CallbackTweener needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.CallbackTweener.from_address(this.parent.parent.pointer)
+}
+
+pub fn CallbackTweener.release(move this: godot.CallbackTweener) needs { godot.Engine } {
+    let CallbackTweener { parent } = move this
+    parent.release()
+}
+
+pub fn CallbackTweener.set_delay(this: godot.CallbackTweener, delay: f64) -> godot.CallbackTweener needs { godot.Engine } {
+    let engine_args: [u64; 1] = [delay.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1859, "CallbackTweener", "set_delay", 3008182292, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.CallbackTweener.from_address(engine_ret[0])
+}

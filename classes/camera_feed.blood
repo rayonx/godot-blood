@@ -1,0 +1,210 @@
+namespace godot
+
+pub linear struct CameraFeed { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for CameraFeed {
+    fn class_slot() -> u32 { 138 }
+    fn class_name() -> str { "CameraFeed" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> CameraFeed { godot.CameraFeed { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for CameraFeed {
+    fn object_address(this: CameraFeed) -> u64 { this.parent.pointer }
+}
+
+pub trait IsCameraFeed {}
+
+impl IsCameraFeed for godot.Null {}
+
+impl IsCameraFeed for CameraFeed {}
+
+pub fn CameraFeed.as_ref_counted(this: godot.CameraFeed) -> view godot.RefCounted { this.parent }
+
+pub fn CameraFeed.as_object(this: godot.CameraFeed) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn CameraFeed.is_null(this: godot.CameraFeed) -> bool { this.parent.pointer == 0 }
+
+pub fn CameraFeed.cast<T: ?Discard + godot.EngineObject>(this: godot.CameraFeed) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn CameraFeed.new() -> godot.CameraFeed needs { godot.Engine } {
+    godot.CameraFeed.from_address(godot.Classes.create("CameraFeed"))
+}
+
+pub fn CameraFeed.retain(this: godot.CameraFeed) -> godot.CameraFeed needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.CameraFeed.from_address(this.parent.pointer)
+}
+
+pub fn CameraFeed.release(move this: godot.CameraFeed) needs { godot.Engine } {
+    let CameraFeed { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct CameraFeed.FeedDataType { pub value: i64 }
+
+pub const CameraFeed.FEED_NOIMAGE: godot.CameraFeed.FeedDataType = godot.CameraFeed.FeedDataType { value: 0 }
+pub const CameraFeed.FEED_RGB: godot.CameraFeed.FeedDataType = godot.CameraFeed.FeedDataType { value: 1 }
+pub const CameraFeed.FEED_YCBCR: godot.CameraFeed.FeedDataType = godot.CameraFeed.FeedDataType { value: 2 }
+pub const CameraFeed.FEED_YCBCR_SEP: godot.CameraFeed.FeedDataType = godot.CameraFeed.FeedDataType { value: 3 }
+pub const CameraFeed.FEED_EXTERNAL: godot.CameraFeed.FeedDataType = godot.CameraFeed.FeedDataType { value: 4 }
+
+@derive(Copy, Eq)
+pub struct CameraFeed.FeedPosition { pub value: i64 }
+
+pub const CameraFeed.FEED_UNSPECIFIED: godot.CameraFeed.FeedPosition = godot.CameraFeed.FeedPosition { value: 0 }
+pub const CameraFeed.FEED_FRONT: godot.CameraFeed.FeedPosition = godot.CameraFeed.FeedPosition { value: 1 }
+pub const CameraFeed.FEED_BACK: godot.CameraFeed.FeedPosition = godot.CameraFeed.FeedPosition { value: 2 }
+
+pub fn CameraFeed.get_id(this: godot.CameraFeed) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2006, "CameraFeed", "get_id", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn CameraFeed.is_active(this: godot.CameraFeed) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2007, "CameraFeed", "is_active", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn CameraFeed.set_active(this: godot.CameraFeed, active: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if active { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2008, "CameraFeed", "set_active", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CameraFeed.get_name(this: godot.CameraFeed) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2009, "CameraFeed", "get_name", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn CameraFeed.set_name<A: ?Discard + godot.Text>(this: godot.CameraFeed, name: A) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2010, "CameraFeed", "set_name", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CameraFeed.get_position(this: godot.CameraFeed) -> godot.CameraFeed.FeedPosition needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2011, "CameraFeed", "get_position", 2711679033, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.CameraFeed.FeedPosition { value: engine_ret[0].to_i64() }
+}
+
+pub fn CameraFeed.set_position(this: godot.CameraFeed, position: godot.CameraFeed.FeedPosition) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [position.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2012, "CameraFeed", "set_position", 611162623, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CameraFeed.get_transform(this: godot.CameraFeed) -> godot.Transform2D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(2013, "CameraFeed", "get_transform", 3814499831, this.parent.pointer, engine_args, engine_offsets, 11, mut engine_ret)
+    godot.Transform2D.from_raw_words(engine_ret)
+}
+
+pub fn CameraFeed.set_transform(this: godot.CameraFeed, transform: godot.Transform2D) needs { godot.Engine } {
+    let transform_words = transform.raw_words()
+    let engine_args: [u64; 3] = [transform_words[0], transform_words[1], transform_words[2]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2014, "CameraFeed", "set_transform", 2761652528, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CameraFeed.set_rgb_image<A: ?Discard + godot.Handle + godot.IsImage>(this: godot.CameraFeed, rgb_image: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [rgb_image.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2015, "CameraFeed", "set_rgb_image", 532598488, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CameraFeed.set_ycbcr_image<A: ?Discard + godot.Handle + godot.IsImage>(this: godot.CameraFeed, ycbcr_image: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [ycbcr_image.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2016, "CameraFeed", "set_ycbcr_image", 532598488, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CameraFeed.set_ycbcr_images<A: ?Discard + godot.Handle + godot.IsImage, B: ?Discard + godot.Handle + godot.IsImage>(this: godot.CameraFeed, y_image: A, cbcr_image: B) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [y_image.object_address(), cbcr_image.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2017, "CameraFeed", "set_ycbcr_images", 1986484629, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CameraFeed.set_external(this: godot.CameraFeed, width: i64, height: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [width.to_u64(), height.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2018, "CameraFeed", "set_external", 3937882851, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CameraFeed.get_texture_tex_id(this: godot.CameraFeed, feed_image_type: godot.CameraServer.FeedImage) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [feed_image_type.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2019, "CameraFeed", "get_texture_tex_id", 1135699418, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn CameraFeed.get_datatype(this: godot.CameraFeed) -> godot.CameraFeed.FeedDataType needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2020, "CameraFeed", "get_datatype", 1477782850, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.CameraFeed.FeedDataType { value: engine_ret[0].to_i64() }
+}
+
+pub fn CameraFeed.get_formats(this: godot.CameraFeed) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2021, "CameraFeed", "get_formats", 3995934104, this.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn CameraFeed.set_format(this: godot.CameraFeed, index: i64, parameters: godot.Dictionary) -> bool needs { godot.Engine } {
+    let parameters_words = parameters.raw_words()
+    let engine_args: [u64; 2] = [index.to_u64(), parameters_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2022, "CameraFeed", "set_format", 31872775, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn CameraFeed.on_activate_feed<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_activate_feed", 2240911060, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn CameraFeed.on_deactivate_feed<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_deactivate_feed", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn CameraFeed.on_set_format<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64, godot.Dictionary) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_set_format", 31872775, 1, 0) { instance, call =>
+        let arg1 = call.read<godot.Dictionary>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        call.write(body(mut instance, call.read<i64>(0), arg1))
+    }
+}
+
+pub fn CameraFeed.on_get_formats<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Array) needs { godot.Engine } {
+    class.bind_virtual("_get_formats", 3995934104, 28, 0) { instance, call => call.write(body(mut instance)) }
+}

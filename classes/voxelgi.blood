@@ -1,0 +1,122 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct VoxelGI { priv pointer: u64 }
+
+impl godot.EngineObject for VoxelGI {
+    fn class_slot() -> u32 { 995 }
+    fn class_name() -> str { "VoxelGI" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> VoxelGI { godot.VoxelGI { pointer: address } }
+}
+
+impl godot.Handle for VoxelGI {
+    fn object_address(this: VoxelGI) -> u64 { this.pointer }
+}
+
+impl IsNode for VoxelGI {}
+
+pub fn VoxelGI.as_visual_instance3d(this: godot.VoxelGI) -> godot.VisualInstance3D { godot.VisualInstance3D.from_address(this.pointer) }
+
+pub fn VoxelGI.as_node3d(this: godot.VoxelGI) -> godot.Node3D { godot.Node3D.from_address(this.pointer) }
+
+pub fn VoxelGI.as_node(this: godot.VoxelGI) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn VoxelGI.as_object(this: godot.VoxelGI) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn VoxelGI.is_null(this: godot.VoxelGI) -> bool { this.pointer == 0 }
+
+pub fn VoxelGI.cast<T: ?Discard + godot.EngineObject>(this: godot.VoxelGI) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn VoxelGI.new() -> godot.VoxelGI needs { godot.Engine } {
+    godot.VoxelGI.from_address(godot.Classes.create("VoxelGI"))
+}
+
+pub fn VoxelGI.free(this: godot.VoxelGI) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct VoxelGI.Subdiv { pub value: i64 }
+
+pub const VoxelGI.SUBDIV_64: godot.VoxelGI.Subdiv = godot.VoxelGI.Subdiv { value: 0 }
+pub const VoxelGI.SUBDIV_128: godot.VoxelGI.Subdiv = godot.VoxelGI.Subdiv { value: 1 }
+pub const VoxelGI.SUBDIV_256: godot.VoxelGI.Subdiv = godot.VoxelGI.Subdiv { value: 2 }
+pub const VoxelGI.SUBDIV_512: godot.VoxelGI.Subdiv = godot.VoxelGI.Subdiv { value: 3 }
+pub const VoxelGI.SUBDIV_MAX: godot.VoxelGI.Subdiv = godot.VoxelGI.Subdiv { value: 4 }
+
+pub fn VoxelGI.set_probe_data<A: ?Discard + godot.Handle + godot.IsVoxelGIData>(this: godot.VoxelGI, data: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [data.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14901, "VoxelGI", "set_probe_data", 1637849675, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VoxelGI.get_probe_data(this: godot.VoxelGI) -> godot.VoxelGIData needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14902, "VoxelGI", "get_probe_data", 1730645405, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.VoxelGIData.from_address(engine_ret[0])
+}
+
+pub fn VoxelGI.set_subdiv(this: godot.VoxelGI, subdiv: godot.VoxelGI.Subdiv) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [subdiv.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14903, "VoxelGI", "set_subdiv", 2240898472, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VoxelGI.get_subdiv(this: godot.VoxelGI) -> godot.VoxelGI.Subdiv needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14904, "VoxelGI", "get_subdiv", 4261647950, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.VoxelGI.Subdiv { value: engine_ret[0].to_i64() }
+}
+
+pub fn VoxelGI.set_size(this: godot.VoxelGI, size: godot.Vector3) needs { godot.Engine } {
+    let size_words = size.raw_words()
+    let engine_args: [u64; 2] = [size_words[0], size_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14905, "VoxelGI", "set_size", 3460891852, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VoxelGI.get_size(this: godot.VoxelGI) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(14906, "VoxelGI", "get_size", 3360562783, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn VoxelGI.set_camera_attributes<A: ?Discard + godot.Handle + godot.IsCameraAttributes>(this: godot.VoxelGI, camera_attributes: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [camera_attributes.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14907, "VoxelGI", "set_camera_attributes", 2817810567, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VoxelGI.get_camera_attributes(this: godot.VoxelGI) -> godot.CameraAttributes needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14908, "VoxelGI", "get_camera_attributes", 3921283215, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.CameraAttributes.from_address(engine_ret[0])
+}
+
+pub fn VoxelGI.bake(this: godot.VoxelGI, from_node: Option<view godot.Node> = .None, create_visual_debug: bool = false) needs { godot.Engine } {
+    let from_node_address: u64 = if from_node is .Some(given) { given.object_address() } else { 0 }
+    let engine_args: [u64; 2] = [from_node_address, if create_visual_debug { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14909, "VoxelGI", "bake", 2781551026, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VoxelGI.debug_bake(this: godot.VoxelGI) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14910, "VoxelGI", "debug_bake", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

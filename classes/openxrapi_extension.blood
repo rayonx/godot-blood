@@ -1,0 +1,443 @@
+namespace godot
+
+pub linear struct OpenXRAPIExtension { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for OpenXRAPIExtension {
+    fn class_slot() -> u32 { 492 }
+    fn class_name() -> str { "OpenXRAPIExtension" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> OpenXRAPIExtension { godot.OpenXRAPIExtension { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for OpenXRAPIExtension {
+    fn object_address(this: OpenXRAPIExtension) -> u64 { this.parent.pointer }
+}
+
+pub fn OpenXRAPIExtension.as_ref_counted(this: godot.OpenXRAPIExtension) -> view godot.RefCounted { this.parent }
+
+pub fn OpenXRAPIExtension.as_object(this: godot.OpenXRAPIExtension) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn OpenXRAPIExtension.is_null(this: godot.OpenXRAPIExtension) -> bool { this.parent.pointer == 0 }
+
+pub fn OpenXRAPIExtension.cast<T: ?Discard + godot.EngineObject>(this: godot.OpenXRAPIExtension) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn OpenXRAPIExtension.new() -> godot.OpenXRAPIExtension needs { godot.Engine } {
+    godot.OpenXRAPIExtension.from_address(godot.Classes.create("OpenXRAPIExtension"))
+}
+
+pub fn OpenXRAPIExtension.retain(this: godot.OpenXRAPIExtension) -> godot.OpenXRAPIExtension needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.OpenXRAPIExtension.from_address(this.parent.pointer)
+}
+
+pub fn OpenXRAPIExtension.release(move this: godot.OpenXRAPIExtension) needs { godot.Engine } {
+    let OpenXRAPIExtension { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct OpenXRAPIExtension.OpenXRAlphaBlendModeSupport { pub value: i64 }
+
+pub const OpenXRAPIExtension.OPENXR_ALPHA_BLEND_MODE_SUPPORT_NONE: godot.OpenXRAPIExtension.OpenXRAlphaBlendModeSupport = godot.OpenXRAPIExtension.OpenXRAlphaBlendModeSupport { value: 0 }
+pub const OpenXRAPIExtension.OPENXR_ALPHA_BLEND_MODE_SUPPORT_REAL: godot.OpenXRAPIExtension.OpenXRAlphaBlendModeSupport = godot.OpenXRAPIExtension.OpenXRAlphaBlendModeSupport { value: 1 }
+pub const OpenXRAPIExtension.OPENXR_ALPHA_BLEND_MODE_SUPPORT_EMULATING: godot.OpenXRAPIExtension.OpenXRAlphaBlendModeSupport = godot.OpenXRAPIExtension.OpenXRAlphaBlendModeSupport { value: 2 }
+
+pub fn OpenXRAPIExtension.get_openxr_version(this: godot.OpenXRAPIExtension) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8289, "OpenXRAPIExtension", "get_openxr_version", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn OpenXRAPIExtension.get_instance(this: godot.OpenXRAPIExtension) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8290, "OpenXRAPIExtension", "get_instance", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn OpenXRAPIExtension.get_system_id(this: godot.OpenXRAPIExtension) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8291, "OpenXRAPIExtension", "get_system_id", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn OpenXRAPIExtension.get_session(this: godot.OpenXRAPIExtension) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8292, "OpenXRAPIExtension", "get_session", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn OpenXRAPIExtension.transform_from_pose(this: godot.OpenXRAPIExtension, pose: u64) -> godot.Transform3D needs { godot.Engine } {
+    let fixed_args: Vec<godot.Arg> = [godot.arg(pose.to_i64())]
+    godot.call_variadic(8293, "OpenXRAPIExtension", "transform_from_pose", 2963875352, this.parent.pointer, fixed_args, []).into<godot.Transform3D>()
+}
+
+pub fn OpenXRAPIExtension.xr_result<B: ?Discard + godot.Text>(this: godot.OpenXRAPIExtension, result: i64, format: B, args: godot.Array) -> bool needs { godot.Engine } {
+    let format_held = godot.Passed.text(4, format)
+    defer godot.Passed.drop(move format_held)
+    let args_words = args.raw_words()
+    let engine_args: [u64; 3] = [result.to_u64(), format_held.word(0), args_words[0]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8294, "OpenXRAPIExtension", "xr_result", 3886436197, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn OpenXRAPIExtension.openxr_is_enabled(check_run_in_editor: bool) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if check_run_in_editor { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(8295, "OpenXRAPIExtension", "openxr_is_enabled", 2703660260, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn OpenXRAPIExtension.get_instance_proc_addr<A: ?Discard + godot.Text>(this: godot.OpenXRAPIExtension, name: A) -> i64 needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8296, "OpenXRAPIExtension", "get_instance_proc_addr", 1597066294, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn OpenXRAPIExtension.get_error_string(this: godot.OpenXRAPIExtension, result: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [result.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8297, "OpenXRAPIExtension", "get_error_string", 990163283, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn OpenXRAPIExtension.get_swapchain_format_name(this: godot.OpenXRAPIExtension, swapchain_format: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [swapchain_format.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8298, "OpenXRAPIExtension", "get_swapchain_format_name", 990163283, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn OpenXRAPIExtension.set_object_name<C: ?Discard + godot.Text>(this: godot.OpenXRAPIExtension, object_type: i64, object_handle: i64, object_name: C) needs { godot.Engine } {
+    let object_name_held = godot.Passed.text(4, object_name)
+    defer godot.Passed.drop(move object_name_held)
+    let engine_args: [u64; 3] = [object_type.to_u64(), object_handle.to_u64(), object_name_held.word(0)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8299, "OpenXRAPIExtension", "set_object_name", 2285447957, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn OpenXRAPIExtension.begin_debug_label_region<A: ?Discard + godot.Text>(this: godot.OpenXRAPIExtension, label_name: A) needs { godot.Engine } {
+    let label_name_held = godot.Passed.text(4, label_name)
+    defer godot.Passed.drop(move label_name_held)
+    let engine_args: [u64; 1] = [label_name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8300, "OpenXRAPIExtension", "begin_debug_label_region", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn OpenXRAPIExtension.end_debug_label_region(this: godot.OpenXRAPIExtension) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8301, "OpenXRAPIExtension", "end_debug_label_region", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn OpenXRAPIExtension.insert_debug_label<A: ?Discard + godot.Text>(this: godot.OpenXRAPIExtension, label_name: A) needs { godot.Engine } {
+    let label_name_held = godot.Passed.text(4, label_name)
+    defer godot.Passed.drop(move label_name_held)
+    let engine_args: [u64; 1] = [label_name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8302, "OpenXRAPIExtension", "insert_debug_label", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn OpenXRAPIExtension.get_view_count(this: godot.OpenXRAPIExtension) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8303, "OpenXRAPIExtension", "get_view_count", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn OpenXRAPIExtension.get_view_configuration(this: godot.OpenXRAPIExtension) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8304, "OpenXRAPIExtension", "get_view_configuration", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn OpenXRAPIExtension.is_initialized(this: godot.OpenXRAPIExtension) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8305, "OpenXRAPIExtension", "is_initialized", 2240911060, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn OpenXRAPIExtension.is_running(this: godot.OpenXRAPIExtension) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8306, "OpenXRAPIExtension", "is_running", 2240911060, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn OpenXRAPIExtension.set_custom_play_space(this: godot.OpenXRAPIExtension, space: u64) needs { godot.Engine } {
+    let fixed_args: Vec<godot.Arg> = [godot.arg(space.to_i64())]
+    godot.call_variadic(8307, "OpenXRAPIExtension", "set_custom_play_space", 1286410249, this.parent.pointer, fixed_args, []).release()
+}
+
+pub fn OpenXRAPIExtension.get_play_space(this: godot.OpenXRAPIExtension) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8308, "OpenXRAPIExtension", "get_play_space", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn OpenXRAPIExtension.get_predicted_display_time(this: godot.OpenXRAPIExtension) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8309, "OpenXRAPIExtension", "get_predicted_display_time", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn OpenXRAPIExtension.get_next_frame_time(this: godot.OpenXRAPIExtension) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8310, "OpenXRAPIExtension", "get_next_frame_time", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn OpenXRAPIExtension.can_render(this: godot.OpenXRAPIExtension) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8311, "OpenXRAPIExtension", "can_render", 2240911060, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn OpenXRAPIExtension.find_action<A: ?Discard + godot.Text>(this: godot.OpenXRAPIExtension, name: A, action_set: godot.RID) -> godot.RID needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let action_set_words = action_set.raw_words()
+    let engine_args: [u64; 2] = [name_held.word(0), action_set_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8312, "OpenXRAPIExtension", "find_action", 4106179378, this.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn OpenXRAPIExtension.action_get_handle(this: godot.OpenXRAPIExtension, action: godot.RID) -> i64 needs { godot.Engine } {
+    let action_words = action.raw_words()
+    let engine_args: [u64; 1] = [action_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8313, "OpenXRAPIExtension", "action_get_handle", 3917799429, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn OpenXRAPIExtension.get_hand_tracker(this: godot.OpenXRAPIExtension, hand_index: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [hand_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8314, "OpenXRAPIExtension", "get_hand_tracker", 3744713108, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn OpenXRAPIExtension.register_composition_layer_provider<A: ?Discard + godot.Handle + godot.IsOpenXRExtensionWrapper>(this: godot.OpenXRAPIExtension, extension: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [extension.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8315, "OpenXRAPIExtension", "register_composition_layer_provider", 1477360496, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn OpenXRAPIExtension.unregister_composition_layer_provider<A: ?Discard + godot.Handle + godot.IsOpenXRExtensionWrapper>(this: godot.OpenXRAPIExtension, extension: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [extension.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8316, "OpenXRAPIExtension", "unregister_composition_layer_provider", 1477360496, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn OpenXRAPIExtension.register_projection_views_extension<A: ?Discard + godot.Handle + godot.IsOpenXRExtensionWrapper>(this: godot.OpenXRAPIExtension, extension: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [extension.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8317, "OpenXRAPIExtension", "register_projection_views_extension", 1477360496, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn OpenXRAPIExtension.unregister_projection_views_extension<A: ?Discard + godot.Handle + godot.IsOpenXRExtensionWrapper>(this: godot.OpenXRAPIExtension, extension: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [extension.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8318, "OpenXRAPIExtension", "unregister_projection_views_extension", 1477360496, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn OpenXRAPIExtension.register_frame_info_extension<A: ?Discard + godot.Handle + godot.IsOpenXRExtensionWrapper>(this: godot.OpenXRAPIExtension, extension: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [extension.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8319, "OpenXRAPIExtension", "register_frame_info_extension", 1477360496, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn OpenXRAPIExtension.unregister_frame_info_extension<A: ?Discard + godot.Handle + godot.IsOpenXRExtensionWrapper>(this: godot.OpenXRAPIExtension, extension: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [extension.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8320, "OpenXRAPIExtension", "unregister_frame_info_extension", 1477360496, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn OpenXRAPIExtension.register_projection_layer_extension<A: ?Discard + godot.Handle + godot.IsOpenXRExtensionWrapper>(this: godot.OpenXRAPIExtension, extension: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [extension.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8321, "OpenXRAPIExtension", "register_projection_layer_extension", 1477360496, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn OpenXRAPIExtension.unregister_projection_layer_extension<A: ?Discard + godot.Handle + godot.IsOpenXRExtensionWrapper>(this: godot.OpenXRAPIExtension, extension: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [extension.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8322, "OpenXRAPIExtension", "unregister_projection_layer_extension", 1477360496, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn OpenXRAPIExtension.get_render_state_z_near(this: godot.OpenXRAPIExtension) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8323, "OpenXRAPIExtension", "get_render_state_z_near", 191475506, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn OpenXRAPIExtension.get_render_state_z_far(this: godot.OpenXRAPIExtension) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8324, "OpenXRAPIExtension", "get_render_state_z_far", 191475506, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn OpenXRAPIExtension.set_velocity_texture(this: godot.OpenXRAPIExtension, render_target: godot.RID) needs { godot.Engine } {
+    let render_target_words = render_target.raw_words()
+    let engine_args: [u64; 1] = [render_target_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8325, "OpenXRAPIExtension", "set_velocity_texture", 2722037293, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn OpenXRAPIExtension.set_velocity_depth_texture(this: godot.OpenXRAPIExtension, render_target: godot.RID) needs { godot.Engine } {
+    let render_target_words = render_target.raw_words()
+    let engine_args: [u64; 1] = [render_target_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8326, "OpenXRAPIExtension", "set_velocity_depth_texture", 2722037293, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn OpenXRAPIExtension.set_velocity_target_size(this: godot.OpenXRAPIExtension, target_size: godot.Vector2i) needs { godot.Engine } {
+    let target_size_words = target_size.raw_words()
+    let engine_args: [u64; 1] = [target_size_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8327, "OpenXRAPIExtension", "set_velocity_target_size", 1130785943, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn OpenXRAPIExtension.get_supported_swapchain_formats(this: godot.OpenXRAPIExtension) -> godot.PackedInt64Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(8328, "OpenXRAPIExtension", "get_supported_swapchain_formats", 3851388692, this.parent.pointer, engine_args, engine_offsets, 31, mut engine_ret)
+    godot.PackedInt64Array.from_raw_words(engine_ret)
+}
+
+pub fn OpenXRAPIExtension.openxr_swapchain_create(this: godot.OpenXRAPIExtension, create_flags: i64, usage_flags: i64, swapchain_format: i64, width: i64, height: i64, sample_count: i64, array_size: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 7] = [create_flags.to_u64(), usage_flags.to_u64(), swapchain_format.to_u64(), width.to_u64(), height.to_u64(), sample_count.to_u64(), array_size.to_u64()]
+    let engine_offsets: [u32; 7] = [0, 1, 2, 3, 4, 5, 6]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8329, "OpenXRAPIExtension", "openxr_swapchain_create", 2162228999, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn OpenXRAPIExtension.openxr_swapchain_free(this: godot.OpenXRAPIExtension, swapchain: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [swapchain.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8330, "OpenXRAPIExtension", "openxr_swapchain_free", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn OpenXRAPIExtension.openxr_swapchain_get_swapchain(this: godot.OpenXRAPIExtension, swapchain: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [swapchain.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8331, "OpenXRAPIExtension", "openxr_swapchain_get_swapchain", 3744713108, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn OpenXRAPIExtension.openxr_swapchain_acquire(this: godot.OpenXRAPIExtension, swapchain: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [swapchain.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8332, "OpenXRAPIExtension", "openxr_swapchain_acquire", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn OpenXRAPIExtension.openxr_swapchain_get_image(this: godot.OpenXRAPIExtension, swapchain: i64) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [swapchain.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8333, "OpenXRAPIExtension", "openxr_swapchain_get_image", 937000113, this.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn OpenXRAPIExtension.openxr_swapchain_release(this: godot.OpenXRAPIExtension, swapchain: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [swapchain.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8334, "OpenXRAPIExtension", "openxr_swapchain_release", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn OpenXRAPIExtension.get_projection_layer(this: godot.OpenXRAPIExtension) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8335, "OpenXRAPIExtension", "get_projection_layer", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn OpenXRAPIExtension.set_render_region(this: godot.OpenXRAPIExtension, render_region: godot.Rect2i) needs { godot.Engine } {
+    let render_region_words = render_region.raw_words()
+    let engine_args: [u64; 2] = [render_region_words[0], render_region_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8336, "OpenXRAPIExtension", "set_render_region", 1763793166, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn OpenXRAPIExtension.set_emulate_environment_blend_mode_alpha_blend(this: godot.OpenXRAPIExtension, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8337, "OpenXRAPIExtension", "set_emulate_environment_blend_mode_alpha_blend", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn OpenXRAPIExtension.is_environment_blend_mode_alpha_supported(this: godot.OpenXRAPIExtension) -> godot.OpenXRAPIExtension.OpenXRAlphaBlendModeSupport needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8338, "OpenXRAPIExtension", "is_environment_blend_mode_alpha_supported", 1579290861, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.OpenXRAPIExtension.OpenXRAlphaBlendModeSupport { value: engine_ret[0].to_i64() }
+}
+
+pub fn OpenXRAPIExtension.update_main_swapchain_size(this: godot.OpenXRAPIExtension) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8339, "OpenXRAPIExtension", "update_main_swapchain_size", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

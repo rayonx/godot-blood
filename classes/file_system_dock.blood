@@ -1,0 +1,64 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct FileSystemDock { priv pointer: u64 }
+
+impl godot.EngineObject for FileSystemDock {
+    fn class_slot() -> u32 { 280 }
+    fn class_name() -> str { "FileSystemDock" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> FileSystemDock { godot.FileSystemDock { pointer: address } }
+}
+
+impl godot.Handle for FileSystemDock {
+    fn object_address(this: FileSystemDock) -> u64 { this.pointer }
+}
+
+impl IsEditorDock for FileSystemDock {}
+impl IsControl for FileSystemDock {}
+impl IsNode for FileSystemDock {}
+
+pub fn FileSystemDock.as_editor_dock(this: godot.FileSystemDock) -> godot.EditorDock { godot.EditorDock.from_address(this.pointer) }
+
+pub fn FileSystemDock.as_margin_container(this: godot.FileSystemDock) -> godot.MarginContainer { godot.MarginContainer.from_address(this.pointer) }
+
+pub fn FileSystemDock.as_container(this: godot.FileSystemDock) -> godot.Container { godot.Container.from_address(this.pointer) }
+
+pub fn FileSystemDock.as_control(this: godot.FileSystemDock) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn FileSystemDock.as_canvas_item(this: godot.FileSystemDock) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn FileSystemDock.as_node(this: godot.FileSystemDock) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn FileSystemDock.as_object(this: godot.FileSystemDock) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn FileSystemDock.is_null(this: godot.FileSystemDock) -> bool { this.pointer == 0 }
+
+pub fn FileSystemDock.cast<T: ?Discard + godot.EngineObject>(this: godot.FileSystemDock) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn FileSystemDock.free(this: godot.FileSystemDock) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn FileSystemDock.navigate_to_path<A: ?Discard + godot.Text>(this: godot.FileSystemDock, path: A) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4400, "FileSystemDock", "navigate_to_path", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileSystemDock.add_resource_tooltip_plugin<A: ?Discard + godot.Handle + godot.IsEditorResourceTooltipPlugin>(this: godot.FileSystemDock, plugin: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [plugin.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4401, "FileSystemDock", "add_resource_tooltip_plugin", 2258356838, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileSystemDock.remove_resource_tooltip_plugin<A: ?Discard + godot.Handle + godot.IsEditorResourceTooltipPlugin>(this: godot.FileSystemDock, plugin: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [plugin.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4402, "FileSystemDock", "remove_resource_tooltip_plugin", 2258356838, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

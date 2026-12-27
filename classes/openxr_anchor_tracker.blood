@@ -1,0 +1,74 @@
+namespace godot
+
+pub linear struct OpenXRAnchorTracker { priv parent: godot.OpenXRSpatialEntityTracker }
+
+impl godot.EngineObject for OpenXRAnchorTracker {
+    fn class_slot() -> u32 { 498 }
+    fn class_name() -> str { "OpenXRAnchorTracker" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> OpenXRAnchorTracker { godot.OpenXRAnchorTracker { parent: godot.OpenXRSpatialEntityTracker { parent: godot.XRPositionalTracker { parent: godot.XRTracker { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for OpenXRAnchorTracker {
+    fn object_address(this: OpenXRAnchorTracker) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+pub trait IsOpenXRAnchorTracker {}
+
+impl IsOpenXRAnchorTracker for godot.Null {}
+
+impl IsOpenXRAnchorTracker for OpenXRAnchorTracker {}
+impl IsXRTracker for OpenXRAnchorTracker {}
+
+pub fn OpenXRAnchorTracker.as_openxr_spatial_entity_tracker(this: godot.OpenXRAnchorTracker) -> view godot.OpenXRSpatialEntityTracker { this.parent }
+
+pub fn OpenXRAnchorTracker.as_xr_positional_tracker(this: godot.OpenXRAnchorTracker) -> view godot.XRPositionalTracker { this.parent.parent }
+
+pub fn OpenXRAnchorTracker.as_xr_tracker(this: godot.OpenXRAnchorTracker) -> view godot.XRTracker { this.parent.parent.parent }
+
+pub fn OpenXRAnchorTracker.as_ref_counted(this: godot.OpenXRAnchorTracker) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn OpenXRAnchorTracker.as_object(this: godot.OpenXRAnchorTracker) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn OpenXRAnchorTracker.is_null(this: godot.OpenXRAnchorTracker) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn OpenXRAnchorTracker.cast<T: ?Discard + godot.EngineObject>(this: godot.OpenXRAnchorTracker) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn OpenXRAnchorTracker.new() -> godot.OpenXRAnchorTracker needs { godot.Engine } {
+    godot.OpenXRAnchorTracker.from_address(godot.Classes.create("OpenXRAnchorTracker"))
+}
+
+pub fn OpenXRAnchorTracker.retain(this: godot.OpenXRAnchorTracker) -> godot.OpenXRAnchorTracker needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.OpenXRAnchorTracker.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn OpenXRAnchorTracker.release(move this: godot.OpenXRAnchorTracker) needs { godot.Engine } {
+    let OpenXRAnchorTracker { parent } = move this
+    parent.release()
+}
+
+pub fn OpenXRAnchorTracker.has_uuid(this: godot.OpenXRAnchorTracker) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8378, "OpenXRAnchorTracker", "has_uuid", 36873697, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn OpenXRAnchorTracker.set_uuid<A: ?Discard + godot.Text>(this: godot.OpenXRAnchorTracker, uuid: A) needs { godot.Engine } {
+    let uuid_held = godot.Passed.text(4, uuid)
+    defer godot.Passed.drop(move uuid_held)
+    let engine_args: [u64; 1] = [uuid_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8379, "OpenXRAnchorTracker", "set_uuid", 83702148, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn OpenXRAnchorTracker.get_uuid(this: godot.OpenXRAnchorTracker) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8380, "OpenXRAnchorTracker", "get_uuid", 201670096, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}

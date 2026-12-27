@@ -1,0 +1,110 @@
+namespace godot
+
+pub linear struct PolygonPathFinder { priv parent: godot.Resource }
+
+impl godot.EngineObject for PolygonPathFinder {
+    fn class_slot() -> u32 { 625 }
+    fn class_name() -> str { "PolygonPathFinder" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> PolygonPathFinder { godot.PolygonPathFinder { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for PolygonPathFinder {
+    fn object_address(this: PolygonPathFinder) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsResource for PolygonPathFinder {}
+
+pub fn PolygonPathFinder.as_resource(this: godot.PolygonPathFinder) -> view godot.Resource { this.parent }
+
+pub fn PolygonPathFinder.as_ref_counted(this: godot.PolygonPathFinder) -> view godot.RefCounted { this.parent.parent }
+
+pub fn PolygonPathFinder.as_object(this: godot.PolygonPathFinder) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn PolygonPathFinder.is_null(this: godot.PolygonPathFinder) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn PolygonPathFinder.cast<T: ?Discard + godot.EngineObject>(this: godot.PolygonPathFinder) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn PolygonPathFinder.new() -> godot.PolygonPathFinder needs { godot.Engine } {
+    godot.PolygonPathFinder.from_address(godot.Classes.create("PolygonPathFinder"))
+}
+
+pub fn PolygonPathFinder.retain(this: godot.PolygonPathFinder) -> godot.PolygonPathFinder needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.PolygonPathFinder.from_address(this.parent.parent.pointer)
+}
+
+pub fn PolygonPathFinder.release(move this: godot.PolygonPathFinder) needs { godot.Engine } {
+    let PolygonPathFinder { parent } = move this
+    parent.release()
+}
+
+pub fn PolygonPathFinder.setup(this: godot.PolygonPathFinder, points: godot.PackedVector2Array, connections: godot.PackedInt32Array) needs { godot.Engine } {
+    let points_words = points.raw_words()
+    let connections_words = connections.raw_words()
+    let engine_args: [u64; 4] = [points_words[0], points_words[1], connections_words[0], connections_words[1]]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9736, "PolygonPathFinder", "setup", 3251786936, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PolygonPathFinder.find_path(this: godot.PolygonPathFinder, r#from: godot.Vector2, to: godot.Vector2) -> godot.PackedVector2Array needs { godot.Engine } {
+    let from_words = r#from.raw_words()
+    let to_words = to.raw_words()
+    let engine_args: [u64; 2] = [from_words[0], to_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(9737, "PolygonPathFinder", "find_path", 1562168077, this.parent.parent.pointer, engine_args, engine_offsets, 35, mut engine_ret)
+    godot.PackedVector2Array.from_raw_words(engine_ret)
+}
+
+pub fn PolygonPathFinder.get_intersections(this: godot.PolygonPathFinder, r#from: godot.Vector2, to: godot.Vector2) -> godot.PackedVector2Array needs { godot.Engine } {
+    let from_words = r#from.raw_words()
+    let to_words = to.raw_words()
+    let engine_args: [u64; 2] = [from_words[0], to_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(9738, "PolygonPathFinder", "get_intersections", 3932192302, this.parent.parent.pointer, engine_args, engine_offsets, 35, mut engine_ret)
+    godot.PackedVector2Array.from_raw_words(engine_ret)
+}
+
+pub fn PolygonPathFinder.get_closest_point(this: godot.PolygonPathFinder, point: godot.Vector2) -> godot.Vector2 needs { godot.Engine } {
+    let point_words = point.raw_words()
+    let engine_args: [u64; 1] = [point_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9739, "PolygonPathFinder", "get_closest_point", 2656412154, this.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn PolygonPathFinder.is_point_inside(this: godot.PolygonPathFinder, point: godot.Vector2) -> bool needs { godot.Engine } {
+    let point_words = point.raw_words()
+    let engine_args: [u64; 1] = [point_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9740, "PolygonPathFinder", "is_point_inside", 556197845, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PolygonPathFinder.set_point_penalty(this: godot.PolygonPathFinder, idx: i64, penalty: f64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [idx.to_u64(), penalty.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9741, "PolygonPathFinder", "set_point_penalty", 1602489585, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PolygonPathFinder.get_point_penalty(this: godot.PolygonPathFinder, idx: i64) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9742, "PolygonPathFinder", "get_point_penalty", 2339986948, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn PolygonPathFinder.get_bounds(this: godot.PolygonPathFinder) -> godot.Rect2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(9743, "PolygonPathFinder", "get_bounds", 1639390495, this.parent.parent.pointer, engine_args, engine_offsets, 7, mut engine_ret)
+    godot.Rect2.from_raw_words(engine_ret)
+}

@@ -1,0 +1,520 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct RigidBody3D { priv pointer: u64 }
+
+impl godot.EngineObject for RigidBody3D {
+    fn class_slot() -> u32 { 711 }
+    fn class_name() -> str { "RigidBody3D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> RigidBody3D { godot.RigidBody3D { pointer: address } }
+}
+
+impl godot.Handle for RigidBody3D {
+    fn object_address(this: RigidBody3D) -> u64 { this.pointer }
+}
+
+impl IsCollisionObject3D for RigidBody3D {}
+impl IsNode for RigidBody3D {}
+
+pub fn RigidBody3D.as_physics_body3d(this: godot.RigidBody3D) -> godot.PhysicsBody3D { godot.PhysicsBody3D.from_address(this.pointer) }
+
+pub fn RigidBody3D.as_collision_object3d(this: godot.RigidBody3D) -> godot.CollisionObject3D { godot.CollisionObject3D.from_address(this.pointer) }
+
+pub fn RigidBody3D.as_node3d(this: godot.RigidBody3D) -> godot.Node3D { godot.Node3D.from_address(this.pointer) }
+
+pub fn RigidBody3D.as_node(this: godot.RigidBody3D) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn RigidBody3D.as_object(this: godot.RigidBody3D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn RigidBody3D.is_null(this: godot.RigidBody3D) -> bool { this.pointer == 0 }
+
+pub fn RigidBody3D.cast<T: ?Discard + godot.EngineObject>(this: godot.RigidBody3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn RigidBody3D.new() -> godot.RigidBody3D needs { godot.Engine } {
+    godot.RigidBody3D.from_address(godot.Classes.create("RigidBody3D"))
+}
+
+pub fn RigidBody3D.free(this: godot.RigidBody3D) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct RigidBody3D.FreezeMode { pub value: i64 }
+
+pub const RigidBody3D.FREEZE_MODE_STATIC: godot.RigidBody3D.FreezeMode = godot.RigidBody3D.FreezeMode { value: 0 }
+pub const RigidBody3D.FREEZE_MODE_KINEMATIC: godot.RigidBody3D.FreezeMode = godot.RigidBody3D.FreezeMode { value: 1 }
+
+@derive(Copy, Eq)
+pub struct RigidBody3D.CenterOfMassMode { pub value: i64 }
+
+pub const RigidBody3D.CENTER_OF_MASS_MODE_AUTO: godot.RigidBody3D.CenterOfMassMode = godot.RigidBody3D.CenterOfMassMode { value: 0 }
+pub const RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM: godot.RigidBody3D.CenterOfMassMode = godot.RigidBody3D.CenterOfMassMode { value: 1 }
+
+@derive(Copy, Eq)
+pub struct RigidBody3D.DampMode { pub value: i64 }
+
+pub const RigidBody3D.DAMP_MODE_COMBINE: godot.RigidBody3D.DampMode = godot.RigidBody3D.DampMode { value: 0 }
+pub const RigidBody3D.DAMP_MODE_REPLACE: godot.RigidBody3D.DampMode = godot.RigidBody3D.DampMode { value: 1 }
+
+pub fn RigidBody3D.set_mass(this: godot.RigidBody3D, mass: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mass.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11394, "RigidBody3D", "set_mass", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.get_mass(this: godot.RigidBody3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11395, "RigidBody3D", "get_mass", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn RigidBody3D.set_inertia(this: godot.RigidBody3D, inertia: godot.Vector3) needs { godot.Engine } {
+    let inertia_words = inertia.raw_words()
+    let engine_args: [u64; 2] = [inertia_words[0], inertia_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11396, "RigidBody3D", "set_inertia", 3460891852, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.get_inertia(this: godot.RigidBody3D) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(11397, "RigidBody3D", "get_inertia", 3360562783, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn RigidBody3D.set_center_of_mass_mode(this: godot.RigidBody3D, mode: godot.RigidBody3D.CenterOfMassMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11398, "RigidBody3D", "set_center_of_mass_mode", 3625866032, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.get_center_of_mass_mode(this: godot.RigidBody3D) -> godot.RigidBody3D.CenterOfMassMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11399, "RigidBody3D", "get_center_of_mass_mode", 237405040, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.RigidBody3D.CenterOfMassMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn RigidBody3D.set_center_of_mass(this: godot.RigidBody3D, center_of_mass: godot.Vector3) needs { godot.Engine } {
+    let center_of_mass_words = center_of_mass.raw_words()
+    let engine_args: [u64; 2] = [center_of_mass_words[0], center_of_mass_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11400, "RigidBody3D", "set_center_of_mass", 3460891852, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.get_center_of_mass(this: godot.RigidBody3D) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(11401, "RigidBody3D", "get_center_of_mass", 3360562783, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn RigidBody3D.set_physics_material_override<A: ?Discard + godot.Handle + godot.IsPhysicsMaterial>(this: godot.RigidBody3D, physics_material_override: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [physics_material_override.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11402, "RigidBody3D", "set_physics_material_override", 1784508650, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.get_physics_material_override(this: godot.RigidBody3D) -> godot.PhysicsMaterial needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11403, "RigidBody3D", "get_physics_material_override", 2521850424, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.PhysicsMaterial.from_address(engine_ret[0])
+}
+
+pub fn RigidBody3D.set_linear_velocity(this: godot.RigidBody3D, linear_velocity: godot.Vector3) needs { godot.Engine } {
+    let linear_velocity_words = linear_velocity.raw_words()
+    let engine_args: [u64; 2] = [linear_velocity_words[0], linear_velocity_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11404, "RigidBody3D", "set_linear_velocity", 3460891852, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.get_linear_velocity(this: godot.RigidBody3D) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(11405, "RigidBody3D", "get_linear_velocity", 3360562783, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn RigidBody3D.set_angular_velocity(this: godot.RigidBody3D, angular_velocity: godot.Vector3) needs { godot.Engine } {
+    let angular_velocity_words = angular_velocity.raw_words()
+    let engine_args: [u64; 2] = [angular_velocity_words[0], angular_velocity_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11406, "RigidBody3D", "set_angular_velocity", 3460891852, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.get_angular_velocity(this: godot.RigidBody3D) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(11407, "RigidBody3D", "get_angular_velocity", 3360562783, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn RigidBody3D.get_inverse_inertia_tensor(this: godot.RigidBody3D) -> godot.Basis needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 5] = [0, 0, 0, 0, 0]
+    godot.Classes.call(11408, "RigidBody3D", "get_inverse_inertia_tensor", 2716978435, this.pointer, engine_args, engine_offsets, 17, mut engine_ret)
+    godot.Basis.from_raw_words(engine_ret)
+}
+
+pub fn RigidBody3D.set_gravity_scale(this: godot.RigidBody3D, gravity_scale: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [gravity_scale.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11409, "RigidBody3D", "set_gravity_scale", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.get_gravity_scale(this: godot.RigidBody3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11410, "RigidBody3D", "get_gravity_scale", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn RigidBody3D.set_linear_damp_mode(this: godot.RigidBody3D, linear_damp_mode: godot.RigidBody3D.DampMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [linear_damp_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11411, "RigidBody3D", "set_linear_damp_mode", 1802035050, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.get_linear_damp_mode(this: godot.RigidBody3D) -> godot.RigidBody3D.DampMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11412, "RigidBody3D", "get_linear_damp_mode", 1366206940, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.RigidBody3D.DampMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn RigidBody3D.set_angular_damp_mode(this: godot.RigidBody3D, angular_damp_mode: godot.RigidBody3D.DampMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [angular_damp_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11413, "RigidBody3D", "set_angular_damp_mode", 1802035050, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.get_angular_damp_mode(this: godot.RigidBody3D) -> godot.RigidBody3D.DampMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11414, "RigidBody3D", "get_angular_damp_mode", 1366206940, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.RigidBody3D.DampMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn RigidBody3D.set_linear_damp(this: godot.RigidBody3D, linear_damp: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [linear_damp.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11415, "RigidBody3D", "set_linear_damp", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.get_linear_damp(this: godot.RigidBody3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11416, "RigidBody3D", "get_linear_damp", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn RigidBody3D.set_angular_damp(this: godot.RigidBody3D, angular_damp: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [angular_damp.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11417, "RigidBody3D", "set_angular_damp", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.get_angular_damp(this: godot.RigidBody3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11418, "RigidBody3D", "get_angular_damp", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn RigidBody3D.set_max_contacts_reported(this: godot.RigidBody3D, amount: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [amount.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11419, "RigidBody3D", "set_max_contacts_reported", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.get_max_contacts_reported(this: godot.RigidBody3D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11420, "RigidBody3D", "get_max_contacts_reported", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn RigidBody3D.get_contact_count(this: godot.RigidBody3D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11421, "RigidBody3D", "get_contact_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn RigidBody3D.set_use_custom_integrator(this: godot.RigidBody3D, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11422, "RigidBody3D", "set_use_custom_integrator", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.is_using_custom_integrator(this: godot.RigidBody3D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11423, "RigidBody3D", "is_using_custom_integrator", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RigidBody3D.set_contact_monitor(this: godot.RigidBody3D, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11424, "RigidBody3D", "set_contact_monitor", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.is_contact_monitor_enabled(this: godot.RigidBody3D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11425, "RigidBody3D", "is_contact_monitor_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RigidBody3D.set_use_continuous_collision_detection(this: godot.RigidBody3D, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11426, "RigidBody3D", "set_use_continuous_collision_detection", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.is_using_continuous_collision_detection(this: godot.RigidBody3D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11427, "RigidBody3D", "is_using_continuous_collision_detection", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RigidBody3D.set_axis_velocity(this: godot.RigidBody3D, axis_velocity: godot.Vector3) needs { godot.Engine } {
+    let axis_velocity_words = axis_velocity.raw_words()
+    let engine_args: [u64; 2] = [axis_velocity_words[0], axis_velocity_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11428, "RigidBody3D", "set_axis_velocity", 3460891852, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.apply_central_impulse(this: godot.RigidBody3D, impulse: godot.Vector3) needs { godot.Engine } {
+    let impulse_words = impulse.raw_words()
+    let engine_args: [u64; 2] = [impulse_words[0], impulse_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11429, "RigidBody3D", "apply_central_impulse", 3460891852, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.apply_impulse(this: godot.RigidBody3D, impulse: godot.Vector3, position: godot.Vector3 = godot.Vector3 { x: 0.0, y: 0.0, z: 0.0 }) needs { godot.Engine } {
+    let impulse_words = impulse.raw_words()
+    let position_words = position.raw_words()
+    let engine_args: [u64; 4] = [impulse_words[0], impulse_words[1], position_words[0], position_words[1]]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11430, "RigidBody3D", "apply_impulse", 2754756483, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.apply_torque_impulse(this: godot.RigidBody3D, impulse: godot.Vector3) needs { godot.Engine } {
+    let impulse_words = impulse.raw_words()
+    let engine_args: [u64; 2] = [impulse_words[0], impulse_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11431, "RigidBody3D", "apply_torque_impulse", 3460891852, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.apply_central_force(this: godot.RigidBody3D, force: godot.Vector3) needs { godot.Engine } {
+    let force_words = force.raw_words()
+    let engine_args: [u64; 2] = [force_words[0], force_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11432, "RigidBody3D", "apply_central_force", 3460891852, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.apply_force(this: godot.RigidBody3D, force: godot.Vector3, position: godot.Vector3 = godot.Vector3 { x: 0.0, y: 0.0, z: 0.0 }) needs { godot.Engine } {
+    let force_words = force.raw_words()
+    let position_words = position.raw_words()
+    let engine_args: [u64; 4] = [force_words[0], force_words[1], position_words[0], position_words[1]]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11433, "RigidBody3D", "apply_force", 2754756483, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.apply_torque(this: godot.RigidBody3D, torque: godot.Vector3) needs { godot.Engine } {
+    let torque_words = torque.raw_words()
+    let engine_args: [u64; 2] = [torque_words[0], torque_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11434, "RigidBody3D", "apply_torque", 3460891852, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.add_constant_central_force(this: godot.RigidBody3D, force: godot.Vector3) needs { godot.Engine } {
+    let force_words = force.raw_words()
+    let engine_args: [u64; 2] = [force_words[0], force_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11435, "RigidBody3D", "add_constant_central_force", 3460891852, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.add_constant_force(this: godot.RigidBody3D, force: godot.Vector3, position: godot.Vector3 = godot.Vector3 { x: 0.0, y: 0.0, z: 0.0 }) needs { godot.Engine } {
+    let force_words = force.raw_words()
+    let position_words = position.raw_words()
+    let engine_args: [u64; 4] = [force_words[0], force_words[1], position_words[0], position_words[1]]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11436, "RigidBody3D", "add_constant_force", 2754756483, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.add_constant_torque(this: godot.RigidBody3D, torque: godot.Vector3) needs { godot.Engine } {
+    let torque_words = torque.raw_words()
+    let engine_args: [u64; 2] = [torque_words[0], torque_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11437, "RigidBody3D", "add_constant_torque", 3460891852, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.set_constant_force(this: godot.RigidBody3D, force: godot.Vector3) needs { godot.Engine } {
+    let force_words = force.raw_words()
+    let engine_args: [u64; 2] = [force_words[0], force_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11438, "RigidBody3D", "set_constant_force", 3460891852, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.get_constant_force(this: godot.RigidBody3D) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(11439, "RigidBody3D", "get_constant_force", 3360562783, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn RigidBody3D.set_constant_torque(this: godot.RigidBody3D, torque: godot.Vector3) needs { godot.Engine } {
+    let torque_words = torque.raw_words()
+    let engine_args: [u64; 2] = [torque_words[0], torque_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11440, "RigidBody3D", "set_constant_torque", 3460891852, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.get_constant_torque(this: godot.RigidBody3D) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(11441, "RigidBody3D", "get_constant_torque", 3360562783, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn RigidBody3D.set_sleeping(this: godot.RigidBody3D, sleeping: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if sleeping { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11442, "RigidBody3D", "set_sleeping", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.is_sleeping(this: godot.RigidBody3D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11443, "RigidBody3D", "is_sleeping", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RigidBody3D.set_can_sleep(this: godot.RigidBody3D, able_to_sleep: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if able_to_sleep { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11444, "RigidBody3D", "set_can_sleep", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.is_able_to_sleep(this: godot.RigidBody3D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11445, "RigidBody3D", "is_able_to_sleep", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RigidBody3D.set_lock_rotation_enabled(this: godot.RigidBody3D, lock_rotation: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if lock_rotation { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11446, "RigidBody3D", "set_lock_rotation_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.is_lock_rotation_enabled(this: godot.RigidBody3D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11447, "RigidBody3D", "is_lock_rotation_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RigidBody3D.set_freeze_enabled(this: godot.RigidBody3D, freeze_mode: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if freeze_mode { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11448, "RigidBody3D", "set_freeze_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.is_freeze_enabled(this: godot.RigidBody3D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11449, "RigidBody3D", "is_freeze_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RigidBody3D.set_freeze_mode(this: godot.RigidBody3D, freeze_mode: godot.RigidBody3D.FreezeMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [freeze_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11450, "RigidBody3D", "set_freeze_mode", 1319914653, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RigidBody3D.get_freeze_mode(this: godot.RigidBody3D) -> godot.RigidBody3D.FreezeMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11451, "RigidBody3D", "get_freeze_mode", 2008423905, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.RigidBody3D.FreezeMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn RigidBody3D.get_colliding_bodies(this: godot.RigidBody3D) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11452, "RigidBody3D", "get_colliding_bodies", 3995934104, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn RigidBody3D.on_integrate_forces<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.PhysicsDirectBodyState3D) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_integrate_forces", 420958145, 40, 0) { instance, call => body(mut instance, call.read_object<godot.PhysicsDirectBodyState3D>(0)) }
+}

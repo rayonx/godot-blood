@@ -1,0 +1,62 @@
+namespace godot
+
+pub linear struct EngineProfiler { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for EngineProfiler {
+    fn class_slot() -> u32 { 270 }
+    fn class_name() -> str { "EngineProfiler" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> EngineProfiler { godot.EngineProfiler { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for EngineProfiler {
+    fn object_address(this: EngineProfiler) -> u64 { this.parent.pointer }
+}
+
+pub trait IsEngineProfiler {}
+
+impl IsEngineProfiler for godot.Null {}
+
+impl IsEngineProfiler for EngineProfiler {}
+
+pub fn EngineProfiler.as_ref_counted(this: godot.EngineProfiler) -> view godot.RefCounted { this.parent }
+
+pub fn EngineProfiler.as_object(this: godot.EngineProfiler) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn EngineProfiler.is_null(this: godot.EngineProfiler) -> bool { this.parent.pointer == 0 }
+
+pub fn EngineProfiler.cast<T: ?Discard + godot.EngineObject>(this: godot.EngineProfiler) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EngineProfiler.new() -> godot.EngineProfiler needs { godot.Engine } {
+    godot.EngineProfiler.from_address(godot.Classes.create("EngineProfiler"))
+}
+
+pub fn EngineProfiler.retain(this: godot.EngineProfiler) -> godot.EngineProfiler needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.EngineProfiler.from_address(this.parent.pointer)
+}
+
+pub fn EngineProfiler.release(move this: godot.EngineProfiler) needs { godot.Engine } {
+    let EngineProfiler { parent } = move this
+    parent.release()
+}
+
+pub fn EngineProfiler.on_toggle<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, bool, godot.Array) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_toggle", 1157301103, 40, 0) { instance, call =>
+        let arg1 = call.read<godot.Array>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        body(mut instance, call.read<bool>(0), arg1)
+    }
+}
+
+pub fn EngineProfiler.on_add_frame<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Array) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_add_frame", 381264803, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.Array>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        body(mut instance, arg0)
+    }
+}
+
+pub fn EngineProfiler.on_tick<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, f64, f64, f64, f64) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_tick", 3948312143, 40, 0) { instance, call => body(mut instance, call.read<f64>(0), call.read<f64>(1), call.read<f64>(2), call.read<f64>(3)) }
+}

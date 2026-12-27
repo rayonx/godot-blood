@@ -1,0 +1,38 @@
+namespace godot
+
+pub linear struct IntervalTweener { priv parent: godot.Tweener }
+
+impl godot.EngineObject for IntervalTweener {
+    fn class_slot() -> u32 { 386 }
+    fn class_name() -> str { "IntervalTweener" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> IntervalTweener { godot.IntervalTweener { parent: godot.Tweener { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for IntervalTweener {
+    fn object_address(this: IntervalTweener) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn IntervalTweener.as_tweener(this: godot.IntervalTweener) -> view godot.Tweener { this.parent }
+
+pub fn IntervalTweener.as_ref_counted(this: godot.IntervalTweener) -> view godot.RefCounted { this.parent.parent }
+
+pub fn IntervalTweener.as_object(this: godot.IntervalTweener) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn IntervalTweener.is_null(this: godot.IntervalTweener) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn IntervalTweener.cast<T: ?Discard + godot.EngineObject>(this: godot.IntervalTweener) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn IntervalTweener.new() -> godot.IntervalTweener needs { godot.Engine } {
+    godot.IntervalTweener.from_address(godot.Classes.create("IntervalTweener"))
+}
+
+pub fn IntervalTweener.retain(this: godot.IntervalTweener) -> godot.IntervalTweener needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.IntervalTweener.from_address(this.parent.parent.pointer)
+}
+
+pub fn IntervalTweener.release(move this: godot.IntervalTweener) needs { godot.Engine } {
+    let IntervalTweener { parent } = move this
+    parent.release()
+}

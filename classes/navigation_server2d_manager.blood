@@ -1,0 +1,44 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct NavigationServer2DManager { priv pointer: u64 }
+
+impl godot.EngineObject for NavigationServer2DManager {
+    fn class_slot() -> u32 { 471 }
+    fn class_name() -> str { "NavigationServer2DManager" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> NavigationServer2DManager { godot.NavigationServer2DManager { pointer: address } }
+}
+
+impl godot.Handle for NavigationServer2DManager {
+    fn object_address(this: NavigationServer2DManager) -> u64 { this.pointer }
+}
+
+pub fn NavigationServer2DManager.as_object(this: godot.NavigationServer2DManager) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn NavigationServer2DManager.is_null(this: godot.NavigationServer2DManager) -> bool { this.pointer == 0 }
+
+pub fn NavigationServer2DManager.cast<T: ?Discard + godot.EngineObject>(this: godot.NavigationServer2DManager) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn NavigationServer2DManager.singleton() -> godot.NavigationServer2DManager needs { godot.Engine } {
+    godot.NavigationServer2DManager.from_address(godot.Classes.singleton(471, "NavigationServer2DManager"))
+}
+
+pub fn NavigationServer2DManager.register_server<A: ?Discard + godot.Text>(this: godot.NavigationServer2DManager, name: A, create_callback: godot.Callable) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let create_callback_words = create_callback.raw_words()
+    let engine_args: [u64; 3] = [name_held.word(0), create_callback_words[0], create_callback_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7691, "NavigationServer2DManager", "register_server", 2137474292, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn NavigationServer2DManager.set_default_server<A: ?Discard + godot.Text>(this: godot.NavigationServer2DManager, name: A, priority: i64) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [name_held.word(0), priority.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(7692, "NavigationServer2DManager", "set_default_server", 2956805083, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

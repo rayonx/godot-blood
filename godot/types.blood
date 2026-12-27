@@ -1,0 +1,1593 @@
+namespace godot
+
+const TYPE_NIL: u32 = 0
+const TYPE_BOOL: u32 = 1
+const TYPE_INT: u32 = 2
+const TYPE_FLOAT: u32 = 3
+const TYPE_STRING: u32 = 4
+const TYPE_VECTOR2: u32 = 5
+const TYPE_VECTOR2I: u32 = 6
+const TYPE_RECT2: u32 = 7
+const TYPE_RECT2I: u32 = 8
+const TYPE_VECTOR3: u32 = 9
+const TYPE_VECTOR3I: u32 = 10
+const TYPE_TRANSFORM2D: u32 = 11
+const TYPE_VECTOR4: u32 = 12
+const TYPE_VECTOR4I: u32 = 13
+const TYPE_PLANE: u32 = 14
+const TYPE_QUATERNION: u32 = 15
+const TYPE_AABB: u32 = 16
+const TYPE_BASIS: u32 = 17
+const TYPE_TRANSFORM3D: u32 = 18
+const TYPE_PROJECTION: u32 = 19
+const TYPE_COLOR: u32 = 20
+const TYPE_STRING_NAME: u32 = 21
+const TYPE_NODE_PATH: u32 = 22
+const TYPE_RID: u32 = 23
+const TYPE_CALLABLE: u32 = 25
+const TYPE_SIGNAL: u32 = 26
+const TYPE_DICTIONARY: u32 = 27
+const TYPE_ARRAY: u32 = 28
+const TYPE_PACKED_BYTE_ARRAY: u32 = 29
+const TYPE_PACKED_INT32_ARRAY: u32 = 30
+const TYPE_PACKED_INT64_ARRAY: u32 = 31
+const TYPE_PACKED_FLOAT32_ARRAY: u32 = 32
+const TYPE_PACKED_FLOAT64_ARRAY: u32 = 33
+const TYPE_PACKED_STRING_ARRAY: u32 = 34
+const TYPE_PACKED_VECTOR2_ARRAY: u32 = 35
+const TYPE_PACKED_VECTOR3_ARRAY: u32 = 36
+const TYPE_PACKED_COLOR_ARRAY: u32 = 37
+const TYPE_PACKED_VECTOR4_ARRAY: u32 = 38
+const TYPE_OBJECT: u32 = 24
+const TYPE_VARIANT: u32 = 39
+
+pub linear struct GString { priv words: [u64; 1] }
+
+pub fn GString.retain(value: GString) -> GString needs { Engine } {
+    let words: [u64; 1] = [0]
+    Core.copy(TYPE_STRING, mut words, value.words)
+    GString { words }
+}
+
+pub fn GString.release(move value: GString) needs { Engine } {
+    let GString { words } = move value
+    Core.destroy(TYPE_STRING, mut words)
+}
+
+priv fn gstring_words(value: GString) -> [u64; 1] {
+    [value.words[0]]
+}
+
+priv fn gstring_from_words(words: [u64; 1]) -> GString {
+    GString { words }
+}
+
+impl Convert for GString {
+    fn kind() -> u32 { TYPE_STRING }
+    fn from_value(move value: Value) -> GString {
+        let words = value_words(value)
+        GString { words: [words[0]] }
+    }
+    fn into_value(move value: GString) -> Value {
+        let GString { words } = move value
+        .Words([words[0], 0, 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for GString {
+    fn argument_kind() -> u32 { TYPE_STRING }
+    fn argument_value(value: GString) -> Value {
+        let words = gstring_words(value)
+        .Words([words[0], 0, 0, 0, 0, 0, 0, 0])
+    }
+}
+
+@repr(C)
+@derive(Copy, Eq)
+pub struct Vector2 {
+    pub x: f32
+    pub y: f32
+}
+
+priv fn vector2_words(value: Vector2) -> [u64; 1] {
+    [
+        value.x.to_bits().to_u64() | (value.y.to_bits().to_u64() << 32)
+    ]
+}
+
+priv fn vector2_from_words(words: [u64; 1]) -> Vector2 {
+    Vector2 {
+        x: std.f32.from_bits(words[0].to_u32())
+        y: std.f32.from_bits((words[0] >> 32).to_u32())
+    }
+}
+
+impl Convert for Vector2 {
+    fn kind() -> u32 { TYPE_VECTOR2 }
+    fn from_value(move value: Value) -> Vector2 {
+        let words = value_words(value)
+        vector2_from_words([words[0]])
+    }
+    fn into_value(move value: Vector2) -> Value {
+        let words = vector2_words(value)
+        .Words([words[0], 0, 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for Vector2 {
+    fn argument_kind() -> u32 { TYPE_VECTOR2 }
+    fn argument_value(value: Vector2) -> Value {
+        let words = vector2_words(value)
+        .Words([words[0], 0, 0, 0, 0, 0, 0, 0])
+    }
+}
+
+@repr(C)
+@derive(Copy, Eq)
+pub struct Vector2i {
+    pub x: i32
+    pub y: i32
+}
+
+priv fn vector2i_words(value: Vector2i) -> [u64; 1] {
+    [
+        value.x.to_u32().to_u64() | (value.y.to_u32().to_u64() << 32)
+    ]
+}
+
+priv fn vector2i_from_words(words: [u64; 1]) -> Vector2i {
+    Vector2i {
+        x: words[0].to_u32().to_i32()
+        y: (words[0] >> 32).to_u32().to_i32()
+    }
+}
+
+impl Convert for Vector2i {
+    fn kind() -> u32 { TYPE_VECTOR2I }
+    fn from_value(move value: Value) -> Vector2i {
+        let words = value_words(value)
+        vector2i_from_words([words[0]])
+    }
+    fn into_value(move value: Vector2i) -> Value {
+        let words = vector2i_words(value)
+        .Words([words[0], 0, 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for Vector2i {
+    fn argument_kind() -> u32 { TYPE_VECTOR2I }
+    fn argument_value(value: Vector2i) -> Value {
+        let words = vector2i_words(value)
+        .Words([words[0], 0, 0, 0, 0, 0, 0, 0])
+    }
+}
+
+@repr(C)
+@derive(Copy, Eq)
+pub struct Rect2 {
+    pub position: Vector2
+    pub size: Vector2
+}
+
+priv fn rect2_words(value: Rect2) -> [u64; 2] {
+    [
+        value.position.x.to_bits().to_u64() | (value.position.y.to_bits().to_u64() << 32),
+        value.size.x.to_bits().to_u64() | (value.size.y.to_bits().to_u64() << 32)
+    ]
+}
+
+priv fn rect2_from_words(words: [u64; 2]) -> Rect2 {
+    Rect2 {
+        position: Vector2 {
+            x: std.f32.from_bits(words[0].to_u32())
+            y: std.f32.from_bits((words[0] >> 32).to_u32())
+        }
+        size: Vector2 {
+            x: std.f32.from_bits(words[1].to_u32())
+            y: std.f32.from_bits((words[1] >> 32).to_u32())
+        }
+    }
+}
+
+impl Convert for Rect2 {
+    fn kind() -> u32 { TYPE_RECT2 }
+    fn from_value(move value: Value) -> Rect2 {
+        let words = value_words(value)
+        rect2_from_words([words[0], words[1]])
+    }
+    fn into_value(move value: Rect2) -> Value {
+        let words = rect2_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for Rect2 {
+    fn argument_kind() -> u32 { TYPE_RECT2 }
+    fn argument_value(value: Rect2) -> Value {
+        let words = rect2_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+@repr(C)
+@derive(Copy, Eq)
+pub struct Rect2i {
+    pub position: Vector2i
+    pub size: Vector2i
+}
+
+priv fn rect2i_words(value: Rect2i) -> [u64; 2] {
+    [
+        value.position.x.to_u32().to_u64() | (value.position.y.to_u32().to_u64() << 32),
+        value.size.x.to_u32().to_u64() | (value.size.y.to_u32().to_u64() << 32)
+    ]
+}
+
+priv fn rect2i_from_words(words: [u64; 2]) -> Rect2i {
+    Rect2i {
+        position: Vector2i {
+            x: words[0].to_u32().to_i32()
+            y: (words[0] >> 32).to_u32().to_i32()
+        }
+        size: Vector2i {
+            x: words[1].to_u32().to_i32()
+            y: (words[1] >> 32).to_u32().to_i32()
+        }
+    }
+}
+
+impl Convert for Rect2i {
+    fn kind() -> u32 { TYPE_RECT2I }
+    fn from_value(move value: Value) -> Rect2i {
+        let words = value_words(value)
+        rect2i_from_words([words[0], words[1]])
+    }
+    fn into_value(move value: Rect2i) -> Value {
+        let words = rect2i_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for Rect2i {
+    fn argument_kind() -> u32 { TYPE_RECT2I }
+    fn argument_value(value: Rect2i) -> Value {
+        let words = rect2i_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+@repr(C)
+@derive(Copy, Eq)
+pub struct Vector3 {
+    pub x: f32
+    pub y: f32
+    pub z: f32
+}
+
+priv fn vector3_words(value: Vector3) -> [u64; 2] {
+    [
+        value.x.to_bits().to_u64() | (value.y.to_bits().to_u64() << 32),
+        value.z.to_bits().to_u64()
+    ]
+}
+
+priv fn vector3_from_words(words: [u64; 2]) -> Vector3 {
+    Vector3 {
+        x: std.f32.from_bits(words[0].to_u32())
+        y: std.f32.from_bits((words[0] >> 32).to_u32())
+        z: std.f32.from_bits(words[1].to_u32())
+    }
+}
+
+impl Convert for Vector3 {
+    fn kind() -> u32 { TYPE_VECTOR3 }
+    fn from_value(move value: Value) -> Vector3 {
+        let words = value_words(value)
+        vector3_from_words([words[0], words[1]])
+    }
+    fn into_value(move value: Vector3) -> Value {
+        let words = vector3_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for Vector3 {
+    fn argument_kind() -> u32 { TYPE_VECTOR3 }
+    fn argument_value(value: Vector3) -> Value {
+        let words = vector3_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+@repr(C)
+@derive(Copy, Eq)
+pub struct Vector3i {
+    pub x: i32
+    pub y: i32
+    pub z: i32
+}
+
+priv fn vector3i_words(value: Vector3i) -> [u64; 2] {
+    [
+        value.x.to_u32().to_u64() | (value.y.to_u32().to_u64() << 32),
+        value.z.to_u32().to_u64()
+    ]
+}
+
+priv fn vector3i_from_words(words: [u64; 2]) -> Vector3i {
+    Vector3i {
+        x: words[0].to_u32().to_i32()
+        y: (words[0] >> 32).to_u32().to_i32()
+        z: words[1].to_u32().to_i32()
+    }
+}
+
+impl Convert for Vector3i {
+    fn kind() -> u32 { TYPE_VECTOR3I }
+    fn from_value(move value: Value) -> Vector3i {
+        let words = value_words(value)
+        vector3i_from_words([words[0], words[1]])
+    }
+    fn into_value(move value: Vector3i) -> Value {
+        let words = vector3i_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for Vector3i {
+    fn argument_kind() -> u32 { TYPE_VECTOR3I }
+    fn argument_value(value: Vector3i) -> Value {
+        let words = vector3i_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+@repr(C)
+@derive(Copy, Eq)
+pub struct Transform2D {
+    pub x: Vector2
+    pub y: Vector2
+    pub origin: Vector2
+}
+
+priv fn transform2d_words(value: Transform2D) -> [u64; 3] {
+    [
+        value.x.x.to_bits().to_u64() | (value.x.y.to_bits().to_u64() << 32),
+        value.y.x.to_bits().to_u64() | (value.y.y.to_bits().to_u64() << 32),
+        value.origin.x.to_bits().to_u64() | (value.origin.y.to_bits().to_u64() << 32)
+    ]
+}
+
+priv fn transform2d_from_words(words: [u64; 3]) -> Transform2D {
+    Transform2D {
+        x: Vector2 {
+            x: std.f32.from_bits(words[0].to_u32())
+            y: std.f32.from_bits((words[0] >> 32).to_u32())
+        }
+        y: Vector2 {
+            x: std.f32.from_bits(words[1].to_u32())
+            y: std.f32.from_bits((words[1] >> 32).to_u32())
+        }
+        origin: Vector2 {
+            x: std.f32.from_bits(words[2].to_u32())
+            y: std.f32.from_bits((words[2] >> 32).to_u32())
+        }
+    }
+}
+
+impl Convert for Transform2D {
+    fn kind() -> u32 { TYPE_TRANSFORM2D }
+    fn from_value(move value: Value) -> Transform2D {
+        let words = value_words(value)
+        transform2d_from_words([words[0], words[1], words[2]])
+    }
+    fn into_value(move value: Transform2D) -> Value {
+        let words = transform2d_words(value)
+        .Words([words[0], words[1], words[2], 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for Transform2D {
+    fn argument_kind() -> u32 { TYPE_TRANSFORM2D }
+    fn argument_value(value: Transform2D) -> Value {
+        let words = transform2d_words(value)
+        .Words([words[0], words[1], words[2], 0, 0, 0, 0, 0])
+    }
+}
+
+@repr(C)
+@derive(Copy, Eq)
+pub struct Vector4 {
+    pub x: f32
+    pub y: f32
+    pub z: f32
+    pub w: f32
+}
+
+priv fn vector4_words(value: Vector4) -> [u64; 2] {
+    [
+        value.x.to_bits().to_u64() | (value.y.to_bits().to_u64() << 32),
+        value.z.to_bits().to_u64() | (value.w.to_bits().to_u64() << 32)
+    ]
+}
+
+priv fn vector4_from_words(words: [u64; 2]) -> Vector4 {
+    Vector4 {
+        x: std.f32.from_bits(words[0].to_u32())
+        y: std.f32.from_bits((words[0] >> 32).to_u32())
+        z: std.f32.from_bits(words[1].to_u32())
+        w: std.f32.from_bits((words[1] >> 32).to_u32())
+    }
+}
+
+impl Convert for Vector4 {
+    fn kind() -> u32 { TYPE_VECTOR4 }
+    fn from_value(move value: Value) -> Vector4 {
+        let words = value_words(value)
+        vector4_from_words([words[0], words[1]])
+    }
+    fn into_value(move value: Vector4) -> Value {
+        let words = vector4_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for Vector4 {
+    fn argument_kind() -> u32 { TYPE_VECTOR4 }
+    fn argument_value(value: Vector4) -> Value {
+        let words = vector4_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+@repr(C)
+@derive(Copy, Eq)
+pub struct Vector4i {
+    pub x: i32
+    pub y: i32
+    pub z: i32
+    pub w: i32
+}
+
+priv fn vector4i_words(value: Vector4i) -> [u64; 2] {
+    [
+        value.x.to_u32().to_u64() | (value.y.to_u32().to_u64() << 32),
+        value.z.to_u32().to_u64() | (value.w.to_u32().to_u64() << 32)
+    ]
+}
+
+priv fn vector4i_from_words(words: [u64; 2]) -> Vector4i {
+    Vector4i {
+        x: words[0].to_u32().to_i32()
+        y: (words[0] >> 32).to_u32().to_i32()
+        z: words[1].to_u32().to_i32()
+        w: (words[1] >> 32).to_u32().to_i32()
+    }
+}
+
+impl Convert for Vector4i {
+    fn kind() -> u32 { TYPE_VECTOR4I }
+    fn from_value(move value: Value) -> Vector4i {
+        let words = value_words(value)
+        vector4i_from_words([words[0], words[1]])
+    }
+    fn into_value(move value: Vector4i) -> Value {
+        let words = vector4i_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for Vector4i {
+    fn argument_kind() -> u32 { TYPE_VECTOR4I }
+    fn argument_value(value: Vector4i) -> Value {
+        let words = vector4i_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+@repr(C)
+@derive(Copy, Eq)
+pub struct Plane {
+    pub normal: Vector3
+    pub d: f32
+}
+
+priv fn plane_words(value: Plane) -> [u64; 2] {
+    [
+        value.normal.x.to_bits().to_u64() | (value.normal.y.to_bits().to_u64() << 32),
+        value.normal.z.to_bits().to_u64() | (value.d.to_bits().to_u64() << 32)
+    ]
+}
+
+priv fn plane_from_words(words: [u64; 2]) -> Plane {
+    Plane {
+        normal: Vector3 {
+            x: std.f32.from_bits(words[0].to_u32())
+            y: std.f32.from_bits((words[0] >> 32).to_u32())
+            z: std.f32.from_bits(words[1].to_u32())
+        }
+        d: std.f32.from_bits((words[1] >> 32).to_u32())
+    }
+}
+
+impl Convert for Plane {
+    fn kind() -> u32 { TYPE_PLANE }
+    fn from_value(move value: Value) -> Plane {
+        let words = value_words(value)
+        plane_from_words([words[0], words[1]])
+    }
+    fn into_value(move value: Plane) -> Value {
+        let words = plane_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for Plane {
+    fn argument_kind() -> u32 { TYPE_PLANE }
+    fn argument_value(value: Plane) -> Value {
+        let words = plane_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+@repr(C)
+@derive(Copy, Eq)
+pub struct Quaternion {
+    pub x: f32
+    pub y: f32
+    pub z: f32
+    pub w: f32
+}
+
+priv fn quaternion_words(value: Quaternion) -> [u64; 2] {
+    [
+        value.x.to_bits().to_u64() | (value.y.to_bits().to_u64() << 32),
+        value.z.to_bits().to_u64() | (value.w.to_bits().to_u64() << 32)
+    ]
+}
+
+priv fn quaternion_from_words(words: [u64; 2]) -> Quaternion {
+    Quaternion {
+        x: std.f32.from_bits(words[0].to_u32())
+        y: std.f32.from_bits((words[0] >> 32).to_u32())
+        z: std.f32.from_bits(words[1].to_u32())
+        w: std.f32.from_bits((words[1] >> 32).to_u32())
+    }
+}
+
+impl Convert for Quaternion {
+    fn kind() -> u32 { TYPE_QUATERNION }
+    fn from_value(move value: Value) -> Quaternion {
+        let words = value_words(value)
+        quaternion_from_words([words[0], words[1]])
+    }
+    fn into_value(move value: Quaternion) -> Value {
+        let words = quaternion_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for Quaternion {
+    fn argument_kind() -> u32 { TYPE_QUATERNION }
+    fn argument_value(value: Quaternion) -> Value {
+        let words = quaternion_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+@repr(C)
+@derive(Copy, Eq)
+pub struct AABB {
+    pub position: Vector3
+    pub size: Vector3
+}
+
+priv fn aabb_words(value: AABB) -> [u64; 3] {
+    [
+        value.position.x.to_bits().to_u64() | (value.position.y.to_bits().to_u64() << 32),
+        value.position.z.to_bits().to_u64() | (value.size.x.to_bits().to_u64() << 32),
+        value.size.y.to_bits().to_u64() | (value.size.z.to_bits().to_u64() << 32)
+    ]
+}
+
+priv fn aabb_from_words(words: [u64; 3]) -> AABB {
+    AABB {
+        position: Vector3 {
+            x: std.f32.from_bits(words[0].to_u32())
+            y: std.f32.from_bits((words[0] >> 32).to_u32())
+            z: std.f32.from_bits(words[1].to_u32())
+        }
+        size: Vector3 {
+            x: std.f32.from_bits((words[1] >> 32).to_u32())
+            y: std.f32.from_bits(words[2].to_u32())
+            z: std.f32.from_bits((words[2] >> 32).to_u32())
+        }
+    }
+}
+
+impl Convert for AABB {
+    fn kind() -> u32 { TYPE_AABB }
+    fn from_value(move value: Value) -> AABB {
+        let words = value_words(value)
+        aabb_from_words([words[0], words[1], words[2]])
+    }
+    fn into_value(move value: AABB) -> Value {
+        let words = aabb_words(value)
+        .Words([words[0], words[1], words[2], 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for AABB {
+    fn argument_kind() -> u32 { TYPE_AABB }
+    fn argument_value(value: AABB) -> Value {
+        let words = aabb_words(value)
+        .Words([words[0], words[1], words[2], 0, 0, 0, 0, 0])
+    }
+}
+
+@repr(C)
+@derive(Copy, Eq)
+pub struct Basis {
+    pub row_x: Vector3
+    pub row_y: Vector3
+    pub row_z: Vector3
+}
+
+priv fn basis_words(value: Basis) -> [u64; 5] {
+    [
+        value.row_x.x.to_bits().to_u64() | (value.row_x.y.to_bits().to_u64() << 32),
+        value.row_x.z.to_bits().to_u64() | (value.row_y.x.to_bits().to_u64() << 32),
+        value.row_y.y.to_bits().to_u64() | (value.row_y.z.to_bits().to_u64() << 32),
+        value.row_z.x.to_bits().to_u64() | (value.row_z.y.to_bits().to_u64() << 32),
+        value.row_z.z.to_bits().to_u64()
+    ]
+}
+
+priv fn basis_from_words(words: [u64; 5]) -> Basis {
+    Basis {
+        row_x: Vector3 {
+            x: std.f32.from_bits(words[0].to_u32())
+            y: std.f32.from_bits((words[0] >> 32).to_u32())
+            z: std.f32.from_bits(words[1].to_u32())
+        }
+        row_y: Vector3 {
+            x: std.f32.from_bits((words[1] >> 32).to_u32())
+            y: std.f32.from_bits(words[2].to_u32())
+            z: std.f32.from_bits((words[2] >> 32).to_u32())
+        }
+        row_z: Vector3 {
+            x: std.f32.from_bits(words[3].to_u32())
+            y: std.f32.from_bits((words[3] >> 32).to_u32())
+            z: std.f32.from_bits(words[4].to_u32())
+        }
+    }
+}
+
+impl Convert for Basis {
+    fn kind() -> u32 { TYPE_BASIS }
+    fn from_value(move value: Value) -> Basis {
+        let words = value_words(value)
+        basis_from_words([words[0], words[1], words[2], words[3], words[4]])
+    }
+    fn into_value(move value: Basis) -> Value {
+        let words = basis_words(value)
+        .Words([words[0], words[1], words[2], words[3], words[4], 0, 0, 0])
+    }
+}
+
+impl Argument for Basis {
+    fn argument_kind() -> u32 { TYPE_BASIS }
+    fn argument_value(value: Basis) -> Value {
+        let words = basis_words(value)
+        .Words([words[0], words[1], words[2], words[3], words[4], 0, 0, 0])
+    }
+}
+
+@repr(C)
+@derive(Copy, Eq)
+pub struct Transform3D {
+    pub basis: Basis
+    pub origin: Vector3
+}
+
+priv fn transform3d_words(value: Transform3D) -> [u64; 6] {
+    [
+        value.basis.row_x.x.to_bits().to_u64() | (value.basis.row_x.y.to_bits().to_u64() << 32),
+        value.basis.row_x.z.to_bits().to_u64() | (value.basis.row_y.x.to_bits().to_u64() << 32),
+        value.basis.row_y.y.to_bits().to_u64() | (value.basis.row_y.z.to_bits().to_u64() << 32),
+        value.basis.row_z.x.to_bits().to_u64() | (value.basis.row_z.y.to_bits().to_u64() << 32),
+        value.basis.row_z.z.to_bits().to_u64() | (value.origin.x.to_bits().to_u64() << 32),
+        value.origin.y.to_bits().to_u64() | (value.origin.z.to_bits().to_u64() << 32)
+    ]
+}
+
+priv fn transform3d_from_words(words: [u64; 6]) -> Transform3D {
+    Transform3D {
+        basis: Basis {
+            row_x: Vector3 {
+                x: std.f32.from_bits(words[0].to_u32())
+                y: std.f32.from_bits((words[0] >> 32).to_u32())
+                z: std.f32.from_bits(words[1].to_u32())
+            }
+            row_y: Vector3 {
+                x: std.f32.from_bits((words[1] >> 32).to_u32())
+                y: std.f32.from_bits(words[2].to_u32())
+                z: std.f32.from_bits((words[2] >> 32).to_u32())
+            }
+            row_z: Vector3 {
+                x: std.f32.from_bits(words[3].to_u32())
+                y: std.f32.from_bits((words[3] >> 32).to_u32())
+                z: std.f32.from_bits(words[4].to_u32())
+            }
+        }
+        origin: Vector3 {
+            x: std.f32.from_bits((words[4] >> 32).to_u32())
+            y: std.f32.from_bits(words[5].to_u32())
+            z: std.f32.from_bits((words[5] >> 32).to_u32())
+        }
+    }
+}
+
+impl Convert for Transform3D {
+    fn kind() -> u32 { TYPE_TRANSFORM3D }
+    fn from_value(move value: Value) -> Transform3D {
+        let words = value_words(value)
+        transform3d_from_words([words[0], words[1], words[2], words[3], words[4], words[5]])
+    }
+    fn into_value(move value: Transform3D) -> Value {
+        let words = transform3d_words(value)
+        .Words([words[0], words[1], words[2], words[3], words[4], words[5], 0, 0])
+    }
+}
+
+impl Argument for Transform3D {
+    fn argument_kind() -> u32 { TYPE_TRANSFORM3D }
+    fn argument_value(value: Transform3D) -> Value {
+        let words = transform3d_words(value)
+        .Words([words[0], words[1], words[2], words[3], words[4], words[5], 0, 0])
+    }
+}
+
+@repr(C)
+@derive(Copy, Eq)
+pub struct Projection {
+    pub x: Vector4
+    pub y: Vector4
+    pub z: Vector4
+    pub w: Vector4
+}
+
+priv fn projection_words(value: Projection) -> [u64; 8] {
+    [
+        value.x.x.to_bits().to_u64() | (value.x.y.to_bits().to_u64() << 32),
+        value.x.z.to_bits().to_u64() | (value.x.w.to_bits().to_u64() << 32),
+        value.y.x.to_bits().to_u64() | (value.y.y.to_bits().to_u64() << 32),
+        value.y.z.to_bits().to_u64() | (value.y.w.to_bits().to_u64() << 32),
+        value.z.x.to_bits().to_u64() | (value.z.y.to_bits().to_u64() << 32),
+        value.z.z.to_bits().to_u64() | (value.z.w.to_bits().to_u64() << 32),
+        value.w.x.to_bits().to_u64() | (value.w.y.to_bits().to_u64() << 32),
+        value.w.z.to_bits().to_u64() | (value.w.w.to_bits().to_u64() << 32)
+    ]
+}
+
+priv fn projection_from_words(words: [u64; 8]) -> Projection {
+    Projection {
+        x: Vector4 {
+            x: std.f32.from_bits(words[0].to_u32())
+            y: std.f32.from_bits((words[0] >> 32).to_u32())
+            z: std.f32.from_bits(words[1].to_u32())
+            w: std.f32.from_bits((words[1] >> 32).to_u32())
+        }
+        y: Vector4 {
+            x: std.f32.from_bits(words[2].to_u32())
+            y: std.f32.from_bits((words[2] >> 32).to_u32())
+            z: std.f32.from_bits(words[3].to_u32())
+            w: std.f32.from_bits((words[3] >> 32).to_u32())
+        }
+        z: Vector4 {
+            x: std.f32.from_bits(words[4].to_u32())
+            y: std.f32.from_bits((words[4] >> 32).to_u32())
+            z: std.f32.from_bits(words[5].to_u32())
+            w: std.f32.from_bits((words[5] >> 32).to_u32())
+        }
+        w: Vector4 {
+            x: std.f32.from_bits(words[6].to_u32())
+            y: std.f32.from_bits((words[6] >> 32).to_u32())
+            z: std.f32.from_bits(words[7].to_u32())
+            w: std.f32.from_bits((words[7] >> 32).to_u32())
+        }
+    }
+}
+
+impl Convert for Projection {
+    fn kind() -> u32 { TYPE_PROJECTION }
+    fn from_value(move value: Value) -> Projection {
+        let words = value_words(value)
+        projection_from_words([words[0], words[1], words[2], words[3], words[4], words[5], words[6], words[7]])
+    }
+    fn into_value(move value: Projection) -> Value {
+        let words = projection_words(value)
+        .Words([words[0], words[1], words[2], words[3], words[4], words[5], words[6], words[7]])
+    }
+}
+
+impl Argument for Projection {
+    fn argument_kind() -> u32 { TYPE_PROJECTION }
+    fn argument_value(value: Projection) -> Value {
+        let words = projection_words(value)
+        .Words([words[0], words[1], words[2], words[3], words[4], words[5], words[6], words[7]])
+    }
+}
+
+@repr(C)
+@derive(Copy, Eq)
+pub struct Color {
+    pub r: f32
+    pub g: f32
+    pub b: f32
+    pub a: f32
+}
+
+priv fn color_words(value: Color) -> [u64; 2] {
+    [
+        value.r.to_bits().to_u64() | (value.g.to_bits().to_u64() << 32),
+        value.b.to_bits().to_u64() | (value.a.to_bits().to_u64() << 32)
+    ]
+}
+
+priv fn color_from_words(words: [u64; 2]) -> Color {
+    Color {
+        r: std.f32.from_bits(words[0].to_u32())
+        g: std.f32.from_bits((words[0] >> 32).to_u32())
+        b: std.f32.from_bits(words[1].to_u32())
+        a: std.f32.from_bits((words[1] >> 32).to_u32())
+    }
+}
+
+impl Convert for Color {
+    fn kind() -> u32 { TYPE_COLOR }
+    fn from_value(move value: Value) -> Color {
+        let words = value_words(value)
+        color_from_words([words[0], words[1]])
+    }
+    fn into_value(move value: Color) -> Value {
+        let words = color_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for Color {
+    fn argument_kind() -> u32 { TYPE_COLOR }
+    fn argument_value(value: Color) -> Value {
+        let words = color_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+pub linear struct StringName { priv words: [u64; 1] }
+
+pub fn StringName.retain(value: StringName) -> StringName needs { Engine } {
+    let words: [u64; 1] = [0]
+    Core.copy(TYPE_STRING_NAME, mut words, value.words)
+    StringName { words }
+}
+
+pub fn StringName.release(move value: StringName) needs { Engine } {
+    let StringName { words } = move value
+    Core.destroy(TYPE_STRING_NAME, mut words)
+}
+
+priv fn stringname_words(value: StringName) -> [u64; 1] {
+    [value.words[0]]
+}
+
+priv fn stringname_from_words(words: [u64; 1]) -> StringName {
+    StringName { words }
+}
+
+impl Convert for StringName {
+    fn kind() -> u32 { TYPE_STRING_NAME }
+    fn from_value(move value: Value) -> StringName {
+        let words = value_words(value)
+        StringName { words: [words[0]] }
+    }
+    fn into_value(move value: StringName) -> Value {
+        let StringName { words } = move value
+        .Words([words[0], 0, 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for StringName {
+    fn argument_kind() -> u32 { TYPE_STRING_NAME }
+    fn argument_value(value: StringName) -> Value {
+        let words = stringname_words(value)
+        .Words([words[0], 0, 0, 0, 0, 0, 0, 0])
+    }
+}
+
+pub linear struct NodePath { priv words: [u64; 1] }
+
+pub fn NodePath.retain(value: NodePath) -> NodePath needs { Engine } {
+    let words: [u64; 1] = [0]
+    Core.copy(TYPE_NODE_PATH, mut words, value.words)
+    NodePath { words }
+}
+
+pub fn NodePath.release(move value: NodePath) needs { Engine } {
+    let NodePath { words } = move value
+    Core.destroy(TYPE_NODE_PATH, mut words)
+}
+
+priv fn nodepath_words(value: NodePath) -> [u64; 1] {
+    [value.words[0]]
+}
+
+priv fn nodepath_from_words(words: [u64; 1]) -> NodePath {
+    NodePath { words }
+}
+
+impl Convert for NodePath {
+    fn kind() -> u32 { TYPE_NODE_PATH }
+    fn from_value(move value: Value) -> NodePath {
+        let words = value_words(value)
+        NodePath { words: [words[0]] }
+    }
+    fn into_value(move value: NodePath) -> Value {
+        let NodePath { words } = move value
+        .Words([words[0], 0, 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for NodePath {
+    fn argument_kind() -> u32 { TYPE_NODE_PATH }
+    fn argument_value(value: NodePath) -> Value {
+        let words = nodepath_words(value)
+        .Words([words[0], 0, 0, 0, 0, 0, 0, 0])
+    }
+}
+
+@repr(C)
+@derive(Copy, Eq)
+pub struct RID { priv id: u64 }
+
+priv fn rid_words(value: RID) -> [u64; 1] {
+    [value.id]
+}
+
+priv fn rid_from_words(words: [u64; 1]) -> RID {
+    RID { id: words[0] }
+}
+
+impl Convert for RID {
+    fn kind() -> u32 { TYPE_RID }
+    fn from_value(move value: Value) -> RID {
+        let words = value_words(value)
+        RID { id: words[0] }
+    }
+    fn into_value(move value: RID) -> Value {
+        .Words([value.id, 0, 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for RID {
+    fn argument_kind() -> u32 { TYPE_RID }
+    fn argument_value(value: RID) -> Value {
+        let words = rid_words(value)
+        .Words([words[0], 0, 0, 0, 0, 0, 0, 0])
+    }
+}
+
+pub linear struct Callable { priv words: [u64; 2] }
+
+pub fn Callable.retain(value: Callable) -> Callable needs { Engine } {
+    let words: [u64; 2] = [0, 0]
+    Core.copy(TYPE_CALLABLE, mut words, value.words)
+    Callable { words }
+}
+
+pub fn Callable.release(move value: Callable) needs { Engine } {
+    let Callable { words } = move value
+    Core.destroy(TYPE_CALLABLE, mut words)
+}
+
+priv fn callable_words(value: Callable) -> [u64; 2] {
+    [value.words[0], value.words[1]]
+}
+
+priv fn callable_from_words(words: [u64; 2]) -> Callable {
+    Callable { words }
+}
+
+impl Convert for Callable {
+    fn kind() -> u32 { TYPE_CALLABLE }
+    fn from_value(move value: Value) -> Callable {
+        let words = value_words(value)
+        Callable { words: [words[0], words[1]] }
+    }
+    fn into_value(move value: Callable) -> Value {
+        let Callable { words } = move value
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for Callable {
+    fn argument_kind() -> u32 { TYPE_CALLABLE }
+    fn argument_value(value: Callable) -> Value {
+        let words = callable_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+pub linear struct Signal { priv words: [u64; 2] }
+
+pub fn Signal.retain(value: Signal) -> Signal needs { Engine } {
+    let words: [u64; 2] = [0, 0]
+    Core.copy(TYPE_SIGNAL, mut words, value.words)
+    Signal { words }
+}
+
+pub fn Signal.release(move value: Signal) needs { Engine } {
+    let Signal { words } = move value
+    Core.destroy(TYPE_SIGNAL, mut words)
+}
+
+priv fn signal_words(value: Signal) -> [u64; 2] {
+    [value.words[0], value.words[1]]
+}
+
+priv fn signal_from_words(words: [u64; 2]) -> Signal {
+    Signal { words }
+}
+
+impl Convert for Signal {
+    fn kind() -> u32 { TYPE_SIGNAL }
+    fn from_value(move value: Value) -> Signal {
+        let words = value_words(value)
+        Signal { words: [words[0], words[1]] }
+    }
+    fn into_value(move value: Signal) -> Value {
+        let Signal { words } = move value
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for Signal {
+    fn argument_kind() -> u32 { TYPE_SIGNAL }
+    fn argument_value(value: Signal) -> Value {
+        let words = signal_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+pub linear struct Dictionary { priv words: [u64; 1] }
+
+pub fn Dictionary.retain(value: Dictionary) -> Dictionary needs { Engine } {
+    let words: [u64; 1] = [0]
+    Core.copy(TYPE_DICTIONARY, mut words, value.words)
+    Dictionary { words }
+}
+
+pub fn Dictionary.release(move value: Dictionary) needs { Engine } {
+    let Dictionary { words } = move value
+    Core.destroy(TYPE_DICTIONARY, mut words)
+}
+
+priv fn dictionary_words(value: Dictionary) -> [u64; 1] {
+    [value.words[0]]
+}
+
+priv fn dictionary_from_words(words: [u64; 1]) -> Dictionary {
+    Dictionary { words }
+}
+
+impl Convert for Dictionary {
+    fn kind() -> u32 { TYPE_DICTIONARY }
+    fn from_value(move value: Value) -> Dictionary {
+        let words = value_words(value)
+        Dictionary { words: [words[0]] }
+    }
+    fn into_value(move value: Dictionary) -> Value {
+        let Dictionary { words } = move value
+        .Words([words[0], 0, 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for Dictionary {
+    fn argument_kind() -> u32 { TYPE_DICTIONARY }
+    fn argument_value(value: Dictionary) -> Value {
+        let words = dictionary_words(value)
+        .Words([words[0], 0, 0, 0, 0, 0, 0, 0])
+    }
+}
+
+pub linear struct Array { priv words: [u64; 1] }
+
+pub fn Array.retain(value: Array) -> Array needs { Engine } {
+    let words: [u64; 1] = [0]
+    Core.copy(TYPE_ARRAY, mut words, value.words)
+    Array { words }
+}
+
+pub fn Array.release(move value: Array) needs { Engine } {
+    let Array { words } = move value
+    Core.destroy(TYPE_ARRAY, mut words)
+}
+
+priv fn array_words(value: Array) -> [u64; 1] {
+    [value.words[0]]
+}
+
+priv fn array_from_words(words: [u64; 1]) -> Array {
+    Array { words }
+}
+
+impl Convert for Array {
+    fn kind() -> u32 { TYPE_ARRAY }
+    fn from_value(move value: Value) -> Array {
+        let words = value_words(value)
+        Array { words: [words[0]] }
+    }
+    fn into_value(move value: Array) -> Value {
+        let Array { words } = move value
+        .Words([words[0], 0, 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for Array {
+    fn argument_kind() -> u32 { TYPE_ARRAY }
+    fn argument_value(value: Array) -> Value {
+        let words = array_words(value)
+        .Words([words[0], 0, 0, 0, 0, 0, 0, 0])
+    }
+}
+
+pub linear struct PackedByteArray { priv words: [u64; 2] }
+
+pub fn PackedByteArray.retain(value: PackedByteArray) -> PackedByteArray needs { Engine } {
+    let words: [u64; 2] = [0, 0]
+    Core.copy(TYPE_PACKED_BYTE_ARRAY, mut words, value.words)
+    PackedByteArray { words }
+}
+
+pub fn PackedByteArray.release(move value: PackedByteArray) needs { Engine } {
+    let PackedByteArray { words } = move value
+    Core.destroy(TYPE_PACKED_BYTE_ARRAY, mut words)
+}
+
+priv fn packedbytearray_words(value: PackedByteArray) -> [u64; 2] {
+    [value.words[0], value.words[1]]
+}
+
+priv fn packedbytearray_from_words(words: [u64; 2]) -> PackedByteArray {
+    PackedByteArray { words }
+}
+
+impl Convert for PackedByteArray {
+    fn kind() -> u32 { TYPE_PACKED_BYTE_ARRAY }
+    fn from_value(move value: Value) -> PackedByteArray {
+        let words = value_words(value)
+        PackedByteArray { words: [words[0], words[1]] }
+    }
+    fn into_value(move value: PackedByteArray) -> Value {
+        let PackedByteArray { words } = move value
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for PackedByteArray {
+    fn argument_kind() -> u32 { TYPE_PACKED_BYTE_ARRAY }
+    fn argument_value(value: PackedByteArray) -> Value {
+        let words = packedbytearray_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+pub linear struct PackedInt32Array { priv words: [u64; 2] }
+
+pub fn PackedInt32Array.retain(value: PackedInt32Array) -> PackedInt32Array needs { Engine } {
+    let words: [u64; 2] = [0, 0]
+    Core.copy(TYPE_PACKED_INT32_ARRAY, mut words, value.words)
+    PackedInt32Array { words }
+}
+
+pub fn PackedInt32Array.release(move value: PackedInt32Array) needs { Engine } {
+    let PackedInt32Array { words } = move value
+    Core.destroy(TYPE_PACKED_INT32_ARRAY, mut words)
+}
+
+priv fn packedint32array_words(value: PackedInt32Array) -> [u64; 2] {
+    [value.words[0], value.words[1]]
+}
+
+priv fn packedint32array_from_words(words: [u64; 2]) -> PackedInt32Array {
+    PackedInt32Array { words }
+}
+
+impl Convert for PackedInt32Array {
+    fn kind() -> u32 { TYPE_PACKED_INT32_ARRAY }
+    fn from_value(move value: Value) -> PackedInt32Array {
+        let words = value_words(value)
+        PackedInt32Array { words: [words[0], words[1]] }
+    }
+    fn into_value(move value: PackedInt32Array) -> Value {
+        let PackedInt32Array { words } = move value
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for PackedInt32Array {
+    fn argument_kind() -> u32 { TYPE_PACKED_INT32_ARRAY }
+    fn argument_value(value: PackedInt32Array) -> Value {
+        let words = packedint32array_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+pub linear struct PackedInt64Array { priv words: [u64; 2] }
+
+pub fn PackedInt64Array.retain(value: PackedInt64Array) -> PackedInt64Array needs { Engine } {
+    let words: [u64; 2] = [0, 0]
+    Core.copy(TYPE_PACKED_INT64_ARRAY, mut words, value.words)
+    PackedInt64Array { words }
+}
+
+pub fn PackedInt64Array.release(move value: PackedInt64Array) needs { Engine } {
+    let PackedInt64Array { words } = move value
+    Core.destroy(TYPE_PACKED_INT64_ARRAY, mut words)
+}
+
+priv fn packedint64array_words(value: PackedInt64Array) -> [u64; 2] {
+    [value.words[0], value.words[1]]
+}
+
+priv fn packedint64array_from_words(words: [u64; 2]) -> PackedInt64Array {
+    PackedInt64Array { words }
+}
+
+impl Convert for PackedInt64Array {
+    fn kind() -> u32 { TYPE_PACKED_INT64_ARRAY }
+    fn from_value(move value: Value) -> PackedInt64Array {
+        let words = value_words(value)
+        PackedInt64Array { words: [words[0], words[1]] }
+    }
+    fn into_value(move value: PackedInt64Array) -> Value {
+        let PackedInt64Array { words } = move value
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for PackedInt64Array {
+    fn argument_kind() -> u32 { TYPE_PACKED_INT64_ARRAY }
+    fn argument_value(value: PackedInt64Array) -> Value {
+        let words = packedint64array_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+pub linear struct PackedFloat32Array { priv words: [u64; 2] }
+
+pub fn PackedFloat32Array.retain(value: PackedFloat32Array) -> PackedFloat32Array needs { Engine } {
+    let words: [u64; 2] = [0, 0]
+    Core.copy(TYPE_PACKED_FLOAT32_ARRAY, mut words, value.words)
+    PackedFloat32Array { words }
+}
+
+pub fn PackedFloat32Array.release(move value: PackedFloat32Array) needs { Engine } {
+    let PackedFloat32Array { words } = move value
+    Core.destroy(TYPE_PACKED_FLOAT32_ARRAY, mut words)
+}
+
+priv fn packedfloat32array_words(value: PackedFloat32Array) -> [u64; 2] {
+    [value.words[0], value.words[1]]
+}
+
+priv fn packedfloat32array_from_words(words: [u64; 2]) -> PackedFloat32Array {
+    PackedFloat32Array { words }
+}
+
+impl Convert for PackedFloat32Array {
+    fn kind() -> u32 { TYPE_PACKED_FLOAT32_ARRAY }
+    fn from_value(move value: Value) -> PackedFloat32Array {
+        let words = value_words(value)
+        PackedFloat32Array { words: [words[0], words[1]] }
+    }
+    fn into_value(move value: PackedFloat32Array) -> Value {
+        let PackedFloat32Array { words } = move value
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for PackedFloat32Array {
+    fn argument_kind() -> u32 { TYPE_PACKED_FLOAT32_ARRAY }
+    fn argument_value(value: PackedFloat32Array) -> Value {
+        let words = packedfloat32array_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+pub linear struct PackedFloat64Array { priv words: [u64; 2] }
+
+pub fn PackedFloat64Array.retain(value: PackedFloat64Array) -> PackedFloat64Array needs { Engine } {
+    let words: [u64; 2] = [0, 0]
+    Core.copy(TYPE_PACKED_FLOAT64_ARRAY, mut words, value.words)
+    PackedFloat64Array { words }
+}
+
+pub fn PackedFloat64Array.release(move value: PackedFloat64Array) needs { Engine } {
+    let PackedFloat64Array { words } = move value
+    Core.destroy(TYPE_PACKED_FLOAT64_ARRAY, mut words)
+}
+
+priv fn packedfloat64array_words(value: PackedFloat64Array) -> [u64; 2] {
+    [value.words[0], value.words[1]]
+}
+
+priv fn packedfloat64array_from_words(words: [u64; 2]) -> PackedFloat64Array {
+    PackedFloat64Array { words }
+}
+
+impl Convert for PackedFloat64Array {
+    fn kind() -> u32 { TYPE_PACKED_FLOAT64_ARRAY }
+    fn from_value(move value: Value) -> PackedFloat64Array {
+        let words = value_words(value)
+        PackedFloat64Array { words: [words[0], words[1]] }
+    }
+    fn into_value(move value: PackedFloat64Array) -> Value {
+        let PackedFloat64Array { words } = move value
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for PackedFloat64Array {
+    fn argument_kind() -> u32 { TYPE_PACKED_FLOAT64_ARRAY }
+    fn argument_value(value: PackedFloat64Array) -> Value {
+        let words = packedfloat64array_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+pub linear struct PackedStringArray { priv words: [u64; 2] }
+
+pub fn PackedStringArray.retain(value: PackedStringArray) -> PackedStringArray needs { Engine } {
+    let words: [u64; 2] = [0, 0]
+    Core.copy(TYPE_PACKED_STRING_ARRAY, mut words, value.words)
+    PackedStringArray { words }
+}
+
+pub fn PackedStringArray.release(move value: PackedStringArray) needs { Engine } {
+    let PackedStringArray { words } = move value
+    Core.destroy(TYPE_PACKED_STRING_ARRAY, mut words)
+}
+
+priv fn packedstringarray_words(value: PackedStringArray) -> [u64; 2] {
+    [value.words[0], value.words[1]]
+}
+
+priv fn packedstringarray_from_words(words: [u64; 2]) -> PackedStringArray {
+    PackedStringArray { words }
+}
+
+impl Convert for PackedStringArray {
+    fn kind() -> u32 { TYPE_PACKED_STRING_ARRAY }
+    fn from_value(move value: Value) -> PackedStringArray {
+        let words = value_words(value)
+        PackedStringArray { words: [words[0], words[1]] }
+    }
+    fn into_value(move value: PackedStringArray) -> Value {
+        let PackedStringArray { words } = move value
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for PackedStringArray {
+    fn argument_kind() -> u32 { TYPE_PACKED_STRING_ARRAY }
+    fn argument_value(value: PackedStringArray) -> Value {
+        let words = packedstringarray_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+pub linear struct PackedVector2Array { priv words: [u64; 2] }
+
+pub fn PackedVector2Array.retain(value: PackedVector2Array) -> PackedVector2Array needs { Engine } {
+    let words: [u64; 2] = [0, 0]
+    Core.copy(TYPE_PACKED_VECTOR2_ARRAY, mut words, value.words)
+    PackedVector2Array { words }
+}
+
+pub fn PackedVector2Array.release(move value: PackedVector2Array) needs { Engine } {
+    let PackedVector2Array { words } = move value
+    Core.destroy(TYPE_PACKED_VECTOR2_ARRAY, mut words)
+}
+
+priv fn packedvector2array_words(value: PackedVector2Array) -> [u64; 2] {
+    [value.words[0], value.words[1]]
+}
+
+priv fn packedvector2array_from_words(words: [u64; 2]) -> PackedVector2Array {
+    PackedVector2Array { words }
+}
+
+impl Convert for PackedVector2Array {
+    fn kind() -> u32 { TYPE_PACKED_VECTOR2_ARRAY }
+    fn from_value(move value: Value) -> PackedVector2Array {
+        let words = value_words(value)
+        PackedVector2Array { words: [words[0], words[1]] }
+    }
+    fn into_value(move value: PackedVector2Array) -> Value {
+        let PackedVector2Array { words } = move value
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for PackedVector2Array {
+    fn argument_kind() -> u32 { TYPE_PACKED_VECTOR2_ARRAY }
+    fn argument_value(value: PackedVector2Array) -> Value {
+        let words = packedvector2array_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+pub linear struct PackedVector3Array { priv words: [u64; 2] }
+
+pub fn PackedVector3Array.retain(value: PackedVector3Array) -> PackedVector3Array needs { Engine } {
+    let words: [u64; 2] = [0, 0]
+    Core.copy(TYPE_PACKED_VECTOR3_ARRAY, mut words, value.words)
+    PackedVector3Array { words }
+}
+
+pub fn PackedVector3Array.release(move value: PackedVector3Array) needs { Engine } {
+    let PackedVector3Array { words } = move value
+    Core.destroy(TYPE_PACKED_VECTOR3_ARRAY, mut words)
+}
+
+priv fn packedvector3array_words(value: PackedVector3Array) -> [u64; 2] {
+    [value.words[0], value.words[1]]
+}
+
+priv fn packedvector3array_from_words(words: [u64; 2]) -> PackedVector3Array {
+    PackedVector3Array { words }
+}
+
+impl Convert for PackedVector3Array {
+    fn kind() -> u32 { TYPE_PACKED_VECTOR3_ARRAY }
+    fn from_value(move value: Value) -> PackedVector3Array {
+        let words = value_words(value)
+        PackedVector3Array { words: [words[0], words[1]] }
+    }
+    fn into_value(move value: PackedVector3Array) -> Value {
+        let PackedVector3Array { words } = move value
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for PackedVector3Array {
+    fn argument_kind() -> u32 { TYPE_PACKED_VECTOR3_ARRAY }
+    fn argument_value(value: PackedVector3Array) -> Value {
+        let words = packedvector3array_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+pub linear struct PackedColorArray { priv words: [u64; 2] }
+
+pub fn PackedColorArray.retain(value: PackedColorArray) -> PackedColorArray needs { Engine } {
+    let words: [u64; 2] = [0, 0]
+    Core.copy(TYPE_PACKED_COLOR_ARRAY, mut words, value.words)
+    PackedColorArray { words }
+}
+
+pub fn PackedColorArray.release(move value: PackedColorArray) needs { Engine } {
+    let PackedColorArray { words } = move value
+    Core.destroy(TYPE_PACKED_COLOR_ARRAY, mut words)
+}
+
+priv fn packedcolorarray_words(value: PackedColorArray) -> [u64; 2] {
+    [value.words[0], value.words[1]]
+}
+
+priv fn packedcolorarray_from_words(words: [u64; 2]) -> PackedColorArray {
+    PackedColorArray { words }
+}
+
+impl Convert for PackedColorArray {
+    fn kind() -> u32 { TYPE_PACKED_COLOR_ARRAY }
+    fn from_value(move value: Value) -> PackedColorArray {
+        let words = value_words(value)
+        PackedColorArray { words: [words[0], words[1]] }
+    }
+    fn into_value(move value: PackedColorArray) -> Value {
+        let PackedColorArray { words } = move value
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for PackedColorArray {
+    fn argument_kind() -> u32 { TYPE_PACKED_COLOR_ARRAY }
+    fn argument_value(value: PackedColorArray) -> Value {
+        let words = packedcolorarray_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+pub linear struct PackedVector4Array { priv words: [u64; 2] }
+
+pub fn PackedVector4Array.retain(value: PackedVector4Array) -> PackedVector4Array needs { Engine } {
+    let words: [u64; 2] = [0, 0]
+    Core.copy(TYPE_PACKED_VECTOR4_ARRAY, mut words, value.words)
+    PackedVector4Array { words }
+}
+
+pub fn PackedVector4Array.release(move value: PackedVector4Array) needs { Engine } {
+    let PackedVector4Array { words } = move value
+    Core.destroy(TYPE_PACKED_VECTOR4_ARRAY, mut words)
+}
+
+priv fn packedvector4array_words(value: PackedVector4Array) -> [u64; 2] {
+    [value.words[0], value.words[1]]
+}
+
+priv fn packedvector4array_from_words(words: [u64; 2]) -> PackedVector4Array {
+    PackedVector4Array { words }
+}
+
+impl Convert for PackedVector4Array {
+    fn kind() -> u32 { TYPE_PACKED_VECTOR4_ARRAY }
+    fn from_value(move value: Value) -> PackedVector4Array {
+        let words = value_words(value)
+        PackedVector4Array { words: [words[0], words[1]] }
+    }
+    fn into_value(move value: PackedVector4Array) -> Value {
+        let PackedVector4Array { words } = move value
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for PackedVector4Array {
+    fn argument_kind() -> u32 { TYPE_PACKED_VECTOR4_ARRAY }
+    fn argument_value(value: PackedVector4Array) -> Value {
+        let words = packedvector4array_words(value)
+        .Words([words[0], words[1], 0, 0, 0, 0, 0, 0])
+    }
+}
+
+pub linear struct Variant { priv words: [u64; 3] }
+
+pub fn Variant.retain(value: Variant) -> Variant needs { Engine } {
+    let words: [u64; 3] = [0, 0, 0]
+    Core.copy(TYPE_VARIANT, mut words, value.words)
+    Variant { words }
+}
+
+pub fn Variant.release(move value: Variant) needs { Engine } {
+    let Variant { words } = move value
+    Core.destroy(TYPE_VARIANT, mut words)
+}
+
+priv fn variant_words(value: Variant) -> [u64; 3] {
+    [value.words[0], value.words[1], value.words[2]]
+}
+
+priv fn variant_from_words(words: [u64; 3]) -> Variant {
+    Variant { words }
+}
+
+impl Convert for Variant {
+    fn kind() -> u32 { TYPE_VARIANT }
+    fn from_value(move value: Value) -> Variant {
+        let words = value_words(value)
+        Variant { words: [words[0], words[1], words[2]] }
+    }
+    fn into_value(move value: Variant) -> Value {
+        let Variant { words } = move value
+        .Words([words[0], words[1], words[2], 0, 0, 0, 0, 0])
+    }
+}
+
+impl Argument for Variant {
+    fn argument_kind() -> u32 { TYPE_VARIANT }
+    fn argument_value(value: Variant) -> Value {
+        let words = variant_words(value)
+        .Words([words[0], words[1], words[2], 0, 0, 0, 0, 0])
+    }
+}

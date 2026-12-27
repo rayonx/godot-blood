@@ -1,0 +1,540 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct TileMap { priv pointer: u64 }
+
+impl godot.EngineObject for TileMap {
+    fn class_slot() -> u32 { 836 }
+    fn class_name() -> str { "TileMap" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> TileMap { godot.TileMap { pointer: address } }
+}
+
+impl godot.Handle for TileMap {
+    fn object_address(this: TileMap) -> u64 { this.pointer }
+}
+
+impl IsNode for TileMap {}
+
+pub fn TileMap.as_node2d(this: godot.TileMap) -> godot.Node2D { godot.Node2D.from_address(this.pointer) }
+
+pub fn TileMap.as_canvas_item(this: godot.TileMap) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn TileMap.as_node(this: godot.TileMap) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn TileMap.as_object(this: godot.TileMap) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn TileMap.is_null(this: godot.TileMap) -> bool { this.pointer == 0 }
+
+pub fn TileMap.cast<T: ?Discard + godot.EngineObject>(this: godot.TileMap) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn TileMap.new() -> godot.TileMap needs { godot.Engine } {
+    godot.TileMap.from_address(godot.Classes.create("TileMap"))
+}
+
+pub fn TileMap.free(this: godot.TileMap) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct TileMap.VisibilityMode { pub value: i64 }
+
+pub const TileMap.VISIBILITY_MODE_DEFAULT: godot.TileMap.VisibilityMode = godot.TileMap.VisibilityMode { value: 0 }
+pub const TileMap.VISIBILITY_MODE_FORCE_HIDE: godot.TileMap.VisibilityMode = godot.TileMap.VisibilityMode { value: 2 }
+pub const TileMap.VISIBILITY_MODE_FORCE_SHOW: godot.TileMap.VisibilityMode = godot.TileMap.VisibilityMode { value: 1 }
+
+pub fn TileMap.set_navigation_map(this: godot.TileMap, r#layer: i64, map: godot.RID) needs { godot.Engine } {
+    let map_words = map.raw_words()
+    let engine_args: [u64; 2] = [r#layer.to_u64(), map_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13618, "TileMap", "set_navigation_map", 4040184819, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.get_navigation_map(this: godot.TileMap, r#layer: i64) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#layer.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13619, "TileMap", "get_navigation_map", 495598643, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn TileMap.force_update(this: godot.TileMap, r#layer: i64 = -1) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#layer.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13620, "TileMap", "force_update", 1025054187, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.set_tileset<A: ?Discard + godot.Handle + godot.IsTileSet>(this: godot.TileMap, tileset: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [tileset.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13621, "TileMap", "set_tileset", 774531446, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.get_tileset(this: godot.TileMap) -> godot.TileSet needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13622, "TileMap", "get_tileset", 2678226422, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.TileSet.from_address(engine_ret[0])
+}
+
+pub fn TileMap.set_rendering_quadrant_size(this: godot.TileMap, size: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [size.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13623, "TileMap", "set_rendering_quadrant_size", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.get_rendering_quadrant_size(this: godot.TileMap) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13624, "TileMap", "get_rendering_quadrant_size", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileMap.get_layers_count(this: godot.TileMap) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13625, "TileMap", "get_layers_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileMap.add_layer(this: godot.TileMap, to_position: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [to_position.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13626, "TileMap", "add_layer", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.move_layer(this: godot.TileMap, r#layer: i64, to_position: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [r#layer.to_u64(), to_position.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13627, "TileMap", "move_layer", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.remove_layer(this: godot.TileMap, r#layer: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#layer.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13628, "TileMap", "remove_layer", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.set_layer_name<B: ?Discard + godot.Text>(this: godot.TileMap, r#layer: i64, name: B) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [r#layer.to_u64(), name_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13629, "TileMap", "set_layer_name", 501894301, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.get_layer_name(this: godot.TileMap, r#layer: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#layer.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13630, "TileMap", "get_layer_name", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn TileMap.set_layer_enabled(this: godot.TileMap, r#layer: i64, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [r#layer.to_u64(), if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13631, "TileMap", "set_layer_enabled", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.is_layer_enabled(this: godot.TileMap, r#layer: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#layer.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13632, "TileMap", "is_layer_enabled", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TileMap.set_layer_modulate(this: godot.TileMap, r#layer: i64, modulate: godot.Color) needs { godot.Engine } {
+    let modulate_words = modulate.raw_words()
+    let engine_args: [u64; 3] = [r#layer.to_u64(), modulate_words[0], modulate_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13633, "TileMap", "set_layer_modulate", 2878471219, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.get_layer_modulate(this: godot.TileMap, r#layer: i64) -> godot.Color needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#layer.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(13634, "TileMap", "get_layer_modulate", 3457211756, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    godot.Color.from_raw_words(engine_ret)
+}
+
+pub fn TileMap.set_layer_y_sort_enabled(this: godot.TileMap, r#layer: i64, y_sort_enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [r#layer.to_u64(), if y_sort_enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13635, "TileMap", "set_layer_y_sort_enabled", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.is_layer_y_sort_enabled(this: godot.TileMap, r#layer: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#layer.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13636, "TileMap", "is_layer_y_sort_enabled", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TileMap.set_layer_y_sort_origin(this: godot.TileMap, r#layer: i64, y_sort_origin: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [r#layer.to_u64(), y_sort_origin.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13637, "TileMap", "set_layer_y_sort_origin", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.get_layer_y_sort_origin(this: godot.TileMap, r#layer: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#layer.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13638, "TileMap", "get_layer_y_sort_origin", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileMap.set_layer_z_index(this: godot.TileMap, r#layer: i64, z_index: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [r#layer.to_u64(), z_index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13639, "TileMap", "set_layer_z_index", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.get_layer_z_index(this: godot.TileMap, r#layer: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#layer.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13640, "TileMap", "get_layer_z_index", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileMap.set_layer_navigation_enabled(this: godot.TileMap, r#layer: i64, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [r#layer.to_u64(), if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13641, "TileMap", "set_layer_navigation_enabled", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.is_layer_navigation_enabled(this: godot.TileMap, r#layer: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#layer.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13642, "TileMap", "is_layer_navigation_enabled", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TileMap.set_layer_navigation_map(this: godot.TileMap, r#layer: i64, map: godot.RID) needs { godot.Engine } {
+    let map_words = map.raw_words()
+    let engine_args: [u64; 2] = [r#layer.to_u64(), map_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13643, "TileMap", "set_layer_navigation_map", 4040184819, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.get_layer_navigation_map(this: godot.TileMap, r#layer: i64) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#layer.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13644, "TileMap", "get_layer_navigation_map", 495598643, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn TileMap.set_collision_animatable(this: godot.TileMap, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13645, "TileMap", "set_collision_animatable", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.is_collision_animatable(this: godot.TileMap) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13646, "TileMap", "is_collision_animatable", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TileMap.set_collision_visibility_mode(this: godot.TileMap, collision_visibility_mode: godot.TileMap.VisibilityMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [collision_visibility_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13647, "TileMap", "set_collision_visibility_mode", 3193440636, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.get_collision_visibility_mode(this: godot.TileMap) -> godot.TileMap.VisibilityMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13648, "TileMap", "get_collision_visibility_mode", 1697018252, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TileMap.VisibilityMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn TileMap.set_navigation_visibility_mode(this: godot.TileMap, navigation_visibility_mode: godot.TileMap.VisibilityMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [navigation_visibility_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13649, "TileMap", "set_navigation_visibility_mode", 3193440636, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.get_navigation_visibility_mode(this: godot.TileMap) -> godot.TileMap.VisibilityMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13650, "TileMap", "get_navigation_visibility_mode", 1697018252, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TileMap.VisibilityMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn TileMap.set_cell(this: godot.TileMap, r#layer: i64, coords: godot.Vector2i, source_id: i64 = -1, atlas_coords: godot.Vector2i = godot.Vector2i { x: -1, y: -1 }, alternative_tile: i64 = 0) needs { godot.Engine } {
+    let coords_words = coords.raw_words()
+    let atlas_coords_words = atlas_coords.raw_words()
+    let engine_args: [u64; 5] = [r#layer.to_u64(), coords_words[0], source_id.to_u64(), atlas_coords_words[0], alternative_tile.to_u64()]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13651, "TileMap", "set_cell", 966713560, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.erase_cell(this: godot.TileMap, r#layer: i64, coords: godot.Vector2i) needs { godot.Engine } {
+    let coords_words = coords.raw_words()
+    let engine_args: [u64; 2] = [r#layer.to_u64(), coords_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13652, "TileMap", "erase_cell", 2311374912, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.get_cell_source_id(this: godot.TileMap, r#layer: i64, coords: godot.Vector2i, use_proxies: bool = false) -> i64 needs { godot.Engine } {
+    let coords_words = coords.raw_words()
+    let engine_args: [u64; 3] = [r#layer.to_u64(), coords_words[0], if use_proxies { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13653, "TileMap", "get_cell_source_id", 551761942, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileMap.get_cell_atlas_coords(this: godot.TileMap, r#layer: i64, coords: godot.Vector2i, use_proxies: bool = false) -> godot.Vector2i needs { godot.Engine } {
+    let coords_words = coords.raw_words()
+    let engine_args: [u64; 3] = [r#layer.to_u64(), coords_words[0], if use_proxies { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13654, "TileMap", "get_cell_atlas_coords", 1869815066, this.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    godot.Vector2i.from_raw_words(engine_ret)
+}
+
+pub fn TileMap.get_cell_alternative_tile(this: godot.TileMap, r#layer: i64, coords: godot.Vector2i, use_proxies: bool = false) -> i64 needs { godot.Engine } {
+    let coords_words = coords.raw_words()
+    let engine_args: [u64; 3] = [r#layer.to_u64(), coords_words[0], if use_proxies { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13655, "TileMap", "get_cell_alternative_tile", 551761942, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileMap.get_cell_tile_data(this: godot.TileMap, r#layer: i64, coords: godot.Vector2i, use_proxies: bool = false) -> godot.TileData needs { godot.Engine } {
+    let coords_words = coords.raw_words()
+    let engine_args: [u64; 3] = [r#layer.to_u64(), coords_words[0], if use_proxies { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13656, "TileMap", "get_cell_tile_data", 2849631287, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.TileData.from_address(engine_ret[0])
+}
+
+pub fn TileMap.is_cell_flipped_h(this: godot.TileMap, r#layer: i64, coords: godot.Vector2i, use_proxies: bool = false) -> bool needs { godot.Engine } {
+    let coords_words = coords.raw_words()
+    let engine_args: [u64; 3] = [r#layer.to_u64(), coords_words[0], if use_proxies { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13657, "TileMap", "is_cell_flipped_h", 2908343862, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TileMap.is_cell_flipped_v(this: godot.TileMap, r#layer: i64, coords: godot.Vector2i, use_proxies: bool = false) -> bool needs { godot.Engine } {
+    let coords_words = coords.raw_words()
+    let engine_args: [u64; 3] = [r#layer.to_u64(), coords_words[0], if use_proxies { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13658, "TileMap", "is_cell_flipped_v", 2908343862, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TileMap.is_cell_transposed(this: godot.TileMap, r#layer: i64, coords: godot.Vector2i, use_proxies: bool = false) -> bool needs { godot.Engine } {
+    let coords_words = coords.raw_words()
+    let engine_args: [u64; 3] = [r#layer.to_u64(), coords_words[0], if use_proxies { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13659, "TileMap", "is_cell_transposed", 2908343862, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TileMap.get_coords_for_body_rid(this: godot.TileMap, body: godot.RID) -> godot.Vector2i needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 1] = [body_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13660, "TileMap", "get_coords_for_body_rid", 291584212, this.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    godot.Vector2i.from_raw_words(engine_ret)
+}
+
+pub fn TileMap.get_layer_for_body_rid(this: godot.TileMap, body: godot.RID) -> i64 needs { godot.Engine } {
+    let body_words = body.raw_words()
+    let engine_args: [u64; 1] = [body_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13661, "TileMap", "get_layer_for_body_rid", 3917799429, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileMap.get_pattern(this: godot.TileMap, r#layer: i64, coords_array: godot.Array) -> godot.TileMapPattern needs { godot.Engine } {
+    let coords_array_words = coords_array.raw_words()
+    let engine_args: [u64; 2] = [r#layer.to_u64(), coords_array_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13662, "TileMap", "get_pattern", 2833570986, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.TileMapPattern.from_address(engine_ret[0])
+}
+
+pub fn TileMap.map_pattern<C: ?Discard + godot.Handle + godot.IsTileMapPattern>(this: godot.TileMap, position_in_tilemap: godot.Vector2i, coords_in_pattern: godot.Vector2i, pattern: C) -> godot.Vector2i needs { godot.Engine } {
+    let position_in_tilemap_words = position_in_tilemap.raw_words()
+    let coords_in_pattern_words = coords_in_pattern.raw_words()
+    let engine_args: [u64; 3] = [position_in_tilemap_words[0], coords_in_pattern_words[0], pattern.object_address()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13663, "TileMap", "map_pattern", 1864516957, this.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    godot.Vector2i.from_raw_words(engine_ret)
+}
+
+pub fn TileMap.set_pattern<C: ?Discard + godot.Handle + godot.IsTileMapPattern>(this: godot.TileMap, r#layer: i64, position: godot.Vector2i, pattern: C) needs { godot.Engine } {
+    let position_words = position.raw_words()
+    let engine_args: [u64; 3] = [r#layer.to_u64(), position_words[0], pattern.object_address()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13664, "TileMap", "set_pattern", 1195853946, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.set_cells_terrain_connect(this: godot.TileMap, r#layer: i64, cells: godot.Array, terrain_set: i64, terrain: i64, ignore_empty_terrains: bool = true) needs { godot.Engine } {
+    let cells_words = cells.raw_words()
+    let engine_args: [u64; 5] = [r#layer.to_u64(), cells_words[0], terrain_set.to_u64(), terrain.to_u64(), if ignore_empty_terrains { 1 } else { 0 }]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13665, "TileMap", "set_cells_terrain_connect", 3578627656, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.set_cells_terrain_path(this: godot.TileMap, r#layer: i64, path: godot.Array, terrain_set: i64, terrain: i64, ignore_empty_terrains: bool = true) needs { godot.Engine } {
+    let path_words = path.raw_words()
+    let engine_args: [u64; 5] = [r#layer.to_u64(), path_words[0], terrain_set.to_u64(), terrain.to_u64(), if ignore_empty_terrains { 1 } else { 0 }]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13666, "TileMap", "set_cells_terrain_path", 3578627656, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.fix_invalid_tiles(this: godot.TileMap) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13667, "TileMap", "fix_invalid_tiles", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.clear_layer(this: godot.TileMap, r#layer: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#layer.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13668, "TileMap", "clear_layer", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.clear(this: godot.TileMap) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13669, "TileMap", "clear", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.update_internals(this: godot.TileMap) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13670, "TileMap", "update_internals", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.notify_runtime_tile_data_update(this: godot.TileMap, r#layer: i64 = -1) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#layer.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13671, "TileMap", "notify_runtime_tile_data_update", 1025054187, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMap.get_surrounding_cells(this: godot.TileMap, coords: godot.Vector2i) -> godot.Array needs { godot.Engine } {
+    let coords_words = coords.raw_words()
+    let engine_args: [u64; 1] = [coords_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13672, "TileMap", "get_surrounding_cells", 2673526557, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn TileMap.get_used_cells(this: godot.TileMap, r#layer: i64) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#layer.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13673, "TileMap", "get_used_cells", 663333327, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn TileMap.get_used_cells_by_id(this: godot.TileMap, r#layer: i64, source_id: i64 = -1, atlas_coords: godot.Vector2i = godot.Vector2i { x: -1, y: -1 }, alternative_tile: i64 = -1) -> godot.Array needs { godot.Engine } {
+    let atlas_coords_words = atlas_coords.raw_words()
+    let engine_args: [u64; 4] = [r#layer.to_u64(), source_id.to_u64(), atlas_coords_words[0], alternative_tile.to_u64()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13674, "TileMap", "get_used_cells_by_id", 2931012785, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn TileMap.get_used_rect(this: godot.TileMap) -> godot.Rect2i needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(13675, "TileMap", "get_used_rect", 410525958, this.pointer, engine_args, engine_offsets, 8, mut engine_ret)
+    godot.Rect2i.from_raw_words(engine_ret)
+}
+
+pub fn TileMap.map_to_local(this: godot.TileMap, map_position: godot.Vector2i) -> godot.Vector2 needs { godot.Engine } {
+    let map_position_words = map_position.raw_words()
+    let engine_args: [u64; 1] = [map_position_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13676, "TileMap", "map_to_local", 108438297, this.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn TileMap.local_to_map(this: godot.TileMap, local_position: godot.Vector2) -> godot.Vector2i needs { godot.Engine } {
+    let local_position_words = local_position.raw_words()
+    let engine_args: [u64; 1] = [local_position_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13677, "TileMap", "local_to_map", 837806996, this.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    godot.Vector2i.from_raw_words(engine_ret)
+}
+
+pub fn TileMap.get_neighbor_cell(this: godot.TileMap, coords: godot.Vector2i, neighbor: godot.TileSet.CellNeighbor) -> godot.Vector2i needs { godot.Engine } {
+    let coords_words = coords.raw_words()
+    let engine_args: [u64; 2] = [coords_words[0], neighbor.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13678, "TileMap", "get_neighbor_cell", 986575103, this.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    godot.Vector2i.from_raw_words(engine_ret)
+}
+
+pub fn TileMap.on_use_tile_data_runtime_update<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64, godot.Vector2i) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_use_tile_data_runtime_update", 3957903770, 1, 0) { instance, call => call.write(body(mut instance, call.read<i64>(0), call.read<godot.Vector2i>(1))) }
+}
+
+pub fn TileMap.on_tile_data_runtime_update<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64, godot.Vector2i, godot.TileData) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_tile_data_runtime_update", 4223434291, 40, 0) { instance, call => body(mut instance, call.read<i64>(0), call.read<godot.Vector2i>(1), call.read_object<godot.TileData>(2)) }
+}

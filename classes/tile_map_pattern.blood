@@ -1,0 +1,130 @@
+namespace godot
+
+pub linear struct TileMapPattern { priv parent: godot.Resource }
+
+impl godot.EngineObject for TileMapPattern {
+    fn class_slot() -> u32 { 838 }
+    fn class_name() -> str { "TileMapPattern" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> TileMapPattern { godot.TileMapPattern { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for TileMapPattern {
+    fn object_address(this: TileMapPattern) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsTileMapPattern {}
+
+impl IsTileMapPattern for godot.Null {}
+
+impl IsTileMapPattern for TileMapPattern {}
+impl IsResource for TileMapPattern {}
+
+pub fn TileMapPattern.as_resource(this: godot.TileMapPattern) -> view godot.Resource { this.parent }
+
+pub fn TileMapPattern.as_ref_counted(this: godot.TileMapPattern) -> view godot.RefCounted { this.parent.parent }
+
+pub fn TileMapPattern.as_object(this: godot.TileMapPattern) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn TileMapPattern.is_null(this: godot.TileMapPattern) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn TileMapPattern.cast<T: ?Discard + godot.EngineObject>(this: godot.TileMapPattern) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn TileMapPattern.new() -> godot.TileMapPattern needs { godot.Engine } {
+    godot.TileMapPattern.from_address(godot.Classes.create("TileMapPattern"))
+}
+
+pub fn TileMapPattern.retain(this: godot.TileMapPattern) -> godot.TileMapPattern needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.TileMapPattern.from_address(this.parent.parent.pointer)
+}
+
+pub fn TileMapPattern.release(move this: godot.TileMapPattern) needs { godot.Engine } {
+    let TileMapPattern { parent } = move this
+    parent.release()
+}
+
+pub fn TileMapPattern.set_cell(this: godot.TileMapPattern, coords: godot.Vector2i, source_id: i64 = -1, atlas_coords: godot.Vector2i = godot.Vector2i { x: -1, y: -1 }, alternative_tile: i64 = -1) needs { godot.Engine } {
+    let coords_words = coords.raw_words()
+    let atlas_coords_words = atlas_coords.raw_words()
+    let engine_args: [u64; 4] = [coords_words[0], source_id.to_u64(), atlas_coords_words[0], alternative_tile.to_u64()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13734, "TileMapPattern", "set_cell", 2224802556, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMapPattern.has_cell(this: godot.TileMapPattern, coords: godot.Vector2i) -> bool needs { godot.Engine } {
+    let coords_words = coords.raw_words()
+    let engine_args: [u64; 1] = [coords_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13735, "TileMapPattern", "has_cell", 3900751641, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TileMapPattern.remove_cell(this: godot.TileMapPattern, coords: godot.Vector2i, update_size: bool) needs { godot.Engine } {
+    let coords_words = coords.raw_words()
+    let engine_args: [u64; 2] = [coords_words[0], if update_size { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13736, "TileMapPattern", "remove_cell", 4153096796, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMapPattern.get_cell_source_id(this: godot.TileMapPattern, coords: godot.Vector2i) -> i64 needs { godot.Engine } {
+    let coords_words = coords.raw_words()
+    let engine_args: [u64; 1] = [coords_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13737, "TileMapPattern", "get_cell_source_id", 2485466453, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileMapPattern.get_cell_atlas_coords(this: godot.TileMapPattern, coords: godot.Vector2i) -> godot.Vector2i needs { godot.Engine } {
+    let coords_words = coords.raw_words()
+    let engine_args: [u64; 1] = [coords_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13738, "TileMapPattern", "get_cell_atlas_coords", 3050897911, this.parent.parent.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    godot.Vector2i.from_raw_words(engine_ret)
+}
+
+pub fn TileMapPattern.get_cell_alternative_tile(this: godot.TileMapPattern, coords: godot.Vector2i) -> i64 needs { godot.Engine } {
+    let coords_words = coords.raw_words()
+    let engine_args: [u64; 1] = [coords_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13739, "TileMapPattern", "get_cell_alternative_tile", 2485466453, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileMapPattern.get_used_cells(this: godot.TileMapPattern) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13740, "TileMapPattern", "get_used_cells", 3995934104, this.parent.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn TileMapPattern.get_size(this: godot.TileMapPattern) -> godot.Vector2i needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13741, "TileMapPattern", "get_size", 3690982128, this.parent.parent.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    godot.Vector2i.from_raw_words(engine_ret)
+}
+
+pub fn TileMapPattern.set_size(this: godot.TileMapPattern, size: godot.Vector2i) needs { godot.Engine } {
+    let size_words = size.raw_words()
+    let engine_args: [u64; 1] = [size_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13742, "TileMapPattern", "set_size", 1130785943, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn TileMapPattern.is_empty(this: godot.TileMapPattern) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13743, "TileMapPattern", "is_empty", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

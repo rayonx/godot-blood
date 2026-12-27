@@ -1,0 +1,185 @@
+namespace godot
+
+pub linear struct WebRTCPeerConnection { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for WebRTCPeerConnection {
+    fn class_slot() -> u32 { 1001 }
+    fn class_name() -> str { "WebRTCPeerConnection" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> WebRTCPeerConnection { godot.WebRTCPeerConnection { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for WebRTCPeerConnection {
+    fn object_address(this: WebRTCPeerConnection) -> u64 { this.parent.pointer }
+}
+
+pub trait IsWebRTCPeerConnection {}
+
+impl IsWebRTCPeerConnection for godot.Null {}
+
+impl IsWebRTCPeerConnection for WebRTCPeerConnection {}
+
+pub fn WebRTCPeerConnection.as_ref_counted(this: godot.WebRTCPeerConnection) -> view godot.RefCounted { this.parent }
+
+pub fn WebRTCPeerConnection.as_object(this: godot.WebRTCPeerConnection) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn WebRTCPeerConnection.is_null(this: godot.WebRTCPeerConnection) -> bool { this.parent.pointer == 0 }
+
+pub fn WebRTCPeerConnection.cast<T: ?Discard + godot.EngineObject>(this: godot.WebRTCPeerConnection) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn WebRTCPeerConnection.new() -> godot.WebRTCPeerConnection needs { godot.Engine } {
+    godot.WebRTCPeerConnection.from_address(godot.Classes.create("WebRTCPeerConnection"))
+}
+
+pub fn WebRTCPeerConnection.retain(this: godot.WebRTCPeerConnection) -> godot.WebRTCPeerConnection needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.WebRTCPeerConnection.from_address(this.parent.pointer)
+}
+
+pub fn WebRTCPeerConnection.release(move this: godot.WebRTCPeerConnection) needs { godot.Engine } {
+    let WebRTCPeerConnection { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct WebRTCPeerConnection.ConnectionState { pub value: i64 }
+
+pub const WebRTCPeerConnection.STATE_NEW: godot.WebRTCPeerConnection.ConnectionState = godot.WebRTCPeerConnection.ConnectionState { value: 0 }
+pub const WebRTCPeerConnection.STATE_CONNECTING: godot.WebRTCPeerConnection.ConnectionState = godot.WebRTCPeerConnection.ConnectionState { value: 1 }
+pub const WebRTCPeerConnection.STATE_CONNECTED: godot.WebRTCPeerConnection.ConnectionState = godot.WebRTCPeerConnection.ConnectionState { value: 2 }
+pub const WebRTCPeerConnection.STATE_DISCONNECTED: godot.WebRTCPeerConnection.ConnectionState = godot.WebRTCPeerConnection.ConnectionState { value: 3 }
+pub const WebRTCPeerConnection.STATE_FAILED: godot.WebRTCPeerConnection.ConnectionState = godot.WebRTCPeerConnection.ConnectionState { value: 4 }
+pub const WebRTCPeerConnection.STATE_CLOSED: godot.WebRTCPeerConnection.ConnectionState = godot.WebRTCPeerConnection.ConnectionState { value: 5 }
+
+@derive(Copy, Eq)
+pub struct WebRTCPeerConnection.GatheringState { pub value: i64 }
+
+pub const WebRTCPeerConnection.GATHERING_STATE_NEW: godot.WebRTCPeerConnection.GatheringState = godot.WebRTCPeerConnection.GatheringState { value: 0 }
+pub const WebRTCPeerConnection.GATHERING_STATE_GATHERING: godot.WebRTCPeerConnection.GatheringState = godot.WebRTCPeerConnection.GatheringState { value: 1 }
+pub const WebRTCPeerConnection.GATHERING_STATE_COMPLETE: godot.WebRTCPeerConnection.GatheringState = godot.WebRTCPeerConnection.GatheringState { value: 2 }
+
+@derive(Copy, Eq)
+pub struct WebRTCPeerConnection.SignalingState { pub value: i64 }
+
+pub const WebRTCPeerConnection.SIGNALING_STATE_STABLE: godot.WebRTCPeerConnection.SignalingState = godot.WebRTCPeerConnection.SignalingState { value: 0 }
+pub const WebRTCPeerConnection.SIGNALING_STATE_HAVE_LOCAL_OFFER: godot.WebRTCPeerConnection.SignalingState = godot.WebRTCPeerConnection.SignalingState { value: 1 }
+pub const WebRTCPeerConnection.SIGNALING_STATE_HAVE_REMOTE_OFFER: godot.WebRTCPeerConnection.SignalingState = godot.WebRTCPeerConnection.SignalingState { value: 2 }
+pub const WebRTCPeerConnection.SIGNALING_STATE_HAVE_LOCAL_PRANSWER: godot.WebRTCPeerConnection.SignalingState = godot.WebRTCPeerConnection.SignalingState { value: 3 }
+pub const WebRTCPeerConnection.SIGNALING_STATE_HAVE_REMOTE_PRANSWER: godot.WebRTCPeerConnection.SignalingState = godot.WebRTCPeerConnection.SignalingState { value: 4 }
+pub const WebRTCPeerConnection.SIGNALING_STATE_CLOSED: godot.WebRTCPeerConnection.SignalingState = godot.WebRTCPeerConnection.SignalingState { value: 5 }
+
+pub fn WebRTCPeerConnection.set_default_extension<A: ?Discard + godot.Text>(extension_class: A) needs { godot.Engine } {
+    let extension_class_held = godot.Passed.text(21, extension_class)
+    defer godot.Passed.drop(move extension_class_held)
+    let engine_args: [u64; 1] = [extension_class_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(14955, "WebRTCPeerConnection", "set_default_extension", 3304788590, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn WebRTCPeerConnection.initialize(this: godot.WebRTCPeerConnection, configuration: Option<view godot.Dictionary> = .None) -> godot.Error needs { godot.Engine } {
+    let configuration_held = godot.Passed.empty(27)
+    defer godot.Passed.drop(move configuration_held)
+    let configuration_words: [u64; 1] = if configuration is .Some(given) { given.raw_words() } else { [configuration_held.word(0)] }
+    let engine_args: [u64; 1] = [configuration_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14956, "WebRTCPeerConnection", "initialize", 2625064318, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn WebRTCPeerConnection.create_data_channel<A: ?Discard + godot.Text>(this: godot.WebRTCPeerConnection, label: A, options: Option<view godot.Dictionary> = .None) -> godot.WebRTCDataChannel needs { godot.Engine } {
+    let label_held = godot.Passed.text(4, label)
+    defer godot.Passed.drop(move label_held)
+    let options_held = godot.Passed.empty(27)
+    defer godot.Passed.drop(move options_held)
+    let options_words: [u64; 1] = if options is .Some(given) { given.raw_words() } else { [options_held.word(0)] }
+    let engine_args: [u64; 2] = [label_held.word(0), options_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14957, "WebRTCPeerConnection", "create_data_channel", 1288557393, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.WebRTCDataChannel.from_address(engine_ret[0])
+}
+
+pub fn WebRTCPeerConnection.create_offer(this: godot.WebRTCPeerConnection) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14958, "WebRTCPeerConnection", "create_offer", 166280745, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn WebRTCPeerConnection.set_local_description<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.WebRTCPeerConnection, r#type: A, sdp: B) -> godot.Error needs { godot.Engine } {
+    let type_held = godot.Passed.text(4, r#type)
+    defer godot.Passed.drop(move type_held)
+    let sdp_held = godot.Passed.text(4, sdp)
+    defer godot.Passed.drop(move sdp_held)
+    let engine_args: [u64; 2] = [type_held.word(0), sdp_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14959, "WebRTCPeerConnection", "set_local_description", 852856452, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn WebRTCPeerConnection.set_remote_description<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.WebRTCPeerConnection, r#type: A, sdp: B) -> godot.Error needs { godot.Engine } {
+    let type_held = godot.Passed.text(4, r#type)
+    defer godot.Passed.drop(move type_held)
+    let sdp_held = godot.Passed.text(4, sdp)
+    defer godot.Passed.drop(move sdp_held)
+    let engine_args: [u64; 2] = [type_held.word(0), sdp_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14960, "WebRTCPeerConnection", "set_remote_description", 852856452, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn WebRTCPeerConnection.add_ice_candidate<A: ?Discard + godot.Text, C: ?Discard + godot.Text>(this: godot.WebRTCPeerConnection, media: A, index: i64, name: C) -> godot.Error needs { godot.Engine } {
+    let media_held = godot.Passed.text(4, media)
+    defer godot.Passed.drop(move media_held)
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 3] = [media_held.word(0), index.to_u64(), name_held.word(0)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14961, "WebRTCPeerConnection", "add_ice_candidate", 3958950400, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn WebRTCPeerConnection.poll(this: godot.WebRTCPeerConnection) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14962, "WebRTCPeerConnection", "poll", 166280745, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn WebRTCPeerConnection.close(this: godot.WebRTCPeerConnection) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14963, "WebRTCPeerConnection", "close", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn WebRTCPeerConnection.get_connection_state(this: godot.WebRTCPeerConnection) -> godot.WebRTCPeerConnection.ConnectionState needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14964, "WebRTCPeerConnection", "get_connection_state", 2275710506, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.WebRTCPeerConnection.ConnectionState { value: engine_ret[0].to_i64() }
+}
+
+pub fn WebRTCPeerConnection.get_gathering_state(this: godot.WebRTCPeerConnection) -> godot.WebRTCPeerConnection.GatheringState needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14965, "WebRTCPeerConnection", "get_gathering_state", 4262591401, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.WebRTCPeerConnection.GatheringState { value: engine_ret[0].to_i64() }
+}
+
+pub fn WebRTCPeerConnection.get_signaling_state(this: godot.WebRTCPeerConnection) -> godot.WebRTCPeerConnection.SignalingState needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14966, "WebRTCPeerConnection", "get_signaling_state", 3342956226, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.WebRTCPeerConnection.SignalingState { value: engine_ret[0].to_i64() }
+}

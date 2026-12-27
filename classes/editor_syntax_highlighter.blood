@@ -1,0 +1,64 @@
+namespace godot
+
+pub linear struct EditorSyntaxHighlighter { priv parent: godot.SyntaxHighlighter }
+
+impl godot.EngineObject for EditorSyntaxHighlighter {
+    fn class_slot() -> u32 { 262 }
+    fn class_name() -> str { "EditorSyntaxHighlighter" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> EditorSyntaxHighlighter { godot.EditorSyntaxHighlighter { parent: godot.SyntaxHighlighter { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for EditorSyntaxHighlighter {
+    fn object_address(this: EditorSyntaxHighlighter) -> u64 { this.parent.parent.parent.pointer }
+}
+
+pub trait IsEditorSyntaxHighlighter {}
+
+impl IsEditorSyntaxHighlighter for godot.Null {}
+
+impl IsEditorSyntaxHighlighter for EditorSyntaxHighlighter {}
+impl IsSyntaxHighlighter for EditorSyntaxHighlighter {}
+impl IsResource for EditorSyntaxHighlighter {}
+
+pub fn EditorSyntaxHighlighter.as_syntax_highlighter(this: godot.EditorSyntaxHighlighter) -> view godot.SyntaxHighlighter { this.parent }
+
+pub fn EditorSyntaxHighlighter.as_resource(this: godot.EditorSyntaxHighlighter) -> view godot.Resource { this.parent.parent }
+
+pub fn EditorSyntaxHighlighter.as_ref_counted(this: godot.EditorSyntaxHighlighter) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn EditorSyntaxHighlighter.as_object(this: godot.EditorSyntaxHighlighter) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn EditorSyntaxHighlighter.is_null(this: godot.EditorSyntaxHighlighter) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn EditorSyntaxHighlighter.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorSyntaxHighlighter) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorSyntaxHighlighter.new() -> godot.EditorSyntaxHighlighter needs { godot.Engine } {
+    godot.EditorSyntaxHighlighter.from_address(godot.Classes.create("EditorSyntaxHighlighter"))
+}
+
+pub fn EditorSyntaxHighlighter.retain(this: godot.EditorSyntaxHighlighter) -> godot.EditorSyntaxHighlighter needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.EditorSyntaxHighlighter.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn EditorSyntaxHighlighter.release(move this: godot.EditorSyntaxHighlighter) needs { godot.Engine } {
+    let EditorSyntaxHighlighter { parent } = move this
+    parent.release()
+}
+
+pub fn EditorSyntaxHighlighter.on_get_name<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_name", 201670096, 4, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorSyntaxHighlighter.on_get_supported_languages<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.PackedStringArray) needs { godot.Engine } {
+    class.bind_virtual("_get_supported_languages", 1139954409, 34, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorSyntaxHighlighter.on_create<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.EditorSyntaxHighlighter) needs { godot.Engine } {
+    class.bind_virtual("_create", 3789807118, 24, 1) { instance, call =>
+        let result = body(mut instance)
+        call.write_ref(result)
+        result.release()
+    }
+}

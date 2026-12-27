@@ -1,0 +1,44 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct PhysicsServer2DManager { priv pointer: u64 }
+
+impl godot.EngineObject for PhysicsServer2DManager {
+    fn class_slot() -> u32 { 599 }
+    fn class_name() -> str { "PhysicsServer2DManager" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> PhysicsServer2DManager { godot.PhysicsServer2DManager { pointer: address } }
+}
+
+impl godot.Handle for PhysicsServer2DManager {
+    fn object_address(this: PhysicsServer2DManager) -> u64 { this.pointer }
+}
+
+pub fn PhysicsServer2DManager.as_object(this: godot.PhysicsServer2DManager) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn PhysicsServer2DManager.is_null(this: godot.PhysicsServer2DManager) -> bool { this.pointer == 0 }
+
+pub fn PhysicsServer2DManager.cast<T: ?Discard + godot.EngineObject>(this: godot.PhysicsServer2DManager) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn PhysicsServer2DManager.singleton() -> godot.PhysicsServer2DManager needs { godot.Engine } {
+    godot.PhysicsServer2DManager.from_address(godot.Classes.singleton(599, "PhysicsServer2DManager"))
+}
+
+pub fn PhysicsServer2DManager.register_server<A: ?Discard + godot.Text>(this: godot.PhysicsServer2DManager, name: A, create_callback: godot.Callable) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let create_callback_words = create_callback.raw_words()
+    let engine_args: [u64; 3] = [name_held.word(0), create_callback_words[0], create_callback_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9382, "PhysicsServer2DManager", "register_server", 2137474292, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicsServer2DManager.set_default_server<A: ?Discard + godot.Text>(this: godot.PhysicsServer2DManager, name: A, priority: i64) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [name_held.word(0), priority.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9383, "PhysicsServer2DManager", "set_default_server", 2956805083, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

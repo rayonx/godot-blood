@@ -1,0 +1,100 @@
+namespace godot
+
+pub linear struct EditorDebuggerPlugin { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for EditorDebuggerPlugin {
+    fn class_slot() -> u32 { 215 }
+    fn class_name() -> str { "EditorDebuggerPlugin" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> EditorDebuggerPlugin { godot.EditorDebuggerPlugin { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for EditorDebuggerPlugin {
+    fn object_address(this: EditorDebuggerPlugin) -> u64 { this.parent.pointer }
+}
+
+pub trait IsEditorDebuggerPlugin {}
+
+impl IsEditorDebuggerPlugin for godot.Null {}
+
+impl IsEditorDebuggerPlugin for EditorDebuggerPlugin {}
+
+pub fn EditorDebuggerPlugin.as_ref_counted(this: godot.EditorDebuggerPlugin) -> view godot.RefCounted { this.parent }
+
+pub fn EditorDebuggerPlugin.as_object(this: godot.EditorDebuggerPlugin) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn EditorDebuggerPlugin.is_null(this: godot.EditorDebuggerPlugin) -> bool { this.parent.pointer == 0 }
+
+pub fn EditorDebuggerPlugin.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorDebuggerPlugin) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorDebuggerPlugin.new() -> godot.EditorDebuggerPlugin needs { godot.Engine } {
+    godot.EditorDebuggerPlugin.from_address(godot.Classes.create("EditorDebuggerPlugin"))
+}
+
+pub fn EditorDebuggerPlugin.retain(this: godot.EditorDebuggerPlugin) -> godot.EditorDebuggerPlugin needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.EditorDebuggerPlugin.from_address(this.parent.pointer)
+}
+
+pub fn EditorDebuggerPlugin.release(move this: godot.EditorDebuggerPlugin) needs { godot.Engine } {
+    let EditorDebuggerPlugin { parent } = move this
+    parent.release()
+}
+
+pub fn EditorDebuggerPlugin.get_session(this: godot.EditorDebuggerPlugin, id: i64) -> godot.EditorDebuggerSession needs { godot.Engine } {
+    let engine_args: [u64; 1] = [id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3538, "EditorDebuggerPlugin", "get_session", 3061968499, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.EditorDebuggerSession.from_address(engine_ret[0])
+}
+
+pub fn EditorDebuggerPlugin.get_sessions(this: godot.EditorDebuggerPlugin) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3539, "EditorDebuggerPlugin", "get_sessions", 2915620761, this.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn EditorDebuggerPlugin.on_setup_session<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_setup_session", 1286410249, 40, 0) { instance, call => body(mut instance, call.read<i64>(0)) }
+}
+
+pub fn EditorDebuggerPlugin.on_has_capture<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_has_capture", 3927539163, 1, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn EditorDebuggerPlugin.on_capture<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, godot.Array, i64) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_capture", 2607901833, 1, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg1 = call.read<godot.Array>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        call.write(body(mut instance, arg0, arg1, call.read<i64>(2)))
+    }
+}
+
+pub fn EditorDebuggerPlugin.on_goto_script_line<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Script, i64) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_goto_script_line", 1208513123, 40, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.Script>(0)
+        defer arg0.release()
+        body(mut instance, arg0, call.read<i64>(1))
+    }
+}
+
+pub fn EditorDebuggerPlugin.on_breakpoints_cleared_in_tree<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_breakpoints_cleared_in_tree", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn EditorDebuggerPlugin.on_breakpoint_set_in_tree<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Script, i64, bool) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_breakpoint_set_in_tree", 2338735218, 40, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.Script>(0)
+        defer arg0.release()
+        body(mut instance, arg0, call.read<i64>(1), call.read<bool>(2))
+    }
+}

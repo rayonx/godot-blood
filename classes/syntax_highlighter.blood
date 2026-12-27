@@ -1,0 +1,87 @@
+namespace godot
+
+pub linear struct SyntaxHighlighter { priv parent: godot.Resource }
+
+impl godot.EngineObject for SyntaxHighlighter {
+    fn class_slot() -> u32 { 803 }
+    fn class_name() -> str { "SyntaxHighlighter" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> SyntaxHighlighter { godot.SyntaxHighlighter { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for SyntaxHighlighter {
+    fn object_address(this: SyntaxHighlighter) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsSyntaxHighlighter {}
+
+impl IsSyntaxHighlighter for godot.Null {}
+
+impl IsSyntaxHighlighter for SyntaxHighlighter {}
+impl IsResource for SyntaxHighlighter {}
+
+pub fn SyntaxHighlighter.as_resource(this: godot.SyntaxHighlighter) -> view godot.Resource { this.parent }
+
+pub fn SyntaxHighlighter.as_ref_counted(this: godot.SyntaxHighlighter) -> view godot.RefCounted { this.parent.parent }
+
+pub fn SyntaxHighlighter.as_object(this: godot.SyntaxHighlighter) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn SyntaxHighlighter.is_null(this: godot.SyntaxHighlighter) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn SyntaxHighlighter.cast<T: ?Discard + godot.EngineObject>(this: godot.SyntaxHighlighter) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn SyntaxHighlighter.new() -> godot.SyntaxHighlighter needs { godot.Engine } {
+    godot.SyntaxHighlighter.from_address(godot.Classes.create("SyntaxHighlighter"))
+}
+
+pub fn SyntaxHighlighter.retain(this: godot.SyntaxHighlighter) -> godot.SyntaxHighlighter needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.SyntaxHighlighter.from_address(this.parent.parent.pointer)
+}
+
+pub fn SyntaxHighlighter.release(move this: godot.SyntaxHighlighter) needs { godot.Engine } {
+    let SyntaxHighlighter { parent } = move this
+    parent.release()
+}
+
+pub fn SyntaxHighlighter.get_line_syntax_highlighting(this: godot.SyntaxHighlighter, line: i64) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [line.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12590, "SyntaxHighlighter", "get_line_syntax_highlighting", 3554694381, this.parent.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn SyntaxHighlighter.update_cache(this: godot.SyntaxHighlighter) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12591, "SyntaxHighlighter", "update_cache", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SyntaxHighlighter.clear_highlighting_cache(this: godot.SyntaxHighlighter) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12592, "SyntaxHighlighter", "clear_highlighting_cache", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SyntaxHighlighter.get_text_edit(this: godot.SyntaxHighlighter) -> godot.TextEdit needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12593, "SyntaxHighlighter", "get_text_edit", 1893027089, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.TextEdit.from_address(engine_ret[0])
+}
+
+pub fn SyntaxHighlighter.on_get_line_syntax_highlighting<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64) -> godot.Dictionary) needs { godot.Engine } {
+    class.bind_virtual("_get_line_syntax_highlighting", 3485342025, 27, 0) { instance, call => call.write(body(mut instance, call.read<i64>(0))) }
+}
+
+pub fn SyntaxHighlighter.on_clear_highlighting_cache<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_clear_highlighting_cache", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn SyntaxHighlighter.on_update_cache<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_update_cache", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}

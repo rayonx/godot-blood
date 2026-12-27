@@ -1,0 +1,49 @@
+namespace godot
+
+pub linear struct AudioStreamPlaybackResampled { priv parent: godot.AudioStreamPlayback }
+
+impl godot.EngineObject for AudioStreamPlaybackResampled {
+    fn class_slot() -> u32 { 93 }
+    fn class_name() -> str { "AudioStreamPlaybackResampled" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioStreamPlaybackResampled { godot.AudioStreamPlaybackResampled { parent: godot.AudioStreamPlayback { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for AudioStreamPlaybackResampled {
+    fn object_address(this: AudioStreamPlaybackResampled) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn AudioStreamPlaybackResampled.as_audio_stream_playback(this: godot.AudioStreamPlaybackResampled) -> view godot.AudioStreamPlayback { this.parent }
+
+pub fn AudioStreamPlaybackResampled.as_ref_counted(this: godot.AudioStreamPlaybackResampled) -> view godot.RefCounted { this.parent.parent }
+
+pub fn AudioStreamPlaybackResampled.as_object(this: godot.AudioStreamPlaybackResampled) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn AudioStreamPlaybackResampled.is_null(this: godot.AudioStreamPlaybackResampled) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn AudioStreamPlaybackResampled.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioStreamPlaybackResampled) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioStreamPlaybackResampled.new() -> godot.AudioStreamPlaybackResampled needs { godot.Engine } {
+    godot.AudioStreamPlaybackResampled.from_address(godot.Classes.create("AudioStreamPlaybackResampled"))
+}
+
+pub fn AudioStreamPlaybackResampled.retain(this: godot.AudioStreamPlaybackResampled) -> godot.AudioStreamPlaybackResampled needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.AudioStreamPlaybackResampled.from_address(this.parent.parent.pointer)
+}
+
+pub fn AudioStreamPlaybackResampled.release(move this: godot.AudioStreamPlaybackResampled) needs { godot.Engine } {
+    let AudioStreamPlaybackResampled { parent } = move this
+    parent.release()
+}
+
+pub fn AudioStreamPlaybackResampled.begin_resample(this: godot.AudioStreamPlaybackResampled) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1097, "AudioStreamPlaybackResampled", "begin_resample", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlaybackResampled.on_get_stream_sampling_rate<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> f64) needs { godot.Engine } {
+    class.bind_virtual("_get_stream_sampling_rate", 1740695150, 3, 0) { instance, call => call.write(body(mut instance)) }
+}

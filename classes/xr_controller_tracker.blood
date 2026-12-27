@@ -1,0 +1,42 @@
+namespace godot
+
+pub linear struct XRControllerTracker { priv parent: godot.XRPositionalTracker }
+
+impl godot.EngineObject for XRControllerTracker {
+    fn class_slot() -> u32 { 1020 }
+    fn class_name() -> str { "XRControllerTracker" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> XRControllerTracker { godot.XRControllerTracker { parent: godot.XRPositionalTracker { parent: godot.XRTracker { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for XRControllerTracker {
+    fn object_address(this: XRControllerTracker) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsXRTracker for XRControllerTracker {}
+
+pub fn XRControllerTracker.as_xr_positional_tracker(this: godot.XRControllerTracker) -> view godot.XRPositionalTracker { this.parent }
+
+pub fn XRControllerTracker.as_xr_tracker(this: godot.XRControllerTracker) -> view godot.XRTracker { this.parent.parent }
+
+pub fn XRControllerTracker.as_ref_counted(this: godot.XRControllerTracker) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn XRControllerTracker.as_object(this: godot.XRControllerTracker) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn XRControllerTracker.is_null(this: godot.XRControllerTracker) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn XRControllerTracker.cast<T: ?Discard + godot.EngineObject>(this: godot.XRControllerTracker) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn XRControllerTracker.new() -> godot.XRControllerTracker needs { godot.Engine } {
+    godot.XRControllerTracker.from_address(godot.Classes.create("XRControllerTracker"))
+}
+
+pub fn XRControllerTracker.retain(this: godot.XRControllerTracker) -> godot.XRControllerTracker needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.XRControllerTracker.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn XRControllerTracker.release(move this: godot.XRControllerTracker) needs { godot.Engine } {
+    let XRControllerTracker { parent } = move this
+    parent.release()
+}

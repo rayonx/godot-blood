@@ -1,0 +1,42 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct HBoxContainer { priv pointer: u64 }
+
+impl godot.EngineObject for HBoxContainer {
+    fn class_slot() -> u32 { 343 }
+    fn class_name() -> str { "HBoxContainer" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> HBoxContainer { godot.HBoxContainer { pointer: address } }
+}
+
+impl godot.Handle for HBoxContainer {
+    fn object_address(this: HBoxContainer) -> u64 { this.pointer }
+}
+
+impl IsControl for HBoxContainer {}
+impl IsNode for HBoxContainer {}
+
+pub fn HBoxContainer.as_box_container(this: godot.HBoxContainer) -> godot.BoxContainer { godot.BoxContainer.from_address(this.pointer) }
+
+pub fn HBoxContainer.as_container(this: godot.HBoxContainer) -> godot.Container { godot.Container.from_address(this.pointer) }
+
+pub fn HBoxContainer.as_control(this: godot.HBoxContainer) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn HBoxContainer.as_canvas_item(this: godot.HBoxContainer) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn HBoxContainer.as_node(this: godot.HBoxContainer) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn HBoxContainer.as_object(this: godot.HBoxContainer) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn HBoxContainer.is_null(this: godot.HBoxContainer) -> bool { this.pointer == 0 }
+
+pub fn HBoxContainer.cast<T: ?Discard + godot.EngineObject>(this: godot.HBoxContainer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn HBoxContainer.new() -> godot.HBoxContainer needs { godot.Engine } {
+    godot.HBoxContainer.from_address(godot.Classes.create("HBoxContainer"))
+}
+
+pub fn HBoxContainer.free(this: godot.HBoxContainer) needs { godot.Engine } {
+    this.as_object().free()
+}

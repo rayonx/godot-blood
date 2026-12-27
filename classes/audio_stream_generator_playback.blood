@@ -1,0 +1,85 @@
+namespace godot
+
+pub linear struct AudioStreamGeneratorPlayback { priv parent: godot.AudioStreamPlaybackResampled }
+
+impl godot.EngineObject for AudioStreamGeneratorPlayback {
+    fn class_slot() -> u32 { 83 }
+    fn class_name() -> str { "AudioStreamGeneratorPlayback" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioStreamGeneratorPlayback { godot.AudioStreamGeneratorPlayback { parent: godot.AudioStreamPlaybackResampled { parent: godot.AudioStreamPlayback { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for AudioStreamGeneratorPlayback {
+    fn object_address(this: AudioStreamGeneratorPlayback) -> u64 { this.parent.parent.parent.pointer }
+}
+
+pub fn AudioStreamGeneratorPlayback.as_audio_stream_playback_resampled(this: godot.AudioStreamGeneratorPlayback) -> view godot.AudioStreamPlaybackResampled { this.parent }
+
+pub fn AudioStreamGeneratorPlayback.as_audio_stream_playback(this: godot.AudioStreamGeneratorPlayback) -> view godot.AudioStreamPlayback { this.parent.parent }
+
+pub fn AudioStreamGeneratorPlayback.as_ref_counted(this: godot.AudioStreamGeneratorPlayback) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn AudioStreamGeneratorPlayback.as_object(this: godot.AudioStreamGeneratorPlayback) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn AudioStreamGeneratorPlayback.is_null(this: godot.AudioStreamGeneratorPlayback) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn AudioStreamGeneratorPlayback.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioStreamGeneratorPlayback) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioStreamGeneratorPlayback.retain(this: godot.AudioStreamGeneratorPlayback) -> godot.AudioStreamGeneratorPlayback needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.AudioStreamGeneratorPlayback.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn AudioStreamGeneratorPlayback.release(move this: godot.AudioStreamGeneratorPlayback) needs { godot.Engine } {
+    let AudioStreamGeneratorPlayback { parent } = move this
+    parent.release()
+}
+
+pub fn AudioStreamGeneratorPlayback.push_frame(this: godot.AudioStreamGeneratorPlayback, frame: godot.Vector2) -> bool needs { godot.Engine } {
+    let frame_words = frame.raw_words()
+    let engine_args: [u64; 1] = [frame_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1021, "AudioStreamGeneratorPlayback", "push_frame", 3975407249, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AudioStreamGeneratorPlayback.can_push_buffer(this: godot.AudioStreamGeneratorPlayback, amount: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [amount.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1022, "AudioStreamGeneratorPlayback", "can_push_buffer", 1116898809, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AudioStreamGeneratorPlayback.push_buffer(this: godot.AudioStreamGeneratorPlayback, frames: godot.PackedVector2Array) -> bool needs { godot.Engine } {
+    let frames_words = frames.raw_words()
+    let engine_args: [u64; 2] = [frames_words[0], frames_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1023, "AudioStreamGeneratorPlayback", "push_buffer", 1361156557, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AudioStreamGeneratorPlayback.get_frames_available(this: godot.AudioStreamGeneratorPlayback) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1024, "AudioStreamGeneratorPlayback", "get_frames_available", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AudioStreamGeneratorPlayback.get_skips(this: godot.AudioStreamGeneratorPlayback) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1025, "AudioStreamGeneratorPlayback", "get_skips", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AudioStreamGeneratorPlayback.clear_buffer(this: godot.AudioStreamGeneratorPlayback) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1026, "AudioStreamGeneratorPlayback", "clear_buffer", 3218959716, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

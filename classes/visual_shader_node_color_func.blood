@@ -1,0 +1,69 @@
+namespace godot
+
+pub linear struct VisualShaderNodeColorFunc { priv parent: godot.VisualShaderNode }
+
+impl godot.EngineObject for VisualShaderNodeColorFunc {
+    fn class_slot() -> u32 { 890 }
+    fn class_name() -> str { "VisualShaderNodeColorFunc" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> VisualShaderNodeColorFunc { godot.VisualShaderNodeColorFunc { parent: godot.VisualShaderNode { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for VisualShaderNodeColorFunc {
+    fn object_address(this: VisualShaderNodeColorFunc) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsVisualShaderNode for VisualShaderNodeColorFunc {}
+impl IsResource for VisualShaderNodeColorFunc {}
+
+pub fn VisualShaderNodeColorFunc.as_visual_shader_node(this: godot.VisualShaderNodeColorFunc) -> view godot.VisualShaderNode { this.parent }
+
+pub fn VisualShaderNodeColorFunc.as_resource(this: godot.VisualShaderNodeColorFunc) -> view godot.Resource { this.parent.parent }
+
+pub fn VisualShaderNodeColorFunc.as_ref_counted(this: godot.VisualShaderNodeColorFunc) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn VisualShaderNodeColorFunc.as_object(this: godot.VisualShaderNodeColorFunc) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn VisualShaderNodeColorFunc.is_null(this: godot.VisualShaderNodeColorFunc) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn VisualShaderNodeColorFunc.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeColorFunc) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn VisualShaderNodeColorFunc.new() -> godot.VisualShaderNodeColorFunc needs { godot.Engine } {
+    godot.VisualShaderNodeColorFunc.from_address(godot.Classes.create("VisualShaderNodeColorFunc"))
+}
+
+pub fn VisualShaderNodeColorFunc.retain(this: godot.VisualShaderNodeColorFunc) -> godot.VisualShaderNodeColorFunc needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.VisualShaderNodeColorFunc.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn VisualShaderNodeColorFunc.release(move this: godot.VisualShaderNodeColorFunc) needs { godot.Engine } {
+    let VisualShaderNodeColorFunc { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct VisualShaderNodeColorFunc.Function { pub value: i64 }
+
+pub const VisualShaderNodeColorFunc.FUNC_GRAYSCALE: godot.VisualShaderNodeColorFunc.Function = godot.VisualShaderNodeColorFunc.Function { value: 0 }
+pub const VisualShaderNodeColorFunc.FUNC_HSV2RGB: godot.VisualShaderNodeColorFunc.Function = godot.VisualShaderNodeColorFunc.Function { value: 1 }
+pub const VisualShaderNodeColorFunc.FUNC_RGB2HSV: godot.VisualShaderNodeColorFunc.Function = godot.VisualShaderNodeColorFunc.Function { value: 2 }
+pub const VisualShaderNodeColorFunc.FUNC_SEPIA: godot.VisualShaderNodeColorFunc.Function = godot.VisualShaderNodeColorFunc.Function { value: 3 }
+pub const VisualShaderNodeColorFunc.FUNC_LINEAR_TO_SRGB: godot.VisualShaderNodeColorFunc.Function = godot.VisualShaderNodeColorFunc.Function { value: 4 }
+pub const VisualShaderNodeColorFunc.FUNC_SRGB_TO_LINEAR: godot.VisualShaderNodeColorFunc.Function = godot.VisualShaderNodeColorFunc.Function { value: 5 }
+pub const VisualShaderNodeColorFunc.FUNC_MAX: godot.VisualShaderNodeColorFunc.Function = godot.VisualShaderNodeColorFunc.Function { value: 6 }
+
+pub fn VisualShaderNodeColorFunc.set_function(this: godot.VisualShaderNodeColorFunc, func: godot.VisualShaderNodeColorFunc.Function) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [func.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14677, "VisualShaderNodeColorFunc", "set_function", 3973396138, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShaderNodeColorFunc.get_function(this: godot.VisualShaderNodeColorFunc) -> godot.VisualShaderNodeColorFunc.Function needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14678, "VisualShaderNodeColorFunc", "get_function", 554863321, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.VisualShaderNodeColorFunc.Function { value: engine_ret[0].to_i64() }
+}

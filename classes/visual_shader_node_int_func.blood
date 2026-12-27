@@ -1,0 +1,67 @@
+namespace godot
+
+pub linear struct VisualShaderNodeIntFunc { priv parent: godot.VisualShaderNode }
+
+impl godot.EngineObject for VisualShaderNodeIntFunc {
+    fn class_slot() -> u32 { 918 }
+    fn class_name() -> str { "VisualShaderNodeIntFunc" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> VisualShaderNodeIntFunc { godot.VisualShaderNodeIntFunc { parent: godot.VisualShaderNode { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for VisualShaderNodeIntFunc {
+    fn object_address(this: VisualShaderNodeIntFunc) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsVisualShaderNode for VisualShaderNodeIntFunc {}
+impl IsResource for VisualShaderNodeIntFunc {}
+
+pub fn VisualShaderNodeIntFunc.as_visual_shader_node(this: godot.VisualShaderNodeIntFunc) -> view godot.VisualShaderNode { this.parent }
+
+pub fn VisualShaderNodeIntFunc.as_resource(this: godot.VisualShaderNodeIntFunc) -> view godot.Resource { this.parent.parent }
+
+pub fn VisualShaderNodeIntFunc.as_ref_counted(this: godot.VisualShaderNodeIntFunc) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn VisualShaderNodeIntFunc.as_object(this: godot.VisualShaderNodeIntFunc) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn VisualShaderNodeIntFunc.is_null(this: godot.VisualShaderNodeIntFunc) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn VisualShaderNodeIntFunc.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeIntFunc) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn VisualShaderNodeIntFunc.new() -> godot.VisualShaderNodeIntFunc needs { godot.Engine } {
+    godot.VisualShaderNodeIntFunc.from_address(godot.Classes.create("VisualShaderNodeIntFunc"))
+}
+
+pub fn VisualShaderNodeIntFunc.retain(this: godot.VisualShaderNodeIntFunc) -> godot.VisualShaderNodeIntFunc needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.VisualShaderNodeIntFunc.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn VisualShaderNodeIntFunc.release(move this: godot.VisualShaderNodeIntFunc) needs { godot.Engine } {
+    let VisualShaderNodeIntFunc { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct VisualShaderNodeIntFunc.Function { pub value: i64 }
+
+pub const VisualShaderNodeIntFunc.FUNC_ABS: godot.VisualShaderNodeIntFunc.Function = godot.VisualShaderNodeIntFunc.Function { value: 0 }
+pub const VisualShaderNodeIntFunc.FUNC_NEGATE: godot.VisualShaderNodeIntFunc.Function = godot.VisualShaderNodeIntFunc.Function { value: 1 }
+pub const VisualShaderNodeIntFunc.FUNC_SIGN: godot.VisualShaderNodeIntFunc.Function = godot.VisualShaderNodeIntFunc.Function { value: 2 }
+pub const VisualShaderNodeIntFunc.FUNC_BITWISE_NOT: godot.VisualShaderNodeIntFunc.Function = godot.VisualShaderNodeIntFunc.Function { value: 3 }
+pub const VisualShaderNodeIntFunc.FUNC_MAX: godot.VisualShaderNodeIntFunc.Function = godot.VisualShaderNodeIntFunc.Function { value: 4 }
+
+pub fn VisualShaderNodeIntFunc.set_function(this: godot.VisualShaderNodeIntFunc, func: godot.VisualShaderNodeIntFunc.Function) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [func.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14768, "VisualShaderNodeIntFunc", "set_function", 424195284, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn VisualShaderNodeIntFunc.get_function(this: godot.VisualShaderNodeIntFunc) -> godot.VisualShaderNodeIntFunc.Function needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14769, "VisualShaderNodeIntFunc", "get_function", 2753496911, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.VisualShaderNodeIntFunc.Function { value: engine_ret[0].to_i64() }
+}

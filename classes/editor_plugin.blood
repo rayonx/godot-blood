@@ -1,0 +1,594 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct EditorPlugin { priv pointer: u64 }
+
+impl godot.EngineObject for EditorPlugin {
+    fn class_slot() -> u32 { 243 }
+    fn class_name() -> str { "EditorPlugin" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> EditorPlugin { godot.EditorPlugin { pointer: address } }
+}
+
+impl godot.Handle for EditorPlugin {
+    fn object_address(this: EditorPlugin) -> u64 { this.pointer }
+}
+
+impl IsNode for EditorPlugin {}
+
+pub fn EditorPlugin.as_node(this: godot.EditorPlugin) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn EditorPlugin.as_object(this: godot.EditorPlugin) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn EditorPlugin.is_null(this: godot.EditorPlugin) -> bool { this.pointer == 0 }
+
+pub fn EditorPlugin.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorPlugin) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorPlugin.new() -> godot.EditorPlugin needs { godot.Engine } {
+    godot.EditorPlugin.from_address(godot.Classes.create("EditorPlugin"))
+}
+
+pub fn EditorPlugin.free(this: godot.EditorPlugin) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct EditorPlugin.CustomControlContainer { pub value: i64 }
+
+pub const EditorPlugin.CONTAINER_TOOLBAR: godot.EditorPlugin.CustomControlContainer = godot.EditorPlugin.CustomControlContainer { value: 0 }
+pub const EditorPlugin.CONTAINER_SPATIAL_EDITOR_MENU: godot.EditorPlugin.CustomControlContainer = godot.EditorPlugin.CustomControlContainer { value: 1 }
+pub const EditorPlugin.CONTAINER_SPATIAL_EDITOR_SIDE_LEFT: godot.EditorPlugin.CustomControlContainer = godot.EditorPlugin.CustomControlContainer { value: 2 }
+pub const EditorPlugin.CONTAINER_SPATIAL_EDITOR_SIDE_RIGHT: godot.EditorPlugin.CustomControlContainer = godot.EditorPlugin.CustomControlContainer { value: 3 }
+pub const EditorPlugin.CONTAINER_SPATIAL_EDITOR_BOTTOM: godot.EditorPlugin.CustomControlContainer = godot.EditorPlugin.CustomControlContainer { value: 4 }
+pub const EditorPlugin.CONTAINER_CANVAS_EDITOR_MENU: godot.EditorPlugin.CustomControlContainer = godot.EditorPlugin.CustomControlContainer { value: 5 }
+pub const EditorPlugin.CONTAINER_CANVAS_EDITOR_SIDE_LEFT: godot.EditorPlugin.CustomControlContainer = godot.EditorPlugin.CustomControlContainer { value: 6 }
+pub const EditorPlugin.CONTAINER_CANVAS_EDITOR_SIDE_RIGHT: godot.EditorPlugin.CustomControlContainer = godot.EditorPlugin.CustomControlContainer { value: 7 }
+pub const EditorPlugin.CONTAINER_CANVAS_EDITOR_BOTTOM: godot.EditorPlugin.CustomControlContainer = godot.EditorPlugin.CustomControlContainer { value: 8 }
+pub const EditorPlugin.CONTAINER_INSPECTOR_BOTTOM: godot.EditorPlugin.CustomControlContainer = godot.EditorPlugin.CustomControlContainer { value: 9 }
+pub const EditorPlugin.CONTAINER_PROJECT_SETTING_TAB_LEFT: godot.EditorPlugin.CustomControlContainer = godot.EditorPlugin.CustomControlContainer { value: 10 }
+pub const EditorPlugin.CONTAINER_PROJECT_SETTING_TAB_RIGHT: godot.EditorPlugin.CustomControlContainer = godot.EditorPlugin.CustomControlContainer { value: 11 }
+
+@derive(Copy, Eq)
+pub struct EditorPlugin.DockSlot { pub value: i64 }
+
+pub const EditorPlugin.DOCK_SLOT_NONE: godot.EditorPlugin.DockSlot = godot.EditorPlugin.DockSlot { value: -1 }
+pub const EditorPlugin.DOCK_SLOT_LEFT_UL: godot.EditorPlugin.DockSlot = godot.EditorPlugin.DockSlot { value: 0 }
+pub const EditorPlugin.DOCK_SLOT_LEFT_BL: godot.EditorPlugin.DockSlot = godot.EditorPlugin.DockSlot { value: 1 }
+pub const EditorPlugin.DOCK_SLOT_LEFT_UR: godot.EditorPlugin.DockSlot = godot.EditorPlugin.DockSlot { value: 2 }
+pub const EditorPlugin.DOCK_SLOT_LEFT_BR: godot.EditorPlugin.DockSlot = godot.EditorPlugin.DockSlot { value: 3 }
+pub const EditorPlugin.DOCK_SLOT_RIGHT_UL: godot.EditorPlugin.DockSlot = godot.EditorPlugin.DockSlot { value: 4 }
+pub const EditorPlugin.DOCK_SLOT_RIGHT_BL: godot.EditorPlugin.DockSlot = godot.EditorPlugin.DockSlot { value: 5 }
+pub const EditorPlugin.DOCK_SLOT_RIGHT_UR: godot.EditorPlugin.DockSlot = godot.EditorPlugin.DockSlot { value: 6 }
+pub const EditorPlugin.DOCK_SLOT_RIGHT_BR: godot.EditorPlugin.DockSlot = godot.EditorPlugin.DockSlot { value: 7 }
+pub const EditorPlugin.DOCK_SLOT_BOTTOM: godot.EditorPlugin.DockSlot = godot.EditorPlugin.DockSlot { value: 8 }
+pub const EditorPlugin.DOCK_SLOT_MAX: godot.EditorPlugin.DockSlot = godot.EditorPlugin.DockSlot { value: 9 }
+
+@derive(Copy, Eq)
+pub struct EditorPlugin.AfterGUIInput { pub value: i64 }
+
+pub const EditorPlugin.AFTER_GUI_INPUT_PASS: godot.EditorPlugin.AfterGUIInput = godot.EditorPlugin.AfterGUIInput { value: 0 }
+pub const EditorPlugin.AFTER_GUI_INPUT_STOP: godot.EditorPlugin.AfterGUIInput = godot.EditorPlugin.AfterGUIInput { value: 1 }
+pub const EditorPlugin.AFTER_GUI_INPUT_CUSTOM: godot.EditorPlugin.AfterGUIInput = godot.EditorPlugin.AfterGUIInput { value: 2 }
+
+pub fn EditorPlugin.add_dock<A: ?Discard + godot.Handle + godot.IsEditorDock>(this: godot.EditorPlugin, dock: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [dock.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3797, "EditorPlugin", "add_dock", 158651717, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.remove_dock<A: ?Discard + godot.Handle + godot.IsEditorDock>(this: godot.EditorPlugin, dock: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [dock.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3798, "EditorPlugin", "remove_dock", 158651717, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.add_control_to_container<B: ?Discard + godot.Handle + godot.IsControl>(this: godot.EditorPlugin, container: godot.EditorPlugin.CustomControlContainer, control: B) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [container.value.to_u64(), control.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3799, "EditorPlugin", "add_control_to_container", 3092750152, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.remove_control_from_container<B: ?Discard + godot.Handle + godot.IsControl>(this: godot.EditorPlugin, container: godot.EditorPlugin.CustomControlContainer, control: B) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [container.value.to_u64(), control.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3800, "EditorPlugin", "remove_control_from_container", 3092750152, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.add_tool_menu_item<A: ?Discard + godot.Text>(this: godot.EditorPlugin, name: A, callable: godot.Callable) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let callable_words = callable.raw_words()
+    let engine_args: [u64; 3] = [name_held.word(0), callable_words[0], callable_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3801, "EditorPlugin", "add_tool_menu_item", 2137474292, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.add_tool_submenu_item<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsPopupMenu>(this: godot.EditorPlugin, name: A, submenu: B) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [name_held.word(0), submenu.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3802, "EditorPlugin", "add_tool_submenu_item", 1019428915, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.remove_tool_menu_item<A: ?Discard + godot.Text>(this: godot.EditorPlugin, name: A) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3803, "EditorPlugin", "remove_tool_menu_item", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.get_export_as_menu(this: godot.EditorPlugin) -> godot.PopupMenu needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3804, "EditorPlugin", "get_export_as_menu", 1775878644, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.PopupMenu.from_address(engine_ret[0])
+}
+
+pub fn EditorPlugin.add_custom_type<A: ?Discard + godot.Text, B: ?Discard + godot.Text, C: ?Discard + godot.Handle + godot.IsScript, D: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.EditorPlugin, r#type: A, base: B, script: C, icon: D) needs { godot.Engine } {
+    let type_held = godot.Passed.text(4, r#type)
+    defer godot.Passed.drop(move type_held)
+    let base_held = godot.Passed.text(4, base)
+    defer godot.Passed.drop(move base_held)
+    let engine_args: [u64; 4] = [type_held.word(0), base_held.word(0), script.object_address(), icon.object_address()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3805, "EditorPlugin", "add_custom_type", 1986814599, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.remove_custom_type<A: ?Discard + godot.Text>(this: godot.EditorPlugin, r#type: A) needs { godot.Engine } {
+    let type_held = godot.Passed.text(4, r#type)
+    defer godot.Passed.drop(move type_held)
+    let engine_args: [u64; 1] = [type_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3806, "EditorPlugin", "remove_custom_type", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.add_control_to_dock<B: ?Discard + godot.Handle + godot.IsControl>(this: godot.EditorPlugin, slot: godot.EditorPlugin.DockSlot, control: B, shortcut: Option<view godot.Shortcut> = .None) needs { godot.Engine } {
+    let shortcut_address: u64 = if shortcut is .Some(given) { given.object_address() } else { 0 }
+    let engine_args: [u64; 3] = [slot.value.to_u64(), control.object_address(), shortcut_address]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3807, "EditorPlugin", "add_control_to_dock", 2994930786, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.remove_control_from_docks<A: ?Discard + godot.Handle + godot.IsControl>(this: godot.EditorPlugin, control: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [control.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3808, "EditorPlugin", "remove_control_from_docks", 1496901182, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.set_dock_tab_icon<A: ?Discard + godot.Handle + godot.IsControl, B: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.EditorPlugin, control: A, icon: B) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [control.object_address(), icon.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3809, "EditorPlugin", "set_dock_tab_icon", 3450529724, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.add_control_to_bottom_panel<A: ?Discard + godot.Handle + godot.IsControl, B: ?Discard + godot.Text>(this: godot.EditorPlugin, control: A, title: B, shortcut: Option<view godot.Shortcut> = .None) -> godot.Button needs { godot.Engine } {
+    let title_held = godot.Passed.text(4, title)
+    defer godot.Passed.drop(move title_held)
+    let shortcut_address: u64 = if shortcut is .Some(given) { given.object_address() } else { 0 }
+    let engine_args: [u64; 3] = [control.object_address(), title_held.word(0), shortcut_address]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3810, "EditorPlugin", "add_control_to_bottom_panel", 111032269, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Button.from_address(engine_ret[0])
+}
+
+pub fn EditorPlugin.remove_control_from_bottom_panel<A: ?Discard + godot.Handle + godot.IsControl>(this: godot.EditorPlugin, control: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [control.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3811, "EditorPlugin", "remove_control_from_bottom_panel", 1496901182, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.add_autoload_singleton<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.EditorPlugin, name: A, path: B) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 2] = [name_held.word(0), path_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3812, "EditorPlugin", "add_autoload_singleton", 3186203200, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.remove_autoload_singleton<A: ?Discard + godot.Text>(this: godot.EditorPlugin, name: A) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3813, "EditorPlugin", "remove_autoload_singleton", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.update_overlays(this: godot.EditorPlugin) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3814, "EditorPlugin", "update_overlays", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn EditorPlugin.make_bottom_panel_item_visible<A: ?Discard + godot.Handle + godot.IsControl>(this: godot.EditorPlugin, item: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [item.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3815, "EditorPlugin", "make_bottom_panel_item_visible", 1496901182, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.hide_bottom_panel(this: godot.EditorPlugin) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3816, "EditorPlugin", "hide_bottom_panel", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.get_undo_redo(this: godot.EditorPlugin) -> godot.EditorUndoRedoManager needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3817, "EditorPlugin", "get_undo_redo", 773492341, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.EditorUndoRedoManager.from_address(engine_ret[0])
+}
+
+pub fn EditorPlugin.add_undo_redo_inspector_hook_callback(this: godot.EditorPlugin, callable: godot.Callable) needs { godot.Engine } {
+    let callable_words = callable.raw_words()
+    let engine_args: [u64; 2] = [callable_words[0], callable_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3818, "EditorPlugin", "add_undo_redo_inspector_hook_callback", 1611583062, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.remove_undo_redo_inspector_hook_callback(this: godot.EditorPlugin, callable: godot.Callable) needs { godot.Engine } {
+    let callable_words = callable.raw_words()
+    let engine_args: [u64; 2] = [callable_words[0], callable_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3819, "EditorPlugin", "remove_undo_redo_inspector_hook_callback", 1611583062, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.queue_save_layout(this: godot.EditorPlugin) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3820, "EditorPlugin", "queue_save_layout", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.add_translation_parser_plugin<A: ?Discard + godot.Handle + godot.IsEditorTranslationParserPlugin>(this: godot.EditorPlugin, parser: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [parser.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3821, "EditorPlugin", "add_translation_parser_plugin", 3116463128, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.remove_translation_parser_plugin<A: ?Discard + godot.Handle + godot.IsEditorTranslationParserPlugin>(this: godot.EditorPlugin, parser: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [parser.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3822, "EditorPlugin", "remove_translation_parser_plugin", 3116463128, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.add_import_plugin<A: ?Discard + godot.Handle + godot.IsEditorImportPlugin>(this: godot.EditorPlugin, importer: A, first_priority: bool = false) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [importer.object_address(), if first_priority { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3823, "EditorPlugin", "add_import_plugin", 3113975762, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.remove_import_plugin<A: ?Discard + godot.Handle + godot.IsEditorImportPlugin>(this: godot.EditorPlugin, importer: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [importer.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3824, "EditorPlugin", "remove_import_plugin", 2312482773, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.add_scene_format_importer_plugin<A: ?Discard + godot.Handle + godot.IsEditorSceneFormatImporter>(this: godot.EditorPlugin, scene_format_importer: A, first_priority: bool = false) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [scene_format_importer.object_address(), if first_priority { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3825, "EditorPlugin", "add_scene_format_importer_plugin", 2764104752, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.remove_scene_format_importer_plugin<A: ?Discard + godot.Handle + godot.IsEditorSceneFormatImporter>(this: godot.EditorPlugin, scene_format_importer: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [scene_format_importer.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3826, "EditorPlugin", "remove_scene_format_importer_plugin", 2637776123, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.add_scene_post_import_plugin<A: ?Discard + godot.Handle + godot.IsEditorScenePostImportPlugin>(this: godot.EditorPlugin, scene_import_plugin: A, first_priority: bool = false) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [scene_import_plugin.object_address(), if first_priority { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3827, "EditorPlugin", "add_scene_post_import_plugin", 3492436322, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.remove_scene_post_import_plugin<A: ?Discard + godot.Handle + godot.IsEditorScenePostImportPlugin>(this: godot.EditorPlugin, scene_import_plugin: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [scene_import_plugin.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3828, "EditorPlugin", "remove_scene_post_import_plugin", 3045178206, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.add_export_plugin<A: ?Discard + godot.Handle + godot.IsEditorExportPlugin>(this: godot.EditorPlugin, plugin: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [plugin.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3829, "EditorPlugin", "add_export_plugin", 4095952207, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.remove_export_plugin<A: ?Discard + godot.Handle + godot.IsEditorExportPlugin>(this: godot.EditorPlugin, plugin: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [plugin.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3830, "EditorPlugin", "remove_export_plugin", 4095952207, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.add_export_platform<A: ?Discard + godot.Handle + godot.IsEditorExportPlatform>(this: godot.EditorPlugin, platform: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [platform.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3831, "EditorPlugin", "add_export_platform", 3431312373, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.remove_export_platform<A: ?Discard + godot.Handle + godot.IsEditorExportPlatform>(this: godot.EditorPlugin, platform: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [platform.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3832, "EditorPlugin", "remove_export_platform", 3431312373, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.add_node_3d_gizmo_plugin<A: ?Discard + godot.Handle + godot.IsEditorNode3DGizmoPlugin>(this: godot.EditorPlugin, plugin: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [plugin.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3833, "EditorPlugin", "add_node_3d_gizmo_plugin", 1541015022, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.remove_node_3d_gizmo_plugin<A: ?Discard + godot.Handle + godot.IsEditorNode3DGizmoPlugin>(this: godot.EditorPlugin, plugin: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [plugin.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3834, "EditorPlugin", "remove_node_3d_gizmo_plugin", 1541015022, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.add_inspector_plugin<A: ?Discard + godot.Handle + godot.IsEditorInspectorPlugin>(this: godot.EditorPlugin, plugin: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [plugin.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3835, "EditorPlugin", "add_inspector_plugin", 546395733, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.remove_inspector_plugin<A: ?Discard + godot.Handle + godot.IsEditorInspectorPlugin>(this: godot.EditorPlugin, plugin: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [plugin.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3836, "EditorPlugin", "remove_inspector_plugin", 546395733, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.add_resource_conversion_plugin<A: ?Discard + godot.Handle + godot.IsEditorResourceConversionPlugin>(this: godot.EditorPlugin, plugin: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [plugin.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3837, "EditorPlugin", "add_resource_conversion_plugin", 2124849111, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.remove_resource_conversion_plugin<A: ?Discard + godot.Handle + godot.IsEditorResourceConversionPlugin>(this: godot.EditorPlugin, plugin: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [plugin.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3838, "EditorPlugin", "remove_resource_conversion_plugin", 2124849111, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.set_input_event_forwarding_always_enabled(this: godot.EditorPlugin) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3839, "EditorPlugin", "set_input_event_forwarding_always_enabled", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.set_force_draw_over_forwarding_enabled(this: godot.EditorPlugin) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3840, "EditorPlugin", "set_force_draw_over_forwarding_enabled", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.add_context_menu_plugin<B: ?Discard + godot.Handle + godot.IsEditorContextMenuPlugin>(this: godot.EditorPlugin, slot: godot.EditorContextMenuPlugin.ContextMenuSlot, plugin: B) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [slot.value.to_u64(), plugin.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3841, "EditorPlugin", "add_context_menu_plugin", 1904221872, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.remove_context_menu_plugin<A: ?Discard + godot.Handle + godot.IsEditorContextMenuPlugin>(this: godot.EditorPlugin, plugin: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [plugin.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3842, "EditorPlugin", "remove_context_menu_plugin", 2281511854, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.get_editor_interface(this: godot.EditorPlugin) -> godot.EditorInterface needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3843, "EditorPlugin", "get_editor_interface", 4223731786, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.EditorInterface.from_address(engine_ret[0])
+}
+
+pub fn EditorPlugin.get_script_create_dialog(this: godot.EditorPlugin) -> godot.ScriptCreateDialog needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3844, "EditorPlugin", "get_script_create_dialog", 3121871482, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.ScriptCreateDialog.from_address(engine_ret[0])
+}
+
+pub fn EditorPlugin.add_debugger_plugin<A: ?Discard + godot.Handle + godot.IsEditorDebuggerPlugin>(this: godot.EditorPlugin, script: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [script.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3845, "EditorPlugin", "add_debugger_plugin", 3749880309, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.remove_debugger_plugin<A: ?Discard + godot.Handle + godot.IsEditorDebuggerPlugin>(this: godot.EditorPlugin, script: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [script.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3846, "EditorPlugin", "remove_debugger_plugin", 3749880309, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorPlugin.get_plugin_version(this: godot.EditorPlugin) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3847, "EditorPlugin", "get_plugin_version", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn EditorPlugin.on_forward_canvas_gui_input<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.InputEvent) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_forward_canvas_gui_input", 1062211774, 1, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.InputEvent>(0)
+        defer arg0.release()
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn EditorPlugin.on_forward_canvas_draw_over_viewport<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Control) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_forward_canvas_draw_over_viewport", 1496901182, 40, 0) { instance, call => body(mut instance, call.read_object<godot.Control>(0)) }
+}
+
+pub fn EditorPlugin.on_forward_canvas_force_draw_over_viewport<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Control) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_forward_canvas_force_draw_over_viewport", 1496901182, 40, 0) { instance, call => body(mut instance, call.read_object<godot.Control>(0)) }
+}
+
+pub fn EditorPlugin.on_forward_3d_gui_input<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Camera3D, godot.InputEvent) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_forward_3d_gui_input", 1018736637, 2, 0) { instance, call =>
+        let arg1 = call.read_ref<godot.InputEvent>(1)
+        defer arg1.release()
+        call.write(body(mut instance, call.read_object<godot.Camera3D>(0), arg1))
+    }
+}
+
+pub fn EditorPlugin.on_forward_3d_draw_over_viewport<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Control) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_forward_3d_draw_over_viewport", 1496901182, 40, 0) { instance, call => body(mut instance, call.read_object<godot.Control>(0)) }
+}
+
+pub fn EditorPlugin.on_forward_3d_force_draw_over_viewport<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Control) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_forward_3d_force_draw_over_viewport", 1496901182, 40, 0) { instance, call => body(mut instance, call.read_object<godot.Control>(0)) }
+}
+
+pub fn EditorPlugin.on_get_plugin_name<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_plugin_name", 201670096, 4, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorPlugin.on_get_plugin_icon<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Texture2D) needs { godot.Engine } {
+    class.bind_virtual("_get_plugin_icon", 3635182373, 24, 1) { instance, call =>
+        let result = body(mut instance)
+        call.write_ref(result)
+        result.release()
+    }
+}
+
+pub fn EditorPlugin.on_has_main_screen<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_has_main_screen", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorPlugin.on_make_visible<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, bool) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_make_visible", 2586408642, 40, 0) { instance, call => body(mut instance, call.read<bool>(0)) }
+}
+
+pub fn EditorPlugin.on_edit<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Object) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_edit", 3975164845, 40, 0) { instance, call => body(mut instance, call.read<godot.Object>(0)) }
+}
+
+pub fn EditorPlugin.on_handles<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Object) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_handles", 397768994, 1, 0) { instance, call => call.write(body(mut instance, call.read<godot.Object>(0))) }
+}
+
+pub fn EditorPlugin.on_get_state<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Dictionary) needs { godot.Engine } {
+    class.bind_virtual("_get_state", 3102165223, 27, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorPlugin.on_set_state<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Dictionary) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_set_state", 4155329257, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.Dictionary>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        body(mut instance, arg0)
+    }
+}
+
+pub fn EditorPlugin.on_clear<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_clear", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn EditorPlugin.on_get_unsaved_status<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_unsaved_status", 3135753539, 4, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn EditorPlugin.on_save_external_data<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_save_external_data", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn EditorPlugin.on_apply_changes<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_apply_changes", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn EditorPlugin.on_get_breakpoints<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.PackedStringArray) needs { godot.Engine } {
+    class.bind_virtual("_get_breakpoints", 1139954409, 34, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorPlugin.on_set_window_layout<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.ConfigFile) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_set_window_layout", 853519107, 40, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.ConfigFile>(0)
+        defer arg0.release()
+        body(mut instance, arg0)
+    }
+}
+
+pub fn EditorPlugin.on_get_window_layout<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.ConfigFile) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_get_window_layout", 853519107, 40, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.ConfigFile>(0)
+        defer arg0.release()
+        body(mut instance, arg0)
+    }
+}
+
+pub fn EditorPlugin.on_build<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_build", 2240911060, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorPlugin.on_run_scene<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, godot.PackedStringArray) -> godot.PackedStringArray) needs { godot.Engine } {
+    class.bind_virtual("_run_scene", 3911848509, 34, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg1 = call.read<godot.PackedStringArray>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        call.write(body(mut instance, arg0, arg1))
+    }
+}
+
+pub fn EditorPlugin.on_enable_plugin<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_enable_plugin", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn EditorPlugin.on_disable_plugin<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_disable_plugin", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}

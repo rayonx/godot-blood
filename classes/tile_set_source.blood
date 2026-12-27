@@ -1,0 +1,93 @@
+namespace godot
+
+pub linear struct TileSetSource { priv parent: godot.Resource }
+
+impl godot.EngineObject for TileSetSource {
+    fn class_slot() -> u32 { 842 }
+    fn class_name() -> str { "TileSetSource" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> TileSetSource { godot.TileSetSource { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for TileSetSource {
+    fn object_address(this: TileSetSource) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsTileSetSource {}
+
+impl IsTileSetSource for godot.Null {}
+
+impl IsTileSetSource for TileSetSource {}
+impl IsResource for TileSetSource {}
+
+pub fn TileSetSource.as_resource(this: godot.TileSetSource) -> view godot.Resource { this.parent }
+
+pub fn TileSetSource.as_ref_counted(this: godot.TileSetSource) -> view godot.RefCounted { this.parent.parent }
+
+pub fn TileSetSource.as_object(this: godot.TileSetSource) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn TileSetSource.is_null(this: godot.TileSetSource) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn TileSetSource.cast<T: ?Discard + godot.EngineObject>(this: godot.TileSetSource) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn TileSetSource.retain(this: godot.TileSetSource) -> godot.TileSetSource needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.TileSetSource.from_address(this.parent.parent.pointer)
+}
+
+pub fn TileSetSource.release(move this: godot.TileSetSource) needs { godot.Engine } {
+    let TileSetSource { parent } = move this
+    parent.release()
+}
+
+pub fn TileSetSource.get_tiles_count(this: godot.TileSetSource) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13886, "TileSetSource", "get_tiles_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileSetSource.get_tile_id(this: godot.TileSetSource, index: i64) -> godot.Vector2i needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13887, "TileSetSource", "get_tile_id", 880721226, this.parent.parent.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    godot.Vector2i.from_raw_words(engine_ret)
+}
+
+pub fn TileSetSource.has_tile(this: godot.TileSetSource, atlas_coords: godot.Vector2i) -> bool needs { godot.Engine } {
+    let atlas_coords_words = atlas_coords.raw_words()
+    let engine_args: [u64; 1] = [atlas_coords_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13888, "TileSetSource", "has_tile", 3900751641, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TileSetSource.get_alternative_tiles_count(this: godot.TileSetSource, atlas_coords: godot.Vector2i) -> i64 needs { godot.Engine } {
+    let atlas_coords_words = atlas_coords.raw_words()
+    let engine_args: [u64; 1] = [atlas_coords_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13889, "TileSetSource", "get_alternative_tiles_count", 2485466453, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileSetSource.get_alternative_tile_id(this: godot.TileSetSource, atlas_coords: godot.Vector2i, index: i64) -> i64 needs { godot.Engine } {
+    let atlas_coords_words = atlas_coords.raw_words()
+    let engine_args: [u64; 2] = [atlas_coords_words[0], index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13890, "TileSetSource", "get_alternative_tile_id", 89881719, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TileSetSource.has_alternative_tile(this: godot.TileSetSource, atlas_coords: godot.Vector2i, alternative_tile: i64) -> bool needs { godot.Engine } {
+    let atlas_coords_words = atlas_coords.raw_words()
+    let engine_args: [u64; 2] = [atlas_coords_words[0], alternative_tile.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13891, "TileSetSource", "has_alternative_tile", 1073731340, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

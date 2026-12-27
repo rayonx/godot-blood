@@ -1,0 +1,440 @@
+namespace godot
+
+pub linear struct EditorExportPlugin { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for EditorExportPlugin {
+    fn class_slot() -> u32 { 229 }
+    fn class_name() -> str { "EditorExportPlugin" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> EditorExportPlugin { godot.EditorExportPlugin { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for EditorExportPlugin {
+    fn object_address(this: EditorExportPlugin) -> u64 { this.parent.pointer }
+}
+
+pub trait IsEditorExportPlugin {}
+
+impl IsEditorExportPlugin for godot.Null {}
+
+impl IsEditorExportPlugin for EditorExportPlugin {}
+
+pub fn EditorExportPlugin.as_ref_counted(this: godot.EditorExportPlugin) -> view godot.RefCounted { this.parent }
+
+pub fn EditorExportPlugin.as_object(this: godot.EditorExportPlugin) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn EditorExportPlugin.is_null(this: godot.EditorExportPlugin) -> bool { this.parent.pointer == 0 }
+
+pub fn EditorExportPlugin.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorExportPlugin) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorExportPlugin.new() -> godot.EditorExportPlugin needs { godot.Engine } {
+    godot.EditorExportPlugin.from_address(godot.Classes.create("EditorExportPlugin"))
+}
+
+pub fn EditorExportPlugin.retain(this: godot.EditorExportPlugin) -> godot.EditorExportPlugin needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.EditorExportPlugin.from_address(this.parent.pointer)
+}
+
+pub fn EditorExportPlugin.release(move this: godot.EditorExportPlugin) needs { godot.Engine } {
+    let EditorExportPlugin { parent } = move this
+    parent.release()
+}
+
+pub fn EditorExportPlugin.add_shared_object<A: ?Discard + godot.Text, C: ?Discard + godot.Text>(this: godot.EditorExportPlugin, path: A, tags: godot.PackedStringArray, target: C) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let tags_words = tags.raw_words()
+    let target_held = godot.Passed.text(4, target)
+    defer godot.Passed.drop(move target_held)
+    let engine_args: [u64; 4] = [path_held.word(0), tags_words[0], tags_words[1], target_held.word(0)]
+    let engine_offsets: [u32; 3] = [0, 1, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3606, "EditorExportPlugin", "add_shared_object", 3098291045, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorExportPlugin.add_file<A: ?Discard + godot.Text>(this: godot.EditorExportPlugin, path: A, file: godot.PackedByteArray, remap: bool) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let file_words = file.raw_words()
+    let engine_args: [u64; 4] = [path_held.word(0), file_words[0], file_words[1], if remap { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3607, "EditorExportPlugin", "add_file", 527928637, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorExportPlugin.add_apple_embedded_platform_project_static_lib<A: ?Discard + godot.Text>(this: godot.EditorExportPlugin, path: A) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3608, "EditorExportPlugin", "add_apple_embedded_platform_project_static_lib", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorExportPlugin.add_apple_embedded_platform_framework<A: ?Discard + godot.Text>(this: godot.EditorExportPlugin, path: A) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3609, "EditorExportPlugin", "add_apple_embedded_platform_framework", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorExportPlugin.add_apple_embedded_platform_embedded_framework<A: ?Discard + godot.Text>(this: godot.EditorExportPlugin, path: A) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3610, "EditorExportPlugin", "add_apple_embedded_platform_embedded_framework", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorExportPlugin.add_apple_embedded_platform_plist_content<A: ?Discard + godot.Text>(this: godot.EditorExportPlugin, plist_content: A) needs { godot.Engine } {
+    let plist_content_held = godot.Passed.text(4, plist_content)
+    defer godot.Passed.drop(move plist_content_held)
+    let engine_args: [u64; 1] = [plist_content_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3611, "EditorExportPlugin", "add_apple_embedded_platform_plist_content", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorExportPlugin.add_apple_embedded_platform_linker_flags<A: ?Discard + godot.Text>(this: godot.EditorExportPlugin, flags: A) needs { godot.Engine } {
+    let flags_held = godot.Passed.text(4, flags)
+    defer godot.Passed.drop(move flags_held)
+    let engine_args: [u64; 1] = [flags_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3612, "EditorExportPlugin", "add_apple_embedded_platform_linker_flags", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorExportPlugin.add_apple_embedded_platform_bundle_file<A: ?Discard + godot.Text>(this: godot.EditorExportPlugin, path: A) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3613, "EditorExportPlugin", "add_apple_embedded_platform_bundle_file", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorExportPlugin.add_apple_embedded_platform_cpp_code<A: ?Discard + godot.Text>(this: godot.EditorExportPlugin, code: A) needs { godot.Engine } {
+    let code_held = godot.Passed.text(4, code)
+    defer godot.Passed.drop(move code_held)
+    let engine_args: [u64; 1] = [code_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3614, "EditorExportPlugin", "add_apple_embedded_platform_cpp_code", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorExportPlugin.add_ios_project_static_lib<A: ?Discard + godot.Text>(this: godot.EditorExportPlugin, path: A) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3615, "EditorExportPlugin", "add_ios_project_static_lib", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorExportPlugin.add_ios_framework<A: ?Discard + godot.Text>(this: godot.EditorExportPlugin, path: A) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3616, "EditorExportPlugin", "add_ios_framework", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorExportPlugin.add_ios_embedded_framework<A: ?Discard + godot.Text>(this: godot.EditorExportPlugin, path: A) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3617, "EditorExportPlugin", "add_ios_embedded_framework", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorExportPlugin.add_ios_plist_content<A: ?Discard + godot.Text>(this: godot.EditorExportPlugin, plist_content: A) needs { godot.Engine } {
+    let plist_content_held = godot.Passed.text(4, plist_content)
+    defer godot.Passed.drop(move plist_content_held)
+    let engine_args: [u64; 1] = [plist_content_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3618, "EditorExportPlugin", "add_ios_plist_content", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorExportPlugin.add_ios_linker_flags<A: ?Discard + godot.Text>(this: godot.EditorExportPlugin, flags: A) needs { godot.Engine } {
+    let flags_held = godot.Passed.text(4, flags)
+    defer godot.Passed.drop(move flags_held)
+    let engine_args: [u64; 1] = [flags_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3619, "EditorExportPlugin", "add_ios_linker_flags", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorExportPlugin.add_ios_bundle_file<A: ?Discard + godot.Text>(this: godot.EditorExportPlugin, path: A) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3620, "EditorExportPlugin", "add_ios_bundle_file", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorExportPlugin.add_ios_cpp_code<A: ?Discard + godot.Text>(this: godot.EditorExportPlugin, code: A) needs { godot.Engine } {
+    let code_held = godot.Passed.text(4, code)
+    defer godot.Passed.drop(move code_held)
+    let engine_args: [u64; 1] = [code_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3621, "EditorExportPlugin", "add_ios_cpp_code", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorExportPlugin.add_macos_plugin_file<A: ?Discard + godot.Text>(this: godot.EditorExportPlugin, path: A) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3622, "EditorExportPlugin", "add_macos_plugin_file", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorExportPlugin.skip(this: godot.EditorExportPlugin) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3623, "EditorExportPlugin", "skip", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorExportPlugin.get_option<A: ?Discard + godot.Text>(this: godot.EditorExportPlugin, name: A) -> godot.Variant needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(3624, "EditorExportPlugin", "get_option", 2760726917, this.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn EditorExportPlugin.get_export_preset(this: godot.EditorExportPlugin) -> godot.EditorExportPreset needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3625, "EditorExportPlugin", "get_export_preset", 1610607222, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.EditorExportPreset.from_address(engine_ret[0])
+}
+
+pub fn EditorExportPlugin.get_export_platform(this: godot.EditorExportPlugin) -> godot.EditorExportPlatform needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3626, "EditorExportPlugin", "get_export_platform", 282254641, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.EditorExportPlatform.from_address(engine_ret[0])
+}
+
+pub fn EditorExportPlugin.on_export_file<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, godot.GString, godot.PackedStringArray) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_export_file", 3533781844, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg1 = call.read<godot.GString>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        let arg2 = call.read<godot.PackedStringArray>(2)
+        defer godot.VirtualCall.drop(move arg2)
+        body(mut instance, arg0, arg1, arg2)
+    }
+}
+
+pub fn EditorExportPlugin.on_export_begin<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.PackedStringArray, bool, godot.GString, i64) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_export_begin", 2765511433, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.PackedStringArray>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg2 = call.read<godot.GString>(2)
+        defer godot.VirtualCall.drop(move arg2)
+        body(mut instance, arg0, call.read<bool>(1), arg2, call.read<i64>(3))
+    }
+}
+
+pub fn EditorExportPlugin.on_export_end<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_export_end", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn EditorExportPlugin.on_end_generate_apple_embedded_project<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, bool) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_end_generate_apple_embedded_project", 2678287736, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        body(mut instance, arg0, call.read<bool>(1))
+    }
+}
+
+pub fn EditorExportPlugin.on_begin_customize_resources<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorExportPlatform, godot.PackedStringArray) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_begin_customize_resources", 1312023292, 1, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorExportPlatform>(0)
+        defer arg0.release()
+        let arg1 = call.read<godot.PackedStringArray>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        call.write(body(mut instance, arg0, arg1))
+    }
+}
+
+pub fn EditorExportPlugin.on_customize_resource<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Resource, godot.GString) -> godot.Resource) needs { godot.Engine } {
+    class.bind_virtual("_customize_resource", 307917495, 24, 1) { instance, call =>
+        let arg0 = call.read_ref<godot.Resource>(0)
+        defer arg0.release()
+        let arg1 = call.read<godot.GString>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        let result = body(mut instance, arg0, arg1)
+        call.write_ref(result)
+        result.release()
+    }
+}
+
+pub fn EditorExportPlugin.on_begin_customize_scenes<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorExportPlatform, godot.PackedStringArray) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_begin_customize_scenes", 1312023292, 1, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorExportPlatform>(0)
+        defer arg0.release()
+        let arg1 = call.read<godot.PackedStringArray>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        call.write(body(mut instance, arg0, arg1))
+    }
+}
+
+pub fn EditorExportPlugin.on_customize_scene<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Node, godot.GString) -> godot.Node) needs { godot.Engine } {
+    class.bind_virtual("_customize_scene", 498701822, 24, 0) { instance, call =>
+        let arg1 = call.read<godot.GString>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        call.write_object(body(mut instance, call.read_object<godot.Node>(0), arg1))
+    }
+}
+
+pub fn EditorExportPlugin.on_get_customization_configuration_hash<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_customization_configuration_hash", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorExportPlugin.on_end_customize_scenes<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_end_customize_scenes", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn EditorExportPlugin.on_end_customize_resources<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_end_customize_resources", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn EditorExportPlugin.on_get_export_options<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorExportPlatform) -> godot.Array) needs { godot.Engine } {
+    class.bind_virtual("_get_export_options", 488349689, 28, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorExportPlatform>(0)
+        defer arg0.release()
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn EditorExportPlugin.on_get_export_options_overrides<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorExportPlatform) -> godot.Dictionary) needs { godot.Engine } {
+    class.bind_virtual("_get_export_options_overrides", 2837326714, 27, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorExportPlatform>(0)
+        defer arg0.release()
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn EditorExportPlugin.on_should_update_export_options<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorExportPlatform) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_should_update_export_options", 1866233299, 1, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorExportPlatform>(0)
+        defer arg0.release()
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn EditorExportPlugin.on_get_export_option_visibility<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorExportPlatform, godot.GString) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_get_export_option_visibility", 3537301980, 1, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorExportPlatform>(0)
+        defer arg0.release()
+        let arg1 = call.read<godot.GString>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        call.write(body(mut instance, arg0, arg1))
+    }
+}
+
+pub fn EditorExportPlugin.on_get_export_option_warning<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorExportPlatform, godot.GString) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_export_option_warning", 3340251247, 4, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorExportPlatform>(0)
+        defer arg0.release()
+        let arg1 = call.read<godot.GString>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        call.write(body(mut instance, arg0, arg1))
+    }
+}
+
+pub fn EditorExportPlugin.on_get_export_features<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorExportPlatform, bool) -> godot.PackedStringArray) needs { godot.Engine } {
+    class.bind_virtual("_get_export_features", 1057664154, 34, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorExportPlatform>(0)
+        defer arg0.release()
+        call.write(body(mut instance, arg0, call.read<bool>(1)))
+    }
+}
+
+pub fn EditorExportPlugin.on_get_name<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_name", 201670096, 4, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorExportPlugin.on_supports_platform<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorExportPlatform) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_supports_platform", 1866233299, 1, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorExportPlatform>(0)
+        defer arg0.release()
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn EditorExportPlugin.on_get_android_dependencies<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorExportPlatform, bool) -> godot.PackedStringArray) needs { godot.Engine } {
+    class.bind_virtual("_get_android_dependencies", 1057664154, 34, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorExportPlatform>(0)
+        defer arg0.release()
+        call.write(body(mut instance, arg0, call.read<bool>(1)))
+    }
+}
+
+pub fn EditorExportPlugin.on_get_android_dependencies_maven_repos<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorExportPlatform, bool) -> godot.PackedStringArray) needs { godot.Engine } {
+    class.bind_virtual("_get_android_dependencies_maven_repos", 1057664154, 34, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorExportPlatform>(0)
+        defer arg0.release()
+        call.write(body(mut instance, arg0, call.read<bool>(1)))
+    }
+}
+
+pub fn EditorExportPlugin.on_get_android_libraries<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorExportPlatform, bool) -> godot.PackedStringArray) needs { godot.Engine } {
+    class.bind_virtual("_get_android_libraries", 1057664154, 34, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorExportPlatform>(0)
+        defer arg0.release()
+        call.write(body(mut instance, arg0, call.read<bool>(1)))
+    }
+}
+
+pub fn EditorExportPlugin.on_get_android_manifest_activity_element_contents<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorExportPlatform, bool) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_android_manifest_activity_element_contents", 4013372917, 4, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorExportPlatform>(0)
+        defer arg0.release()
+        call.write(body(mut instance, arg0, call.read<bool>(1)))
+    }
+}
+
+pub fn EditorExportPlugin.on_get_android_manifest_application_element_contents<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorExportPlatform, bool) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_android_manifest_application_element_contents", 4013372917, 4, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorExportPlatform>(0)
+        defer arg0.release()
+        call.write(body(mut instance, arg0, call.read<bool>(1)))
+    }
+}
+
+pub fn EditorExportPlugin.on_get_android_manifest_element_contents<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorExportPlatform, bool) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_android_manifest_element_contents", 4013372917, 4, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorExportPlatform>(0)
+        defer arg0.release()
+        call.write(body(mut instance, arg0, call.read<bool>(1)))
+    }
+}
+
+pub fn EditorExportPlugin.on_update_android_prebuilt_manifest<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.EditorExportPlatform, godot.PackedByteArray) -> godot.PackedByteArray) needs { godot.Engine } {
+    class.bind_virtual("_update_android_prebuilt_manifest", 3304965187, 29, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.EditorExportPlatform>(0)
+        defer arg0.release()
+        let arg1 = call.read<godot.PackedByteArray>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        call.write(body(mut instance, arg0, arg1))
+    }
+}

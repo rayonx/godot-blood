@@ -1,0 +1,90 @@
+namespace godot
+
+pub linear struct AudioStreamSynchronized { priv parent: godot.AudioStream }
+
+impl godot.EngineObject for AudioStreamSynchronized {
+    fn class_slot() -> u32 { 101 }
+    fn class_name() -> str { "AudioStreamSynchronized" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioStreamSynchronized { godot.AudioStreamSynchronized { parent: godot.AudioStream { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for AudioStreamSynchronized {
+    fn object_address(this: AudioStreamSynchronized) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsAudioStream for AudioStreamSynchronized {}
+impl IsResource for AudioStreamSynchronized {}
+
+pub fn AudioStreamSynchronized.as_audio_stream(this: godot.AudioStreamSynchronized) -> view godot.AudioStream { this.parent }
+
+pub fn AudioStreamSynchronized.as_resource(this: godot.AudioStreamSynchronized) -> view godot.Resource { this.parent.parent }
+
+pub fn AudioStreamSynchronized.as_ref_counted(this: godot.AudioStreamSynchronized) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn AudioStreamSynchronized.as_object(this: godot.AudioStreamSynchronized) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn AudioStreamSynchronized.is_null(this: godot.AudioStreamSynchronized) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn AudioStreamSynchronized.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioStreamSynchronized) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioStreamSynchronized.new() -> godot.AudioStreamSynchronized needs { godot.Engine } {
+    godot.AudioStreamSynchronized.from_address(godot.Classes.create("AudioStreamSynchronized"))
+}
+
+pub fn AudioStreamSynchronized.retain(this: godot.AudioStreamSynchronized) -> godot.AudioStreamSynchronized needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.AudioStreamSynchronized.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn AudioStreamSynchronized.release(move this: godot.AudioStreamSynchronized) needs { godot.Engine } {
+    let AudioStreamSynchronized { parent } = move this
+    parent.release()
+}
+
+pub const AudioStreamSynchronized.MAX_STREAMS: i64 = 32
+
+pub fn AudioStreamSynchronized.set_stream_count(this: godot.AudioStreamSynchronized, stream_count: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [stream_count.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1240, "AudioStreamSynchronized", "set_stream_count", 1286410249, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamSynchronized.get_stream_count(this: godot.AudioStreamSynchronized) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1241, "AudioStreamSynchronized", "get_stream_count", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AudioStreamSynchronized.set_sync_stream<B: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamSynchronized, stream_index: i64, audio_stream: B) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [stream_index.to_u64(), audio_stream.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1242, "AudioStreamSynchronized", "set_sync_stream", 111075094, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamSynchronized.get_sync_stream(this: godot.AudioStreamSynchronized, stream_index: i64) -> godot.AudioStream needs { godot.Engine } {
+    let engine_args: [u64; 1] = [stream_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1243, "AudioStreamSynchronized", "get_sync_stream", 2739380747, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.AudioStream.from_address(engine_ret[0])
+}
+
+pub fn AudioStreamSynchronized.set_sync_stream_volume(this: godot.AudioStreamSynchronized, stream_index: i64, volume_db: f64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [stream_index.to_u64(), volume_db.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1244, "AudioStreamSynchronized", "set_sync_stream_volume", 1602489585, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamSynchronized.get_sync_stream_volume(this: godot.AudioStreamSynchronized, stream_index: i64) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [stream_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1245, "AudioStreamSynchronized", "get_sync_stream_volume", 2339986948, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}

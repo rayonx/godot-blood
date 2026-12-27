@@ -1,0 +1,64 @@
+namespace godot
+
+pub linear struct TCPServer { priv parent: godot.SocketServer }
+
+impl godot.EngineObject for TCPServer {
+    fn class_slot() -> u32 { 805 }
+    fn class_name() -> str { "TCPServer" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> TCPServer { godot.TCPServer { parent: godot.SocketServer { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for TCPServer {
+    fn object_address(this: TCPServer) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn TCPServer.as_socket_server(this: godot.TCPServer) -> view godot.SocketServer { this.parent }
+
+pub fn TCPServer.as_ref_counted(this: godot.TCPServer) -> view godot.RefCounted { this.parent.parent }
+
+pub fn TCPServer.as_object(this: godot.TCPServer) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn TCPServer.is_null(this: godot.TCPServer) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn TCPServer.cast<T: ?Discard + godot.EngineObject>(this: godot.TCPServer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn TCPServer.new() -> godot.TCPServer needs { godot.Engine } {
+    godot.TCPServer.from_address(godot.Classes.create("TCPServer"))
+}
+
+pub fn TCPServer.retain(this: godot.TCPServer) -> godot.TCPServer needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.TCPServer.from_address(this.parent.parent.pointer)
+}
+
+pub fn TCPServer.release(move this: godot.TCPServer) needs { godot.Engine } {
+    let TCPServer { parent } = move this
+    parent.release()
+}
+
+pub fn TCPServer.listen(this: godot.TCPServer, port: i64, bind_address: str = "*") -> godot.Error needs { godot.Engine } {
+    let bind_address_held = godot.Passed.text(4, bind_address)
+    defer godot.Passed.drop(move bind_address_held)
+    let engine_args: [u64; 2] = [port.to_u64(), bind_address_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12626, "TCPServer", "listen", 3167955072, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn TCPServer.get_local_port(this: godot.TCPServer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12627, "TCPServer", "get_local_port", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TCPServer.take_connection(this: godot.TCPServer) -> godot.StreamPeerTCP needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12628, "TCPServer", "take_connection", 30545006, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.StreamPeerTCP.from_address(engine_ret[0])
+}

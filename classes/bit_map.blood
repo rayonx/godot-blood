@@ -1,0 +1,149 @@
+namespace godot
+
+pub linear struct BitMap { priv parent: godot.Resource }
+
+impl godot.EngineObject for BitMap {
+    fn class_slot() -> u32 { 107 }
+    fn class_name() -> str { "BitMap" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> BitMap { godot.BitMap { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for BitMap {
+    fn object_address(this: BitMap) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsBitMap {}
+
+impl IsBitMap for godot.Null {}
+
+impl IsBitMap for BitMap {}
+impl IsResource for BitMap {}
+
+pub fn BitMap.as_resource(this: godot.BitMap) -> view godot.Resource { this.parent }
+
+pub fn BitMap.as_ref_counted(this: godot.BitMap) -> view godot.RefCounted { this.parent.parent }
+
+pub fn BitMap.as_object(this: godot.BitMap) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn BitMap.is_null(this: godot.BitMap) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn BitMap.cast<T: ?Discard + godot.EngineObject>(this: godot.BitMap) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn BitMap.new() -> godot.BitMap needs { godot.Engine } {
+    godot.BitMap.from_address(godot.Classes.create("BitMap"))
+}
+
+pub fn BitMap.retain(this: godot.BitMap) -> godot.BitMap needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.BitMap.from_address(this.parent.parent.pointer)
+}
+
+pub fn BitMap.release(move this: godot.BitMap) needs { godot.Engine } {
+    let BitMap { parent } = move this
+    parent.release()
+}
+
+pub fn BitMap.create(this: godot.BitMap, size: godot.Vector2i) needs { godot.Engine } {
+    let size_words = size.raw_words()
+    let engine_args: [u64; 1] = [size_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1447, "BitMap", "create", 1130785943, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BitMap.create_from_image_alpha<A: ?Discard + godot.Handle + godot.IsImage>(this: godot.BitMap, image: A, threshold: f64 = 0.1) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [image.object_address(), threshold.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1448, "BitMap", "create_from_image_alpha", 106271684, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BitMap.set_bitv(this: godot.BitMap, position: godot.Vector2i, bit: bool) needs { godot.Engine } {
+    let position_words = position.raw_words()
+    let engine_args: [u64; 2] = [position_words[0], if bit { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1449, "BitMap", "set_bitv", 4153096796, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BitMap.set_bit(this: godot.BitMap, x: i64, y: i64, bit: bool) needs { godot.Engine } {
+    let engine_args: [u64; 3] = [x.to_u64(), y.to_u64(), if bit { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1450, "BitMap", "set_bit", 1383440665, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BitMap.get_bitv(this: godot.BitMap, position: godot.Vector2i) -> bool needs { godot.Engine } {
+    let position_words = position.raw_words()
+    let engine_args: [u64; 1] = [position_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1451, "BitMap", "get_bitv", 3900751641, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn BitMap.get_bit(this: godot.BitMap, x: i64, y: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 2] = [x.to_u64(), y.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1452, "BitMap", "get_bit", 2522259332, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn BitMap.set_bit_rect(this: godot.BitMap, rect: godot.Rect2i, bit: bool) needs { godot.Engine } {
+    let rect_words = rect.raw_words()
+    let engine_args: [u64; 3] = [rect_words[0], rect_words[1], if bit { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1453, "BitMap", "set_bit_rect", 472162941, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BitMap.get_true_bit_count(this: godot.BitMap) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1454, "BitMap", "get_true_bit_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn BitMap.get_size(this: godot.BitMap) -> godot.Vector2i needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1455, "BitMap", "get_size", 3690982128, this.parent.parent.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    godot.Vector2i.from_raw_words(engine_ret)
+}
+
+pub fn BitMap.resize(this: godot.BitMap, new_size: godot.Vector2i) needs { godot.Engine } {
+    let new_size_words = new_size.raw_words()
+    let engine_args: [u64; 1] = [new_size_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1456, "BitMap", "resize", 1130785943, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BitMap.grow_mask(this: godot.BitMap, pixels: i64, rect: godot.Rect2i) needs { godot.Engine } {
+    let rect_words = rect.raw_words()
+    let engine_args: [u64; 3] = [pixels.to_u64(), rect_words[0], rect_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1457, "BitMap", "grow_mask", 3317281434, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BitMap.convert_to_image(this: godot.BitMap) -> godot.Image needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1458, "BitMap", "convert_to_image", 4190603485, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Image.from_address(engine_ret[0])
+}
+
+pub fn BitMap.opaque_to_polygons(this: godot.BitMap, rect: godot.Rect2i, epsilon: f64 = 2.0) -> godot.Array needs { godot.Engine } {
+    let rect_words = rect.raw_words()
+    let engine_args: [u64; 3] = [rect_words[0], rect_words[1], epsilon.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1459, "BitMap", "opaque_to_polygons", 48478126, this.parent.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}

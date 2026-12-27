@@ -1,0 +1,108 @@
+namespace godot
+
+pub linear struct EditorInspectorPlugin { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for EditorInspectorPlugin {
+    fn class_slot() -> u32 { 238 }
+    fn class_name() -> str { "EditorInspectorPlugin" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> EditorInspectorPlugin { godot.EditorInspectorPlugin { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for EditorInspectorPlugin {
+    fn object_address(this: EditorInspectorPlugin) -> u64 { this.parent.pointer }
+}
+
+pub trait IsEditorInspectorPlugin {}
+
+impl IsEditorInspectorPlugin for godot.Null {}
+
+impl IsEditorInspectorPlugin for EditorInspectorPlugin {}
+
+pub fn EditorInspectorPlugin.as_ref_counted(this: godot.EditorInspectorPlugin) -> view godot.RefCounted { this.parent }
+
+pub fn EditorInspectorPlugin.as_object(this: godot.EditorInspectorPlugin) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn EditorInspectorPlugin.is_null(this: godot.EditorInspectorPlugin) -> bool { this.parent.pointer == 0 }
+
+pub fn EditorInspectorPlugin.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorInspectorPlugin) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorInspectorPlugin.new() -> godot.EditorInspectorPlugin needs { godot.Engine } {
+    godot.EditorInspectorPlugin.from_address(godot.Classes.create("EditorInspectorPlugin"))
+}
+
+pub fn EditorInspectorPlugin.retain(this: godot.EditorInspectorPlugin) -> godot.EditorInspectorPlugin needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.EditorInspectorPlugin.from_address(this.parent.pointer)
+}
+
+pub fn EditorInspectorPlugin.release(move this: godot.EditorInspectorPlugin) needs { godot.Engine } {
+    let EditorInspectorPlugin { parent } = move this
+    parent.release()
+}
+
+pub fn EditorInspectorPlugin.add_custom_control<A: ?Discard + godot.Handle + godot.IsControl>(this: godot.EditorInspectorPlugin, control: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [control.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3699, "EditorInspectorPlugin", "add_custom_control", 1496901182, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInspectorPlugin.add_property_editor<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsControl>(this: godot.EditorInspectorPlugin, property: A, editor: B, add_to_end: bool = false, label: str = "") needs { godot.Engine } {
+    let property_held = godot.Passed.text(4, property)
+    defer godot.Passed.drop(move property_held)
+    let label_held = godot.Passed.text(4, label)
+    defer godot.Passed.drop(move label_held)
+    let engine_args: [u64; 4] = [property_held.word(0), editor.object_address(), if add_to_end { 1 } else { 0 }, label_held.word(0)]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3700, "EditorInspectorPlugin", "add_property_editor", 2042698479, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInspectorPlugin.add_property_editor_for_multiple_properties<A: ?Discard + godot.Text, C: ?Discard + godot.Handle + godot.IsControl>(this: godot.EditorInspectorPlugin, label: A, properties: godot.PackedStringArray, editor: C) needs { godot.Engine } {
+    let label_held = godot.Passed.text(4, label)
+    defer godot.Passed.drop(move label_held)
+    let properties_words = properties.raw_words()
+    let engine_args: [u64; 4] = [label_held.word(0), properties_words[0], properties_words[1], editor.object_address()]
+    let engine_offsets: [u32; 3] = [0, 1, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3701, "EditorInspectorPlugin", "add_property_editor_for_multiple_properties", 788598683, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInspectorPlugin.on_can_handle<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Object) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_can_handle", 397768994, 1, 0) { instance, call => call.write(body(mut instance, call.read<godot.Object>(0))) }
+}
+
+pub fn EditorInspectorPlugin.on_parse_begin<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Object) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_parse_begin", 3975164845, 40, 0) { instance, call => body(mut instance, call.read<godot.Object>(0)) }
+}
+
+pub fn EditorInspectorPlugin.on_parse_category<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Object, godot.GString) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_parse_category", 357144787, 40, 0) { instance, call =>
+        let arg1 = call.read<godot.GString>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        body(mut instance, call.read<godot.Object>(0), arg1)
+    }
+}
+
+pub fn EditorInspectorPlugin.on_parse_group<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Object, godot.GString) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_parse_group", 357144787, 40, 0) { instance, call =>
+        let arg1 = call.read<godot.GString>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        body(mut instance, call.read<godot.Object>(0), arg1)
+    }
+}
+
+pub fn EditorInspectorPlugin.on_parse_property<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Object, godot.Variant.Type, godot.GString, godot.PropertyHint, godot.GString, godot.PropertyUsageFlags, bool) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_parse_property", 1087679910, 1, 0) { instance, call =>
+        let arg2 = call.read<godot.GString>(2)
+        defer godot.VirtualCall.drop(move arg2)
+        let arg4 = call.read<godot.GString>(4)
+        defer godot.VirtualCall.drop(move arg4)
+        call.write(body(mut instance, call.read<godot.Object>(0), godot.Variant.Type { value: call.read<i64>(1) }, arg2, godot.PropertyHint { value: call.read<i64>(3) }, arg4, godot.PropertyUsageFlags { value: call.read<i64>(5) }, call.read<bool>(6)))
+    }
+}
+
+pub fn EditorInspectorPlugin.on_parse_end<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Object) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_parse_end", 3975164845, 40, 0) { instance, call => body(mut instance, call.read<godot.Object>(0)) }
+}

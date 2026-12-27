@@ -1,0 +1,180 @@
+namespace godot
+
+pub linear struct WebSocketMultiplayerPeer { priv parent: godot.MultiplayerPeer }
+
+impl godot.EngineObject for WebSocketMultiplayerPeer {
+    fn class_slot() -> u32 { 1003 }
+    fn class_name() -> str { "WebSocketMultiplayerPeer" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> WebSocketMultiplayerPeer { godot.WebSocketMultiplayerPeer { parent: godot.MultiplayerPeer { parent: godot.PacketPeer { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for WebSocketMultiplayerPeer {
+    fn object_address(this: WebSocketMultiplayerPeer) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsMultiplayerPeer for WebSocketMultiplayerPeer {}
+
+pub fn WebSocketMultiplayerPeer.as_multiplayer_peer(this: godot.WebSocketMultiplayerPeer) -> view godot.MultiplayerPeer { this.parent }
+
+pub fn WebSocketMultiplayerPeer.as_packet_peer(this: godot.WebSocketMultiplayerPeer) -> view godot.PacketPeer { this.parent.parent }
+
+pub fn WebSocketMultiplayerPeer.as_ref_counted(this: godot.WebSocketMultiplayerPeer) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn WebSocketMultiplayerPeer.as_object(this: godot.WebSocketMultiplayerPeer) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn WebSocketMultiplayerPeer.is_null(this: godot.WebSocketMultiplayerPeer) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn WebSocketMultiplayerPeer.cast<T: ?Discard + godot.EngineObject>(this: godot.WebSocketMultiplayerPeer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn WebSocketMultiplayerPeer.new() -> godot.WebSocketMultiplayerPeer needs { godot.Engine } {
+    godot.WebSocketMultiplayerPeer.from_address(godot.Classes.create("WebSocketMultiplayerPeer"))
+}
+
+pub fn WebSocketMultiplayerPeer.retain(this: godot.WebSocketMultiplayerPeer) -> godot.WebSocketMultiplayerPeer needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.WebSocketMultiplayerPeer.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn WebSocketMultiplayerPeer.release(move this: godot.WebSocketMultiplayerPeer) needs { godot.Engine } {
+    let WebSocketMultiplayerPeer { parent } = move this
+    parent.release()
+}
+
+pub fn WebSocketMultiplayerPeer.create_client<A: ?Discard + godot.Text>(this: godot.WebSocketMultiplayerPeer, url: A, tls_client_options: Option<view godot.TLSOptions> = .None) -> godot.Error needs { godot.Engine } {
+    let url_held = godot.Passed.text(4, url)
+    defer godot.Passed.drop(move url_held)
+    let tls_client_options_address: u64 = if tls_client_options is .Some(given) { given.object_address() } else { 0 }
+    let engine_args: [u64; 2] = [url_held.word(0), tls_client_options_address]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14967, "WebSocketMultiplayerPeer", "create_client", 1966198364, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn WebSocketMultiplayerPeer.create_server(this: godot.WebSocketMultiplayerPeer, port: i64, bind_address: str = "*", tls_server_options: Option<view godot.TLSOptions> = .None) -> godot.Error needs { godot.Engine } {
+    let bind_address_held = godot.Passed.text(4, bind_address)
+    defer godot.Passed.drop(move bind_address_held)
+    let tls_server_options_address: u64 = if tls_server_options is .Some(given) { given.object_address() } else { 0 }
+    let engine_args: [u64; 3] = [port.to_u64(), bind_address_held.word(0), tls_server_options_address]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14968, "WebSocketMultiplayerPeer", "create_server", 2400822951, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn WebSocketMultiplayerPeer.get_peer(this: godot.WebSocketMultiplayerPeer, peer_id: i64) -> godot.WebSocketPeer needs { godot.Engine } {
+    let engine_args: [u64; 1] = [peer_id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14969, "WebSocketMultiplayerPeer", "get_peer", 1381378851, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.WebSocketPeer.from_address(engine_ret[0])
+}
+
+pub fn WebSocketMultiplayerPeer.get_peer_address(this: godot.WebSocketMultiplayerPeer, id: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14970, "WebSocketMultiplayerPeer", "get_peer_address", 844755477, this.parent.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn WebSocketMultiplayerPeer.get_peer_port(this: godot.WebSocketMultiplayerPeer, id: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14971, "WebSocketMultiplayerPeer", "get_peer_port", 923996154, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn WebSocketMultiplayerPeer.get_supported_protocols(this: godot.WebSocketMultiplayerPeer) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(14972, "WebSocketMultiplayerPeer", "get_supported_protocols", 1139954409, this.parent.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn WebSocketMultiplayerPeer.set_supported_protocols(this: godot.WebSocketMultiplayerPeer, protocols: godot.PackedStringArray) needs { godot.Engine } {
+    let protocols_words = protocols.raw_words()
+    let engine_args: [u64; 2] = [protocols_words[0], protocols_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14973, "WebSocketMultiplayerPeer", "set_supported_protocols", 4015028928, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn WebSocketMultiplayerPeer.get_handshake_headers(this: godot.WebSocketMultiplayerPeer) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(14974, "WebSocketMultiplayerPeer", "get_handshake_headers", 1139954409, this.parent.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn WebSocketMultiplayerPeer.set_handshake_headers(this: godot.WebSocketMultiplayerPeer, protocols: godot.PackedStringArray) needs { godot.Engine } {
+    let protocols_words = protocols.raw_words()
+    let engine_args: [u64; 2] = [protocols_words[0], protocols_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14975, "WebSocketMultiplayerPeer", "set_handshake_headers", 4015028928, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn WebSocketMultiplayerPeer.get_inbound_buffer_size(this: godot.WebSocketMultiplayerPeer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14976, "WebSocketMultiplayerPeer", "get_inbound_buffer_size", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn WebSocketMultiplayerPeer.set_inbound_buffer_size(this: godot.WebSocketMultiplayerPeer, buffer_size: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [buffer_size.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14977, "WebSocketMultiplayerPeer", "set_inbound_buffer_size", 1286410249, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn WebSocketMultiplayerPeer.get_outbound_buffer_size(this: godot.WebSocketMultiplayerPeer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14978, "WebSocketMultiplayerPeer", "get_outbound_buffer_size", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn WebSocketMultiplayerPeer.set_outbound_buffer_size(this: godot.WebSocketMultiplayerPeer, buffer_size: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [buffer_size.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14979, "WebSocketMultiplayerPeer", "set_outbound_buffer_size", 1286410249, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn WebSocketMultiplayerPeer.get_handshake_timeout(this: godot.WebSocketMultiplayerPeer) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14980, "WebSocketMultiplayerPeer", "get_handshake_timeout", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn WebSocketMultiplayerPeer.set_handshake_timeout(this: godot.WebSocketMultiplayerPeer, timeout: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [timeout.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14981, "WebSocketMultiplayerPeer", "set_handshake_timeout", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn WebSocketMultiplayerPeer.set_max_queued_packets(this: godot.WebSocketMultiplayerPeer, max_queued_packets: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [max_queued_packets.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14982, "WebSocketMultiplayerPeer", "set_max_queued_packets", 1286410249, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn WebSocketMultiplayerPeer.get_max_queued_packets(this: godot.WebSocketMultiplayerPeer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14983, "WebSocketMultiplayerPeer", "get_max_queued_packets", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

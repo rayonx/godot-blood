@@ -1,0 +1,289 @@
+namespace godot
+
+pub linear struct MultiMesh { priv parent: godot.Resource }
+
+impl godot.EngineObject for MultiMesh {
+    fn class_slot() -> u32 { 442 }
+    fn class_name() -> str { "MultiMesh" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> MultiMesh { godot.MultiMesh { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for MultiMesh {
+    fn object_address(this: MultiMesh) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsMultiMesh {}
+
+impl IsMultiMesh for godot.Null {}
+
+impl IsMultiMesh for MultiMesh {}
+impl IsResource for MultiMesh {}
+
+pub fn MultiMesh.as_resource(this: godot.MultiMesh) -> view godot.Resource { this.parent }
+
+pub fn MultiMesh.as_ref_counted(this: godot.MultiMesh) -> view godot.RefCounted { this.parent.parent }
+
+pub fn MultiMesh.as_object(this: godot.MultiMesh) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn MultiMesh.is_null(this: godot.MultiMesh) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn MultiMesh.cast<T: ?Discard + godot.EngineObject>(this: godot.MultiMesh) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn MultiMesh.new() -> godot.MultiMesh needs { godot.Engine } {
+    godot.MultiMesh.from_address(godot.Classes.create("MultiMesh"))
+}
+
+pub fn MultiMesh.retain(this: godot.MultiMesh) -> godot.MultiMesh needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.MultiMesh.from_address(this.parent.parent.pointer)
+}
+
+pub fn MultiMesh.release(move this: godot.MultiMesh) needs { godot.Engine } {
+    let MultiMesh { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct MultiMesh.TransformFormat { pub value: i64 }
+
+pub const MultiMesh.TRANSFORM_2D: godot.MultiMesh.TransformFormat = godot.MultiMesh.TransformFormat { value: 0 }
+pub const MultiMesh.TRANSFORM_3D: godot.MultiMesh.TransformFormat = godot.MultiMesh.TransformFormat { value: 1 }
+
+@derive(Copy, Eq)
+pub struct MultiMesh.PhysicsInterpolationQuality { pub value: i64 }
+
+pub const MultiMesh.INTERP_QUALITY_FAST: godot.MultiMesh.PhysicsInterpolationQuality = godot.MultiMesh.PhysicsInterpolationQuality { value: 0 }
+pub const MultiMesh.INTERP_QUALITY_HIGH: godot.MultiMesh.PhysicsInterpolationQuality = godot.MultiMesh.PhysicsInterpolationQuality { value: 1 }
+
+pub fn MultiMesh.set_mesh<A: ?Discard + godot.Handle + godot.IsMesh>(this: godot.MultiMesh, mesh: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mesh.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6877, "MultiMesh", "set_mesh", 194775623, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiMesh.get_mesh(this: godot.MultiMesh) -> godot.Mesh needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6878, "MultiMesh", "get_mesh", 1808005922, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Mesh.from_address(engine_ret[0])
+}
+
+pub fn MultiMesh.set_use_colors(this: godot.MultiMesh, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6879, "MultiMesh", "set_use_colors", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiMesh.is_using_colors(this: godot.MultiMesh) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6880, "MultiMesh", "is_using_colors", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn MultiMesh.set_use_custom_data(this: godot.MultiMesh, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6881, "MultiMesh", "set_use_custom_data", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiMesh.is_using_custom_data(this: godot.MultiMesh) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6882, "MultiMesh", "is_using_custom_data", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn MultiMesh.set_transform_format(this: godot.MultiMesh, format: godot.MultiMesh.TransformFormat) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [format.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6883, "MultiMesh", "set_transform_format", 2404750322, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiMesh.get_transform_format(this: godot.MultiMesh) -> godot.MultiMesh.TransformFormat needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6884, "MultiMesh", "get_transform_format", 2444156481, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.MultiMesh.TransformFormat { value: engine_ret[0].to_i64() }
+}
+
+pub fn MultiMesh.set_instance_count(this: godot.MultiMesh, count: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [count.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6885, "MultiMesh", "set_instance_count", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiMesh.get_instance_count(this: godot.MultiMesh) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6886, "MultiMesh", "get_instance_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn MultiMesh.set_visible_instance_count(this: godot.MultiMesh, count: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [count.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6887, "MultiMesh", "set_visible_instance_count", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiMesh.get_visible_instance_count(this: godot.MultiMesh) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6888, "MultiMesh", "get_visible_instance_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn MultiMesh.set_physics_interpolation_quality(this: godot.MultiMesh, quality: godot.MultiMesh.PhysicsInterpolationQuality) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [quality.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6889, "MultiMesh", "set_physics_interpolation_quality", 1819488408, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiMesh.get_physics_interpolation_quality(this: godot.MultiMesh) -> godot.MultiMesh.PhysicsInterpolationQuality needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6890, "MultiMesh", "get_physics_interpolation_quality", 1465701882, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.MultiMesh.PhysicsInterpolationQuality { value: engine_ret[0].to_i64() }
+}
+
+pub fn MultiMesh.set_instance_transform(this: godot.MultiMesh, instance: i64, transform: godot.Transform3D) needs { godot.Engine } {
+    let transform_words = transform.raw_words()
+    let engine_args: [u64; 7] = [instance.to_u64(), transform_words[0], transform_words[1], transform_words[2], transform_words[3], transform_words[4], transform_words[5]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6891, "MultiMesh", "set_instance_transform", 3616898986, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiMesh.set_instance_transform_2d(this: godot.MultiMesh, instance: i64, transform: godot.Transform2D) needs { godot.Engine } {
+    let transform_words = transform.raw_words()
+    let engine_args: [u64; 4] = [instance.to_u64(), transform_words[0], transform_words[1], transform_words[2]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6892, "MultiMesh", "set_instance_transform_2d", 30160968, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiMesh.get_instance_transform(this: godot.MultiMesh, instance: i64) -> godot.Transform3D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [instance.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 6] = [0, 0, 0, 0, 0, 0]
+    godot.Classes.call(6893, "MultiMesh", "get_instance_transform", 1965739696, this.parent.parent.pointer, engine_args, engine_offsets, 18, mut engine_ret)
+    godot.Transform3D.from_raw_words(engine_ret)
+}
+
+pub fn MultiMesh.get_instance_transform_2d(this: godot.MultiMesh, instance: i64) -> godot.Transform2D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [instance.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(6894, "MultiMesh", "get_instance_transform_2d", 3836996910, this.parent.parent.pointer, engine_args, engine_offsets, 11, mut engine_ret)
+    godot.Transform2D.from_raw_words(engine_ret)
+}
+
+pub fn MultiMesh.set_instance_color(this: godot.MultiMesh, instance: i64, color: godot.Color) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 3] = [instance.to_u64(), color_words[0], color_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6895, "MultiMesh", "set_instance_color", 2878471219, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiMesh.get_instance_color(this: godot.MultiMesh, instance: i64) -> godot.Color needs { godot.Engine } {
+    let engine_args: [u64; 1] = [instance.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(6896, "MultiMesh", "get_instance_color", 3457211756, this.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    godot.Color.from_raw_words(engine_ret)
+}
+
+pub fn MultiMesh.set_instance_custom_data(this: godot.MultiMesh, instance: i64, custom_data: godot.Color) needs { godot.Engine } {
+    let custom_data_words = custom_data.raw_words()
+    let engine_args: [u64; 3] = [instance.to_u64(), custom_data_words[0], custom_data_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6897, "MultiMesh", "set_instance_custom_data", 2878471219, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiMesh.get_instance_custom_data(this: godot.MultiMesh, instance: i64) -> godot.Color needs { godot.Engine } {
+    let engine_args: [u64; 1] = [instance.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(6898, "MultiMesh", "get_instance_custom_data", 3457211756, this.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    godot.Color.from_raw_words(engine_ret)
+}
+
+pub fn MultiMesh.reset_instance_physics_interpolation(this: godot.MultiMesh, instance: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [instance.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6899, "MultiMesh", "reset_instance_physics_interpolation", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiMesh.reset_instances_physics_interpolation(this: godot.MultiMesh) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6900, "MultiMesh", "reset_instances_physics_interpolation", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiMesh.set_custom_aabb(this: godot.MultiMesh, aabb: godot.AABB) needs { godot.Engine } {
+    let aabb_words = aabb.raw_words()
+    let engine_args: [u64; 3] = [aabb_words[0], aabb_words[1], aabb_words[2]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6901, "MultiMesh", "set_custom_aabb", 259215842, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiMesh.get_custom_aabb(this: godot.MultiMesh) -> godot.AABB needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(6902, "MultiMesh", "get_custom_aabb", 1068685055, this.parent.parent.pointer, engine_args, engine_offsets, 16, mut engine_ret)
+    godot.AABB.from_raw_words(engine_ret)
+}
+
+pub fn MultiMesh.get_aabb(this: godot.MultiMesh) -> godot.AABB needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(6903, "MultiMesh", "get_aabb", 1068685055, this.parent.parent.pointer, engine_args, engine_offsets, 16, mut engine_ret)
+    godot.AABB.from_raw_words(engine_ret)
+}
+
+pub fn MultiMesh.get_buffer(this: godot.MultiMesh) -> godot.PackedFloat32Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(6904, "MultiMesh", "get_buffer", 675695659, this.parent.parent.pointer, engine_args, engine_offsets, 32, mut engine_ret)
+    godot.PackedFloat32Array.from_raw_words(engine_ret)
+}
+
+pub fn MultiMesh.set_buffer(this: godot.MultiMesh, buffer: godot.PackedFloat32Array) needs { godot.Engine } {
+    let buffer_words = buffer.raw_words()
+    let engine_args: [u64; 2] = [buffer_words[0], buffer_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6905, "MultiMesh", "set_buffer", 2899603908, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn MultiMesh.set_buffer_interpolated(this: godot.MultiMesh, buffer_curr: godot.PackedFloat32Array, buffer_prev: godot.PackedFloat32Array) needs { godot.Engine } {
+    let buffer_curr_words = buffer_curr.raw_words()
+    let buffer_prev_words = buffer_prev.raw_words()
+    let engine_args: [u64; 4] = [buffer_curr_words[0], buffer_curr_words[1], buffer_prev_words[0], buffer_prev_words[1]]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6906, "MultiMesh", "set_buffer_interpolated", 3514430332, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

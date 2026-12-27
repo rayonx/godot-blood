@@ -1,0 +1,409 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct Light3D { priv pointer: u64 }
+
+impl godot.EngineObject for Light3D {
+    fn class_slot() -> u32 { 408 }
+    fn class_name() -> str { "Light3D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> Light3D { godot.Light3D { pointer: address } }
+}
+
+impl godot.Handle for Light3D {
+    fn object_address(this: Light3D) -> u64 { this.pointer }
+}
+
+pub trait IsLight3D {}
+
+impl IsLight3D for godot.Null {}
+
+impl IsLight3D for Light3D {}
+impl IsNode for Light3D {}
+
+pub fn Light3D.as_visual_instance3d(this: godot.Light3D) -> godot.VisualInstance3D { godot.VisualInstance3D.from_address(this.pointer) }
+
+pub fn Light3D.as_node3d(this: godot.Light3D) -> godot.Node3D { godot.Node3D.from_address(this.pointer) }
+
+pub fn Light3D.as_node(this: godot.Light3D) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn Light3D.as_object(this: godot.Light3D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn Light3D.is_null(this: godot.Light3D) -> bool { this.pointer == 0 }
+
+pub fn Light3D.cast<T: ?Discard + godot.EngineObject>(this: godot.Light3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Light3D.free(this: godot.Light3D) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct Light3D.Param { pub value: i64 }
+
+pub const Light3D.PARAM_ENERGY: godot.Light3D.Param = godot.Light3D.Param { value: 0 }
+pub const Light3D.PARAM_INDIRECT_ENERGY: godot.Light3D.Param = godot.Light3D.Param { value: 1 }
+pub const Light3D.PARAM_VOLUMETRIC_FOG_ENERGY: godot.Light3D.Param = godot.Light3D.Param { value: 2 }
+pub const Light3D.PARAM_SPECULAR: godot.Light3D.Param = godot.Light3D.Param { value: 3 }
+pub const Light3D.PARAM_RANGE: godot.Light3D.Param = godot.Light3D.Param { value: 4 }
+pub const Light3D.PARAM_SIZE: godot.Light3D.Param = godot.Light3D.Param { value: 5 }
+pub const Light3D.PARAM_ATTENUATION: godot.Light3D.Param = godot.Light3D.Param { value: 6 }
+pub const Light3D.PARAM_SPOT_ANGLE: godot.Light3D.Param = godot.Light3D.Param { value: 7 }
+pub const Light3D.PARAM_SPOT_ATTENUATION: godot.Light3D.Param = godot.Light3D.Param { value: 8 }
+pub const Light3D.PARAM_SHADOW_MAX_DISTANCE: godot.Light3D.Param = godot.Light3D.Param { value: 9 }
+pub const Light3D.PARAM_SHADOW_SPLIT_1_OFFSET: godot.Light3D.Param = godot.Light3D.Param { value: 10 }
+pub const Light3D.PARAM_SHADOW_SPLIT_2_OFFSET: godot.Light3D.Param = godot.Light3D.Param { value: 11 }
+pub const Light3D.PARAM_SHADOW_SPLIT_3_OFFSET: godot.Light3D.Param = godot.Light3D.Param { value: 12 }
+pub const Light3D.PARAM_SHADOW_FADE_START: godot.Light3D.Param = godot.Light3D.Param { value: 13 }
+pub const Light3D.PARAM_SHADOW_NORMAL_BIAS: godot.Light3D.Param = godot.Light3D.Param { value: 14 }
+pub const Light3D.PARAM_SHADOW_BIAS: godot.Light3D.Param = godot.Light3D.Param { value: 15 }
+pub const Light3D.PARAM_SHADOW_PANCAKE_SIZE: godot.Light3D.Param = godot.Light3D.Param { value: 16 }
+pub const Light3D.PARAM_SHADOW_OPACITY: godot.Light3D.Param = godot.Light3D.Param { value: 17 }
+pub const Light3D.PARAM_SHADOW_BLUR: godot.Light3D.Param = godot.Light3D.Param { value: 18 }
+pub const Light3D.PARAM_TRANSMITTANCE_BIAS: godot.Light3D.Param = godot.Light3D.Param { value: 19 }
+pub const Light3D.PARAM_INTENSITY: godot.Light3D.Param = godot.Light3D.Param { value: 20 }
+pub const Light3D.PARAM_MAX: godot.Light3D.Param = godot.Light3D.Param { value: 21 }
+
+@derive(Copy, Eq)
+pub struct Light3D.BakeMode { pub value: i64 }
+
+pub const Light3D.BAKE_DISABLED: godot.Light3D.BakeMode = godot.Light3D.BakeMode { value: 0 }
+pub const Light3D.BAKE_STATIC: godot.Light3D.BakeMode = godot.Light3D.BakeMode { value: 1 }
+pub const Light3D.BAKE_DYNAMIC: godot.Light3D.BakeMode = godot.Light3D.BakeMode { value: 2 }
+
+pub fn Light3D.set_editor_only(this: godot.Light3D, editor_only: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if editor_only { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6335, "Light3D", "set_editor_only", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light3D.is_editor_only(this: godot.Light3D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6336, "Light3D", "is_editor_only", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Light3D.set_param(this: godot.Light3D, param: godot.Light3D.Param, value: f64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [param.value.to_u64(), value.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6337, "Light3D", "set_param", 1722734213, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light3D.get_param(this: godot.Light3D, param: godot.Light3D.Param) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [param.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6338, "Light3D", "get_param", 1844084987, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Light3D.set_shadow(this: godot.Light3D, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6339, "Light3D", "set_shadow", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light3D.has_shadow(this: godot.Light3D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6340, "Light3D", "has_shadow", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Light3D.set_negative(this: godot.Light3D, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6341, "Light3D", "set_negative", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light3D.is_negative(this: godot.Light3D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6342, "Light3D", "is_negative", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Light3D.set_cull_mask(this: godot.Light3D, cull_mask: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [cull_mask.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6343, "Light3D", "set_cull_mask", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light3D.get_cull_mask(this: godot.Light3D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6344, "Light3D", "get_cull_mask", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Light3D.set_enable_distance_fade(this: godot.Light3D, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6345, "Light3D", "set_enable_distance_fade", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light3D.is_distance_fade_enabled(this: godot.Light3D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6346, "Light3D", "is_distance_fade_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Light3D.set_distance_fade_begin(this: godot.Light3D, distance: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [distance.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6347, "Light3D", "set_distance_fade_begin", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light3D.get_distance_fade_begin(this: godot.Light3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6348, "Light3D", "get_distance_fade_begin", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Light3D.set_distance_fade_shadow(this: godot.Light3D, distance: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [distance.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6349, "Light3D", "set_distance_fade_shadow", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light3D.get_distance_fade_shadow(this: godot.Light3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6350, "Light3D", "get_distance_fade_shadow", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Light3D.set_distance_fade_length(this: godot.Light3D, distance: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [distance.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6351, "Light3D", "set_distance_fade_length", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light3D.get_distance_fade_length(this: godot.Light3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6352, "Light3D", "get_distance_fade_length", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Light3D.set_color(this: godot.Light3D, color: godot.Color) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 2] = [color_words[0], color_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6353, "Light3D", "set_color", 2920490490, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light3D.get_color(this: godot.Light3D) -> godot.Color needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(6354, "Light3D", "get_color", 3444240500, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    godot.Color.from_raw_words(engine_ret)
+}
+
+pub fn Light3D.set_shadow_reverse_cull_face(this: godot.Light3D, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6355, "Light3D", "set_shadow_reverse_cull_face", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light3D.get_shadow_reverse_cull_face(this: godot.Light3D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6356, "Light3D", "get_shadow_reverse_cull_face", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Light3D.set_shadow_caster_mask(this: godot.Light3D, caster_mask: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [caster_mask.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6357, "Light3D", "set_shadow_caster_mask", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light3D.get_shadow_caster_mask(this: godot.Light3D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6358, "Light3D", "get_shadow_caster_mask", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Light3D.set_bake_mode(this: godot.Light3D, bake_mode: godot.Light3D.BakeMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bake_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6359, "Light3D", "set_bake_mode", 37739303, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light3D.get_bake_mode(this: godot.Light3D) -> godot.Light3D.BakeMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6360, "Light3D", "get_bake_mode", 371737608, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Light3D.BakeMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn Light3D.set_projector<A: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.Light3D, projector: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [projector.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6361, "Light3D", "set_projector", 4051416890, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light3D.get_projector(this: godot.Light3D) -> godot.Texture2D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6362, "Light3D", "get_projector", 3635182373, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Texture2D.from_address(engine_ret[0])
+}
+
+pub fn Light3D.set_temperature(this: godot.Light3D, temperature: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [temperature.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6363, "Light3D", "set_temperature", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Light3D.get_temperature(this: godot.Light3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6364, "Light3D", "get_temperature", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Light3D.get_correlated_color(this: godot.Light3D) -> godot.Color needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(6365, "Light3D", "get_correlated_color", 3444240500, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    godot.Color.from_raw_words(engine_ret)
+}
+
+pub fn Light3D.get_light_intensity_lumens(this: godot.Light3D) -> f64 needs { godot.Engine } {
+    this.get_param(godot.Light3D.PARAM_INTENSITY)
+}
+
+pub fn Light3D.set_light_intensity_lumens(this: godot.Light3D, value: f64) needs { godot.Engine } {
+    this.set_param(godot.Light3D.PARAM_INTENSITY, value)
+}
+
+pub fn Light3D.get_light_intensity_lux(this: godot.Light3D) -> f64 needs { godot.Engine } {
+    this.get_param(godot.Light3D.PARAM_INTENSITY)
+}
+
+pub fn Light3D.set_light_intensity_lux(this: godot.Light3D, value: f64) needs { godot.Engine } {
+    this.set_param(godot.Light3D.PARAM_INTENSITY, value)
+}
+
+pub fn Light3D.get_light_energy(this: godot.Light3D) -> f64 needs { godot.Engine } {
+    this.get_param(godot.Light3D.PARAM_ENERGY)
+}
+
+pub fn Light3D.set_light_energy(this: godot.Light3D, value: f64) needs { godot.Engine } {
+    this.set_param(godot.Light3D.PARAM_ENERGY, value)
+}
+
+pub fn Light3D.get_light_indirect_energy(this: godot.Light3D) -> f64 needs { godot.Engine } {
+    this.get_param(godot.Light3D.PARAM_INDIRECT_ENERGY)
+}
+
+pub fn Light3D.set_light_indirect_energy(this: godot.Light3D, value: f64) needs { godot.Engine } {
+    this.set_param(godot.Light3D.PARAM_INDIRECT_ENERGY, value)
+}
+
+pub fn Light3D.get_light_volumetric_fog_energy(this: godot.Light3D) -> f64 needs { godot.Engine } {
+    this.get_param(godot.Light3D.PARAM_VOLUMETRIC_FOG_ENERGY)
+}
+
+pub fn Light3D.set_light_volumetric_fog_energy(this: godot.Light3D, value: f64) needs { godot.Engine } {
+    this.set_param(godot.Light3D.PARAM_VOLUMETRIC_FOG_ENERGY, value)
+}
+
+pub fn Light3D.get_light_size(this: godot.Light3D) -> f64 needs { godot.Engine } {
+    this.get_param(godot.Light3D.PARAM_SIZE)
+}
+
+pub fn Light3D.set_light_size(this: godot.Light3D, value: f64) needs { godot.Engine } {
+    this.set_param(godot.Light3D.PARAM_SIZE, value)
+}
+
+pub fn Light3D.get_light_angular_distance(this: godot.Light3D) -> f64 needs { godot.Engine } {
+    this.get_param(godot.Light3D.PARAM_SIZE)
+}
+
+pub fn Light3D.set_light_angular_distance(this: godot.Light3D, value: f64) needs { godot.Engine } {
+    this.set_param(godot.Light3D.PARAM_SIZE, value)
+}
+
+pub fn Light3D.get_light_specular(this: godot.Light3D) -> f64 needs { godot.Engine } {
+    this.get_param(godot.Light3D.PARAM_SPECULAR)
+}
+
+pub fn Light3D.set_light_specular(this: godot.Light3D, value: f64) needs { godot.Engine } {
+    this.set_param(godot.Light3D.PARAM_SPECULAR, value)
+}
+
+pub fn Light3D.get_shadow_bias(this: godot.Light3D) -> f64 needs { godot.Engine } {
+    this.get_param(godot.Light3D.PARAM_SHADOW_BIAS)
+}
+
+pub fn Light3D.set_shadow_bias(this: godot.Light3D, value: f64) needs { godot.Engine } {
+    this.set_param(godot.Light3D.PARAM_SHADOW_BIAS, value)
+}
+
+pub fn Light3D.get_shadow_normal_bias(this: godot.Light3D) -> f64 needs { godot.Engine } {
+    this.get_param(godot.Light3D.PARAM_SHADOW_NORMAL_BIAS)
+}
+
+pub fn Light3D.set_shadow_normal_bias(this: godot.Light3D, value: f64) needs { godot.Engine } {
+    this.set_param(godot.Light3D.PARAM_SHADOW_NORMAL_BIAS, value)
+}
+
+pub fn Light3D.get_shadow_transmittance_bias(this: godot.Light3D) -> f64 needs { godot.Engine } {
+    this.get_param(godot.Light3D.PARAM_TRANSMITTANCE_BIAS)
+}
+
+pub fn Light3D.set_shadow_transmittance_bias(this: godot.Light3D, value: f64) needs { godot.Engine } {
+    this.set_param(godot.Light3D.PARAM_TRANSMITTANCE_BIAS, value)
+}
+
+pub fn Light3D.get_shadow_opacity(this: godot.Light3D) -> f64 needs { godot.Engine } {
+    this.get_param(godot.Light3D.PARAM_SHADOW_OPACITY)
+}
+
+pub fn Light3D.set_shadow_opacity(this: godot.Light3D, value: f64) needs { godot.Engine } {
+    this.set_param(godot.Light3D.PARAM_SHADOW_OPACITY, value)
+}
+
+pub fn Light3D.get_shadow_blur(this: godot.Light3D) -> f64 needs { godot.Engine } {
+    this.get_param(godot.Light3D.PARAM_SHADOW_BLUR)
+}
+
+pub fn Light3D.set_shadow_blur(this: godot.Light3D, value: f64) needs { godot.Engine } {
+    this.set_param(godot.Light3D.PARAM_SHADOW_BLUR, value)
+}

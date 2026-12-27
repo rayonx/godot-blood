@@ -1,0 +1,377 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct GraphNode { priv pointer: u64 }
+
+impl godot.EngineObject for GraphNode {
+    fn class_slot() -> u32 { 338 }
+    fn class_name() -> str { "GraphNode" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> GraphNode { godot.GraphNode { pointer: address } }
+}
+
+impl godot.Handle for GraphNode {
+    fn object_address(this: GraphNode) -> u64 { this.pointer }
+}
+
+impl IsControl for GraphNode {}
+impl IsNode for GraphNode {}
+
+pub fn GraphNode.as_graph_element(this: godot.GraphNode) -> godot.GraphElement { godot.GraphElement.from_address(this.pointer) }
+
+pub fn GraphNode.as_container(this: godot.GraphNode) -> godot.Container { godot.Container.from_address(this.pointer) }
+
+pub fn GraphNode.as_control(this: godot.GraphNode) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn GraphNode.as_canvas_item(this: godot.GraphNode) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn GraphNode.as_node(this: godot.GraphNode) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn GraphNode.as_object(this: godot.GraphNode) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn GraphNode.is_null(this: godot.GraphNode) -> bool { this.pointer == 0 }
+
+pub fn GraphNode.cast<T: ?Discard + godot.EngineObject>(this: godot.GraphNode) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn GraphNode.new() -> godot.GraphNode needs { godot.Engine } {
+    godot.GraphNode.from_address(godot.Classes.create("GraphNode"))
+}
+
+pub fn GraphNode.free(this: godot.GraphNode) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn GraphNode.set_title<A: ?Discard + godot.Text>(this: godot.GraphNode, title: A) needs { godot.Engine } {
+    let title_held = godot.Passed.text(4, title)
+    defer godot.Passed.drop(move title_held)
+    let engine_args: [u64; 1] = [title_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5392, "GraphNode", "set_title", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphNode.get_title(this: godot.GraphNode) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5393, "GraphNode", "get_title", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn GraphNode.get_titlebar_hbox(this: godot.GraphNode) -> godot.HBoxContainer needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5394, "GraphNode", "get_titlebar_hbox", 3590609951, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.HBoxContainer.from_address(engine_ret[0])
+}
+
+pub fn GraphNode.set_slot(this: godot.GraphNode, slot_index: i64, enable_left_port: bool, type_left: i64, color_left: godot.Color, enable_right_port: bool, type_right: i64, color_right: godot.Color, custom_icon_left: Option<view godot.Texture2D> = .None, custom_icon_right: Option<view godot.Texture2D> = .None, draw_stylebox: bool = true) needs { godot.Engine } {
+    let color_left_words = color_left.raw_words()
+    let color_right_words = color_right.raw_words()
+    let custom_icon_left_address: u64 = if custom_icon_left is .Some(given) { given.object_address() } else { 0 }
+    let custom_icon_right_address: u64 = if custom_icon_right is .Some(given) { given.object_address() } else { 0 }
+    let engine_args: [u64; 12] = [slot_index.to_u64(), if enable_left_port { 1 } else { 0 }, type_left.to_u64(), color_left_words[0], color_left_words[1], if enable_right_port { 1 } else { 0 }, type_right.to_u64(), color_right_words[0], color_right_words[1], custom_icon_left_address, custom_icon_right_address, if draw_stylebox { 1 } else { 0 }]
+    let engine_offsets: [u32; 10] = [0, 1, 2, 3, 5, 6, 7, 9, 10, 11]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5395, "GraphNode", "set_slot", 2873310869, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphNode.clear_slot(this: godot.GraphNode, slot_index: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [slot_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5396, "GraphNode", "clear_slot", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphNode.clear_all_slots(this: godot.GraphNode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5397, "GraphNode", "clear_all_slots", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphNode.is_slot_enabled_left(this: godot.GraphNode, slot_index: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [slot_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5398, "GraphNode", "is_slot_enabled_left", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GraphNode.set_slot_enabled_left(this: godot.GraphNode, slot_index: i64, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [slot_index.to_u64(), if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5399, "GraphNode", "set_slot_enabled_left", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphNode.set_slot_type_left(this: godot.GraphNode, slot_index: i64, r#type: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [slot_index.to_u64(), r#type.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5400, "GraphNode", "set_slot_type_left", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphNode.get_slot_type_left(this: godot.GraphNode, slot_index: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [slot_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5401, "GraphNode", "get_slot_type_left", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn GraphNode.set_slot_color_left(this: godot.GraphNode, slot_index: i64, color: godot.Color) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 3] = [slot_index.to_u64(), color_words[0], color_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5402, "GraphNode", "set_slot_color_left", 2878471219, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphNode.get_slot_color_left(this: godot.GraphNode, slot_index: i64) -> godot.Color needs { godot.Engine } {
+    let engine_args: [u64; 1] = [slot_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(5403, "GraphNode", "get_slot_color_left", 3457211756, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    godot.Color.from_raw_words(engine_ret)
+}
+
+pub fn GraphNode.set_slot_custom_icon_left<B: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.GraphNode, slot_index: i64, custom_icon: B) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [slot_index.to_u64(), custom_icon.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5404, "GraphNode", "set_slot_custom_icon_left", 666127730, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphNode.get_slot_custom_icon_left(this: godot.GraphNode, slot_index: i64) -> godot.Texture2D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [slot_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5405, "GraphNode", "get_slot_custom_icon_left", 3536238170, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Texture2D.from_address(engine_ret[0])
+}
+
+pub fn GraphNode.set_slot_metadata_left<B: ?Discard + godot.Argument>(this: godot.GraphNode, slot_index: i64, value: B) needs { godot.Engine } {
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let engine_args: [u64; 4] = [slot_index.to_u64(), value_held.word(0), value_held.word(1), value_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5406, "GraphNode", "set_slot_metadata_left", 2152698145, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphNode.get_slot_metadata_left(this: godot.GraphNode, slot_index: i64) -> godot.Variant needs { godot.Engine } {
+    let engine_args: [u64; 1] = [slot_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(5407, "GraphNode", "get_slot_metadata_left", 4227898402, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn GraphNode.is_slot_enabled_right(this: godot.GraphNode, slot_index: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [slot_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5408, "GraphNode", "is_slot_enabled_right", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GraphNode.set_slot_enabled_right(this: godot.GraphNode, slot_index: i64, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [slot_index.to_u64(), if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5409, "GraphNode", "set_slot_enabled_right", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphNode.set_slot_type_right(this: godot.GraphNode, slot_index: i64, r#type: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [slot_index.to_u64(), r#type.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5410, "GraphNode", "set_slot_type_right", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphNode.get_slot_type_right(this: godot.GraphNode, slot_index: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [slot_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5411, "GraphNode", "get_slot_type_right", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn GraphNode.set_slot_color_right(this: godot.GraphNode, slot_index: i64, color: godot.Color) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 3] = [slot_index.to_u64(), color_words[0], color_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5412, "GraphNode", "set_slot_color_right", 2878471219, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphNode.get_slot_color_right(this: godot.GraphNode, slot_index: i64) -> godot.Color needs { godot.Engine } {
+    let engine_args: [u64; 1] = [slot_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(5413, "GraphNode", "get_slot_color_right", 3457211756, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    godot.Color.from_raw_words(engine_ret)
+}
+
+pub fn GraphNode.set_slot_custom_icon_right<B: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.GraphNode, slot_index: i64, custom_icon: B) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [slot_index.to_u64(), custom_icon.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5414, "GraphNode", "set_slot_custom_icon_right", 666127730, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphNode.get_slot_custom_icon_right(this: godot.GraphNode, slot_index: i64) -> godot.Texture2D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [slot_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5415, "GraphNode", "get_slot_custom_icon_right", 3536238170, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Texture2D.from_address(engine_ret[0])
+}
+
+pub fn GraphNode.set_slot_metadata_right<B: ?Discard + godot.Argument>(this: godot.GraphNode, slot_index: i64, value: B) needs { godot.Engine } {
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let engine_args: [u64; 4] = [slot_index.to_u64(), value_held.word(0), value_held.word(1), value_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5416, "GraphNode", "set_slot_metadata_right", 2152698145, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphNode.get_slot_metadata_right(this: godot.GraphNode, slot_index: i64) -> godot.Variant needs { godot.Engine } {
+    let engine_args: [u64; 1] = [slot_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(5417, "GraphNode", "get_slot_metadata_right", 4227898402, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn GraphNode.is_slot_draw_stylebox(this: godot.GraphNode, slot_index: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [slot_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5418, "GraphNode", "is_slot_draw_stylebox", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GraphNode.set_slot_draw_stylebox(this: godot.GraphNode, slot_index: i64, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [slot_index.to_u64(), if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5419, "GraphNode", "set_slot_draw_stylebox", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphNode.set_ignore_invalid_connection_type(this: godot.GraphNode, ignore: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if ignore { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5420, "GraphNode", "set_ignore_invalid_connection_type", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphNode.is_ignoring_valid_connection_type(this: godot.GraphNode) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5421, "GraphNode", "is_ignoring_valid_connection_type", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GraphNode.set_slots_focus_mode(this: godot.GraphNode, focus_mode: godot.Control.FocusMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [focus_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5422, "GraphNode", "set_slots_focus_mode", 3232914922, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GraphNode.get_slots_focus_mode(this: godot.GraphNode) -> godot.Control.FocusMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5423, "GraphNode", "get_slots_focus_mode", 2132829277, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Control.FocusMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn GraphNode.get_input_port_count(this: godot.GraphNode) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5424, "GraphNode", "get_input_port_count", 2455072627, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn GraphNode.get_input_port_position(this: godot.GraphNode, port_idx: i64) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [port_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5425, "GraphNode", "get_input_port_position", 3114997196, this.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn GraphNode.get_input_port_type(this: godot.GraphNode, port_idx: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [port_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5426, "GraphNode", "get_input_port_type", 3744713108, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn GraphNode.get_input_port_color(this: godot.GraphNode, port_idx: i64) -> godot.Color needs { godot.Engine } {
+    let engine_args: [u64; 1] = [port_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(5427, "GraphNode", "get_input_port_color", 2624840992, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    godot.Color.from_raw_words(engine_ret)
+}
+
+pub fn GraphNode.get_input_port_slot(this: godot.GraphNode, port_idx: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [port_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5428, "GraphNode", "get_input_port_slot", 3744713108, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn GraphNode.get_output_port_count(this: godot.GraphNode) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5429, "GraphNode", "get_output_port_count", 2455072627, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn GraphNode.get_output_port_position(this: godot.GraphNode, port_idx: i64) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [port_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5430, "GraphNode", "get_output_port_position", 3114997196, this.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn GraphNode.get_output_port_type(this: godot.GraphNode, port_idx: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [port_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5431, "GraphNode", "get_output_port_type", 3744713108, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn GraphNode.get_output_port_color(this: godot.GraphNode, port_idx: i64) -> godot.Color needs { godot.Engine } {
+    let engine_args: [u64; 1] = [port_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(5432, "GraphNode", "get_output_port_color", 2624840992, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    godot.Color.from_raw_words(engine_ret)
+}
+
+pub fn GraphNode.get_output_port_slot(this: godot.GraphNode, port_idx: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [port_idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5433, "GraphNode", "get_output_port_slot", 3744713108, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn GraphNode.on_draw_port<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64, godot.Vector2i, bool, godot.Color) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_draw_port", 93366828, 40, 0) { instance, call => body(mut instance, call.read<i64>(0), call.read<godot.Vector2i>(1), call.read<bool>(2), call.read<godot.Color>(3)) }
+}

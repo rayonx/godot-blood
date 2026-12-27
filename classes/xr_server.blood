@@ -1,0 +1,217 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct XRServer { priv pointer: u64 }
+
+impl godot.EngineObject for XRServer {
+    fn class_slot() -> u32 { 1031 }
+    fn class_name() -> str { "XRServer" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> XRServer { godot.XRServer { pointer: address } }
+}
+
+impl godot.Handle for XRServer {
+    fn object_address(this: XRServer) -> u64 { this.pointer }
+}
+
+pub fn XRServer.as_object(this: godot.XRServer) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn XRServer.is_null(this: godot.XRServer) -> bool { this.pointer == 0 }
+
+pub fn XRServer.cast<T: ?Discard + godot.EngineObject>(this: godot.XRServer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn XRServer.singleton() -> godot.XRServer needs { godot.Engine } {
+    godot.XRServer.from_address(godot.Classes.singleton(1031, "XRServer"))
+}
+
+@derive(Copy, Eq)
+pub struct XRServer.TrackerType { pub value: i64 }
+
+pub const XRServer.TRACKER_HEAD: godot.XRServer.TrackerType = godot.XRServer.TrackerType { value: 1 }
+pub const XRServer.TRACKER_CONTROLLER: godot.XRServer.TrackerType = godot.XRServer.TrackerType { value: 2 }
+pub const XRServer.TRACKER_BASESTATION: godot.XRServer.TrackerType = godot.XRServer.TrackerType { value: 4 }
+pub const XRServer.TRACKER_ANCHOR: godot.XRServer.TrackerType = godot.XRServer.TrackerType { value: 8 }
+pub const XRServer.TRACKER_HAND: godot.XRServer.TrackerType = godot.XRServer.TrackerType { value: 16 }
+pub const XRServer.TRACKER_BODY: godot.XRServer.TrackerType = godot.XRServer.TrackerType { value: 32 }
+pub const XRServer.TRACKER_FACE: godot.XRServer.TrackerType = godot.XRServer.TrackerType { value: 64 }
+pub const XRServer.TRACKER_ANY_KNOWN: godot.XRServer.TrackerType = godot.XRServer.TrackerType { value: 127 }
+pub const XRServer.TRACKER_UNKNOWN: godot.XRServer.TrackerType = godot.XRServer.TrackerType { value: 128 }
+pub const XRServer.TRACKER_ANY: godot.XRServer.TrackerType = godot.XRServer.TrackerType { value: 255 }
+
+@derive(Copy, Eq)
+pub struct XRServer.RotationMode { pub value: i64 }
+
+pub const XRServer.RESET_FULL_ROTATION: godot.XRServer.RotationMode = godot.XRServer.RotationMode { value: 0 }
+pub const XRServer.RESET_BUT_KEEP_TILT: godot.XRServer.RotationMode = godot.XRServer.RotationMode { value: 1 }
+pub const XRServer.DONT_RESET_ROTATION: godot.XRServer.RotationMode = godot.XRServer.RotationMode { value: 2 }
+
+pub fn XRServer.get_world_scale(this: godot.XRServer) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15336, "XRServer", "get_world_scale", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn XRServer.set_world_scale(this: godot.XRServer, scale: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [scale.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15337, "XRServer", "set_world_scale", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRServer.get_world_origin(this: godot.XRServer) -> godot.Transform3D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 6] = [0, 0, 0, 0, 0, 0]
+    godot.Classes.call(15338, "XRServer", "get_world_origin", 3229777777, this.pointer, engine_args, engine_offsets, 18, mut engine_ret)
+    godot.Transform3D.from_raw_words(engine_ret)
+}
+
+pub fn XRServer.set_world_origin(this: godot.XRServer, world_origin: godot.Transform3D) needs { godot.Engine } {
+    let world_origin_words = world_origin.raw_words()
+    let engine_args: [u64; 6] = [world_origin_words[0], world_origin_words[1], world_origin_words[2], world_origin_words[3], world_origin_words[4], world_origin_words[5]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15339, "XRServer", "set_world_origin", 2952846383, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRServer.get_reference_frame(this: godot.XRServer) -> godot.Transform3D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 6] = [0, 0, 0, 0, 0, 0]
+    godot.Classes.call(15340, "XRServer", "get_reference_frame", 3229777777, this.pointer, engine_args, engine_offsets, 18, mut engine_ret)
+    godot.Transform3D.from_raw_words(engine_ret)
+}
+
+pub fn XRServer.clear_reference_frame(this: godot.XRServer) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15341, "XRServer", "clear_reference_frame", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRServer.center_on_hmd(this: godot.XRServer, rotation_mode: godot.XRServer.RotationMode, keep_height: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [rotation_mode.value.to_u64(), if keep_height { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15342, "XRServer", "center_on_hmd", 1450904707, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRServer.get_hmd_transform(this: godot.XRServer) -> godot.Transform3D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 6] = [0, 0, 0, 0, 0, 0]
+    godot.Classes.call(15343, "XRServer", "get_hmd_transform", 4183770049, this.pointer, engine_args, engine_offsets, 18, mut engine_ret)
+    godot.Transform3D.from_raw_words(engine_ret)
+}
+
+pub fn XRServer.set_camera_locked_to_origin(this: godot.XRServer, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15344, "XRServer", "set_camera_locked_to_origin", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRServer.is_camera_locked_to_origin(this: godot.XRServer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15345, "XRServer", "is_camera_locked_to_origin", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn XRServer.add_interface<A: ?Discard + godot.Handle + godot.IsXRInterface>(this: godot.XRServer, interface: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [interface.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15346, "XRServer", "add_interface", 1898711491, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRServer.get_interface_count(this: godot.XRServer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15347, "XRServer", "get_interface_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn XRServer.remove_interface<A: ?Discard + godot.Handle + godot.IsXRInterface>(this: godot.XRServer, interface: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [interface.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15348, "XRServer", "remove_interface", 1898711491, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRServer.get_interface(this: godot.XRServer, idx: i64) -> godot.XRInterface needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15349, "XRServer", "get_interface", 4237347919, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.XRInterface.from_address(engine_ret[0])
+}
+
+pub fn XRServer.get_interfaces(this: godot.XRServer) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15350, "XRServer", "get_interfaces", 3995934104, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn XRServer.find_interface<A: ?Discard + godot.Text>(this: godot.XRServer, name: A) -> godot.XRInterface needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15351, "XRServer", "find_interface", 1395192955, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.XRInterface.from_address(engine_ret[0])
+}
+
+pub fn XRServer.add_tracker<A: ?Discard + godot.Handle + godot.IsXRTracker>(this: godot.XRServer, tracker: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [tracker.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15352, "XRServer", "add_tracker", 684804553, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRServer.remove_tracker<A: ?Discard + godot.Handle + godot.IsXRTracker>(this: godot.XRServer, tracker: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [tracker.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15353, "XRServer", "remove_tracker", 684804553, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn XRServer.get_trackers(this: godot.XRServer, tracker_types: i64) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [tracker_types.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15354, "XRServer", "get_trackers", 3554694381, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn XRServer.get_tracker<A: ?Discard + godot.Text>(this: godot.XRServer, tracker_name: A) -> godot.XRTracker needs { godot.Engine } {
+    let tracker_name_held = godot.Passed.text(21, tracker_name)
+    defer godot.Passed.drop(move tracker_name_held)
+    let engine_args: [u64; 1] = [tracker_name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15355, "XRServer", "get_tracker", 147382240, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.XRTracker.from_address(engine_ret[0])
+}
+
+pub fn XRServer.get_primary_interface(this: godot.XRServer) -> godot.XRInterface needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15356, "XRServer", "get_primary_interface", 2143545064, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.XRInterface.from_address(engine_ret[0])
+}
+
+pub fn XRServer.set_primary_interface<A: ?Discard + godot.Handle + godot.IsXRInterface>(this: godot.XRServer, interface: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [interface.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15357, "XRServer", "set_primary_interface", 1898711491, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

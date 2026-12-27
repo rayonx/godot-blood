@@ -1,0 +1,293 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct ColorPicker { priv pointer: u64 }
+
+impl godot.EngineObject for ColorPicker {
+    fn class_slot() -> u32 { 168 }
+    fn class_name() -> str { "ColorPicker" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> ColorPicker { godot.ColorPicker { pointer: address } }
+}
+
+impl godot.Handle for ColorPicker {
+    fn object_address(this: ColorPicker) -> u64 { this.pointer }
+}
+
+impl IsControl for ColorPicker {}
+impl IsNode for ColorPicker {}
+
+pub fn ColorPicker.as_v_box_container(this: godot.ColorPicker) -> godot.VBoxContainer { godot.VBoxContainer.from_address(this.pointer) }
+
+pub fn ColorPicker.as_box_container(this: godot.ColorPicker) -> godot.BoxContainer { godot.BoxContainer.from_address(this.pointer) }
+
+pub fn ColorPicker.as_container(this: godot.ColorPicker) -> godot.Container { godot.Container.from_address(this.pointer) }
+
+pub fn ColorPicker.as_control(this: godot.ColorPicker) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn ColorPicker.as_canvas_item(this: godot.ColorPicker) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn ColorPicker.as_node(this: godot.ColorPicker) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn ColorPicker.as_object(this: godot.ColorPicker) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn ColorPicker.is_null(this: godot.ColorPicker) -> bool { this.pointer == 0 }
+
+pub fn ColorPicker.cast<T: ?Discard + godot.EngineObject>(this: godot.ColorPicker) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ColorPicker.new() -> godot.ColorPicker needs { godot.Engine } {
+    godot.ColorPicker.from_address(godot.Classes.create("ColorPicker"))
+}
+
+pub fn ColorPicker.free(this: godot.ColorPicker) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct ColorPicker.ColorModeType { pub value: i64 }
+
+pub const ColorPicker.MODE_RGB: godot.ColorPicker.ColorModeType = godot.ColorPicker.ColorModeType { value: 0 }
+pub const ColorPicker.MODE_HSV: godot.ColorPicker.ColorModeType = godot.ColorPicker.ColorModeType { value: 1 }
+pub const ColorPicker.MODE_RAW: godot.ColorPicker.ColorModeType = godot.ColorPicker.ColorModeType { value: 2 }
+pub const ColorPicker.MODE_LINEAR: godot.ColorPicker.ColorModeType = godot.ColorPicker.ColorModeType { value: 2 }
+pub const ColorPicker.MODE_OKHSL: godot.ColorPicker.ColorModeType = godot.ColorPicker.ColorModeType { value: 3 }
+
+@derive(Copy, Eq)
+pub struct ColorPicker.PickerShapeType { pub value: i64 }
+
+pub const ColorPicker.SHAPE_HSV_RECTANGLE: godot.ColorPicker.PickerShapeType = godot.ColorPicker.PickerShapeType { value: 0 }
+pub const ColorPicker.SHAPE_HSV_WHEEL: godot.ColorPicker.PickerShapeType = godot.ColorPicker.PickerShapeType { value: 1 }
+pub const ColorPicker.SHAPE_VHS_CIRCLE: godot.ColorPicker.PickerShapeType = godot.ColorPicker.PickerShapeType { value: 2 }
+pub const ColorPicker.SHAPE_OKHSL_CIRCLE: godot.ColorPicker.PickerShapeType = godot.ColorPicker.PickerShapeType { value: 3 }
+pub const ColorPicker.SHAPE_NONE: godot.ColorPicker.PickerShapeType = godot.ColorPicker.PickerShapeType { value: 4 }
+pub const ColorPicker.SHAPE_OK_HS_RECTANGLE: godot.ColorPicker.PickerShapeType = godot.ColorPicker.PickerShapeType { value: 5 }
+pub const ColorPicker.SHAPE_OK_HL_RECTANGLE: godot.ColorPicker.PickerShapeType = godot.ColorPicker.PickerShapeType { value: 6 }
+
+pub fn ColorPicker.set_pick_color(this: godot.ColorPicker, color: godot.Color) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 2] = [color_words[0], color_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2637, "ColorPicker", "set_pick_color", 2920490490, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ColorPicker.get_pick_color(this: godot.ColorPicker) -> godot.Color needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(2638, "ColorPicker", "get_pick_color", 3444240500, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    godot.Color.from_raw_words(engine_ret)
+}
+
+pub fn ColorPicker.set_deferred_mode(this: godot.ColorPicker, mode: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if mode { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2639, "ColorPicker", "set_deferred_mode", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ColorPicker.is_deferred_mode(this: godot.ColorPicker) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2640, "ColorPicker", "is_deferred_mode", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ColorPicker.set_color_mode(this: godot.ColorPicker, color_mode: godot.ColorPicker.ColorModeType) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [color_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2641, "ColorPicker", "set_color_mode", 1579114136, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ColorPicker.get_color_mode(this: godot.ColorPicker) -> godot.ColorPicker.ColorModeType needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2642, "ColorPicker", "get_color_mode", 392907674, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.ColorPicker.ColorModeType { value: engine_ret[0].to_i64() }
+}
+
+pub fn ColorPicker.set_edit_alpha(this: godot.ColorPicker, show: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if show { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2643, "ColorPicker", "set_edit_alpha", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ColorPicker.is_editing_alpha(this: godot.ColorPicker) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2644, "ColorPicker", "is_editing_alpha", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ColorPicker.set_edit_intensity(this: godot.ColorPicker, show: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if show { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2645, "ColorPicker", "set_edit_intensity", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ColorPicker.is_editing_intensity(this: godot.ColorPicker) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2646, "ColorPicker", "is_editing_intensity", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ColorPicker.set_can_add_swatches(this: godot.ColorPicker, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2647, "ColorPicker", "set_can_add_swatches", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ColorPicker.are_swatches_enabled(this: godot.ColorPicker) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2648, "ColorPicker", "are_swatches_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ColorPicker.set_presets_visible(this: godot.ColorPicker, visible: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if visible { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2649, "ColorPicker", "set_presets_visible", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ColorPicker.are_presets_visible(this: godot.ColorPicker) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2650, "ColorPicker", "are_presets_visible", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ColorPicker.set_modes_visible(this: godot.ColorPicker, visible: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if visible { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2651, "ColorPicker", "set_modes_visible", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ColorPicker.are_modes_visible(this: godot.ColorPicker) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2652, "ColorPicker", "are_modes_visible", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ColorPicker.set_sampler_visible(this: godot.ColorPicker, visible: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if visible { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2653, "ColorPicker", "set_sampler_visible", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ColorPicker.is_sampler_visible(this: godot.ColorPicker) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2654, "ColorPicker", "is_sampler_visible", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ColorPicker.set_sliders_visible(this: godot.ColorPicker, visible: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if visible { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2655, "ColorPicker", "set_sliders_visible", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ColorPicker.are_sliders_visible(this: godot.ColorPicker) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2656, "ColorPicker", "are_sliders_visible", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ColorPicker.set_hex_visible(this: godot.ColorPicker, visible: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if visible { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2657, "ColorPicker", "set_hex_visible", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ColorPicker.is_hex_visible(this: godot.ColorPicker) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2658, "ColorPicker", "is_hex_visible", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ColorPicker.add_preset(this: godot.ColorPicker, color: godot.Color) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 2] = [color_words[0], color_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2659, "ColorPicker", "add_preset", 2920490490, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ColorPicker.erase_preset(this: godot.ColorPicker, color: godot.Color) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 2] = [color_words[0], color_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2660, "ColorPicker", "erase_preset", 2920490490, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ColorPicker.get_presets(this: godot.ColorPicker) -> godot.PackedColorArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(2661, "ColorPicker", "get_presets", 1392750486, this.pointer, engine_args, engine_offsets, 37, mut engine_ret)
+    godot.PackedColorArray.from_raw_words(engine_ret)
+}
+
+pub fn ColorPicker.add_recent_preset(this: godot.ColorPicker, color: godot.Color) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 2] = [color_words[0], color_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2662, "ColorPicker", "add_recent_preset", 2920490490, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ColorPicker.erase_recent_preset(this: godot.ColorPicker, color: godot.Color) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 2] = [color_words[0], color_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2663, "ColorPicker", "erase_recent_preset", 2920490490, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ColorPicker.get_recent_presets(this: godot.ColorPicker) -> godot.PackedColorArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(2664, "ColorPicker", "get_recent_presets", 1392750486, this.pointer, engine_args, engine_offsets, 37, mut engine_ret)
+    godot.PackedColorArray.from_raw_words(engine_ret)
+}
+
+pub fn ColorPicker.set_picker_shape(this: godot.ColorPicker, shape: godot.ColorPicker.PickerShapeType) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [shape.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2665, "ColorPicker", "set_picker_shape", 3981373861, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ColorPicker.get_picker_shape(this: godot.ColorPicker) -> godot.ColorPicker.PickerShapeType needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2666, "ColorPicker", "get_picker_shape", 1143229889, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.ColorPicker.PickerShapeType { value: engine_ret[0].to_i64() }
+}

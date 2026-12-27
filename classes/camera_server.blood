@@ -1,0 +1,86 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct CameraServer { priv pointer: u64 }
+
+impl godot.EngineObject for CameraServer {
+    fn class_slot() -> u32 { 139 }
+    fn class_name() -> str { "CameraServer" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> CameraServer { godot.CameraServer { pointer: address } }
+}
+
+impl godot.Handle for CameraServer {
+    fn object_address(this: CameraServer) -> u64 { this.pointer }
+}
+
+pub fn CameraServer.as_object(this: godot.CameraServer) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn CameraServer.is_null(this: godot.CameraServer) -> bool { this.pointer == 0 }
+
+pub fn CameraServer.cast<T: ?Discard + godot.EngineObject>(this: godot.CameraServer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn CameraServer.singleton() -> godot.CameraServer needs { godot.Engine } {
+    godot.CameraServer.from_address(godot.Classes.singleton(139, "CameraServer"))
+}
+
+@derive(Copy, Eq)
+pub struct CameraServer.FeedImage { pub value: i64 }
+
+pub const CameraServer.FEED_RGBA_IMAGE: godot.CameraServer.FeedImage = godot.CameraServer.FeedImage { value: 0 }
+pub const CameraServer.FEED_YCBCR_IMAGE: godot.CameraServer.FeedImage = godot.CameraServer.FeedImage { value: 0 }
+pub const CameraServer.FEED_Y_IMAGE: godot.CameraServer.FeedImage = godot.CameraServer.FeedImage { value: 0 }
+pub const CameraServer.FEED_CBCR_IMAGE: godot.CameraServer.FeedImage = godot.CameraServer.FeedImage { value: 1 }
+
+pub fn CameraServer.set_monitoring_feeds(this: godot.CameraServer, is_monitoring_feeds: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if is_monitoring_feeds { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2023, "CameraServer", "set_monitoring_feeds", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CameraServer.is_monitoring_feeds(this: godot.CameraServer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2024, "CameraServer", "is_monitoring_feeds", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn CameraServer.get_feed(this: godot.CameraServer, index: i64) -> godot.CameraFeed needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2025, "CameraServer", "get_feed", 361927068, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.CameraFeed.from_address(engine_ret[0])
+}
+
+pub fn CameraServer.get_feed_count(this: godot.CameraServer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2026, "CameraServer", "get_feed_count", 2455072627, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn CameraServer.feeds(this: godot.CameraServer) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2027, "CameraServer", "feeds", 2915620761, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn CameraServer.add_feed<A: ?Discard + godot.Handle + godot.IsCameraFeed>(this: godot.CameraServer, feed: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [feed.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2028, "CameraServer", "add_feed", 3204782488, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CameraServer.remove_feed<A: ?Discard + godot.Handle + godot.IsCameraFeed>(this: godot.CameraServer, feed: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [feed.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2029, "CameraServer", "remove_feed", 3204782488, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

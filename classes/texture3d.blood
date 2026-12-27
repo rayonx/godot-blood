@@ -1,0 +1,128 @@
+namespace godot
+
+pub linear struct Texture3D { priv parent: godot.Texture }
+
+impl godot.EngineObject for Texture3D {
+    fn class_slot() -> u32 { 823 }
+    fn class_name() -> str { "Texture3D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> Texture3D { godot.Texture3D { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for Texture3D {
+    fn object_address(this: Texture3D) -> u64 { this.parent.parent.parent.pointer }
+}
+
+pub trait IsTexture3D {}
+
+impl IsTexture3D for godot.Null {}
+
+impl IsTexture3D for Texture3D {}
+impl IsTexture for Texture3D {}
+impl IsResource for Texture3D {}
+
+pub fn Texture3D.as_texture(this: godot.Texture3D) -> view godot.Texture { this.parent }
+
+pub fn Texture3D.as_resource(this: godot.Texture3D) -> view godot.Resource { this.parent.parent }
+
+pub fn Texture3D.as_ref_counted(this: godot.Texture3D) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn Texture3D.as_object(this: godot.Texture3D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn Texture3D.is_null(this: godot.Texture3D) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn Texture3D.cast<T: ?Discard + godot.EngineObject>(this: godot.Texture3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Texture3D.new() -> godot.Texture3D needs { godot.Engine } {
+    godot.Texture3D.from_address(godot.Classes.create("Texture3D"))
+}
+
+pub fn Texture3D.retain(this: godot.Texture3D) -> godot.Texture3D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.Texture3D.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn Texture3D.release(move this: godot.Texture3D) needs { godot.Engine } {
+    let Texture3D { parent } = move this
+    parent.release()
+}
+
+pub fn Texture3D.get_format(this: godot.Texture3D) -> godot.Image.Format needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13402, "Texture3D", "get_format", 3847873762, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Image.Format { value: engine_ret[0].to_i64() }
+}
+
+pub fn Texture3D.get_width(this: godot.Texture3D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13403, "Texture3D", "get_width", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Texture3D.get_height(this: godot.Texture3D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13404, "Texture3D", "get_height", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Texture3D.get_depth(this: godot.Texture3D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13405, "Texture3D", "get_depth", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Texture3D.has_mipmaps(this: godot.Texture3D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13406, "Texture3D", "has_mipmaps", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Texture3D.get_data(this: godot.Texture3D) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13407, "Texture3D", "get_data", 3995934104, this.parent.parent.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Texture3D.create_placeholder(this: godot.Texture3D) -> godot.Resource needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13408, "Texture3D", "create_placeholder", 121922552, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Resource.from_address(engine_ret[0])
+}
+
+pub fn Texture3D.on_get_format<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Image.Format) needs { godot.Engine } {
+    class.bind_virtual("_get_format", 3847873762, 2, 0) { instance, call => call.write(body(mut instance).value) }
+}
+
+pub fn Texture3D.on_get_width<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_width", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn Texture3D.on_get_height<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_height", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn Texture3D.on_get_depth<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_depth", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn Texture3D.on_has_mipmaps<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_has_mipmaps", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn Texture3D.on_get_data<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Array) needs { godot.Engine } {
+    class.bind_virtual("_get_data", 3995934104, 28, 0) { instance, call => call.write(body(mut instance)) }
+}

@@ -1,0 +1,252 @@
+namespace godot
+
+pub linear struct EditorSettings { priv parent: godot.Resource }
+
+impl godot.EngineObject for EditorSettings {
+    fn class_slot() -> u32 { 260 }
+    fn class_name() -> str { "EditorSettings" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> EditorSettings { godot.EditorSettings { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for EditorSettings {
+    fn object_address(this: EditorSettings) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsResource for EditorSettings {}
+
+pub fn EditorSettings.as_resource(this: godot.EditorSettings) -> view godot.Resource { this.parent }
+
+pub fn EditorSettings.as_ref_counted(this: godot.EditorSettings) -> view godot.RefCounted { this.parent.parent }
+
+pub fn EditorSettings.as_object(this: godot.EditorSettings) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn EditorSettings.is_null(this: godot.EditorSettings) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn EditorSettings.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorSettings) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorSettings.new() -> godot.EditorSettings needs { godot.Engine } {
+    godot.EditorSettings.from_address(godot.Classes.create("EditorSettings"))
+}
+
+pub fn EditorSettings.retain(this: godot.EditorSettings) -> godot.EditorSettings needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.EditorSettings.from_address(this.parent.parent.pointer)
+}
+
+pub fn EditorSettings.release(move this: godot.EditorSettings) needs { godot.Engine } {
+    let EditorSettings { parent } = move this
+    parent.release()
+}
+
+pub const EditorSettings.NOTIFICATION_EDITOR_SETTINGS_CHANGED: i64 = 10000
+
+pub fn EditorSettings.has_setting<A: ?Discard + godot.Text>(this: godot.EditorSettings, name: A) -> bool needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3917, "EditorSettings", "has_setting", 3927539163, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn EditorSettings.set_setting<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.EditorSettings, name: A, value: B) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let engine_args: [u64; 4] = [name_held.word(0), value_held.word(0), value_held.word(1), value_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3918, "EditorSettings", "set_setting", 402577236, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorSettings.get_setting<A: ?Discard + godot.Text>(this: godot.EditorSettings, name: A) -> godot.Variant needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(3919, "EditorSettings", "get_setting", 1868160156, this.parent.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn EditorSettings.erase<A: ?Discard + godot.Text>(this: godot.EditorSettings, property: A) needs { godot.Engine } {
+    let property_held = godot.Passed.text(4, property)
+    defer godot.Passed.drop(move property_held)
+    let engine_args: [u64; 1] = [property_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3920, "EditorSettings", "erase", 83702148, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorSettings.set_initial_value<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.EditorSettings, name: A, value: B, update_current: bool) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let engine_args: [u64; 5] = [name_held.word(0), value_held.word(0), value_held.word(1), value_held.word(2), if update_current { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3921, "EditorSettings", "set_initial_value", 1529169264, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorSettings.add_property_info(this: godot.EditorSettings, info: godot.Dictionary) needs { godot.Engine } {
+    let info_words = info.raw_words()
+    let engine_args: [u64; 1] = [info_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3922, "EditorSettings", "add_property_info", 4155329257, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorSettings.set_project_metadata<A: ?Discard + godot.Text, B: ?Discard + godot.Text, C: ?Discard + godot.Argument>(this: godot.EditorSettings, section: A, key: B, data: C) needs { godot.Engine } {
+    let section_held = godot.Passed.text(4, section)
+    defer godot.Passed.drop(move section_held)
+    let key_held = godot.Passed.text(4, key)
+    defer godot.Passed.drop(move key_held)
+    let data_held = godot.Passed.variant(data)
+    defer godot.Passed.drop(move data_held)
+    let engine_args: [u64; 5] = [section_held.word(0), key_held.word(0), data_held.word(0), data_held.word(1), data_held.word(2)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3923, "EditorSettings", "set_project_metadata", 2504492430, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorSettings.get_project_metadata<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.EditorSettings, section: A, key: B, r#default: Option<view godot.Variant> = .None) -> godot.Variant needs { godot.Engine } {
+    let section_held = godot.Passed.text(4, section)
+    defer godot.Passed.drop(move section_held)
+    let key_held = godot.Passed.text(4, key)
+    defer godot.Passed.drop(move key_held)
+    let default_words: [u64; 3] = if r#default is .Some(given) { given.raw_words() } else { [0, 0, 0] }
+    let engine_args: [u64; 5] = [section_held.word(0), key_held.word(0), default_words[0], default_words[1], default_words[2]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(3924, "EditorSettings", "get_project_metadata", 89809366, this.parent.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn EditorSettings.set_favorites(this: godot.EditorSettings, dirs: godot.PackedStringArray) needs { godot.Engine } {
+    let dirs_words = dirs.raw_words()
+    let engine_args: [u64; 2] = [dirs_words[0], dirs_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3925, "EditorSettings", "set_favorites", 4015028928, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorSettings.get_favorites(this: godot.EditorSettings) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(3926, "EditorSettings", "get_favorites", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn EditorSettings.set_recent_dirs(this: godot.EditorSettings, dirs: godot.PackedStringArray) needs { godot.Engine } {
+    let dirs_words = dirs.raw_words()
+    let engine_args: [u64; 2] = [dirs_words[0], dirs_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3927, "EditorSettings", "set_recent_dirs", 4015028928, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorSettings.get_recent_dirs(this: godot.EditorSettings) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(3928, "EditorSettings", "get_recent_dirs", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn EditorSettings.set_builtin_action_override<A: ?Discard + godot.Text>(this: godot.EditorSettings, name: A, actions_list: godot.Array) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let actions_list_words = actions_list.raw_words()
+    let engine_args: [u64; 2] = [name_held.word(0), actions_list_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3929, "EditorSettings", "set_builtin_action_override", 1209351045, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorSettings.add_shortcut<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsShortcut>(this: godot.EditorSettings, path: A, shortcut: B) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 2] = [path_held.word(0), shortcut.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3930, "EditorSettings", "add_shortcut", 4124020929, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorSettings.remove_shortcut<A: ?Discard + godot.Text>(this: godot.EditorSettings, path: A) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3931, "EditorSettings", "remove_shortcut", 83702148, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorSettings.is_shortcut<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsInputEvent>(this: godot.EditorSettings, path: A, event: B) -> bool needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 2] = [path_held.word(0), event.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3932, "EditorSettings", "is_shortcut", 699917945, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn EditorSettings.has_shortcut<A: ?Discard + godot.Text>(this: godot.EditorSettings, path: A) -> bool needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3933, "EditorSettings", "has_shortcut", 3927539163, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn EditorSettings.get_shortcut<A: ?Discard + godot.Text>(this: godot.EditorSettings, path: A) -> godot.Shortcut needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3934, "EditorSettings", "get_shortcut", 1149070301, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Shortcut.from_address(engine_ret[0])
+}
+
+pub fn EditorSettings.get_shortcut_list(this: godot.EditorSettings) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(3935, "EditorSettings", "get_shortcut_list", 2981934095, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn EditorSettings.check_changed_settings_in_group<A: ?Discard + godot.Text>(this: godot.EditorSettings, setting_prefix: A) -> bool needs { godot.Engine } {
+    let setting_prefix_held = godot.Passed.text(4, setting_prefix)
+    defer godot.Passed.drop(move setting_prefix_held)
+    let engine_args: [u64; 1] = [setting_prefix_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3936, "EditorSettings", "check_changed_settings_in_group", 3927539163, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn EditorSettings.get_changed_settings(this: godot.EditorSettings) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(3937, "EditorSettings", "get_changed_settings", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn EditorSettings.mark_setting_changed<A: ?Discard + godot.Text>(this: godot.EditorSettings, setting: A) needs { godot.Engine } {
+    let setting_held = godot.Passed.text(4, setting)
+    defer godot.Passed.drop(move setting_held)
+    let engine_args: [u64; 1] = [setting_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3938, "EditorSettings", "mark_setting_changed", 83702148, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

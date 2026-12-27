@@ -1,0 +1,38 @@
+namespace godot
+
+pub linear struct ResourceImporterShaderFile { priv parent: godot.ResourceImporter }
+
+impl godot.EngineObject for ResourceImporterShaderFile {
+    fn class_slot() -> u32 { 698 }
+    fn class_name() -> str { "ResourceImporterShaderFile" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ResourceImporterShaderFile { godot.ResourceImporterShaderFile { parent: godot.ResourceImporter { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for ResourceImporterShaderFile {
+    fn object_address(this: ResourceImporterShaderFile) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn ResourceImporterShaderFile.as_resource_importer(this: godot.ResourceImporterShaderFile) -> view godot.ResourceImporter { this.parent }
+
+pub fn ResourceImporterShaderFile.as_ref_counted(this: godot.ResourceImporterShaderFile) -> view godot.RefCounted { this.parent.parent }
+
+pub fn ResourceImporterShaderFile.as_object(this: godot.ResourceImporterShaderFile) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn ResourceImporterShaderFile.is_null(this: godot.ResourceImporterShaderFile) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn ResourceImporterShaderFile.cast<T: ?Discard + godot.EngineObject>(this: godot.ResourceImporterShaderFile) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ResourceImporterShaderFile.new() -> godot.ResourceImporterShaderFile needs { godot.Engine } {
+    godot.ResourceImporterShaderFile.from_address(godot.Classes.create("ResourceImporterShaderFile"))
+}
+
+pub fn ResourceImporterShaderFile.retain(this: godot.ResourceImporterShaderFile) -> godot.ResourceImporterShaderFile needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.ResourceImporterShaderFile.from_address(this.parent.parent.pointer)
+}
+
+pub fn ResourceImporterShaderFile.release(move this: godot.ResourceImporterShaderFile) needs { godot.Engine } {
+    let ResourceImporterShaderFile { parent } = move this
+    parent.release()
+}

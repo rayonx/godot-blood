@@ -1,0 +1,58 @@
+namespace godot
+
+pub linear struct AnimationNodeTimeSeek { priv parent: godot.AnimationNode }
+
+impl godot.EngineObject for AnimationNodeTimeSeek {
+    fn class_slot() -> u32 { 33 }
+    fn class_name() -> str { "AnimationNodeTimeSeek" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AnimationNodeTimeSeek { godot.AnimationNodeTimeSeek { parent: godot.AnimationNode { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for AnimationNodeTimeSeek {
+    fn object_address(this: AnimationNodeTimeSeek) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsAnimationNode for AnimationNodeTimeSeek {}
+impl IsResource for AnimationNodeTimeSeek {}
+
+pub fn AnimationNodeTimeSeek.as_animation_node(this: godot.AnimationNodeTimeSeek) -> view godot.AnimationNode { this.parent }
+
+pub fn AnimationNodeTimeSeek.as_resource(this: godot.AnimationNodeTimeSeek) -> view godot.Resource { this.parent.parent }
+
+pub fn AnimationNodeTimeSeek.as_ref_counted(this: godot.AnimationNodeTimeSeek) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn AnimationNodeTimeSeek.as_object(this: godot.AnimationNodeTimeSeek) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn AnimationNodeTimeSeek.is_null(this: godot.AnimationNodeTimeSeek) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn AnimationNodeTimeSeek.cast<T: ?Discard + godot.EngineObject>(this: godot.AnimationNodeTimeSeek) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AnimationNodeTimeSeek.new() -> godot.AnimationNodeTimeSeek needs { godot.Engine } {
+    godot.AnimationNodeTimeSeek.from_address(godot.Classes.create("AnimationNodeTimeSeek"))
+}
+
+pub fn AnimationNodeTimeSeek.retain(this: godot.AnimationNodeTimeSeek) -> godot.AnimationNodeTimeSeek needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.AnimationNodeTimeSeek.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn AnimationNodeTimeSeek.release(move this: godot.AnimationNodeTimeSeek) needs { godot.Engine } {
+    let AnimationNodeTimeSeek { parent } = move this
+    parent.release()
+}
+
+pub fn AnimationNodeTimeSeek.set_explicit_elapse(this: godot.AnimationNodeTimeSeek, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(573, "AnimationNodeTimeSeek", "set_explicit_elapse", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AnimationNodeTimeSeek.is_explicit_elapse(this: godot.AnimationNodeTimeSeek) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(574, "AnimationNodeTimeSeek", "is_explicit_elapse", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

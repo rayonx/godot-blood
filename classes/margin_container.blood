@@ -1,0 +1,40 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct MarginContainer { priv pointer: u64 }
+
+impl godot.EngineObject for MarginContainer {
+    fn class_slot() -> u32 { 422 }
+    fn class_name() -> str { "MarginContainer" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> MarginContainer { godot.MarginContainer { pointer: address } }
+}
+
+impl godot.Handle for MarginContainer {
+    fn object_address(this: MarginContainer) -> u64 { this.pointer }
+}
+
+impl IsControl for MarginContainer {}
+impl IsNode for MarginContainer {}
+
+pub fn MarginContainer.as_container(this: godot.MarginContainer) -> godot.Container { godot.Container.from_address(this.pointer) }
+
+pub fn MarginContainer.as_control(this: godot.MarginContainer) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn MarginContainer.as_canvas_item(this: godot.MarginContainer) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn MarginContainer.as_node(this: godot.MarginContainer) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn MarginContainer.as_object(this: godot.MarginContainer) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn MarginContainer.is_null(this: godot.MarginContainer) -> bool { this.pointer == 0 }
+
+pub fn MarginContainer.cast<T: ?Discard + godot.EngineObject>(this: godot.MarginContainer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn MarginContainer.new() -> godot.MarginContainer needs { godot.Engine } {
+    godot.MarginContainer.from_address(godot.Classes.create("MarginContainer"))
+}
+
+pub fn MarginContainer.free(this: godot.MarginContainer) needs { godot.Engine } {
+    this.as_object().free()
+}

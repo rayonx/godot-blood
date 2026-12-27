@@ -1,0 +1,927 @@
+namespace godot
+
+pub fn Nil.new() -> Nil needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(0, TYPE_NIL, 0)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    Nil {}
+}
+
+pub fn Nil.from_variant<A: ?Discard + Argument>(from: A) -> Nil needs { Engine } {
+    let from_held = hold_variant(from)
+    defer drop_held(move from_held)
+    let args: [u64; 3] = [from_held.words[0], from_held.words[1], from_held.words[2]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.constructor(1, TYPE_NIL, 1)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    Nil {}
+}
+
+pub fn Nil.equal_variant<A: ?Discard + Argument>(value: Nil, right: A) -> bool needs { Engine } {
+    evaluate(0, value, right).into<bool>()
+}
+
+pub fn Nil.not_equal_variant<A: ?Discard + Argument>(value: Nil, right: A) -> bool needs { Engine } {
+    evaluate(1, value, right).into<bool>()
+}
+
+pub fn Nil.or_variant<A: ?Discard + Argument>(value: Nil, right: A) -> bool needs { Engine } {
+    evaluate(21, value, right).into<bool>()
+}
+
+pub fn Nil.not(value: Nil) -> bool needs { Engine } {
+    let base: [u64; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(2, 23, TYPE_NIL, TYPE_NIL)
+    Builtin.operator_call(function, base, [0], mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_bool(value: Nil, right: bool) -> bool needs { Engine } {
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [if right { 1 } else { 0 }]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(3, 0, TYPE_NIL, TYPE_BOOL)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_bool(value: Nil, right: bool) -> bool needs { Engine } {
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [if right { 1 } else { 0 }]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(4, 1, TYPE_NIL, TYPE_BOOL)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.and_bool(value: Nil, right: bool) -> bool needs { Engine } {
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [if right { 1 } else { 0 }]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(5, 20, TYPE_NIL, TYPE_BOOL)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.or_bool(value: Nil, right: bool) -> bool needs { Engine } {
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [if right { 1 } else { 0 }]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(6, 21, TYPE_NIL, TYPE_BOOL)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.xor_bool(value: Nil, right: bool) -> bool needs { Engine } {
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [if right { 1 } else { 0 }]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(7, 22, TYPE_NIL, TYPE_BOOL)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_int(value: Nil, right: i64) -> bool needs { Engine } {
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(8, 0, TYPE_NIL, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_int(value: Nil, right: i64) -> bool needs { Engine } {
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(9, 1, TYPE_NIL, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.and_int(value: Nil, right: i64) -> bool needs { Engine } {
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(10, 20, TYPE_NIL, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.or_int(value: Nil, right: i64) -> bool needs { Engine } {
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(11, 21, TYPE_NIL, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.xor_int(value: Nil, right: i64) -> bool needs { Engine } {
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right.to_u64()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(12, 22, TYPE_NIL, TYPE_INT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_float(value: Nil, right: f64) -> bool needs { Engine } {
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(13, 0, TYPE_NIL, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_float(value: Nil, right: f64) -> bool needs { Engine } {
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(14, 1, TYPE_NIL, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.and_float(value: Nil, right: f64) -> bool needs { Engine } {
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(15, 20, TYPE_NIL, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.or_float(value: Nil, right: f64) -> bool needs { Engine } {
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(16, 21, TYPE_NIL, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.xor_float(value: Nil, right: f64) -> bool needs { Engine } {
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right.to_bits()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(17, 22, TYPE_NIL, TYPE_FLOAT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_string<A: ?Discard + Text>(value: Nil, right: A) -> bool needs { Engine } {
+    let right_held = hold_text(TYPE_STRING, right)
+    defer drop_held(move right_held)
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right_held.words[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(18, 0, TYPE_NIL, TYPE_STRING)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_string<A: ?Discard + Text>(value: Nil, right: A) -> bool needs { Engine } {
+    let right_held = hold_text(TYPE_STRING, right)
+    defer drop_held(move right_held)
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right_held.words[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(19, 1, TYPE_NIL, TYPE_STRING)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_vector2(value: Nil, right: Vector2) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = vector2_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(20, 0, TYPE_NIL, TYPE_VECTOR2)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_vector2(value: Nil, right: Vector2) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = vector2_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(21, 1, TYPE_NIL, TYPE_VECTOR2)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_vector2i(value: Nil, right: Vector2i) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = vector2i_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(22, 0, TYPE_NIL, TYPE_VECTOR2I)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_vector2i(value: Nil, right: Vector2i) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = vector2i_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(23, 1, TYPE_NIL, TYPE_VECTOR2I)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_rect2(value: Nil, right: Rect2) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = rect2_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(24, 0, TYPE_NIL, TYPE_RECT2)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_rect2(value: Nil, right: Rect2) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = rect2_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(25, 1, TYPE_NIL, TYPE_RECT2)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_rect2i(value: Nil, right: Rect2i) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = rect2i_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(26, 0, TYPE_NIL, TYPE_RECT2I)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_rect2i(value: Nil, right: Rect2i) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = rect2i_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(27, 1, TYPE_NIL, TYPE_RECT2I)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_vector3(value: Nil, right: Vector3) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = vector3_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(28, 0, TYPE_NIL, TYPE_VECTOR3)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_vector3(value: Nil, right: Vector3) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = vector3_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(29, 1, TYPE_NIL, TYPE_VECTOR3)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_vector3i(value: Nil, right: Vector3i) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = vector3i_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(30, 0, TYPE_NIL, TYPE_VECTOR3I)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_vector3i(value: Nil, right: Vector3i) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = vector3i_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(31, 1, TYPE_NIL, TYPE_VECTOR3I)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_transform2d(value: Nil, right: Transform2D) -> bool needs { Engine } {
+    let right_packed: [u64; 3] = transform2d_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 3] = [right_packed[0], right_packed[1], right_packed[2]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(32, 0, TYPE_NIL, TYPE_TRANSFORM2D)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_transform2d(value: Nil, right: Transform2D) -> bool needs { Engine } {
+    let right_packed: [u64; 3] = transform2d_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 3] = [right_packed[0], right_packed[1], right_packed[2]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(33, 1, TYPE_NIL, TYPE_TRANSFORM2D)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_vector4(value: Nil, right: Vector4) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = vector4_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(34, 0, TYPE_NIL, TYPE_VECTOR4)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_vector4(value: Nil, right: Vector4) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = vector4_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(35, 1, TYPE_NIL, TYPE_VECTOR4)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_vector4i(value: Nil, right: Vector4i) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = vector4i_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(36, 0, TYPE_NIL, TYPE_VECTOR4I)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_vector4i(value: Nil, right: Vector4i) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = vector4i_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(37, 1, TYPE_NIL, TYPE_VECTOR4I)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_plane(value: Nil, right: Plane) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = plane_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(38, 0, TYPE_NIL, TYPE_PLANE)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_plane(value: Nil, right: Plane) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = plane_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(39, 1, TYPE_NIL, TYPE_PLANE)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_quaternion(value: Nil, right: Quaternion) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = quaternion_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(40, 0, TYPE_NIL, TYPE_QUATERNION)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_quaternion(value: Nil, right: Quaternion) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = quaternion_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(41, 1, TYPE_NIL, TYPE_QUATERNION)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_aabb(value: Nil, right: AABB) -> bool needs { Engine } {
+    let right_packed: [u64; 3] = aabb_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 3] = [right_packed[0], right_packed[1], right_packed[2]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(42, 0, TYPE_NIL, TYPE_AABB)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_aabb(value: Nil, right: AABB) -> bool needs { Engine } {
+    let right_packed: [u64; 3] = aabb_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 3] = [right_packed[0], right_packed[1], right_packed[2]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(43, 1, TYPE_NIL, TYPE_AABB)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_basis(value: Nil, right: Basis) -> bool needs { Engine } {
+    let right_packed: [u64; 5] = basis_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 5] = [right_packed[0], right_packed[1], right_packed[2], right_packed[3], right_packed[4]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(44, 0, TYPE_NIL, TYPE_BASIS)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_basis(value: Nil, right: Basis) -> bool needs { Engine } {
+    let right_packed: [u64; 5] = basis_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 5] = [right_packed[0], right_packed[1], right_packed[2], right_packed[3], right_packed[4]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(45, 1, TYPE_NIL, TYPE_BASIS)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_transform3d(value: Nil, right: Transform3D) -> bool needs { Engine } {
+    let right_packed: [u64; 6] = transform3d_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 6] = [right_packed[0], right_packed[1], right_packed[2], right_packed[3], right_packed[4], right_packed[5]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(46, 0, TYPE_NIL, TYPE_TRANSFORM3D)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_transform3d(value: Nil, right: Transform3D) -> bool needs { Engine } {
+    let right_packed: [u64; 6] = transform3d_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 6] = [right_packed[0], right_packed[1], right_packed[2], right_packed[3], right_packed[4], right_packed[5]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(47, 1, TYPE_NIL, TYPE_TRANSFORM3D)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_projection(value: Nil, right: Projection) -> bool needs { Engine } {
+    let right_packed: [u64; 8] = projection_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 8] = [right_packed[0], right_packed[1], right_packed[2], right_packed[3], right_packed[4], right_packed[5], right_packed[6], right_packed[7]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(48, 0, TYPE_NIL, TYPE_PROJECTION)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_projection(value: Nil, right: Projection) -> bool needs { Engine } {
+    let right_packed: [u64; 8] = projection_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 8] = [right_packed[0], right_packed[1], right_packed[2], right_packed[3], right_packed[4], right_packed[5], right_packed[6], right_packed[7]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(49, 1, TYPE_NIL, TYPE_PROJECTION)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_color(value: Nil, right: Color) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = color_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(50, 0, TYPE_NIL, TYPE_COLOR)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_color(value: Nil, right: Color) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = color_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(51, 1, TYPE_NIL, TYPE_COLOR)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_string_name<A: ?Discard + Text>(value: Nil, right: A) -> bool needs { Engine } {
+    let right_held = hold_text(TYPE_STRING_NAME, right)
+    defer drop_held(move right_held)
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right_held.words[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(52, 0, TYPE_NIL, TYPE_STRING_NAME)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_string_name<A: ?Discard + Text>(value: Nil, right: A) -> bool needs { Engine } {
+    let right_held = hold_text(TYPE_STRING_NAME, right)
+    defer drop_held(move right_held)
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right_held.words[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(53, 1, TYPE_NIL, TYPE_STRING_NAME)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_node_path<A: ?Discard + Text>(value: Nil, right: A) -> bool needs { Engine } {
+    let right_held = hold_text(TYPE_NODE_PATH, right)
+    defer drop_held(move right_held)
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right_held.words[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(54, 0, TYPE_NIL, TYPE_NODE_PATH)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_node_path<A: ?Discard + Text>(value: Nil, right: A) -> bool needs { Engine } {
+    let right_held = hold_text(TYPE_NODE_PATH, right)
+    defer drop_held(move right_held)
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right_held.words[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(55, 1, TYPE_NIL, TYPE_NODE_PATH)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_rid(value: Nil, right: RID) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = rid_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(56, 0, TYPE_NIL, TYPE_RID)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_rid(value: Nil, right: RID) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = rid_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(57, 1, TYPE_NIL, TYPE_RID)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_object(value: Nil, right: Object) -> bool needs { Engine } {
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right.pointer()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(58, 0, TYPE_NIL, TYPE_OBJECT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_object(value: Nil, right: Object) -> bool needs { Engine } {
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right.pointer()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(59, 1, TYPE_NIL, TYPE_OBJECT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.and_object(value: Nil, right: Object) -> bool needs { Engine } {
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right.pointer()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(60, 20, TYPE_NIL, TYPE_OBJECT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.or_object(value: Nil, right: Object) -> bool needs { Engine } {
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right.pointer()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(61, 21, TYPE_NIL, TYPE_OBJECT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.xor_object(value: Nil, right: Object) -> bool needs { Engine } {
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right.pointer()]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(62, 22, TYPE_NIL, TYPE_OBJECT)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_callable(value: Nil, right: Callable) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = callable_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(63, 0, TYPE_NIL, TYPE_CALLABLE)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_callable(value: Nil, right: Callable) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = callable_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(64, 1, TYPE_NIL, TYPE_CALLABLE)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_signal(value: Nil, right: Signal) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = signal_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(65, 0, TYPE_NIL, TYPE_SIGNAL)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_signal(value: Nil, right: Signal) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = signal_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(66, 1, TYPE_NIL, TYPE_SIGNAL)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_dictionary(value: Nil, right: Dictionary) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = dictionary_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(67, 0, TYPE_NIL, TYPE_DICTIONARY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_dictionary(value: Nil, right: Dictionary) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = dictionary_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(68, 1, TYPE_NIL, TYPE_DICTIONARY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.in_dictionary(value: Nil, right: Dictionary) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = dictionary_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(69, 24, TYPE_NIL, TYPE_DICTIONARY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_array(value: Nil, right: Array) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = array_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(70, 0, TYPE_NIL, TYPE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_array(value: Nil, right: Array) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = array_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(71, 1, TYPE_NIL, TYPE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.in_array(value: Nil, right: Array) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = array_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(72, 24, TYPE_NIL, TYPE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_packed_byte_array(value: Nil, right: PackedByteArray) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedbytearray_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(73, 0, TYPE_NIL, TYPE_PACKED_BYTE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_packed_byte_array(value: Nil, right: PackedByteArray) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedbytearray_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(74, 1, TYPE_NIL, TYPE_PACKED_BYTE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_packed_int32_array(value: Nil, right: PackedInt32Array) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedint32array_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(75, 0, TYPE_NIL, TYPE_PACKED_INT32_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_packed_int32_array(value: Nil, right: PackedInt32Array) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedint32array_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(76, 1, TYPE_NIL, TYPE_PACKED_INT32_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_packed_int64_array(value: Nil, right: PackedInt64Array) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedint64array_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(77, 0, TYPE_NIL, TYPE_PACKED_INT64_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_packed_int64_array(value: Nil, right: PackedInt64Array) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedint64array_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(78, 1, TYPE_NIL, TYPE_PACKED_INT64_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_packed_float32_array(value: Nil, right: PackedFloat32Array) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedfloat32array_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(79, 0, TYPE_NIL, TYPE_PACKED_FLOAT32_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_packed_float32_array(value: Nil, right: PackedFloat32Array) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedfloat32array_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(80, 1, TYPE_NIL, TYPE_PACKED_FLOAT32_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_packed_float64_array(value: Nil, right: PackedFloat64Array) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedfloat64array_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(81, 0, TYPE_NIL, TYPE_PACKED_FLOAT64_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_packed_float64_array(value: Nil, right: PackedFloat64Array) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedfloat64array_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(82, 1, TYPE_NIL, TYPE_PACKED_FLOAT64_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_packed_string_array(value: Nil, right: PackedStringArray) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedstringarray_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(83, 0, TYPE_NIL, TYPE_PACKED_STRING_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_packed_string_array(value: Nil, right: PackedStringArray) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedstringarray_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(84, 1, TYPE_NIL, TYPE_PACKED_STRING_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_packed_vector2_array(value: Nil, right: PackedVector2Array) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedvector2array_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(85, 0, TYPE_NIL, TYPE_PACKED_VECTOR2_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_packed_vector2_array(value: Nil, right: PackedVector2Array) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedvector2array_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(86, 1, TYPE_NIL, TYPE_PACKED_VECTOR2_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_packed_vector3_array(value: Nil, right: PackedVector3Array) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedvector3array_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(87, 0, TYPE_NIL, TYPE_PACKED_VECTOR3_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_packed_vector3_array(value: Nil, right: PackedVector3Array) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedvector3array_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(88, 1, TYPE_NIL, TYPE_PACKED_VECTOR3_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_packed_color_array(value: Nil, right: PackedColorArray) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedcolorarray_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(89, 0, TYPE_NIL, TYPE_PACKED_COLOR_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_packed_color_array(value: Nil, right: PackedColorArray) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedcolorarray_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(90, 1, TYPE_NIL, TYPE_PACKED_COLOR_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.equal_packed_vector4_array(value: Nil, right: PackedVector4Array) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedvector4array_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(91, 0, TYPE_NIL, TYPE_PACKED_VECTOR4_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Nil.not_equal_packed_vector4_array(value: Nil, right: PackedVector4Array) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedvector4array_words(right)
+    let base: [u64; 1] = [0]
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(92, 1, TYPE_NIL, TYPE_PACKED_VECTOR4_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}

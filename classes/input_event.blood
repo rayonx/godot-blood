@@ -1,0 +1,174 @@
+namespace godot
+
+pub linear struct InputEvent { priv parent: godot.Resource }
+
+impl godot.EngineObject for InputEvent {
+    fn class_slot() -> u32 { 367 }
+    fn class_name() -> str { "InputEvent" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> InputEvent { godot.InputEvent { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for InputEvent {
+    fn object_address(this: InputEvent) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsInputEvent {}
+
+impl IsInputEvent for godot.Null {}
+
+impl IsInputEvent for InputEvent {}
+impl IsResource for InputEvent {}
+
+pub fn InputEvent.as_resource(this: godot.InputEvent) -> view godot.Resource { this.parent }
+
+pub fn InputEvent.as_ref_counted(this: godot.InputEvent) -> view godot.RefCounted { this.parent.parent }
+
+pub fn InputEvent.as_object(this: godot.InputEvent) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn InputEvent.is_null(this: godot.InputEvent) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn InputEvent.cast<T: ?Discard + godot.EngineObject>(this: godot.InputEvent) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn InputEvent.retain(this: godot.InputEvent) -> godot.InputEvent needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.InputEvent.from_address(this.parent.parent.pointer)
+}
+
+pub fn InputEvent.release(move this: godot.InputEvent) needs { godot.Engine } {
+    let InputEvent { parent } = move this
+    parent.release()
+}
+
+pub const InputEvent.DEVICE_ID_EMULATION: i64 = -1
+pub const InputEvent.DEVICE_ID_KEYBOARD: i64 = 16
+pub const InputEvent.DEVICE_ID_MOUSE: i64 = 32
+
+pub fn InputEvent.set_device(this: godot.InputEvent, device: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [device.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5802, "InputEvent", "set_device", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn InputEvent.get_device(this: godot.InputEvent) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5803, "InputEvent", "get_device", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn InputEvent.is_action<A: ?Discard + godot.Text>(this: godot.InputEvent, action: A, exact_match: bool = false) -> bool needs { godot.Engine } {
+    let action_held = godot.Passed.text(21, action)
+    defer godot.Passed.drop(move action_held)
+    let engine_args: [u64; 2] = [action_held.word(0), if exact_match { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5804, "InputEvent", "is_action", 1558498928, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn InputEvent.is_action_pressed<A: ?Discard + godot.Text>(this: godot.InputEvent, action: A, allow_echo: bool = false, exact_match: bool = false) -> bool needs { godot.Engine } {
+    let action_held = godot.Passed.text(21, action)
+    defer godot.Passed.drop(move action_held)
+    let engine_args: [u64; 3] = [action_held.word(0), if allow_echo { 1 } else { 0 }, if exact_match { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5805, "InputEvent", "is_action_pressed", 1631499404, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn InputEvent.is_action_released<A: ?Discard + godot.Text>(this: godot.InputEvent, action: A, exact_match: bool = false) -> bool needs { godot.Engine } {
+    let action_held = godot.Passed.text(21, action)
+    defer godot.Passed.drop(move action_held)
+    let engine_args: [u64; 2] = [action_held.word(0), if exact_match { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5806, "InputEvent", "is_action_released", 1558498928, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn InputEvent.get_action_strength<A: ?Discard + godot.Text>(this: godot.InputEvent, action: A, exact_match: bool = false) -> f64 needs { godot.Engine } {
+    let action_held = godot.Passed.text(21, action)
+    defer godot.Passed.drop(move action_held)
+    let engine_args: [u64; 2] = [action_held.word(0), if exact_match { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5807, "InputEvent", "get_action_strength", 801543509, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn InputEvent.is_canceled(this: godot.InputEvent) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5808, "InputEvent", "is_canceled", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn InputEvent.is_pressed(this: godot.InputEvent) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5809, "InputEvent", "is_pressed", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn InputEvent.is_released(this: godot.InputEvent) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5810, "InputEvent", "is_released", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn InputEvent.is_echo(this: godot.InputEvent) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5811, "InputEvent", "is_echo", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn InputEvent.as_text(this: godot.InputEvent) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5812, "InputEvent", "as_text", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn InputEvent.is_match<A: ?Discard + godot.Handle + godot.IsInputEvent>(this: godot.InputEvent, event: A, exact_match: bool = true) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 2] = [event.object_address(), if exact_match { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5813, "InputEvent", "is_match", 1754951977, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn InputEvent.is_action_type(this: godot.InputEvent) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5814, "InputEvent", "is_action_type", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn InputEvent.accumulate<A: ?Discard + godot.Handle + godot.IsInputEvent>(this: godot.InputEvent, with_event: A) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [with_event.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5815, "InputEvent", "accumulate", 1062211774, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn InputEvent.xformed_by(this: godot.InputEvent, xform: godot.Transform2D, local_ofs: godot.Vector2 = godot.Vector2 { x: 0.0, y: 0.0 }) -> godot.InputEvent needs { godot.Engine } {
+    let xform_words = xform.raw_words()
+    let local_ofs_words = local_ofs.raw_words()
+    let engine_args: [u64; 4] = [xform_words[0], xform_words[1], xform_words[2], local_ofs_words[0]]
+    let engine_offsets: [u32; 2] = [0, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5816, "InputEvent", "xformed_by", 1282766827, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.InputEvent.from_address(engine_ret[0])
+}

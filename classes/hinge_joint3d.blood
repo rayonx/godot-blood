@@ -1,0 +1,87 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct HingeJoint3D { priv pointer: u64 }
+
+impl godot.EngineObject for HingeJoint3D {
+    fn class_slot() -> u32 { 354 }
+    fn class_name() -> str { "HingeJoint3D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> HingeJoint3D { godot.HingeJoint3D { pointer: address } }
+}
+
+impl godot.Handle for HingeJoint3D {
+    fn object_address(this: HingeJoint3D) -> u64 { this.pointer }
+}
+
+impl IsNode for HingeJoint3D {}
+
+pub fn HingeJoint3D.as_joint3d(this: godot.HingeJoint3D) -> godot.Joint3D { godot.Joint3D.from_address(this.pointer) }
+
+pub fn HingeJoint3D.as_node3d(this: godot.HingeJoint3D) -> godot.Node3D { godot.Node3D.from_address(this.pointer) }
+
+pub fn HingeJoint3D.as_node(this: godot.HingeJoint3D) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn HingeJoint3D.as_object(this: godot.HingeJoint3D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn HingeJoint3D.is_null(this: godot.HingeJoint3D) -> bool { this.pointer == 0 }
+
+pub fn HingeJoint3D.cast<T: ?Discard + godot.EngineObject>(this: godot.HingeJoint3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn HingeJoint3D.new() -> godot.HingeJoint3D needs { godot.Engine } {
+    godot.HingeJoint3D.from_address(godot.Classes.create("HingeJoint3D"))
+}
+
+pub fn HingeJoint3D.free(this: godot.HingeJoint3D) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct HingeJoint3D.Param { pub value: i64 }
+
+pub const HingeJoint3D.PARAM_BIAS: godot.HingeJoint3D.Param = godot.HingeJoint3D.Param { value: 0 }
+pub const HingeJoint3D.PARAM_LIMIT_UPPER: godot.HingeJoint3D.Param = godot.HingeJoint3D.Param { value: 1 }
+pub const HingeJoint3D.PARAM_LIMIT_LOWER: godot.HingeJoint3D.Param = godot.HingeJoint3D.Param { value: 2 }
+pub const HingeJoint3D.PARAM_LIMIT_BIAS: godot.HingeJoint3D.Param = godot.HingeJoint3D.Param { value: 3 }
+pub const HingeJoint3D.PARAM_LIMIT_SOFTNESS: godot.HingeJoint3D.Param = godot.HingeJoint3D.Param { value: 4 }
+pub const HingeJoint3D.PARAM_LIMIT_RELAXATION: godot.HingeJoint3D.Param = godot.HingeJoint3D.Param { value: 5 }
+pub const HingeJoint3D.PARAM_MOTOR_TARGET_VELOCITY: godot.HingeJoint3D.Param = godot.HingeJoint3D.Param { value: 6 }
+pub const HingeJoint3D.PARAM_MOTOR_MAX_IMPULSE: godot.HingeJoint3D.Param = godot.HingeJoint3D.Param { value: 7 }
+pub const HingeJoint3D.PARAM_MAX: godot.HingeJoint3D.Param = godot.HingeJoint3D.Param { value: 8 }
+
+@derive(Copy, Eq)
+pub struct HingeJoint3D.Flag { pub value: i64 }
+
+pub const HingeJoint3D.FLAG_USE_LIMIT: godot.HingeJoint3D.Flag = godot.HingeJoint3D.Flag { value: 0 }
+pub const HingeJoint3D.FLAG_ENABLE_MOTOR: godot.HingeJoint3D.Flag = godot.HingeJoint3D.Flag { value: 1 }
+pub const HingeJoint3D.FLAG_MAX: godot.HingeJoint3D.Flag = godot.HingeJoint3D.Flag { value: 2 }
+
+pub fn HingeJoint3D.set_param(this: godot.HingeJoint3D, param: godot.HingeJoint3D.Param, value: f64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [param.value.to_u64(), value.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5564, "HingeJoint3D", "set_param", 3082977519, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn HingeJoint3D.get_param(this: godot.HingeJoint3D, param: godot.HingeJoint3D.Param) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [param.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5565, "HingeJoint3D", "get_param", 4066002676, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn HingeJoint3D.set_flag(this: godot.HingeJoint3D, flag: godot.HingeJoint3D.Flag, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [flag.value.to_u64(), if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5566, "HingeJoint3D", "set_flag", 1083494620, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn HingeJoint3D.get_flag(this: godot.HingeJoint3D, flag: godot.HingeJoint3D.Flag) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [flag.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5567, "HingeJoint3D", "get_flag", 2841369610, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

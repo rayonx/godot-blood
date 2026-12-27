@@ -1,0 +1,56 @@
+namespace godot
+
+pub linear struct UDSServer { priv parent: godot.SocketServer }
+
+impl godot.EngineObject for UDSServer {
+    fn class_slot() -> u32 { 858 }
+    fn class_name() -> str { "UDSServer" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> UDSServer { godot.UDSServer { parent: godot.SocketServer { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for UDSServer {
+    fn object_address(this: UDSServer) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn UDSServer.as_socket_server(this: godot.UDSServer) -> view godot.SocketServer { this.parent }
+
+pub fn UDSServer.as_ref_counted(this: godot.UDSServer) -> view godot.RefCounted { this.parent.parent }
+
+pub fn UDSServer.as_object(this: godot.UDSServer) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn UDSServer.is_null(this: godot.UDSServer) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn UDSServer.cast<T: ?Discard + godot.EngineObject>(this: godot.UDSServer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn UDSServer.new() -> godot.UDSServer needs { godot.Engine } {
+    godot.UDSServer.from_address(godot.Classes.create("UDSServer"))
+}
+
+pub fn UDSServer.retain(this: godot.UDSServer) -> godot.UDSServer needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.UDSServer.from_address(this.parent.parent.pointer)
+}
+
+pub fn UDSServer.release(move this: godot.UDSServer) needs { godot.Engine } {
+    let UDSServer { parent } = move this
+    parent.release()
+}
+
+pub fn UDSServer.listen<A: ?Discard + godot.Text>(this: godot.UDSServer, path: A) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14317, "UDSServer", "listen", 166001499, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn UDSServer.take_connection(this: godot.UDSServer) -> godot.StreamPeerUDS needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14318, "UDSServer", "take_connection", 1623851112, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.StreamPeerUDS.from_address(engine_ret[0])
+}

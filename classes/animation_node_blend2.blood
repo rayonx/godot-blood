@@ -1,0 +1,45 @@
+namespace godot
+
+pub linear struct AnimationNodeBlend2 { priv parent: godot.AnimationNodeSync }
+
+impl godot.EngineObject for AnimationNodeBlend2 {
+    fn class_slot() -> u32 { 19 }
+    fn class_name() -> str { "AnimationNodeBlend2" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AnimationNodeBlend2 { godot.AnimationNodeBlend2 { parent: godot.AnimationNodeSync { parent: godot.AnimationNode { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for AnimationNodeBlend2 {
+    fn object_address(this: AnimationNodeBlend2) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsAnimationNode for AnimationNodeBlend2 {}
+impl IsResource for AnimationNodeBlend2 {}
+
+pub fn AnimationNodeBlend2.as_animation_node_sync(this: godot.AnimationNodeBlend2) -> view godot.AnimationNodeSync { this.parent }
+
+pub fn AnimationNodeBlend2.as_animation_node(this: godot.AnimationNodeBlend2) -> view godot.AnimationNode { this.parent.parent }
+
+pub fn AnimationNodeBlend2.as_resource(this: godot.AnimationNodeBlend2) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn AnimationNodeBlend2.as_ref_counted(this: godot.AnimationNodeBlend2) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn AnimationNodeBlend2.as_object(this: godot.AnimationNodeBlend2) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn AnimationNodeBlend2.is_null(this: godot.AnimationNodeBlend2) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn AnimationNodeBlend2.cast<T: ?Discard + godot.EngineObject>(this: godot.AnimationNodeBlend2) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AnimationNodeBlend2.new() -> godot.AnimationNodeBlend2 needs { godot.Engine } {
+    godot.AnimationNodeBlend2.from_address(godot.Classes.create("AnimationNodeBlend2"))
+}
+
+pub fn AnimationNodeBlend2.retain(this: godot.AnimationNodeBlend2) -> godot.AnimationNodeBlend2 needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.AnimationNodeBlend2.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn AnimationNodeBlend2.release(move this: godot.AnimationNodeBlend2) needs { godot.Engine } {
+    let AnimationNodeBlend2 { parent } = move this
+    parent.release()
+}

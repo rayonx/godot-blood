@@ -1,0 +1,93 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct ResourceSaver { priv pointer: u64 }
+
+impl godot.EngineObject for ResourceSaver {
+    fn class_slot() -> u32 { 704 }
+    fn class_name() -> str { "ResourceSaver" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> ResourceSaver { godot.ResourceSaver { pointer: address } }
+}
+
+impl godot.Handle for ResourceSaver {
+    fn object_address(this: ResourceSaver) -> u64 { this.pointer }
+}
+
+pub fn ResourceSaver.as_object(this: godot.ResourceSaver) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn ResourceSaver.is_null(this: godot.ResourceSaver) -> bool { this.pointer == 0 }
+
+pub fn ResourceSaver.cast<T: ?Discard + godot.EngineObject>(this: godot.ResourceSaver) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ResourceSaver.singleton() -> godot.ResourceSaver needs { godot.Engine } {
+    godot.ResourceSaver.from_address(godot.Classes.singleton(704, "ResourceSaver"))
+}
+
+@derive(Copy, Eq)
+pub struct ResourceSaver.SaverFlags { pub value: i64 }
+
+pub fn ResourceSaver.SaverFlags.with(this: godot.ResourceSaver.SaverFlags, other: godot.ResourceSaver.SaverFlags) -> godot.ResourceSaver.SaverFlags { godot.ResourceSaver.SaverFlags { value: this.value | other.value } }
+
+pub fn ResourceSaver.SaverFlags.has(this: godot.ResourceSaver.SaverFlags, other: godot.ResourceSaver.SaverFlags) -> bool { this.value & other.value == other.value }
+
+pub const ResourceSaver.FLAG_NONE: godot.ResourceSaver.SaverFlags = godot.ResourceSaver.SaverFlags { value: 0 }
+pub const ResourceSaver.FLAG_RELATIVE_PATHS: godot.ResourceSaver.SaverFlags = godot.ResourceSaver.SaverFlags { value: 1 }
+pub const ResourceSaver.FLAG_BUNDLE_RESOURCES: godot.ResourceSaver.SaverFlags = godot.ResourceSaver.SaverFlags { value: 2 }
+pub const ResourceSaver.FLAG_CHANGE_PATH: godot.ResourceSaver.SaverFlags = godot.ResourceSaver.SaverFlags { value: 4 }
+pub const ResourceSaver.FLAG_OMIT_EDITOR_PROPERTIES: godot.ResourceSaver.SaverFlags = godot.ResourceSaver.SaverFlags { value: 8 }
+pub const ResourceSaver.FLAG_SAVE_BIG_ENDIAN: godot.ResourceSaver.SaverFlags = godot.ResourceSaver.SaverFlags { value: 16 }
+pub const ResourceSaver.FLAG_COMPRESS: godot.ResourceSaver.SaverFlags = godot.ResourceSaver.SaverFlags { value: 32 }
+pub const ResourceSaver.FLAG_REPLACE_SUBRESOURCE_PATHS: godot.ResourceSaver.SaverFlags = godot.ResourceSaver.SaverFlags { value: 64 }
+
+pub fn ResourceSaver.save<A: ?Discard + godot.Handle + godot.IsResource>(this: godot.ResourceSaver, resource: A, path: str = "", flags: godot.ResourceSaver.SaverFlags = godot.ResourceSaver.FLAG_NONE) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 3] = [resource.object_address(), path_held.word(0), flags.value.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11156, "ResourceSaver", "save", 2983274697, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn ResourceSaver.set_uid<A: ?Discard + godot.Text>(this: godot.ResourceSaver, resource: A, uid: i64) -> godot.Error needs { godot.Engine } {
+    let resource_held = godot.Passed.text(4, resource)
+    defer godot.Passed.drop(move resource_held)
+    let engine_args: [u64; 2] = [resource_held.word(0), uid.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11157, "ResourceSaver", "set_uid", 993915709, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn ResourceSaver.get_recognized_extensions<A: ?Discard + godot.Handle + godot.IsResource>(this: godot.ResourceSaver, r#type: A) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#type.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(11158, "ResourceSaver", "get_recognized_extensions", 4223597960, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn ResourceSaver.add_resource_format_saver<A: ?Discard + godot.Handle + godot.IsResourceFormatSaver>(this: godot.ResourceSaver, format_saver: A, at_front: bool = false) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [format_saver.object_address(), if at_front { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11159, "ResourceSaver", "add_resource_format_saver", 362894272, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ResourceSaver.remove_resource_format_saver<A: ?Discard + godot.Handle + godot.IsResourceFormatSaver>(this: godot.ResourceSaver, format_saver: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [format_saver.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11160, "ResourceSaver", "remove_resource_format_saver", 3373026878, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ResourceSaver.get_resource_id_for_path<A: ?Discard + godot.Text>(this: godot.ResourceSaver, path: A, generate: bool = false) -> i64 needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 2] = [path_held.word(0), if generate { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11161, "ResourceSaver", "get_resource_id_for_path", 150756522, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

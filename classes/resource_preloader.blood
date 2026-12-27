@@ -1,0 +1,90 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct ResourcePreloader { priv pointer: u64 }
+
+impl godot.EngineObject for ResourcePreloader {
+    fn class_slot() -> u32 { 703 }
+    fn class_name() -> str { "ResourcePreloader" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> ResourcePreloader { godot.ResourcePreloader { pointer: address } }
+}
+
+impl godot.Handle for ResourcePreloader {
+    fn object_address(this: ResourcePreloader) -> u64 { this.pointer }
+}
+
+impl IsNode for ResourcePreloader {}
+
+pub fn ResourcePreloader.as_node(this: godot.ResourcePreloader) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn ResourcePreloader.as_object(this: godot.ResourcePreloader) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn ResourcePreloader.is_null(this: godot.ResourcePreloader) -> bool { this.pointer == 0 }
+
+pub fn ResourcePreloader.cast<T: ?Discard + godot.EngineObject>(this: godot.ResourcePreloader) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ResourcePreloader.new() -> godot.ResourcePreloader needs { godot.Engine } {
+    godot.ResourcePreloader.from_address(godot.Classes.create("ResourcePreloader"))
+}
+
+pub fn ResourcePreloader.free(this: godot.ResourcePreloader) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn ResourcePreloader.add_resource<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsResource>(this: godot.ResourcePreloader, name: A, resource: B) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [name_held.word(0), resource.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11150, "ResourcePreloader", "add_resource", 1168801743, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ResourcePreloader.remove_resource<A: ?Discard + godot.Text>(this: godot.ResourcePreloader, name: A) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11151, "ResourcePreloader", "remove_resource", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ResourcePreloader.rename_resource<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.ResourcePreloader, name: A, newname: B) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let newname_held = godot.Passed.text(21, newname)
+    defer godot.Passed.drop(move newname_held)
+    let engine_args: [u64; 2] = [name_held.word(0), newname_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11152, "ResourcePreloader", "rename_resource", 3740211285, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ResourcePreloader.has_resource<A: ?Discard + godot.Text>(this: godot.ResourcePreloader, name: A) -> bool needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11153, "ResourcePreloader", "has_resource", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn ResourcePreloader.get_resource<A: ?Discard + godot.Text>(this: godot.ResourcePreloader, name: A) -> godot.Resource needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11154, "ResourcePreloader", "get_resource", 3742749261, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Resource.from_address(engine_ret[0])
+}
+
+pub fn ResourcePreloader.get_resource_list(this: godot.ResourcePreloader) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(11155, "ResourcePreloader", "get_resource_list", 1139954409, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}

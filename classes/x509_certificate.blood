@@ -1,0 +1,83 @@
+namespace godot
+
+pub linear struct X509Certificate { priv parent: godot.Resource }
+
+impl godot.EngineObject for X509Certificate {
+    fn class_slot() -> u32 { 1013 }
+    fn class_name() -> str { "X509Certificate" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> X509Certificate { godot.X509Certificate { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for X509Certificate {
+    fn object_address(this: X509Certificate) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsX509Certificate {}
+
+impl IsX509Certificate for godot.Null {}
+
+impl IsX509Certificate for X509Certificate {}
+impl IsResource for X509Certificate {}
+
+pub fn X509Certificate.as_resource(this: godot.X509Certificate) -> view godot.Resource { this.parent }
+
+pub fn X509Certificate.as_ref_counted(this: godot.X509Certificate) -> view godot.RefCounted { this.parent.parent }
+
+pub fn X509Certificate.as_object(this: godot.X509Certificate) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn X509Certificate.is_null(this: godot.X509Certificate) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn X509Certificate.cast<T: ?Discard + godot.EngineObject>(this: godot.X509Certificate) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn X509Certificate.new() -> godot.X509Certificate needs { godot.Engine } {
+    godot.X509Certificate.from_address(godot.Classes.create("X509Certificate"))
+}
+
+pub fn X509Certificate.retain(this: godot.X509Certificate) -> godot.X509Certificate needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.X509Certificate.from_address(this.parent.parent.pointer)
+}
+
+pub fn X509Certificate.release(move this: godot.X509Certificate) needs { godot.Engine } {
+    let X509Certificate { parent } = move this
+    parent.release()
+}
+
+pub fn X509Certificate.save<A: ?Discard + godot.Text>(this: godot.X509Certificate, path: A) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15198, "X509Certificate", "save", 166001499, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn X509Certificate.load<A: ?Discard + godot.Text>(this: godot.X509Certificate, path: A) -> godot.Error needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15199, "X509Certificate", "load", 166001499, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn X509Certificate.save_to_string(this: godot.X509Certificate) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15200, "X509Certificate", "save_to_string", 2841200299, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn X509Certificate.load_from_string<A: ?Discard + godot.Text>(this: godot.X509Certificate, string: A) -> godot.Error needs { godot.Engine } {
+    let string_held = godot.Passed.text(4, string)
+    defer godot.Passed.drop(move string_held)
+    let engine_args: [u64; 1] = [string_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15201, "X509Certificate", "load_from_string", 166001499, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}

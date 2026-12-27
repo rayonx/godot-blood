@@ -1,0 +1,98 @@
+namespace godot
+
+pub linear struct MultiplayerAPIExtension { priv parent: godot.MultiplayerAPI }
+
+impl godot.EngineObject for MultiplayerAPIExtension {
+    fn class_slot() -> u32 { 446 }
+    fn class_name() -> str { "MultiplayerAPIExtension" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> MultiplayerAPIExtension { godot.MultiplayerAPIExtension { parent: godot.MultiplayerAPI { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for MultiplayerAPIExtension {
+    fn object_address(this: MultiplayerAPIExtension) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsMultiplayerAPI for MultiplayerAPIExtension {}
+
+pub fn MultiplayerAPIExtension.as_multiplayerapi(this: godot.MultiplayerAPIExtension) -> view godot.MultiplayerAPI { this.parent }
+
+pub fn MultiplayerAPIExtension.as_ref_counted(this: godot.MultiplayerAPIExtension) -> view godot.RefCounted { this.parent.parent }
+
+pub fn MultiplayerAPIExtension.as_object(this: godot.MultiplayerAPIExtension) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn MultiplayerAPIExtension.is_null(this: godot.MultiplayerAPIExtension) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn MultiplayerAPIExtension.cast<T: ?Discard + godot.EngineObject>(this: godot.MultiplayerAPIExtension) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn MultiplayerAPIExtension.new() -> godot.MultiplayerAPIExtension needs { godot.Engine } {
+    godot.MultiplayerAPIExtension.from_address(godot.Classes.create("MultiplayerAPIExtension"))
+}
+
+pub fn MultiplayerAPIExtension.retain(this: godot.MultiplayerAPIExtension) -> godot.MultiplayerAPIExtension needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.MultiplayerAPIExtension.from_address(this.parent.parent.pointer)
+}
+
+pub fn MultiplayerAPIExtension.release(move this: godot.MultiplayerAPIExtension) needs { godot.Engine } {
+    let MultiplayerAPIExtension { parent } = move this
+    parent.release()
+}
+
+pub fn MultiplayerAPIExtension.on_poll<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Error) needs { godot.Engine } {
+    class.bind_virtual("_poll", 166280745, 2, 0) { instance, call => call.write(body(mut instance).value) }
+}
+
+pub fn MultiplayerAPIExtension.on_set_multiplayer_peer<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.MultiplayerPeer) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_set_multiplayer_peer", 3694835298, 40, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.MultiplayerPeer>(0)
+        defer arg0.release()
+        body(mut instance, arg0)
+    }
+}
+
+pub fn MultiplayerAPIExtension.on_get_multiplayer_peer<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.MultiplayerPeer) needs { godot.Engine } {
+    class.bind_virtual("_get_multiplayer_peer", 3223692825, 24, 1) { instance, call =>
+        let result = body(mut instance)
+        call.write_ref(result)
+        result.release()
+    }
+}
+
+pub fn MultiplayerAPIExtension.on_get_unique_id<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_unique_id", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn MultiplayerAPIExtension.on_get_peer_ids<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.PackedInt32Array) needs { godot.Engine } {
+    class.bind_virtual("_get_peer_ids", 1930428628, 30, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn MultiplayerAPIExtension.on_rpc<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64, godot.Object, godot.StringName, godot.Array) -> godot.Error) needs { godot.Engine } {
+    class.bind_virtual("_rpc", 3673574758, 2, 0) { instance, call =>
+        let arg2 = call.read<godot.StringName>(2)
+        defer godot.VirtualCall.drop(move arg2)
+        let arg3 = call.read<godot.Array>(3)
+        defer godot.VirtualCall.drop(move arg3)
+        call.write(body(mut instance, call.read<i64>(0), call.read<godot.Object>(1), arg2, arg3).value)
+    }
+}
+
+pub fn MultiplayerAPIExtension.on_get_remote_sender_id<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_remote_sender_id", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn MultiplayerAPIExtension.on_object_configuration_add<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Object, godot.Variant) -> godot.Error) needs { godot.Engine } {
+    class.bind_virtual("_object_configuration_add", 1171879464, 2, 0) { instance, call =>
+        let arg1 = call.read<godot.Variant>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        call.write(body(mut instance, call.read<godot.Object>(0), arg1).value)
+    }
+}
+
+pub fn MultiplayerAPIExtension.on_object_configuration_remove<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Object, godot.Variant) -> godot.Error) needs { godot.Engine } {
+    class.bind_virtual("_object_configuration_remove", 1171879464, 2, 0) { instance, call =>
+        let arg1 = call.read<godot.Variant>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        call.write(body(mut instance, call.read<godot.Object>(0), arg1).value)
+    }
+}

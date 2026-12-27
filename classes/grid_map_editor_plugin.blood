@@ -1,0 +1,98 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct GridMapEditorPlugin { priv pointer: u64 }
+
+impl godot.EngineObject for GridMapEditorPlugin {
+    fn class_slot() -> u32 { 341 }
+    fn class_name() -> str { "GridMapEditorPlugin" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> GridMapEditorPlugin { godot.GridMapEditorPlugin { pointer: address } }
+}
+
+impl godot.Handle for GridMapEditorPlugin {
+    fn object_address(this: GridMapEditorPlugin) -> u64 { this.pointer }
+}
+
+impl IsNode for GridMapEditorPlugin {}
+
+pub fn GridMapEditorPlugin.as_editor_plugin(this: godot.GridMapEditorPlugin) -> godot.EditorPlugin { godot.EditorPlugin.from_address(this.pointer) }
+
+pub fn GridMapEditorPlugin.as_node(this: godot.GridMapEditorPlugin) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn GridMapEditorPlugin.as_object(this: godot.GridMapEditorPlugin) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn GridMapEditorPlugin.is_null(this: godot.GridMapEditorPlugin) -> bool { this.pointer == 0 }
+
+pub fn GridMapEditorPlugin.cast<T: ?Discard + godot.EngineObject>(this: godot.GridMapEditorPlugin) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn GridMapEditorPlugin.new() -> godot.GridMapEditorPlugin needs { godot.Engine } {
+    godot.GridMapEditorPlugin.from_address(godot.Classes.create("GridMapEditorPlugin"))
+}
+
+pub fn GridMapEditorPlugin.free(this: godot.GridMapEditorPlugin) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn GridMapEditorPlugin.get_current_grid_map(this: godot.GridMapEditorPlugin) -> godot.GridMap needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5492, "GridMapEditorPlugin", "get_current_grid_map", 1184264483, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.GridMap.from_address(engine_ret[0])
+}
+
+pub fn GridMapEditorPlugin.set_selection(this: godot.GridMapEditorPlugin, begin: godot.Vector3i, end: godot.Vector3i) needs { godot.Engine } {
+    let begin_words = begin.raw_words()
+    let end_words = end.raw_words()
+    let engine_args: [u64; 4] = [begin_words[0], begin_words[1], end_words[0], end_words[1]]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5493, "GridMapEditorPlugin", "set_selection", 3659408297, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridMapEditorPlugin.clear_selection(this: godot.GridMapEditorPlugin) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5494, "GridMapEditorPlugin", "clear_selection", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridMapEditorPlugin.get_selection(this: godot.GridMapEditorPlugin) -> godot.AABB needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(5495, "GridMapEditorPlugin", "get_selection", 1068685055, this.pointer, engine_args, engine_offsets, 16, mut engine_ret)
+    godot.AABB.from_raw_words(engine_ret)
+}
+
+pub fn GridMapEditorPlugin.has_selection(this: godot.GridMapEditorPlugin) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5496, "GridMapEditorPlugin", "has_selection", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GridMapEditorPlugin.get_selected_cells(this: godot.GridMapEditorPlugin) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5497, "GridMapEditorPlugin", "get_selected_cells", 3995934104, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn GridMapEditorPlugin.set_selected_palette_item(this: godot.GridMapEditorPlugin, item: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [item.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5498, "GridMapEditorPlugin", "set_selected_palette_item", 998575451, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GridMapEditorPlugin.get_selected_palette_item(this: godot.GridMapEditorPlugin) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5499, "GridMapEditorPlugin", "get_selected_palette_item", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

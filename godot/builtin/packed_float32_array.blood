@@ -1,0 +1,322 @@
+namespace godot
+
+pub fn PackedFloat32Array.new() -> PackedFloat32Array needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.constructor(1730, TYPE_PACKED_FLOAT32_ARRAY, 0)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    packedfloat32array_from_words(ret)
+}
+
+pub fn PackedFloat32Array.from_packed_float32_array(from: PackedFloat32Array) -> PackedFloat32Array needs { Engine } {
+    let from_packed: [u64; 2] = packedfloat32array_words(from)
+    let args: [u64; 2] = [from_packed[0], from_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.constructor(1731, TYPE_PACKED_FLOAT32_ARRAY, 1)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    packedfloat32array_from_words(ret)
+}
+
+pub fn PackedFloat32Array.from_array(from: Array) -> PackedFloat32Array needs { Engine } {
+    let from_packed: [u64; 1] = array_words(from)
+    let args: [u64; 1] = [from_packed[0]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.constructor(1732, TYPE_PACKED_FLOAT32_ARRAY, 2)
+    Builtin.constructor_call(function, mut ret, args, offsets)
+    packedfloat32array_from_words(ret)
+}
+
+pub fn PackedFloat32Array.get_index(value: PackedFloat32Array, index: i64) -> f64 needs { Engine } {
+    let base: [u64; 2] = packedfloat32array_words(value)
+    let ret: [u64; 1] = [0]
+    let function = Builtin.index_getter(1733, TYPE_PACKED_FLOAT32_ARRAY)
+    Builtin.get_index(function, base, index, mut ret)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn PackedFloat32Array.set_index(mut value: PackedFloat32Array, index: i64, to: f64) needs { Engine } {
+    let args: [u64; 1] = [to.to_bits()]
+    let function = Builtin.index_setter(1734, TYPE_PACKED_FLOAT32_ARRAY)
+    Builtin.set_index(function, mut value.words, index, args)
+}
+
+pub fn PackedFloat32Array.get(value: PackedFloat32Array, index: i64) -> f64 needs { Engine } {
+    let base: [u64; 2] = packedfloat32array_words(value)
+    let args: [u64; 1] = [index.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1735, TYPE_PACKED_FLOAT32_ARRAY, "get", 1401583798)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    std.f64.from_bits(ret[0])
+}
+
+pub fn PackedFloat32Array.set(mut target: PackedFloat32Array, index: i64, value: f64) needs { Engine } {
+    let args: [u64; 2] = [index.to_u64(), value.to_bits()]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1736, TYPE_PACKED_FLOAT32_ARRAY, "set", 1113000516)
+    Builtin.method_call_mut(function, mut target.words, mut ret, args, offsets)
+}
+
+pub fn PackedFloat32Array.size(value: PackedFloat32Array) -> i64 needs { Engine } {
+    let base: [u64; 2] = packedfloat32array_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1737, TYPE_PACKED_FLOAT32_ARRAY, "size", 3173160232)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn PackedFloat32Array.is_empty(value: PackedFloat32Array) -> bool needs { Engine } {
+    let base: [u64; 2] = packedfloat32array_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1738, TYPE_PACKED_FLOAT32_ARRAY, "is_empty", 3918633141)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn PackedFloat32Array.push_back(mut target: PackedFloat32Array, value: f64) -> bool needs { Engine } {
+    let args: [u64; 1] = [value.to_bits()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1739, TYPE_PACKED_FLOAT32_ARRAY, "push_back", 4094791666)
+    Builtin.method_call_mut(function, mut target.words, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn PackedFloat32Array.append(mut target: PackedFloat32Array, value: f64) -> bool needs { Engine } {
+    let args: [u64; 1] = [value.to_bits()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1740, TYPE_PACKED_FLOAT32_ARRAY, "append", 4094791666)
+    Builtin.method_call_mut(function, mut target.words, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn PackedFloat32Array.append_array(mut value: PackedFloat32Array, array: PackedFloat32Array) needs { Engine } {
+    let array_packed: [u64; 2] = packedfloat32array_words(array)
+    let args: [u64; 2] = [array_packed[0], array_packed[1]]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1741, TYPE_PACKED_FLOAT32_ARRAY, "append_array", 2981316639)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+}
+
+pub fn PackedFloat32Array.remove_at(mut value: PackedFloat32Array, index: i64) needs { Engine } {
+    let args: [u64; 1] = [index.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1742, TYPE_PACKED_FLOAT32_ARRAY, "remove_at", 2823966027)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+}
+
+pub fn PackedFloat32Array.insert(mut target: PackedFloat32Array, at_index: i64, value: f64) -> i64 needs { Engine } {
+    let args: [u64; 2] = [at_index.to_u64(), value.to_bits()]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1743, TYPE_PACKED_FLOAT32_ARRAY, "insert", 1379903876)
+    Builtin.method_call_mut(function, mut target.words, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn PackedFloat32Array.fill(mut target: PackedFloat32Array, value: f64) needs { Engine } {
+    let args: [u64; 1] = [value.to_bits()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1744, TYPE_PACKED_FLOAT32_ARRAY, "fill", 833936903)
+    Builtin.method_call_mut(function, mut target.words, mut ret, args, offsets)
+}
+
+pub fn PackedFloat32Array.resize(mut value: PackedFloat32Array, new_size: i64) -> i64 needs { Engine } {
+    let args: [u64; 1] = [new_size.to_u64()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1745, TYPE_PACKED_FLOAT32_ARRAY, "resize", 848867239)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn PackedFloat32Array.clear(mut value: PackedFloat32Array) needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1746, TYPE_PACKED_FLOAT32_ARRAY, "clear", 3218959716)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+}
+
+pub fn PackedFloat32Array.has(target: PackedFloat32Array, value: f64) -> bool needs { Engine } {
+    let base: [u64; 2] = packedfloat32array_words(target)
+    let args: [u64; 1] = [value.to_bits()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1747, TYPE_PACKED_FLOAT32_ARRAY, "has", 1296369134)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn PackedFloat32Array.reverse(mut value: PackedFloat32Array) needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1748, TYPE_PACKED_FLOAT32_ARRAY, "reverse", 3218959716)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+}
+
+pub fn PackedFloat32Array.slice(value: PackedFloat32Array, begin: i64, end: i64 = 2147483647) -> PackedFloat32Array needs { Engine } {
+    let base: [u64; 2] = packedfloat32array_words(value)
+    let args: [u64; 2] = [begin.to_u64(), end.to_u64()]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(1749, TYPE_PACKED_FLOAT32_ARRAY, "slice", 1418229160)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    packedfloat32array_from_words(ret)
+}
+
+pub fn PackedFloat32Array.to_byte_array(value: PackedFloat32Array) -> PackedByteArray needs { Engine } {
+    let base: [u64; 2] = packedfloat32array_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(1750, TYPE_PACKED_FLOAT32_ARRAY, "to_byte_array", 247621236)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    packedbytearray_from_words(ret)
+}
+
+pub fn PackedFloat32Array.sort(mut value: PackedFloat32Array) needs { Engine } {
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1751, TYPE_PACKED_FLOAT32_ARRAY, "sort", 3218959716)
+    Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
+}
+
+pub fn PackedFloat32Array.bsearch(target: PackedFloat32Array, value: f64, before: bool = true) -> i64 needs { Engine } {
+    let base: [u64; 2] = packedfloat32array_words(target)
+    let args: [u64; 2] = [value.to_bits(), if before { 1 } else { 0 }]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1752, TYPE_PACKED_FLOAT32_ARRAY, "bsearch", 1175118842)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn PackedFloat32Array.duplicate(value: PackedFloat32Array) -> PackedFloat32Array needs { Engine } {
+    let base: [u64; 2] = packedfloat32array_words(value)
+    let args: [u64; 1] = [0]
+    let offsets: [u32; 0] = []
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.method(1753, TYPE_PACKED_FLOAT32_ARRAY, "duplicate", 3575107827)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    packedfloat32array_from_words(ret)
+}
+
+pub fn PackedFloat32Array.find(target: PackedFloat32Array, value: f64, from: i64 = 0) -> i64 needs { Engine } {
+    let base: [u64; 2] = packedfloat32array_words(target)
+    let args: [u64; 2] = [value.to_bits(), from.to_u64()]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1754, TYPE_PACKED_FLOAT32_ARRAY, "find", 1343150241)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn PackedFloat32Array.rfind(target: PackedFloat32Array, value: f64, from: i64 = -1) -> i64 needs { Engine } {
+    let base: [u64; 2] = packedfloat32array_words(target)
+    let args: [u64; 2] = [value.to_bits(), from.to_u64()]
+    let offsets: [u32; 2] = [0, 1]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1755, TYPE_PACKED_FLOAT32_ARRAY, "rfind", 1343150241)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn PackedFloat32Array.count(target: PackedFloat32Array, value: f64) -> i64 needs { Engine } {
+    let base: [u64; 2] = packedfloat32array_words(target)
+    let args: [u64; 1] = [value.to_bits()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1756, TYPE_PACKED_FLOAT32_ARRAY, "count", 2859915090)
+    Builtin.method_call(function, base, mut ret, args, offsets)
+    ret[0].to_i64()
+}
+
+pub fn PackedFloat32Array.erase(mut target: PackedFloat32Array, value: f64) -> bool needs { Engine } {
+    let args: [u64; 1] = [value.to_bits()]
+    let offsets: [u32; 1] = [0]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.method(1757, TYPE_PACKED_FLOAT32_ARRAY, "erase", 4094791666)
+    Builtin.method_call_mut(function, mut target.words, mut ret, args, offsets)
+    ret[0] != 0
+}
+
+pub fn PackedFloat32Array.equal_variant<A: ?Discard + Argument>(value: PackedFloat32Array, right: A) -> bool needs { Engine } {
+    evaluate(0, value, right).into<bool>()
+}
+
+pub fn PackedFloat32Array.not_equal_variant<A: ?Discard + Argument>(value: PackedFloat32Array, right: A) -> bool needs { Engine } {
+    evaluate(1, value, right).into<bool>()
+}
+
+pub fn PackedFloat32Array.not(value: PackedFloat32Array) -> bool needs { Engine } {
+    let base: [u64; 2] = packedfloat32array_words(value)
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1758, 23, TYPE_PACKED_FLOAT32_ARRAY, TYPE_NIL)
+    Builtin.operator_call(function, base, [0], mut ret)
+    ret[0] != 0
+}
+
+pub fn PackedFloat32Array.in_dictionary(value: PackedFloat32Array, right: Dictionary) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = dictionary_words(right)
+    let base: [u64; 2] = packedfloat32array_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1759, 24, TYPE_PACKED_FLOAT32_ARRAY, TYPE_DICTIONARY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn PackedFloat32Array.in_array(value: PackedFloat32Array, right: Array) -> bool needs { Engine } {
+    let right_packed: [u64; 1] = array_words(right)
+    let base: [u64; 2] = packedfloat32array_words(value)
+    let args: [u64; 1] = [right_packed[0]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1760, 24, TYPE_PACKED_FLOAT32_ARRAY, TYPE_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn PackedFloat32Array.equal(value: PackedFloat32Array, right: PackedFloat32Array) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedfloat32array_words(right)
+    let base: [u64; 2] = packedfloat32array_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1761, 0, TYPE_PACKED_FLOAT32_ARRAY, TYPE_PACKED_FLOAT32_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn PackedFloat32Array.not_equal(value: PackedFloat32Array, right: PackedFloat32Array) -> bool needs { Engine } {
+    let right_packed: [u64; 2] = packedfloat32array_words(right)
+    let base: [u64; 2] = packedfloat32array_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(1762, 1, TYPE_PACKED_FLOAT32_ARRAY, TYPE_PACKED_FLOAT32_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn PackedFloat32Array.add(value: PackedFloat32Array, right: PackedFloat32Array) -> PackedFloat32Array needs { Engine } {
+    let right_packed: [u64; 2] = packedfloat32array_words(right)
+    let base: [u64; 2] = packedfloat32array_words(value)
+    let args: [u64; 2] = [right_packed[0], right_packed[1]]
+    let ret: [u64; 2] = [0, 0]
+    let function = Builtin.operator(1763, 6, TYPE_PACKED_FLOAT32_ARRAY, TYPE_PACKED_FLOAT32_ARRAY)
+    Builtin.operator_call(function, base, args, mut ret)
+    packedfloat32array_from_words(ret)
+}

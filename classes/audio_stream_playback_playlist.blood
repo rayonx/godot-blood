@@ -1,0 +1,34 @@
+namespace godot
+
+pub linear struct AudioStreamPlaybackPlaylist { priv parent: godot.AudioStreamPlayback }
+
+impl godot.EngineObject for AudioStreamPlaybackPlaylist {
+    fn class_slot() -> u32 { 91 }
+    fn class_name() -> str { "AudioStreamPlaybackPlaylist" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioStreamPlaybackPlaylist { godot.AudioStreamPlaybackPlaylist { parent: godot.AudioStreamPlayback { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for AudioStreamPlaybackPlaylist {
+    fn object_address(this: AudioStreamPlaybackPlaylist) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn AudioStreamPlaybackPlaylist.as_audio_stream_playback(this: godot.AudioStreamPlaybackPlaylist) -> view godot.AudioStreamPlayback { this.parent }
+
+pub fn AudioStreamPlaybackPlaylist.as_ref_counted(this: godot.AudioStreamPlaybackPlaylist) -> view godot.RefCounted { this.parent.parent }
+
+pub fn AudioStreamPlaybackPlaylist.as_object(this: godot.AudioStreamPlaybackPlaylist) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn AudioStreamPlaybackPlaylist.is_null(this: godot.AudioStreamPlaybackPlaylist) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn AudioStreamPlaybackPlaylist.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioStreamPlaybackPlaylist) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioStreamPlaybackPlaylist.retain(this: godot.AudioStreamPlaybackPlaylist) -> godot.AudioStreamPlaybackPlaylist needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.AudioStreamPlaybackPlaylist.from_address(this.parent.parent.pointer)
+}
+
+pub fn AudioStreamPlaybackPlaylist.release(move this: godot.AudioStreamPlaybackPlaylist) needs { godot.Engine } {
+    let AudioStreamPlaybackPlaylist { parent } = move this
+    parent.release()
+}

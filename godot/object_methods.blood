@@ -1,0 +1,468 @@
+namespace godot
+
+pub fn Object.new() -> godot.Object needs { godot.Engine } {
+    godot.Object.from_pointer(godot.Classes.create("Object"))
+}
+
+@derive(Copy, Eq)
+pub struct Object.ConnectFlags { pub value: i64 }
+
+pub fn Object.ConnectFlags.with(this: godot.Object.ConnectFlags, other: godot.Object.ConnectFlags) -> godot.Object.ConnectFlags { godot.Object.ConnectFlags { value: this.value | other.value } }
+
+pub fn Object.ConnectFlags.has(this: godot.Object.ConnectFlags, other: godot.Object.ConnectFlags) -> bool { this.value & other.value == other.value }
+
+pub const Object.CONNECT_DEFERRED: godot.Object.ConnectFlags = godot.Object.ConnectFlags { value: 1 }
+pub const Object.CONNECT_PERSIST: godot.Object.ConnectFlags = godot.Object.ConnectFlags { value: 2 }
+pub const Object.CONNECT_ONE_SHOT: godot.Object.ConnectFlags = godot.Object.ConnectFlags { value: 4 }
+pub const Object.CONNECT_REFERENCE_COUNTED: godot.Object.ConnectFlags = godot.Object.ConnectFlags { value: 8 }
+pub const Object.CONNECT_APPEND_SOURCE_OBJECT: godot.Object.ConnectFlags = godot.Object.ConnectFlags { value: 16 }
+
+pub const Object.NOTIFICATION_POSTINITIALIZE: i64 = 0
+pub const Object.NOTIFICATION_PREDELETE: i64 = 1
+pub const Object.NOTIFICATION_EXTENSION_RELOADED: i64 = 2
+
+pub fn Object.get_class(this: godot.Object) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8215, "Object", "get_class", 201670096, this.pointer(), engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Object.is_class<A: ?Discard + godot.Text>(this: godot.Object, class: A) -> bool needs { godot.Engine } {
+    let class_held = godot.Passed.text(21, class)
+    defer godot.Passed.drop(move class_held)
+    let engine_args: [u64; 1] = [class_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8216, "Object", "is_class", 2619796661, this.pointer(), engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Object.set<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Object, property: A, value: B) needs { godot.Engine } {
+    let property_held = godot.Passed.text(21, property)
+    defer godot.Passed.drop(move property_held)
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let engine_args: [u64; 4] = [property_held.word(0), value_held.word(0), value_held.word(1), value_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8217, "Object", "set", 3776071444, this.pointer(), engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Object.get<A: ?Discard + godot.Text>(this: godot.Object, property: A) -> godot.Variant needs { godot.Engine } {
+    let property_held = godot.Passed.text(21, property)
+    defer godot.Passed.drop(move property_held)
+    let engine_args: [u64; 1] = [property_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(8218, "Object", "get", 2760726917, this.pointer(), engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn Object.set_indexed<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Object, property_path: A, value: B) needs { godot.Engine } {
+    let property_path_held = godot.Passed.text(22, property_path)
+    defer godot.Passed.drop(move property_path_held)
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let engine_args: [u64; 4] = [property_path_held.word(0), value_held.word(0), value_held.word(1), value_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8219, "Object", "set_indexed", 3500910842, this.pointer(), engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Object.get_indexed<A: ?Discard + godot.Text>(this: godot.Object, property_path: A) -> godot.Variant needs { godot.Engine } {
+    let property_path_held = godot.Passed.text(22, property_path)
+    defer godot.Passed.drop(move property_path_held)
+    let engine_args: [u64; 1] = [property_path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(8220, "Object", "get_indexed", 4006125091, this.pointer(), engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn Object.get_property_list(this: godot.Object) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8221, "Object", "get_property_list", 3995934104, this.pointer(), engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Object.get_method_list(this: godot.Object) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8222, "Object", "get_method_list", 3995934104, this.pointer(), engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Object.property_can_revert<A: ?Discard + godot.Text>(this: godot.Object, property: A) -> bool needs { godot.Engine } {
+    let property_held = godot.Passed.text(21, property)
+    defer godot.Passed.drop(move property_held)
+    let engine_args: [u64; 1] = [property_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8223, "Object", "property_can_revert", 2619796661, this.pointer(), engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Object.property_get_revert<A: ?Discard + godot.Text>(this: godot.Object, property: A) -> godot.Variant needs { godot.Engine } {
+    let property_held = godot.Passed.text(21, property)
+    defer godot.Passed.drop(move property_held)
+    let engine_args: [u64; 1] = [property_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(8224, "Object", "property_get_revert", 2760726917, this.pointer(), engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn Object.notification(this: godot.Object, what: i64, reversed: bool = false) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [what.to_u64(), if reversed { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8225, "Object", "notification", 4023243586, this.pointer(), engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Object.to_string(this: godot.Object) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8226, "Object", "to_string", 2841200299, this.pointer(), engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Object.get_instance_id(this: godot.Object) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8227, "Object", "get_instance_id", 3905245786, this.pointer(), engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Object.set_script<A: ?Discard + godot.Argument>(this: godot.Object, script: A) needs { godot.Engine } {
+    let script_held = godot.Passed.variant(script)
+    defer godot.Passed.drop(move script_held)
+    let engine_args: [u64; 3] = [script_held.word(0), script_held.word(1), script_held.word(2)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8228, "Object", "set_script", 1114965689, this.pointer(), engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Object.get_script(this: godot.Object) -> godot.Variant needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(8229, "Object", "get_script", 1214101251, this.pointer(), engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn Object.set_meta<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Object, name: A, value: B) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let engine_args: [u64; 4] = [name_held.word(0), value_held.word(0), value_held.word(1), value_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8230, "Object", "set_meta", 3776071444, this.pointer(), engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Object.remove_meta<A: ?Discard + godot.Text>(this: godot.Object, name: A) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8231, "Object", "remove_meta", 3304788590, this.pointer(), engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Object.get_meta<A: ?Discard + godot.Text>(this: godot.Object, name: A, r#default: Option<view godot.Variant> = .None) -> godot.Variant needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let default_words: [u64; 3] = if r#default is .Some(given) { given.raw_words() } else { [0, 0, 0] }
+    let engine_args: [u64; 4] = [name_held.word(0), default_words[0], default_words[1], default_words[2]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(8232, "Object", "get_meta", 3990617847, this.pointer(), engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn Object.has_meta<A: ?Discard + godot.Text>(this: godot.Object, name: A) -> bool needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8233, "Object", "has_meta", 2619796661, this.pointer(), engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Object.get_meta_list(this: godot.Object) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8234, "Object", "get_meta_list", 3995934104, this.pointer(), engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Object.add_user_signal<A: ?Discard + godot.Text>(this: godot.Object, signal: A, arguments: Option<view godot.Array> = .None) needs { godot.Engine } {
+    let signal_held = godot.Passed.text(4, signal)
+    defer godot.Passed.drop(move signal_held)
+    let arguments_held = godot.Passed.empty(28)
+    defer godot.Passed.drop(move arguments_held)
+    let arguments_words: [u64; 1] = if arguments is .Some(given) { given.raw_words() } else { [arguments_held.word(0)] }
+    let engine_args: [u64; 2] = [signal_held.word(0), arguments_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8235, "Object", "add_user_signal", 85656714, this.pointer(), engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Object.has_user_signal<A: ?Discard + godot.Text>(this: godot.Object, signal: A) -> bool needs { godot.Engine } {
+    let signal_held = godot.Passed.text(21, signal)
+    defer godot.Passed.drop(move signal_held)
+    let engine_args: [u64; 1] = [signal_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8236, "Object", "has_user_signal", 2619796661, this.pointer(), engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Object.remove_user_signal<A: ?Discard + godot.Text>(this: godot.Object, signal: A) needs { godot.Engine } {
+    let signal_held = godot.Passed.text(21, signal)
+    defer godot.Passed.drop(move signal_held)
+    let engine_args: [u64; 1] = [signal_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8237, "Object", "remove_user_signal", 3304788590, this.pointer(), engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Object.emit_signal<A: ?Discard + godot.Argument>(this: godot.Object, signal: A, extra_args: [godot.Arg]) -> godot.Error needs { godot.Engine } {
+    let fixed_args: Vec<godot.Arg> = [godot.arg(signal)]
+    godot.Error { value: godot.call_variadic(8238, "Object", "emit_signal", 4047867050, this.pointer(), fixed_args, extra_args).into<i64>() }
+}
+
+pub fn Object.call<A: ?Discard + godot.Argument>(this: godot.Object, method: A, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    let fixed_args: Vec<godot.Arg> = [godot.arg(method)]
+    godot.call_variadic(8239, "Object", "call", 3400424181, this.pointer(), fixed_args, extra_args)
+}
+
+pub fn Object.call_deferred<A: ?Discard + godot.Argument>(this: godot.Object, method: A, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    let fixed_args: Vec<godot.Arg> = [godot.arg(method)]
+    godot.call_variadic(8240, "Object", "call_deferred", 3400424181, this.pointer(), fixed_args, extra_args)
+}
+
+pub fn Object.set_deferred<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Object, property: A, value: B) needs { godot.Engine } {
+    let property_held = godot.Passed.text(21, property)
+    defer godot.Passed.drop(move property_held)
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let engine_args: [u64; 4] = [property_held.word(0), value_held.word(0), value_held.word(1), value_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8241, "Object", "set_deferred", 3776071444, this.pointer(), engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Object.callv<A: ?Discard + godot.Text>(this: godot.Object, method: A, arg_array: godot.Array) -> godot.Variant needs { godot.Engine } {
+    let method_held = godot.Passed.text(21, method)
+    defer godot.Passed.drop(move method_held)
+    let arg_array_words = arg_array.raw_words()
+    let engine_args: [u64; 2] = [method_held.word(0), arg_array_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(8242, "Object", "callv", 1260104456, this.pointer(), engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn Object.has_method<A: ?Discard + godot.Text>(this: godot.Object, method: A) -> bool needs { godot.Engine } {
+    let method_held = godot.Passed.text(21, method)
+    defer godot.Passed.drop(move method_held)
+    let engine_args: [u64; 1] = [method_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8243, "Object", "has_method", 2619796661, this.pointer(), engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Object.get_method_argument_count<A: ?Discard + godot.Text>(this: godot.Object, method: A) -> i64 needs { godot.Engine } {
+    let method_held = godot.Passed.text(21, method)
+    defer godot.Passed.drop(move method_held)
+    let engine_args: [u64; 1] = [method_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8244, "Object", "get_method_argument_count", 2458036349, this.pointer(), engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Object.has_signal<A: ?Discard + godot.Text>(this: godot.Object, signal: A) -> bool needs { godot.Engine } {
+    let signal_held = godot.Passed.text(21, signal)
+    defer godot.Passed.drop(move signal_held)
+    let engine_args: [u64; 1] = [signal_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8245, "Object", "has_signal", 2619796661, this.pointer(), engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Object.get_signal_list(this: godot.Object) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8246, "Object", "get_signal_list", 3995934104, this.pointer(), engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Object.get_signal_connection_list<A: ?Discard + godot.Text>(this: godot.Object, signal: A) -> godot.Array needs { godot.Engine } {
+    let signal_held = godot.Passed.text(21, signal)
+    defer godot.Passed.drop(move signal_held)
+    let engine_args: [u64; 1] = [signal_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8247, "Object", "get_signal_connection_list", 3147814860, this.pointer(), engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Object.get_incoming_connections(this: godot.Object) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8248, "Object", "get_incoming_connections", 3995934104, this.pointer(), engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Object.connect<A: ?Discard + godot.Text>(this: godot.Object, signal: A, callable: godot.Callable, flags: i64 = 0) -> godot.Error needs { godot.Engine } {
+    let signal_held = godot.Passed.text(21, signal)
+    defer godot.Passed.drop(move signal_held)
+    let callable_words = callable.raw_words()
+    let engine_args: [u64; 4] = [signal_held.word(0), callable_words[0], callable_words[1], flags.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8249, "Object", "connect", 1518946055, this.pointer(), engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn Object.disconnect<A: ?Discard + godot.Text>(this: godot.Object, signal: A, callable: godot.Callable) needs { godot.Engine } {
+    let signal_held = godot.Passed.text(21, signal)
+    defer godot.Passed.drop(move signal_held)
+    let callable_words = callable.raw_words()
+    let engine_args: [u64; 3] = [signal_held.word(0), callable_words[0], callable_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8250, "Object", "disconnect", 1874754934, this.pointer(), engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Object.is_connected<A: ?Discard + godot.Text>(this: godot.Object, signal: A, callable: godot.Callable) -> bool needs { godot.Engine } {
+    let signal_held = godot.Passed.text(21, signal)
+    defer godot.Passed.drop(move signal_held)
+    let callable_words = callable.raw_words()
+    let engine_args: [u64; 3] = [signal_held.word(0), callable_words[0], callable_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8251, "Object", "is_connected", 768136979, this.pointer(), engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Object.has_connections<A: ?Discard + godot.Text>(this: godot.Object, signal: A) -> bool needs { godot.Engine } {
+    let signal_held = godot.Passed.text(21, signal)
+    defer godot.Passed.drop(move signal_held)
+    let engine_args: [u64; 1] = [signal_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8252, "Object", "has_connections", 2619796661, this.pointer(), engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Object.set_block_signals(this: godot.Object, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8253, "Object", "set_block_signals", 2586408642, this.pointer(), engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Object.is_blocking_signals(this: godot.Object) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8254, "Object", "is_blocking_signals", 36873697, this.pointer(), engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Object.notify_property_list_changed(this: godot.Object) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8255, "Object", "notify_property_list_changed", 3218959716, this.pointer(), engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Object.set_message_translation(this: godot.Object, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8256, "Object", "set_message_translation", 2586408642, this.pointer(), engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Object.can_translate_messages(this: godot.Object) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8257, "Object", "can_translate_messages", 36873697, this.pointer(), engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Object.tr<A: ?Discard + godot.Text>(this: godot.Object, message: A, context: str = "") -> godot.GString needs { godot.Engine } {
+    let message_held = godot.Passed.text(21, message)
+    defer godot.Passed.drop(move message_held)
+    let context_held = godot.Passed.text(21, context)
+    defer godot.Passed.drop(move context_held)
+    let engine_args: [u64; 2] = [message_held.word(0), context_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8258, "Object", "tr", 1195764410, this.pointer(), engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Object.tr_n<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.Object, message: A, plural_message: B, n: i64, context: str = "") -> godot.GString needs { godot.Engine } {
+    let message_held = godot.Passed.text(21, message)
+    defer godot.Passed.drop(move message_held)
+    let plural_message_held = godot.Passed.text(21, plural_message)
+    defer godot.Passed.drop(move plural_message_held)
+    let context_held = godot.Passed.text(21, context)
+    defer godot.Passed.drop(move context_held)
+    let engine_args: [u64; 4] = [message_held.word(0), plural_message_held.word(0), n.to_u64(), context_held.word(0)]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8259, "Object", "tr_n", 162698058, this.pointer(), engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn Object.get_translation_domain(this: godot.Object) -> godot.StringName needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8260, "Object", "get_translation_domain", 2002593661, this.pointer(), engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn Object.set_translation_domain<A: ?Discard + godot.Text>(this: godot.Object, domain: A) needs { godot.Engine } {
+    let domain_held = godot.Passed.text(21, domain)
+    defer godot.Passed.drop(move domain_held)
+    let engine_args: [u64; 1] = [domain_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8261, "Object", "set_translation_domain", 3304788590, this.pointer(), engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Object.is_queued_for_deletion(this: godot.Object) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8262, "Object", "is_queued_for_deletion", 36873697, this.pointer(), engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Object.cancel_free(this: godot.Object) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8263, "Object", "cancel_free", 3218959716, this.pointer(), engine_args, engine_offsets, 0, mut engine_ret)
+}

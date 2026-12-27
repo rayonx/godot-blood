@@ -1,0 +1,191 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct LinkButton { priv pointer: u64 }
+
+impl godot.EngineObject for LinkButton {
+    fn class_slot() -> u32 { 418 }
+    fn class_name() -> str { "LinkButton" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> LinkButton { godot.LinkButton { pointer: address } }
+}
+
+impl godot.Handle for LinkButton {
+    fn object_address(this: LinkButton) -> u64 { this.pointer }
+}
+
+impl IsControl for LinkButton {}
+impl IsNode for LinkButton {}
+
+pub fn LinkButton.as_base_button(this: godot.LinkButton) -> godot.BaseButton { godot.BaseButton.from_address(this.pointer) }
+
+pub fn LinkButton.as_control(this: godot.LinkButton) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn LinkButton.as_canvas_item(this: godot.LinkButton) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn LinkButton.as_node(this: godot.LinkButton) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn LinkButton.as_object(this: godot.LinkButton) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn LinkButton.is_null(this: godot.LinkButton) -> bool { this.pointer == 0 }
+
+pub fn LinkButton.cast<T: ?Discard + godot.EngineObject>(this: godot.LinkButton) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn LinkButton.new() -> godot.LinkButton needs { godot.Engine } {
+    godot.LinkButton.from_address(godot.Classes.create("LinkButton"))
+}
+
+pub fn LinkButton.free(this: godot.LinkButton) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct LinkButton.UnderlineMode { pub value: i64 }
+
+pub const LinkButton.UNDERLINE_MODE_ALWAYS: godot.LinkButton.UnderlineMode = godot.LinkButton.UnderlineMode { value: 0 }
+pub const LinkButton.UNDERLINE_MODE_ON_HOVER: godot.LinkButton.UnderlineMode = godot.LinkButton.UnderlineMode { value: 1 }
+pub const LinkButton.UNDERLINE_MODE_NEVER: godot.LinkButton.UnderlineMode = godot.LinkButton.UnderlineMode { value: 2 }
+
+pub fn LinkButton.set_text<A: ?Discard + godot.Text>(this: godot.LinkButton, text: A) needs { godot.Engine } {
+    let text_held = godot.Passed.text(4, text)
+    defer godot.Passed.drop(move text_held)
+    let engine_args: [u64; 1] = [text_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6575, "LinkButton", "set_text", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn LinkButton.get_text(this: godot.LinkButton) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6576, "LinkButton", "get_text", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn LinkButton.set_text_overrun_behavior(this: godot.LinkButton, overrun_behavior: godot.TextServer.OverrunBehavior) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [overrun_behavior.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6577, "LinkButton", "set_text_overrun_behavior", 1008890932, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn LinkButton.get_text_overrun_behavior(this: godot.LinkButton) -> godot.TextServer.OverrunBehavior needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6578, "LinkButton", "get_text_overrun_behavior", 3779142101, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.OverrunBehavior { value: engine_ret[0].to_i64() }
+}
+
+pub fn LinkButton.set_ellipsis_char<A: ?Discard + godot.Text>(this: godot.LinkButton, char: A) needs { godot.Engine } {
+    let char_held = godot.Passed.text(4, char)
+    defer godot.Passed.drop(move char_held)
+    let engine_args: [u64; 1] = [char_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6579, "LinkButton", "set_ellipsis_char", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn LinkButton.get_ellipsis_char(this: godot.LinkButton) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6580, "LinkButton", "get_ellipsis_char", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn LinkButton.set_text_direction(this: godot.LinkButton, direction: godot.Control.TextDirection) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [direction.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6581, "LinkButton", "set_text_direction", 119160795, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn LinkButton.get_text_direction(this: godot.LinkButton) -> godot.Control.TextDirection needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6582, "LinkButton", "get_text_direction", 797257663, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Control.TextDirection { value: engine_ret[0].to_i64() }
+}
+
+pub fn LinkButton.set_language<A: ?Discard + godot.Text>(this: godot.LinkButton, language: A) needs { godot.Engine } {
+    let language_held = godot.Passed.text(4, language)
+    defer godot.Passed.drop(move language_held)
+    let engine_args: [u64; 1] = [language_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6583, "LinkButton", "set_language", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn LinkButton.get_language(this: godot.LinkButton) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6584, "LinkButton", "get_language", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn LinkButton.set_uri<A: ?Discard + godot.Text>(this: godot.LinkButton, uri: A) needs { godot.Engine } {
+    let uri_held = godot.Passed.text(4, uri)
+    defer godot.Passed.drop(move uri_held)
+    let engine_args: [u64; 1] = [uri_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6585, "LinkButton", "set_uri", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn LinkButton.get_uri(this: godot.LinkButton) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6586, "LinkButton", "get_uri", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn LinkButton.set_underline_mode(this: godot.LinkButton, underline_mode: godot.LinkButton.UnderlineMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [underline_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6587, "LinkButton", "set_underline_mode", 4032947085, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn LinkButton.get_underline_mode(this: godot.LinkButton) -> godot.LinkButton.UnderlineMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6588, "LinkButton", "get_underline_mode", 568343738, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.LinkButton.UnderlineMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn LinkButton.set_structured_text_bidi_override(this: godot.LinkButton, parser: godot.TextServer.StructuredTextParser) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [parser.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6589, "LinkButton", "set_structured_text_bidi_override", 55961453, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn LinkButton.get_structured_text_bidi_override(this: godot.LinkButton) -> godot.TextServer.StructuredTextParser needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6590, "LinkButton", "get_structured_text_bidi_override", 3385126229, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.StructuredTextParser { value: engine_ret[0].to_i64() }
+}
+
+pub fn LinkButton.set_structured_text_bidi_override_options(this: godot.LinkButton, args: godot.Array) needs { godot.Engine } {
+    let args_words = args.raw_words()
+    let engine_args: [u64; 1] = [args_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6591, "LinkButton", "set_structured_text_bidi_override_options", 381264803, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn LinkButton.get_structured_text_bidi_override_options(this: godot.LinkButton) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6592, "LinkButton", "get_structured_text_bidi_override_options", 3995934104, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}

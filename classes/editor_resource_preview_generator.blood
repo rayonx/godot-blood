@@ -1,0 +1,90 @@
+namespace godot
+
+pub linear struct EditorResourcePreviewGenerator { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for EditorResourcePreviewGenerator {
+    fn class_slot() -> u32 { 248 }
+    fn class_name() -> str { "EditorResourcePreviewGenerator" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> EditorResourcePreviewGenerator { godot.EditorResourcePreviewGenerator { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for EditorResourcePreviewGenerator {
+    fn object_address(this: EditorResourcePreviewGenerator) -> u64 { this.parent.pointer }
+}
+
+pub trait IsEditorResourcePreviewGenerator {}
+
+impl IsEditorResourcePreviewGenerator for godot.Null {}
+
+impl IsEditorResourcePreviewGenerator for EditorResourcePreviewGenerator {}
+
+pub fn EditorResourcePreviewGenerator.as_ref_counted(this: godot.EditorResourcePreviewGenerator) -> view godot.RefCounted { this.parent }
+
+pub fn EditorResourcePreviewGenerator.as_object(this: godot.EditorResourcePreviewGenerator) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn EditorResourcePreviewGenerator.is_null(this: godot.EditorResourcePreviewGenerator) -> bool { this.parent.pointer == 0 }
+
+pub fn EditorResourcePreviewGenerator.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorResourcePreviewGenerator) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorResourcePreviewGenerator.new() -> godot.EditorResourcePreviewGenerator needs { godot.Engine } {
+    godot.EditorResourcePreviewGenerator.from_address(godot.Classes.create("EditorResourcePreviewGenerator"))
+}
+
+pub fn EditorResourcePreviewGenerator.retain(this: godot.EditorResourcePreviewGenerator) -> godot.EditorResourcePreviewGenerator needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.EditorResourcePreviewGenerator.from_address(this.parent.pointer)
+}
+
+pub fn EditorResourcePreviewGenerator.release(move this: godot.EditorResourcePreviewGenerator) needs { godot.Engine } {
+    let EditorResourcePreviewGenerator { parent } = move this
+    parent.release()
+}
+
+pub fn EditorResourcePreviewGenerator.request_draw_and_wait(this: godot.EditorResourcePreviewGenerator, viewport: godot.RID) needs { godot.Engine } {
+    let viewport_words = viewport.raw_words()
+    let engine_args: [u64; 1] = [viewport_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3898, "EditorResourcePreviewGenerator", "request_draw_and_wait", 145472570, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorResourcePreviewGenerator.on_handles<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_handles", 3927539163, 1, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn EditorResourcePreviewGenerator.on_generate<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Resource, godot.Vector2i, godot.Dictionary) -> godot.Texture2D) needs { godot.Engine } {
+    class.bind_virtual("_generate", 255939159, 24, 1) { instance, call =>
+        let arg0 = call.read_ref<godot.Resource>(0)
+        defer arg0.release()
+        let arg2 = call.read<godot.Dictionary>(2)
+        defer godot.VirtualCall.drop(move arg2)
+        let result = body(mut instance, arg0, call.read<godot.Vector2i>(1), arg2)
+        call.write_ref(result)
+        result.release()
+    }
+}
+
+pub fn EditorResourcePreviewGenerator.on_generate_from_path<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, godot.Vector2i, godot.Dictionary) -> godot.Texture2D) needs { godot.Engine } {
+    class.bind_virtual("_generate_from_path", 1601192835, 24, 1) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg2 = call.read<godot.Dictionary>(2)
+        defer godot.VirtualCall.drop(move arg2)
+        let result = body(mut instance, arg0, call.read<godot.Vector2i>(1), arg2)
+        call.write_ref(result)
+        result.release()
+    }
+}
+
+pub fn EditorResourcePreviewGenerator.on_generate_small_preview_automatically<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_generate_small_preview_automatically", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorResourcePreviewGenerator.on_can_generate_small_preview<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_can_generate_small_preview", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}

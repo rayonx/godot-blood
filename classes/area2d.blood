@@ -1,0 +1,1646 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct Area2D { priv pointer: u64 }
+
+impl godot.EngineObject for Area2D {
+    fn class_slot() -> u32 { 38 }
+    fn class_name() -> str { "Area2D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> Area2D { godot.Area2D { pointer: address } }
+}
+
+impl godot.Handle for Area2D {
+    fn object_address(this: Area2D) -> u64 { this.pointer }
+}
+
+impl IsCollisionObject2D for Area2D {}
+impl IsNode for Area2D {}
+
+pub fn Area2D.as_collision_object2d(this: godot.Area2D) -> godot.CollisionObject2D { godot.CollisionObject2D.from_address(this.pointer) }
+
+pub fn Area2D.as_node2d(this: godot.Area2D) -> godot.Node2D { godot.Node2D.from_address(this.pointer) }
+
+pub fn Area2D.as_canvas_item(this: godot.Area2D) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn Area2D.as_node(this: godot.Area2D) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn Area2D.as_object(this: godot.Area2D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn Area2D.is_null(this: godot.Area2D) -> bool { this.pointer == 0 }
+
+pub fn Area2D.cast<T: ?Discard + godot.EngineObject>(this: godot.Area2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Area2D.new() -> godot.Area2D needs { godot.Engine } {
+    godot.Area2D.from_address(godot.Classes.create("Area2D"))
+}
+
+pub fn Area2D.free(this: godot.Area2D) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct Area2D.SpaceOverride { pub value: i64 }
+
+pub const Area2D.SPACE_OVERRIDE_DISABLED: godot.Area2D.SpaceOverride = godot.Area2D.SpaceOverride { value: 0 }
+pub const Area2D.SPACE_OVERRIDE_COMBINE: godot.Area2D.SpaceOverride = godot.Area2D.SpaceOverride { value: 1 }
+pub const Area2D.SPACE_OVERRIDE_COMBINE_REPLACE: godot.Area2D.SpaceOverride = godot.Area2D.SpaceOverride { value: 2 }
+pub const Area2D.SPACE_OVERRIDE_REPLACE: godot.Area2D.SpaceOverride = godot.Area2D.SpaceOverride { value: 3 }
+pub const Area2D.SPACE_OVERRIDE_REPLACE_COMBINE: godot.Area2D.SpaceOverride = godot.Area2D.SpaceOverride { value: 4 }
+
+pub fn Area2D.set_gravity_space_override_mode(this: godot.Area2D, space_override_mode: godot.Area2D.SpaceOverride) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [space_override_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(650, "Area2D", "set_gravity_space_override_mode", 2879900038, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Area2D.get_gravity_space_override_mode(this: godot.Area2D) -> godot.Area2D.SpaceOverride needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(651, "Area2D", "get_gravity_space_override_mode", 3990256304, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Area2D.SpaceOverride { value: engine_ret[0].to_i64() }
+}
+
+pub fn Area2D.set_gravity_is_point(this: godot.Area2D, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(652, "Area2D", "set_gravity_is_point", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Area2D.is_gravity_a_point(this: godot.Area2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(653, "Area2D", "is_gravity_a_point", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Area2D.set_gravity_point_unit_distance(this: godot.Area2D, distance_scale: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [distance_scale.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(654, "Area2D", "set_gravity_point_unit_distance", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Area2D.get_gravity_point_unit_distance(this: godot.Area2D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(655, "Area2D", "get_gravity_point_unit_distance", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Area2D.set_gravity_point_center(this: godot.Area2D, center: godot.Vector2) needs { godot.Engine } {
+    let center_words = center.raw_words()
+    let engine_args: [u64; 1] = [center_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(656, "Area2D", "set_gravity_point_center", 743155724, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Area2D.get_gravity_point_center(this: godot.Area2D) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(657, "Area2D", "get_gravity_point_center", 3341600327, this.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn Area2D.set_gravity_direction(this: godot.Area2D, direction: godot.Vector2) needs { godot.Engine } {
+    let direction_words = direction.raw_words()
+    let engine_args: [u64; 1] = [direction_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(658, "Area2D", "set_gravity_direction", 743155724, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Area2D.get_gravity_direction(this: godot.Area2D) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(659, "Area2D", "get_gravity_direction", 3341600327, this.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn Area2D.set_gravity(this: godot.Area2D, gravity: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [gravity.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(660, "Area2D", "set_gravity", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Area2D.get_gravity(this: godot.Area2D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(661, "Area2D", "get_gravity", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Area2D.set_linear_damp_space_override_mode(this: godot.Area2D, space_override_mode: godot.Area2D.SpaceOverride) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [space_override_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(662, "Area2D", "set_linear_damp_space_override_mode", 2879900038, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Area2D.get_linear_damp_space_override_mode(this: godot.Area2D) -> godot.Area2D.SpaceOverride needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(663, "Area2D", "get_linear_damp_space_override_mode", 3990256304, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Area2D.SpaceOverride { value: engine_ret[0].to_i64() }
+}
+
+pub fn Area2D.set_angular_damp_space_override_mode(this: godot.Area2D, space_override_mode: godot.Area2D.SpaceOverride) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [space_override_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(664, "Area2D", "set_angular_damp_space_override_mode", 2879900038, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Area2D.get_angular_damp_space_override_mode(this: godot.Area2D) -> godot.Area2D.SpaceOverride needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(665, "Area2D", "get_angular_damp_space_override_mode", 3990256304, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Area2D.SpaceOverride { value: engine_ret[0].to_i64() }
+}
+
+pub fn Area2D.set_linear_damp(this: godot.Area2D, linear_damp: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [linear_damp.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(666, "Area2D", "set_linear_damp", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Area2D.get_linear_damp(this: godot.Area2D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(667, "Area2D", "get_linear_damp", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Area2D.set_angular_damp(this: godot.Area2D, angular_damp: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [angular_damp.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(668, "Area2D", "set_angular_damp", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Area2D.get_angular_damp(this: godot.Area2D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(669, "Area2D", "get_angular_damp", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Area2D.set_priority(this: godot.Area2D, priority: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [priority.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(670, "Area2D", "set_priority", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Area2D.get_priority(this: godot.Area2D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(671, "Area2D", "get_priority", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Area2D.set_monitoring(this: godot.Area2D, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(672, "Area2D", "set_monitoring", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Area2D.is_monitoring(this: godot.Area2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(673, "Area2D", "is_monitoring", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Area2D.set_monitorable(this: godot.Area2D, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(674, "Area2D", "set_monitorable", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Area2D.is_monitorable(this: godot.Area2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(675, "Area2D", "is_monitorable", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Area2D.get_overlapping_bodies(this: godot.Area2D) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(676, "Area2D", "get_overlapping_bodies", 3995934104, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Area2D.get_overlapping_areas(this: godot.Area2D) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(677, "Area2D", "get_overlapping_areas", 3995934104, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Area2D.has_overlapping_bodies(this: godot.Area2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(678, "Area2D", "has_overlapping_bodies", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Area2D.has_overlapping_areas(this: godot.Area2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(679, "Area2D", "has_overlapping_areas", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Area2D.overlaps_body<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Area2D, body: A) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [body.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(680, "Area2D", "overlaps_body", 3093956946, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Area2D.overlaps_area<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Area2D, area: A) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [area.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(681, "Area2D", "overlaps_area", 3093956946, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Area2D.set_audio_bus_name<A: ?Discard + godot.Text>(this: godot.Area2D, name: A) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(682, "Area2D", "set_audio_bus_name", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Area2D.get_audio_bus_name(this: godot.Area2D) -> godot.StringName needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(683, "Area2D", "get_audio_bus_name", 2002593661, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn Area2D.set_audio_bus_override(this: godot.Area2D, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(684, "Area2D", "set_audio_bus_override", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Area2D.is_overriding_audio_bus(this: godot.Area2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(685, "Area2D", "is_overriding_audio_bus", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Area2D.get_rid(this: godot.Area2D) -> godot.RID needs { godot.Engine } {
+    this.as_collision_object2d().get_rid()
+}
+
+pub fn Area2D.set_collision_layer(this: godot.Area2D, r#layer: i64) needs { godot.Engine } {
+    this.as_collision_object2d().set_collision_layer(r#layer)
+}
+
+pub fn Area2D.get_collision_layer(this: godot.Area2D) -> i64 needs { godot.Engine } {
+    this.as_collision_object2d().get_collision_layer()
+}
+
+pub fn Area2D.set_collision_mask(this: godot.Area2D, mask: i64) needs { godot.Engine } {
+    this.as_collision_object2d().set_collision_mask(mask)
+}
+
+pub fn Area2D.get_collision_mask(this: godot.Area2D) -> i64 needs { godot.Engine } {
+    this.as_collision_object2d().get_collision_mask()
+}
+
+pub fn Area2D.set_collision_layer_value(this: godot.Area2D, layer_number: i64, value: bool) needs { godot.Engine } {
+    this.as_collision_object2d().set_collision_layer_value(layer_number, value)
+}
+
+pub fn Area2D.get_collision_layer_value(this: godot.Area2D, layer_number: i64) -> bool needs { godot.Engine } {
+    this.as_collision_object2d().get_collision_layer_value(layer_number)
+}
+
+pub fn Area2D.set_collision_mask_value(this: godot.Area2D, layer_number: i64, value: bool) needs { godot.Engine } {
+    this.as_collision_object2d().set_collision_mask_value(layer_number, value)
+}
+
+pub fn Area2D.get_collision_mask_value(this: godot.Area2D, layer_number: i64) -> bool needs { godot.Engine } {
+    this.as_collision_object2d().get_collision_mask_value(layer_number)
+}
+
+pub fn Area2D.set_collision_priority(this: godot.Area2D, priority: f64) needs { godot.Engine } {
+    this.as_collision_object2d().set_collision_priority(priority)
+}
+
+pub fn Area2D.get_collision_priority(this: godot.Area2D) -> f64 needs { godot.Engine } {
+    this.as_collision_object2d().get_collision_priority()
+}
+
+pub fn Area2D.set_disable_mode(this: godot.Area2D, mode: godot.CollisionObject2D.DisableMode) needs { godot.Engine } {
+    this.as_collision_object2d().set_disable_mode(mode)
+}
+
+pub fn Area2D.get_disable_mode(this: godot.Area2D) -> godot.CollisionObject2D.DisableMode needs { godot.Engine } {
+    this.as_collision_object2d().get_disable_mode()
+}
+
+pub fn Area2D.set_pickable(this: godot.Area2D, enabled: bool) needs { godot.Engine } {
+    this.as_collision_object2d().set_pickable(enabled)
+}
+
+pub fn Area2D.is_pickable(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_collision_object2d().is_pickable()
+}
+
+pub fn Area2D.create_shape_owner<A: ?Discard + godot.Handle>(this: godot.Area2D, owner: A) -> i64 needs { godot.Engine } {
+    this.as_collision_object2d().create_shape_owner(owner)
+}
+
+pub fn Area2D.remove_shape_owner(this: godot.Area2D, owner_id: i64) needs { godot.Engine } {
+    this.as_collision_object2d().remove_shape_owner(owner_id)
+}
+
+pub fn Area2D.get_shape_owners(this: godot.Area2D) -> godot.PackedInt32Array needs { godot.Engine } {
+    this.as_collision_object2d().get_shape_owners()
+}
+
+pub fn Area2D.shape_owner_set_transform(this: godot.Area2D, owner_id: i64, transform: godot.Transform2D) needs { godot.Engine } {
+    this.as_collision_object2d().shape_owner_set_transform(owner_id, transform)
+}
+
+pub fn Area2D.shape_owner_get_transform(this: godot.Area2D, owner_id: i64) -> godot.Transform2D needs { godot.Engine } {
+    this.as_collision_object2d().shape_owner_get_transform(owner_id)
+}
+
+pub fn Area2D.shape_owner_get_owner(this: godot.Area2D, owner_id: i64) -> godot.Object needs { godot.Engine } {
+    this.as_collision_object2d().shape_owner_get_owner(owner_id)
+}
+
+pub fn Area2D.shape_owner_set_disabled(this: godot.Area2D, owner_id: i64, disabled: bool) needs { godot.Engine } {
+    this.as_collision_object2d().shape_owner_set_disabled(owner_id, disabled)
+}
+
+pub fn Area2D.is_shape_owner_disabled(this: godot.Area2D, owner_id: i64) -> bool needs { godot.Engine } {
+    this.as_collision_object2d().is_shape_owner_disabled(owner_id)
+}
+
+pub fn Area2D.shape_owner_set_one_way_collision(this: godot.Area2D, owner_id: i64, enable: bool) needs { godot.Engine } {
+    this.as_collision_object2d().shape_owner_set_one_way_collision(owner_id, enable)
+}
+
+pub fn Area2D.is_shape_owner_one_way_collision_enabled(this: godot.Area2D, owner_id: i64) -> bool needs { godot.Engine } {
+    this.as_collision_object2d().is_shape_owner_one_way_collision_enabled(owner_id)
+}
+
+pub fn Area2D.shape_owner_set_one_way_collision_margin(this: godot.Area2D, owner_id: i64, margin: f64) needs { godot.Engine } {
+    this.as_collision_object2d().shape_owner_set_one_way_collision_margin(owner_id, margin)
+}
+
+pub fn Area2D.get_shape_owner_one_way_collision_margin(this: godot.Area2D, owner_id: i64) -> f64 needs { godot.Engine } {
+    this.as_collision_object2d().get_shape_owner_one_way_collision_margin(owner_id)
+}
+
+pub fn Area2D.get_shape_owner_one_way_collision_direction(this: godot.Area2D, owner_id: i64) -> godot.Vector2 needs { godot.Engine } {
+    this.as_collision_object2d().get_shape_owner_one_way_collision_direction(owner_id)
+}
+
+pub fn Area2D.shape_owner_set_one_way_collision_direction(this: godot.Area2D, owner_id: i64, direction: godot.Vector2) needs { godot.Engine } {
+    this.as_collision_object2d().shape_owner_set_one_way_collision_direction(owner_id, direction)
+}
+
+pub fn Area2D.shape_owner_add_shape<B: ?Discard + godot.Handle + godot.IsShape2D>(this: godot.Area2D, owner_id: i64, shape: B) needs { godot.Engine } {
+    this.as_collision_object2d().shape_owner_add_shape(owner_id, shape)
+}
+
+pub fn Area2D.shape_owner_get_shape_count(this: godot.Area2D, owner_id: i64) -> i64 needs { godot.Engine } {
+    this.as_collision_object2d().shape_owner_get_shape_count(owner_id)
+}
+
+pub fn Area2D.shape_owner_get_shape(this: godot.Area2D, owner_id: i64, shape_id: i64) -> godot.Shape2D needs { godot.Engine } {
+    this.as_collision_object2d().shape_owner_get_shape(owner_id, shape_id)
+}
+
+pub fn Area2D.shape_owner_get_shape_index(this: godot.Area2D, owner_id: i64, shape_id: i64) -> i64 needs { godot.Engine } {
+    this.as_collision_object2d().shape_owner_get_shape_index(owner_id, shape_id)
+}
+
+pub fn Area2D.shape_owner_remove_shape(this: godot.Area2D, owner_id: i64, shape_id: i64) needs { godot.Engine } {
+    this.as_collision_object2d().shape_owner_remove_shape(owner_id, shape_id)
+}
+
+pub fn Area2D.shape_owner_clear_shapes(this: godot.Area2D, owner_id: i64) needs { godot.Engine } {
+    this.as_collision_object2d().shape_owner_clear_shapes(owner_id)
+}
+
+pub fn Area2D.shape_find_owner(this: godot.Area2D, shape_index: i64) -> i64 needs { godot.Engine } {
+    this.as_collision_object2d().shape_find_owner(shape_index)
+}
+
+pub fn Area2D.set_position(this: godot.Area2D, position: godot.Vector2) needs { godot.Engine } {
+    this.as_node2d().set_position(position)
+}
+
+pub fn Area2D.set_rotation(this: godot.Area2D, radians: f64) needs { godot.Engine } {
+    this.as_node2d().set_rotation(radians)
+}
+
+pub fn Area2D.set_rotation_degrees(this: godot.Area2D, degrees: f64) needs { godot.Engine } {
+    this.as_node2d().set_rotation_degrees(degrees)
+}
+
+pub fn Area2D.set_skew(this: godot.Area2D, radians: f64) needs { godot.Engine } {
+    this.as_node2d().set_skew(radians)
+}
+
+pub fn Area2D.set_scale(this: godot.Area2D, scale: godot.Vector2) needs { godot.Engine } {
+    this.as_node2d().set_scale(scale)
+}
+
+pub fn Area2D.get_position(this: godot.Area2D) -> godot.Vector2 needs { godot.Engine } {
+    this.as_node2d().get_position()
+}
+
+pub fn Area2D.get_rotation(this: godot.Area2D) -> f64 needs { godot.Engine } {
+    this.as_node2d().get_rotation()
+}
+
+pub fn Area2D.get_rotation_degrees(this: godot.Area2D) -> f64 needs { godot.Engine } {
+    this.as_node2d().get_rotation_degrees()
+}
+
+pub fn Area2D.get_skew(this: godot.Area2D) -> f64 needs { godot.Engine } {
+    this.as_node2d().get_skew()
+}
+
+pub fn Area2D.get_scale(this: godot.Area2D) -> godot.Vector2 needs { godot.Engine } {
+    this.as_node2d().get_scale()
+}
+
+pub fn Area2D.rotate(this: godot.Area2D, radians: f64) needs { godot.Engine } {
+    this.as_node2d().rotate(radians)
+}
+
+pub fn Area2D.move_local_x(this: godot.Area2D, delta: f64, scaled: bool = false) needs { godot.Engine } {
+    this.as_node2d().move_local_x(delta, scaled)
+}
+
+pub fn Area2D.move_local_y(this: godot.Area2D, delta: f64, scaled: bool = false) needs { godot.Engine } {
+    this.as_node2d().move_local_y(delta, scaled)
+}
+
+pub fn Area2D.translate(this: godot.Area2D, offset: godot.Vector2) needs { godot.Engine } {
+    this.as_node2d().translate(offset)
+}
+
+pub fn Area2D.global_translate(this: godot.Area2D, offset: godot.Vector2) needs { godot.Engine } {
+    this.as_node2d().global_translate(offset)
+}
+
+pub fn Area2D.apply_scale(this: godot.Area2D, ratio: godot.Vector2) needs { godot.Engine } {
+    this.as_node2d().apply_scale(ratio)
+}
+
+pub fn Area2D.set_global_position(this: godot.Area2D, position: godot.Vector2) needs { godot.Engine } {
+    this.as_node2d().set_global_position(position)
+}
+
+pub fn Area2D.get_global_position(this: godot.Area2D) -> godot.Vector2 needs { godot.Engine } {
+    this.as_node2d().get_global_position()
+}
+
+pub fn Area2D.set_global_rotation(this: godot.Area2D, radians: f64) needs { godot.Engine } {
+    this.as_node2d().set_global_rotation(radians)
+}
+
+pub fn Area2D.set_global_rotation_degrees(this: godot.Area2D, degrees: f64) needs { godot.Engine } {
+    this.as_node2d().set_global_rotation_degrees(degrees)
+}
+
+pub fn Area2D.get_global_rotation(this: godot.Area2D) -> f64 needs { godot.Engine } {
+    this.as_node2d().get_global_rotation()
+}
+
+pub fn Area2D.get_global_rotation_degrees(this: godot.Area2D) -> f64 needs { godot.Engine } {
+    this.as_node2d().get_global_rotation_degrees()
+}
+
+pub fn Area2D.set_global_skew(this: godot.Area2D, radians: f64) needs { godot.Engine } {
+    this.as_node2d().set_global_skew(radians)
+}
+
+pub fn Area2D.get_global_skew(this: godot.Area2D) -> f64 needs { godot.Engine } {
+    this.as_node2d().get_global_skew()
+}
+
+pub fn Area2D.set_global_scale(this: godot.Area2D, scale: godot.Vector2) needs { godot.Engine } {
+    this.as_node2d().set_global_scale(scale)
+}
+
+pub fn Area2D.get_global_scale(this: godot.Area2D) -> godot.Vector2 needs { godot.Engine } {
+    this.as_node2d().get_global_scale()
+}
+
+pub fn Area2D.set_transform(this: godot.Area2D, xform: godot.Transform2D) needs { godot.Engine } {
+    this.as_node2d().set_transform(xform)
+}
+
+pub fn Area2D.set_global_transform(this: godot.Area2D, xform: godot.Transform2D) needs { godot.Engine } {
+    this.as_node2d().set_global_transform(xform)
+}
+
+pub fn Area2D.look_at(this: godot.Area2D, point: godot.Vector2) needs { godot.Engine } {
+    this.as_node2d().look_at(point)
+}
+
+pub fn Area2D.get_angle_to(this: godot.Area2D, point: godot.Vector2) -> f64 needs { godot.Engine } {
+    this.as_node2d().get_angle_to(point)
+}
+
+pub fn Area2D.to_local(this: godot.Area2D, global_point: godot.Vector2) -> godot.Vector2 needs { godot.Engine } {
+    this.as_node2d().to_local(global_point)
+}
+
+pub fn Area2D.to_global(this: godot.Area2D, local_point: godot.Vector2) -> godot.Vector2 needs { godot.Engine } {
+    this.as_node2d().to_global(local_point)
+}
+
+pub fn Area2D.get_relative_transform_to_parent<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Area2D, parent: A) -> godot.Transform2D needs { godot.Engine } {
+    this.as_node2d().get_relative_transform_to_parent(parent)
+}
+
+pub fn Area2D.get_canvas_item(this: godot.Area2D) -> godot.RID needs { godot.Engine } {
+    this.as_canvas_item().get_canvas_item()
+}
+
+pub fn Area2D.set_visible(this: godot.Area2D, visible: bool) needs { godot.Engine } {
+    this.as_canvas_item().set_visible(visible)
+}
+
+pub fn Area2D.is_visible(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_canvas_item().is_visible()
+}
+
+pub fn Area2D.is_visible_in_tree(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_canvas_item().is_visible_in_tree()
+}
+
+pub fn Area2D.show(this: godot.Area2D) needs { godot.Engine } {
+    this.as_canvas_item().show()
+}
+
+pub fn Area2D.hide(this: godot.Area2D) needs { godot.Engine } {
+    this.as_canvas_item().hide()
+}
+
+pub fn Area2D.queue_redraw(this: godot.Area2D) needs { godot.Engine } {
+    this.as_canvas_item().queue_redraw()
+}
+
+pub fn Area2D.move_to_front(this: godot.Area2D) needs { godot.Engine } {
+    this.as_canvas_item().move_to_front()
+}
+
+pub fn Area2D.set_as_top_level(this: godot.Area2D, enable: bool) needs { godot.Engine } {
+    this.as_canvas_item().set_as_top_level(enable)
+}
+
+pub fn Area2D.is_set_as_top_level(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_canvas_item().is_set_as_top_level()
+}
+
+pub fn Area2D.set_light_mask(this: godot.Area2D, light_mask: i64) needs { godot.Engine } {
+    this.as_canvas_item().set_light_mask(light_mask)
+}
+
+pub fn Area2D.get_light_mask(this: godot.Area2D) -> i64 needs { godot.Engine } {
+    this.as_canvas_item().get_light_mask()
+}
+
+pub fn Area2D.set_modulate(this: godot.Area2D, modulate: godot.Color) needs { godot.Engine } {
+    this.as_canvas_item().set_modulate(modulate)
+}
+
+pub fn Area2D.get_modulate(this: godot.Area2D) -> godot.Color needs { godot.Engine } {
+    this.as_canvas_item().get_modulate()
+}
+
+pub fn Area2D.set_self_modulate(this: godot.Area2D, self_modulate: godot.Color) needs { godot.Engine } {
+    this.as_canvas_item().set_self_modulate(self_modulate)
+}
+
+pub fn Area2D.get_self_modulate(this: godot.Area2D) -> godot.Color needs { godot.Engine } {
+    this.as_canvas_item().get_self_modulate()
+}
+
+pub fn Area2D.set_z_index(this: godot.Area2D, z_index: i64) needs { godot.Engine } {
+    this.as_canvas_item().set_z_index(z_index)
+}
+
+pub fn Area2D.get_z_index(this: godot.Area2D) -> i64 needs { godot.Engine } {
+    this.as_canvas_item().get_z_index()
+}
+
+pub fn Area2D.set_z_as_relative(this: godot.Area2D, enable: bool) needs { godot.Engine } {
+    this.as_canvas_item().set_z_as_relative(enable)
+}
+
+pub fn Area2D.is_z_relative(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_canvas_item().is_z_relative()
+}
+
+pub fn Area2D.set_y_sort_enabled(this: godot.Area2D, enabled: bool) needs { godot.Engine } {
+    this.as_canvas_item().set_y_sort_enabled(enabled)
+}
+
+pub fn Area2D.is_y_sort_enabled(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_canvas_item().is_y_sort_enabled()
+}
+
+pub fn Area2D.set_draw_behind_parent(this: godot.Area2D, enable: bool) needs { godot.Engine } {
+    this.as_canvas_item().set_draw_behind_parent(enable)
+}
+
+pub fn Area2D.is_draw_behind_parent_enabled(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_canvas_item().is_draw_behind_parent_enabled()
+}
+
+pub fn Area2D.draw_line(this: godot.Area2D, r#from: godot.Vector2, to: godot.Vector2, color: godot.Color, width: f64 = -1.0, antialiased: bool = false) needs { godot.Engine } {
+    this.as_canvas_item().draw_line(r#from, to, color, width, antialiased)
+}
+
+pub fn Area2D.draw_dashed_line(this: godot.Area2D, r#from: godot.Vector2, to: godot.Vector2, color: godot.Color, width: f64 = -1.0, dash: f64 = 2.0, aligned: bool = true, antialiased: bool = false) needs { godot.Engine } {
+    this.as_canvas_item().draw_dashed_line(r#from, to, color, width, dash, aligned, antialiased)
+}
+
+pub fn Area2D.draw_polyline(this: godot.Area2D, points: godot.PackedVector2Array, color: godot.Color, width: f64 = -1.0, antialiased: bool = false) needs { godot.Engine } {
+    this.as_canvas_item().draw_polyline(points, color, width, antialiased)
+}
+
+pub fn Area2D.draw_polyline_colors(this: godot.Area2D, points: godot.PackedVector2Array, colors: godot.PackedColorArray, width: f64 = -1.0, antialiased: bool = false) needs { godot.Engine } {
+    this.as_canvas_item().draw_polyline_colors(points, colors, width, antialiased)
+}
+
+pub fn Area2D.draw_ellipse_arc(this: godot.Area2D, center: godot.Vector2, major: f64, minor: f64, start_angle: f64, end_angle: f64, point_count: i64, color: godot.Color, width: f64 = -1.0, antialiased: bool = false) needs { godot.Engine } {
+    this.as_canvas_item().draw_ellipse_arc(center, major, minor, start_angle, end_angle, point_count, color, width, antialiased)
+}
+
+pub fn Area2D.draw_arc(this: godot.Area2D, center: godot.Vector2, radius: f64, start_angle: f64, end_angle: f64, point_count: i64, color: godot.Color, width: f64 = -1.0, antialiased: bool = false) needs { godot.Engine } {
+    this.as_canvas_item().draw_arc(center, radius, start_angle, end_angle, point_count, color, width, antialiased)
+}
+
+pub fn Area2D.draw_multiline(this: godot.Area2D, points: godot.PackedVector2Array, color: godot.Color, width: f64 = -1.0, antialiased: bool = false) needs { godot.Engine } {
+    this.as_canvas_item().draw_multiline(points, color, width, antialiased)
+}
+
+pub fn Area2D.draw_multiline_colors(this: godot.Area2D, points: godot.PackedVector2Array, colors: godot.PackedColorArray, width: f64 = -1.0, antialiased: bool = false) needs { godot.Engine } {
+    this.as_canvas_item().draw_multiline_colors(points, colors, width, antialiased)
+}
+
+pub fn Area2D.draw_rect(this: godot.Area2D, rect: godot.Rect2, color: godot.Color, filled: bool = true, width: f64 = -1.0, antialiased: bool = false) needs { godot.Engine } {
+    this.as_canvas_item().draw_rect(rect, color, filled, width, antialiased)
+}
+
+pub fn Area2D.draw_circle(this: godot.Area2D, position: godot.Vector2, radius: f64, color: godot.Color, filled: bool = true, width: f64 = -1.0, antialiased: bool = false) needs { godot.Engine } {
+    this.as_canvas_item().draw_circle(position, radius, color, filled, width, antialiased)
+}
+
+pub fn Area2D.draw_ellipse(this: godot.Area2D, position: godot.Vector2, major: f64, minor: f64, color: godot.Color, filled: bool = true, width: f64 = -1.0, antialiased: bool = false) needs { godot.Engine } {
+    this.as_canvas_item().draw_ellipse(position, major, minor, color, filled, width, antialiased)
+}
+
+pub fn Area2D.draw_texture<A: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.Area2D, texture: A, position: godot.Vector2, modulate: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }) needs { godot.Engine } {
+    this.as_canvas_item().draw_texture(texture, position, modulate)
+}
+
+pub fn Area2D.draw_texture_rect<A: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.Area2D, texture: A, rect: godot.Rect2, tile: bool, modulate: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, transpose: bool = false) needs { godot.Engine } {
+    this.as_canvas_item().draw_texture_rect(texture, rect, tile, modulate, transpose)
+}
+
+pub fn Area2D.draw_texture_rect_region<A: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.Area2D, texture: A, rect: godot.Rect2, src_rect: godot.Rect2, modulate: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, transpose: bool = false, clip_uv: bool = true) needs { godot.Engine } {
+    this.as_canvas_item().draw_texture_rect_region(texture, rect, src_rect, modulate, transpose, clip_uv)
+}
+
+pub fn Area2D.draw_msdf_texture_rect_region<A: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.Area2D, texture: A, rect: godot.Rect2, src_rect: godot.Rect2, modulate: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, outline: f64 = 0.0, pixel_range: f64 = 4.0, scale: f64 = 1.0) needs { godot.Engine } {
+    this.as_canvas_item().draw_msdf_texture_rect_region(texture, rect, src_rect, modulate, outline, pixel_range, scale)
+}
+
+pub fn Area2D.draw_lcd_texture_rect_region<A: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.Area2D, texture: A, rect: godot.Rect2, src_rect: godot.Rect2, modulate: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }) needs { godot.Engine } {
+    this.as_canvas_item().draw_lcd_texture_rect_region(texture, rect, src_rect, modulate)
+}
+
+pub fn Area2D.draw_style_box<A: ?Discard + godot.Handle + godot.IsStyleBox>(this: godot.Area2D, style_box: A, rect: godot.Rect2) needs { godot.Engine } {
+    this.as_canvas_item().draw_style_box(style_box, rect)
+}
+
+pub fn Area2D.draw_primitive(this: godot.Area2D, points: godot.PackedVector2Array, colors: godot.PackedColorArray, uvs: godot.PackedVector2Array, texture: Option<view godot.Texture2D> = .None) needs { godot.Engine } {
+    this.as_canvas_item().draw_primitive(points, colors, uvs, texture)
+}
+
+pub fn Area2D.draw_polygon(this: godot.Area2D, points: godot.PackedVector2Array, colors: godot.PackedColorArray, uvs: Option<view godot.PackedVector2Array> = .None, texture: Option<view godot.Texture2D> = .None) needs { godot.Engine } {
+    this.as_canvas_item().draw_polygon(points, colors, uvs, texture)
+}
+
+pub fn Area2D.draw_colored_polygon(this: godot.Area2D, points: godot.PackedVector2Array, color: godot.Color, uvs: Option<view godot.PackedVector2Array> = .None, texture: Option<view godot.Texture2D> = .None) needs { godot.Engine } {
+    this.as_canvas_item().draw_colored_polygon(points, color, uvs, texture)
+}
+
+pub fn Area2D.draw_string<A: ?Discard + godot.Handle + godot.IsFont, C: ?Discard + godot.Text>(this: godot.Area2D, font: A, pos: godot.Vector2, text: C, alignment: godot.HorizontalAlignment = godot.HORIZONTAL_ALIGNMENT_LEFT, width: f64 = -1.0, font_size: i64 = 16, modulate: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, justification_flags: godot.TextServer.JustificationFlag = godot.TextServer.JustificationFlag { value: 3 }, direction: godot.TextServer.Direction = godot.TextServer.DIRECTION_AUTO, orientation: godot.TextServer.Orientation = godot.TextServer.ORIENTATION_HORIZONTAL, oversampling: f64 = 0.0) needs { godot.Engine } {
+    this.as_canvas_item().draw_string(font, pos, text, alignment, width, font_size, modulate, justification_flags, direction, orientation, oversampling)
+}
+
+pub fn Area2D.draw_multiline_string<A: ?Discard + godot.Handle + godot.IsFont, C: ?Discard + godot.Text>(this: godot.Area2D, font: A, pos: godot.Vector2, text: C, alignment: godot.HorizontalAlignment = godot.HORIZONTAL_ALIGNMENT_LEFT, width: f64 = -1.0, font_size: i64 = 16, max_lines: i64 = -1, modulate: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, brk_flags: godot.TextServer.LineBreakFlag = godot.TextServer.LineBreakFlag { value: 3 }, justification_flags: godot.TextServer.JustificationFlag = godot.TextServer.JustificationFlag { value: 3 }, direction: godot.TextServer.Direction = godot.TextServer.DIRECTION_AUTO, orientation: godot.TextServer.Orientation = godot.TextServer.ORIENTATION_HORIZONTAL, oversampling: f64 = 0.0) needs { godot.Engine } {
+    this.as_canvas_item().draw_multiline_string(font, pos, text, alignment, width, font_size, max_lines, modulate, brk_flags, justification_flags, direction, orientation, oversampling)
+}
+
+pub fn Area2D.draw_string_outline<A: ?Discard + godot.Handle + godot.IsFont, C: ?Discard + godot.Text>(this: godot.Area2D, font: A, pos: godot.Vector2, text: C, alignment: godot.HorizontalAlignment = godot.HORIZONTAL_ALIGNMENT_LEFT, width: f64 = -1.0, font_size: i64 = 16, size: i64 = 1, modulate: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, justification_flags: godot.TextServer.JustificationFlag = godot.TextServer.JustificationFlag { value: 3 }, direction: godot.TextServer.Direction = godot.TextServer.DIRECTION_AUTO, orientation: godot.TextServer.Orientation = godot.TextServer.ORIENTATION_HORIZONTAL, oversampling: f64 = 0.0) needs { godot.Engine } {
+    this.as_canvas_item().draw_string_outline(font, pos, text, alignment, width, font_size, size, modulate, justification_flags, direction, orientation, oversampling)
+}
+
+pub fn Area2D.draw_multiline_string_outline<A: ?Discard + godot.Handle + godot.IsFont, C: ?Discard + godot.Text>(this: godot.Area2D, font: A, pos: godot.Vector2, text: C, alignment: godot.HorizontalAlignment = godot.HORIZONTAL_ALIGNMENT_LEFT, width: f64 = -1.0, font_size: i64 = 16, max_lines: i64 = -1, size: i64 = 1, modulate: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, brk_flags: godot.TextServer.LineBreakFlag = godot.TextServer.LineBreakFlag { value: 3 }, justification_flags: godot.TextServer.JustificationFlag = godot.TextServer.JustificationFlag { value: 3 }, direction: godot.TextServer.Direction = godot.TextServer.DIRECTION_AUTO, orientation: godot.TextServer.Orientation = godot.TextServer.ORIENTATION_HORIZONTAL, oversampling: f64 = 0.0) needs { godot.Engine } {
+    this.as_canvas_item().draw_multiline_string_outline(font, pos, text, alignment, width, font_size, max_lines, size, modulate, brk_flags, justification_flags, direction, orientation, oversampling)
+}
+
+pub fn Area2D.draw_char<A: ?Discard + godot.Handle + godot.IsFont, C: ?Discard + godot.Text>(this: godot.Area2D, font: A, pos: godot.Vector2, char: C, font_size: i64 = 16, modulate: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, oversampling: f64 = 0.0) needs { godot.Engine } {
+    this.as_canvas_item().draw_char(font, pos, char, font_size, modulate, oversampling)
+}
+
+pub fn Area2D.draw_char_outline<A: ?Discard + godot.Handle + godot.IsFont, C: ?Discard + godot.Text>(this: godot.Area2D, font: A, pos: godot.Vector2, char: C, font_size: i64 = 16, size: i64 = -1, modulate: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }, oversampling: f64 = 0.0) needs { godot.Engine } {
+    this.as_canvas_item().draw_char_outline(font, pos, char, font_size, size, modulate, oversampling)
+}
+
+pub fn Area2D.draw_mesh<A: ?Discard + godot.Handle + godot.IsMesh, B: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.Area2D, mesh: A, texture: B, transform: godot.Transform2D = godot.Transform2D { x: godot.Vector2 { x: 1.0, y: 0.0 }, y: godot.Vector2 { x: 0.0, y: 1.0 }, origin: godot.Vector2 { x: 0.0, y: 0.0 } }, modulate: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }) needs { godot.Engine } {
+    this.as_canvas_item().draw_mesh(mesh, texture, transform, modulate)
+}
+
+pub fn Area2D.draw_multimesh<A: ?Discard + godot.Handle + godot.IsMultiMesh, B: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.Area2D, multimesh: A, texture: B) needs { godot.Engine } {
+    this.as_canvas_item().draw_multimesh(multimesh, texture)
+}
+
+pub fn Area2D.draw_set_transform(this: godot.Area2D, position: godot.Vector2, rotation: f64 = 0.0, scale: godot.Vector2 = godot.Vector2 { x: 1.0, y: 1.0 }) needs { godot.Engine } {
+    this.as_canvas_item().draw_set_transform(position, rotation, scale)
+}
+
+pub fn Area2D.draw_set_transform_matrix(this: godot.Area2D, xform: godot.Transform2D) needs { godot.Engine } {
+    this.as_canvas_item().draw_set_transform_matrix(xform)
+}
+
+pub fn Area2D.draw_animation_slice(this: godot.Area2D, animation_length: f64, slice_begin: f64, slice_end: f64, offset: f64 = 0.0) needs { godot.Engine } {
+    this.as_canvas_item().draw_animation_slice(animation_length, slice_begin, slice_end, offset)
+}
+
+pub fn Area2D.draw_end_animation(this: godot.Area2D) needs { godot.Engine } {
+    this.as_canvas_item().draw_end_animation()
+}
+
+pub fn Area2D.get_transform(this: godot.Area2D) -> godot.Transform2D needs { godot.Engine } {
+    this.as_canvas_item().get_transform()
+}
+
+pub fn Area2D.get_global_transform(this: godot.Area2D) -> godot.Transform2D needs { godot.Engine } {
+    this.as_canvas_item().get_global_transform()
+}
+
+pub fn Area2D.get_global_transform_with_canvas(this: godot.Area2D) -> godot.Transform2D needs { godot.Engine } {
+    this.as_canvas_item().get_global_transform_with_canvas()
+}
+
+pub fn Area2D.get_viewport_transform(this: godot.Area2D) -> godot.Transform2D needs { godot.Engine } {
+    this.as_canvas_item().get_viewport_transform()
+}
+
+pub fn Area2D.get_viewport_rect(this: godot.Area2D) -> godot.Rect2 needs { godot.Engine } {
+    this.as_canvas_item().get_viewport_rect()
+}
+
+pub fn Area2D.get_canvas_transform(this: godot.Area2D) -> godot.Transform2D needs { godot.Engine } {
+    this.as_canvas_item().get_canvas_transform()
+}
+
+pub fn Area2D.get_screen_transform(this: godot.Area2D) -> godot.Transform2D needs { godot.Engine } {
+    this.as_canvas_item().get_screen_transform()
+}
+
+pub fn Area2D.get_local_mouse_position(this: godot.Area2D) -> godot.Vector2 needs { godot.Engine } {
+    this.as_canvas_item().get_local_mouse_position()
+}
+
+pub fn Area2D.get_global_mouse_position(this: godot.Area2D) -> godot.Vector2 needs { godot.Engine } {
+    this.as_canvas_item().get_global_mouse_position()
+}
+
+pub fn Area2D.get_canvas(this: godot.Area2D) -> godot.RID needs { godot.Engine } {
+    this.as_canvas_item().get_canvas()
+}
+
+pub fn Area2D.get_canvas_layer_node(this: godot.Area2D) -> godot.CanvasLayer needs { godot.Engine } {
+    this.as_canvas_item().get_canvas_layer_node()
+}
+
+pub fn Area2D.get_world_2d(this: godot.Area2D) -> godot.World2D needs { godot.Engine } {
+    this.as_canvas_item().get_world_2d()
+}
+
+pub fn Area2D.set_material<A: ?Discard + godot.Handle + godot.IsMaterial>(this: godot.Area2D, material: A) needs { godot.Engine } {
+    this.as_canvas_item().set_material(material)
+}
+
+pub fn Area2D.get_material(this: godot.Area2D) -> godot.Material needs { godot.Engine } {
+    this.as_canvas_item().get_material()
+}
+
+pub fn Area2D.set_instance_shader_parameter<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Area2D, name: A, value: B) needs { godot.Engine } {
+    this.as_canvas_item().set_instance_shader_parameter(name, value)
+}
+
+pub fn Area2D.get_instance_shader_parameter<A: ?Discard + godot.Text>(this: godot.Area2D, name: A) -> godot.Variant needs { godot.Engine } {
+    this.as_canvas_item().get_instance_shader_parameter(name)
+}
+
+pub fn Area2D.set_use_parent_material(this: godot.Area2D, enable: bool) needs { godot.Engine } {
+    this.as_canvas_item().set_use_parent_material(enable)
+}
+
+pub fn Area2D.get_use_parent_material(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_canvas_item().get_use_parent_material()
+}
+
+pub fn Area2D.set_notify_local_transform(this: godot.Area2D, enable: bool) needs { godot.Engine } {
+    this.as_canvas_item().set_notify_local_transform(enable)
+}
+
+pub fn Area2D.is_local_transform_notification_enabled(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_canvas_item().is_local_transform_notification_enabled()
+}
+
+pub fn Area2D.set_notify_transform(this: godot.Area2D, enable: bool) needs { godot.Engine } {
+    this.as_canvas_item().set_notify_transform(enable)
+}
+
+pub fn Area2D.is_transform_notification_enabled(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_canvas_item().is_transform_notification_enabled()
+}
+
+pub fn Area2D.force_update_transform(this: godot.Area2D) needs { godot.Engine } {
+    this.as_canvas_item().force_update_transform()
+}
+
+pub fn Area2D.make_canvas_position_local(this: godot.Area2D, viewport_point: godot.Vector2) -> godot.Vector2 needs { godot.Engine } {
+    this.as_canvas_item().make_canvas_position_local(viewport_point)
+}
+
+pub fn Area2D.make_input_local<A: ?Discard + godot.Handle + godot.IsInputEvent>(this: godot.Area2D, event: A) -> godot.InputEvent needs { godot.Engine } {
+    this.as_canvas_item().make_input_local(event)
+}
+
+pub fn Area2D.set_visibility_layer(this: godot.Area2D, r#layer: i64) needs { godot.Engine } {
+    this.as_canvas_item().set_visibility_layer(r#layer)
+}
+
+pub fn Area2D.get_visibility_layer(this: godot.Area2D) -> i64 needs { godot.Engine } {
+    this.as_canvas_item().get_visibility_layer()
+}
+
+pub fn Area2D.set_visibility_layer_bit(this: godot.Area2D, r#layer: i64, enabled: bool) needs { godot.Engine } {
+    this.as_canvas_item().set_visibility_layer_bit(r#layer, enabled)
+}
+
+pub fn Area2D.get_visibility_layer_bit(this: godot.Area2D, r#layer: i64) -> bool needs { godot.Engine } {
+    this.as_canvas_item().get_visibility_layer_bit(r#layer)
+}
+
+pub fn Area2D.set_texture_filter(this: godot.Area2D, mode: godot.CanvasItem.TextureFilter) needs { godot.Engine } {
+    this.as_canvas_item().set_texture_filter(mode)
+}
+
+pub fn Area2D.get_texture_filter(this: godot.Area2D) -> godot.CanvasItem.TextureFilter needs { godot.Engine } {
+    this.as_canvas_item().get_texture_filter()
+}
+
+pub fn Area2D.set_texture_repeat(this: godot.Area2D, mode: godot.CanvasItem.TextureRepeat) needs { godot.Engine } {
+    this.as_canvas_item().set_texture_repeat(mode)
+}
+
+pub fn Area2D.get_texture_repeat(this: godot.Area2D) -> godot.CanvasItem.TextureRepeat needs { godot.Engine } {
+    this.as_canvas_item().get_texture_repeat()
+}
+
+pub fn Area2D.set_clip_children_mode(this: godot.Area2D, mode: godot.CanvasItem.ClipChildrenMode) needs { godot.Engine } {
+    this.as_canvas_item().set_clip_children_mode(mode)
+}
+
+pub fn Area2D.get_clip_children_mode(this: godot.Area2D) -> godot.CanvasItem.ClipChildrenMode needs { godot.Engine } {
+    this.as_canvas_item().get_clip_children_mode()
+}
+
+pub fn Area2D.set_oversampling_with_scale(this: godot.Area2D, enabled: godot.CanvasItem.OversamplingWithScale) needs { godot.Engine } {
+    this.as_canvas_item().set_oversampling_with_scale(enabled)
+}
+
+pub fn Area2D.get_oversampling_with_scale(this: godot.Area2D) -> godot.CanvasItem.OversamplingWithScale needs { godot.Engine } {
+    this.as_canvas_item().get_oversampling_with_scale()
+}
+
+pub fn Area2D.add_sibling<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Area2D, sibling: A, force_readable_name: bool = false) needs { godot.Engine } {
+    this.as_node().add_sibling(sibling, force_readable_name)
+}
+
+pub fn Area2D.set_name<A: ?Discard + godot.Text>(this: godot.Area2D, name: A) needs { godot.Engine } {
+    this.as_node().set_name(name)
+}
+
+pub fn Area2D.get_name(this: godot.Area2D) -> godot.StringName needs { godot.Engine } {
+    this.as_node().get_name()
+}
+
+pub fn Area2D.add_child<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Area2D, node: A, force_readable_name: bool = false, internal: godot.Node.InternalMode = godot.Node.INTERNAL_MODE_DISABLED) needs { godot.Engine } {
+    this.as_node().add_child(node, force_readable_name, internal)
+}
+
+pub fn Area2D.remove_child<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Area2D, node: A) needs { godot.Engine } {
+    this.as_node().remove_child(node)
+}
+
+pub fn Area2D.reparent<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Area2D, new_parent: A, keep_global_transform: bool = true) needs { godot.Engine } {
+    this.as_node().reparent(new_parent, keep_global_transform)
+}
+
+pub fn Area2D.get_child_count(this: godot.Area2D, include_internal: bool = false) -> i64 needs { godot.Engine } {
+    this.as_node().get_child_count(include_internal)
+}
+
+pub fn Area2D.get_children(this: godot.Area2D, include_internal: bool = false) -> godot.Array needs { godot.Engine } {
+    this.as_node().get_children(include_internal)
+}
+
+pub fn Area2D.get_child(this: godot.Area2D, idx: i64, include_internal: bool = false) -> godot.Node needs { godot.Engine } {
+    this.as_node().get_child(idx, include_internal)
+}
+
+pub fn Area2D.has_node<A: ?Discard + godot.Text>(this: godot.Area2D, path: A) -> bool needs { godot.Engine } {
+    this.as_node().has_node(path)
+}
+
+pub fn Area2D.get_node<A: ?Discard + godot.Text>(this: godot.Area2D, path: A) -> godot.Node needs { godot.Engine } {
+    this.as_node().get_node(path)
+}
+
+pub fn Area2D.get_node_or_null<A: ?Discard + godot.Text>(this: godot.Area2D, path: A) -> godot.Node needs { godot.Engine } {
+    this.as_node().get_node_or_null(path)
+}
+
+pub fn Area2D.get_parent(this: godot.Area2D) -> godot.Node needs { godot.Engine } {
+    this.as_node().get_parent()
+}
+
+pub fn Area2D.find_child<A: ?Discard + godot.Text>(this: godot.Area2D, pattern: A, recursive: bool = true, owned: bool = true) -> godot.Node needs { godot.Engine } {
+    this.as_node().find_child(pattern, recursive, owned)
+}
+
+pub fn Area2D.find_children<A: ?Discard + godot.Text>(this: godot.Area2D, pattern: A, r#type: str = "", recursive: bool = true, owned: bool = true) -> godot.Array needs { godot.Engine } {
+    this.as_node().find_children(pattern, r#type, recursive, owned)
+}
+
+pub fn Area2D.find_parent<A: ?Discard + godot.Text>(this: godot.Area2D, pattern: A) -> godot.Node needs { godot.Engine } {
+    this.as_node().find_parent(pattern)
+}
+
+pub fn Area2D.has_node_and_resource<A: ?Discard + godot.Text>(this: godot.Area2D, path: A) -> bool needs { godot.Engine } {
+    this.as_node().has_node_and_resource(path)
+}
+
+pub fn Area2D.get_node_and_resource<A: ?Discard + godot.Text>(this: godot.Area2D, path: A) -> godot.Array needs { godot.Engine } {
+    this.as_node().get_node_and_resource(path)
+}
+
+pub fn Area2D.is_inside_tree(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_node().is_inside_tree()
+}
+
+pub fn Area2D.is_part_of_edited_scene(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_node().is_part_of_edited_scene()
+}
+
+pub fn Area2D.is_ancestor_of<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Area2D, node: A) -> bool needs { godot.Engine } {
+    this.as_node().is_ancestor_of(node)
+}
+
+pub fn Area2D.is_greater_than<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Area2D, node: A) -> bool needs { godot.Engine } {
+    this.as_node().is_greater_than(node)
+}
+
+pub fn Area2D.get_path(this: godot.Area2D) -> godot.NodePath needs { godot.Engine } {
+    this.as_node().get_path()
+}
+
+pub fn Area2D.get_path_to<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Area2D, node: A, use_unique_path: bool = false) -> godot.NodePath needs { godot.Engine } {
+    this.as_node().get_path_to(node, use_unique_path)
+}
+
+pub fn Area2D.add_to_group<A: ?Discard + godot.Text>(this: godot.Area2D, group: A, persistent: bool = false) needs { godot.Engine } {
+    this.as_node().add_to_group(group, persistent)
+}
+
+pub fn Area2D.remove_from_group<A: ?Discard + godot.Text>(this: godot.Area2D, group: A) needs { godot.Engine } {
+    this.as_node().remove_from_group(group)
+}
+
+pub fn Area2D.is_in_group<A: ?Discard + godot.Text>(this: godot.Area2D, group: A) -> bool needs { godot.Engine } {
+    this.as_node().is_in_group(group)
+}
+
+pub fn Area2D.move_child<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Area2D, child_node: A, to_index: i64) needs { godot.Engine } {
+    this.as_node().move_child(child_node, to_index)
+}
+
+pub fn Area2D.get_groups(this: godot.Area2D) -> godot.Array needs { godot.Engine } {
+    this.as_node().get_groups()
+}
+
+pub fn Area2D.set_owner<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Area2D, owner: A) needs { godot.Engine } {
+    this.as_node().set_owner(owner)
+}
+
+pub fn Area2D.get_owner(this: godot.Area2D) -> godot.Node needs { godot.Engine } {
+    this.as_node().get_owner()
+}
+
+pub fn Area2D.get_index(this: godot.Area2D, include_internal: bool = false) -> i64 needs { godot.Engine } {
+    this.as_node().get_index(include_internal)
+}
+
+pub fn Area2D.print_tree(this: godot.Area2D) needs { godot.Engine } {
+    this.as_node().print_tree()
+}
+
+pub fn Area2D.print_tree_pretty(this: godot.Area2D) needs { godot.Engine } {
+    this.as_node().print_tree_pretty()
+}
+
+pub fn Area2D.get_tree_string(this: godot.Area2D) -> godot.GString needs { godot.Engine } {
+    this.as_node().get_tree_string()
+}
+
+pub fn Area2D.get_tree_string_pretty(this: godot.Area2D) -> godot.GString needs { godot.Engine } {
+    this.as_node().get_tree_string_pretty()
+}
+
+pub fn Area2D.set_scene_file_path<A: ?Discard + godot.Text>(this: godot.Area2D, scene_file_path: A) needs { godot.Engine } {
+    this.as_node().set_scene_file_path(scene_file_path)
+}
+
+pub fn Area2D.get_scene_file_path(this: godot.Area2D) -> godot.GString needs { godot.Engine } {
+    this.as_node().get_scene_file_path()
+}
+
+pub fn Area2D.propagate_notification(this: godot.Area2D, what: i64) needs { godot.Engine } {
+    this.as_node().propagate_notification(what)
+}
+
+pub fn Area2D.propagate_call<A: ?Discard + godot.Text>(this: godot.Area2D, method: A, args: Option<view godot.Array> = .None, parent_first: bool = false) needs { godot.Engine } {
+    this.as_node().propagate_call(method, args, parent_first)
+}
+
+pub fn Area2D.set_physics_process(this: godot.Area2D, enable: bool) needs { godot.Engine } {
+    this.as_node().set_physics_process(enable)
+}
+
+pub fn Area2D.get_physics_process_delta_time(this: godot.Area2D) -> f64 needs { godot.Engine } {
+    this.as_node().get_physics_process_delta_time()
+}
+
+pub fn Area2D.is_physics_processing(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_node().is_physics_processing()
+}
+
+pub fn Area2D.get_process_delta_time(this: godot.Area2D) -> f64 needs { godot.Engine } {
+    this.as_node().get_process_delta_time()
+}
+
+pub fn Area2D.set_process(this: godot.Area2D, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process(enable)
+}
+
+pub fn Area2D.set_process_priority(this: godot.Area2D, priority: i64) needs { godot.Engine } {
+    this.as_node().set_process_priority(priority)
+}
+
+pub fn Area2D.get_process_priority(this: godot.Area2D) -> i64 needs { godot.Engine } {
+    this.as_node().get_process_priority()
+}
+
+pub fn Area2D.set_physics_process_priority(this: godot.Area2D, priority: i64) needs { godot.Engine } {
+    this.as_node().set_physics_process_priority(priority)
+}
+
+pub fn Area2D.get_physics_process_priority(this: godot.Area2D) -> i64 needs { godot.Engine } {
+    this.as_node().get_physics_process_priority()
+}
+
+pub fn Area2D.is_processing(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_node().is_processing()
+}
+
+pub fn Area2D.set_process_input(this: godot.Area2D, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process_input(enable)
+}
+
+pub fn Area2D.is_processing_input(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_node().is_processing_input()
+}
+
+pub fn Area2D.set_process_shortcut_input(this: godot.Area2D, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process_shortcut_input(enable)
+}
+
+pub fn Area2D.is_processing_shortcut_input(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_node().is_processing_shortcut_input()
+}
+
+pub fn Area2D.set_process_unhandled_input(this: godot.Area2D, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process_unhandled_input(enable)
+}
+
+pub fn Area2D.is_processing_unhandled_input(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_node().is_processing_unhandled_input()
+}
+
+pub fn Area2D.set_process_unhandled_key_input(this: godot.Area2D, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process_unhandled_key_input(enable)
+}
+
+pub fn Area2D.is_processing_unhandled_key_input(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_node().is_processing_unhandled_key_input()
+}
+
+pub fn Area2D.set_process_mode(this: godot.Area2D, mode: godot.Node.ProcessMode) needs { godot.Engine } {
+    this.as_node().set_process_mode(mode)
+}
+
+pub fn Area2D.get_process_mode(this: godot.Area2D) -> godot.Node.ProcessMode needs { godot.Engine } {
+    this.as_node().get_process_mode()
+}
+
+pub fn Area2D.can_process(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_node().can_process()
+}
+
+pub fn Area2D.set_process_thread_group(this: godot.Area2D, mode: godot.Node.ProcessThreadGroup) needs { godot.Engine } {
+    this.as_node().set_process_thread_group(mode)
+}
+
+pub fn Area2D.get_process_thread_group(this: godot.Area2D) -> godot.Node.ProcessThreadGroup needs { godot.Engine } {
+    this.as_node().get_process_thread_group()
+}
+
+pub fn Area2D.set_process_thread_messages(this: godot.Area2D, flags: godot.Node.ProcessThreadMessages) needs { godot.Engine } {
+    this.as_node().set_process_thread_messages(flags)
+}
+
+pub fn Area2D.get_process_thread_messages(this: godot.Area2D) -> godot.Node.ProcessThreadMessages needs { godot.Engine } {
+    this.as_node().get_process_thread_messages()
+}
+
+pub fn Area2D.set_process_thread_group_order(this: godot.Area2D, order: i64) needs { godot.Engine } {
+    this.as_node().set_process_thread_group_order(order)
+}
+
+pub fn Area2D.get_process_thread_group_order(this: godot.Area2D) -> i64 needs { godot.Engine } {
+    this.as_node().get_process_thread_group_order()
+}
+
+pub fn Area2D.queue_accessibility_update(this: godot.Area2D) needs { godot.Engine } {
+    this.as_node().queue_accessibility_update()
+}
+
+pub fn Area2D.get_accessibility_element(this: godot.Area2D) -> godot.RID needs { godot.Engine } {
+    this.as_node().get_accessibility_element()
+}
+
+pub fn Area2D.set_display_folded(this: godot.Area2D, fold: bool) needs { godot.Engine } {
+    this.as_node().set_display_folded(fold)
+}
+
+pub fn Area2D.is_displayed_folded(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_node().is_displayed_folded()
+}
+
+pub fn Area2D.set_process_internal(this: godot.Area2D, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process_internal(enable)
+}
+
+pub fn Area2D.is_processing_internal(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_node().is_processing_internal()
+}
+
+pub fn Area2D.set_physics_process_internal(this: godot.Area2D, enable: bool) needs { godot.Engine } {
+    this.as_node().set_physics_process_internal(enable)
+}
+
+pub fn Area2D.is_physics_processing_internal(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_node().is_physics_processing_internal()
+}
+
+pub fn Area2D.set_physics_interpolation_mode(this: godot.Area2D, mode: godot.Node.PhysicsInterpolationMode) needs { godot.Engine } {
+    this.as_node().set_physics_interpolation_mode(mode)
+}
+
+pub fn Area2D.get_physics_interpolation_mode(this: godot.Area2D) -> godot.Node.PhysicsInterpolationMode needs { godot.Engine } {
+    this.as_node().get_physics_interpolation_mode()
+}
+
+pub fn Area2D.is_physics_interpolated(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_node().is_physics_interpolated()
+}
+
+pub fn Area2D.is_physics_interpolated_and_enabled(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_node().is_physics_interpolated_and_enabled()
+}
+
+pub fn Area2D.reset_physics_interpolation(this: godot.Area2D) needs { godot.Engine } {
+    this.as_node().reset_physics_interpolation()
+}
+
+pub fn Area2D.set_auto_translate_mode(this: godot.Area2D, mode: godot.Node.AutoTranslateMode) needs { godot.Engine } {
+    this.as_node().set_auto_translate_mode(mode)
+}
+
+pub fn Area2D.get_auto_translate_mode(this: godot.Area2D) -> godot.Node.AutoTranslateMode needs { godot.Engine } {
+    this.as_node().get_auto_translate_mode()
+}
+
+pub fn Area2D.can_auto_translate(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_node().can_auto_translate()
+}
+
+pub fn Area2D.set_translation_domain_inherited(this: godot.Area2D) needs { godot.Engine } {
+    this.as_node().set_translation_domain_inherited()
+}
+
+pub fn Area2D.get_window(this: godot.Area2D) -> godot.Window needs { godot.Engine } {
+    this.as_node().get_window()
+}
+
+pub fn Area2D.get_last_exclusive_window(this: godot.Area2D) -> godot.Window needs { godot.Engine } {
+    this.as_node().get_last_exclusive_window()
+}
+
+pub fn Area2D.get_tree(this: godot.Area2D) -> godot.SceneTree needs { godot.Engine } {
+    this.as_node().get_tree()
+}
+
+pub fn Area2D.create_tween(this: godot.Area2D) -> godot.Tween needs { godot.Engine } {
+    this.as_node().create_tween()
+}
+
+pub fn Area2D.duplicate(this: godot.Area2D, flags: i64 = 15) -> godot.Node needs { godot.Engine } {
+    this.as_node().duplicate(flags)
+}
+
+pub fn Area2D.replace_by<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Area2D, node: A, keep_groups: bool = false) needs { godot.Engine } {
+    this.as_node().replace_by(node, keep_groups)
+}
+
+pub fn Area2D.set_scene_instance_load_placeholder(this: godot.Area2D, load_placeholder: bool) needs { godot.Engine } {
+    this.as_node().set_scene_instance_load_placeholder(load_placeholder)
+}
+
+pub fn Area2D.get_scene_instance_load_placeholder(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_node().get_scene_instance_load_placeholder()
+}
+
+pub fn Area2D.set_editable_instance<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Area2D, node: A, is_editable: bool) needs { godot.Engine } {
+    this.as_node().set_editable_instance(node, is_editable)
+}
+
+pub fn Area2D.is_editable_instance<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Area2D, node: A) -> bool needs { godot.Engine } {
+    this.as_node().is_editable_instance(node)
+}
+
+pub fn Area2D.get_viewport(this: godot.Area2D) -> godot.Viewport needs { godot.Engine } {
+    this.as_node().get_viewport()
+}
+
+pub fn Area2D.queue_free(this: godot.Area2D) needs { godot.Engine } {
+    this.as_node().queue_free()
+}
+
+pub fn Area2D.request_ready(this: godot.Area2D) needs { godot.Engine } {
+    this.as_node().request_ready()
+}
+
+pub fn Area2D.is_node_ready(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_node().is_node_ready()
+}
+
+pub fn Area2D.set_multiplayer_authority(this: godot.Area2D, id: i64, recursive: bool = true) needs { godot.Engine } {
+    this.as_node().set_multiplayer_authority(id, recursive)
+}
+
+pub fn Area2D.get_multiplayer_authority(this: godot.Area2D) -> i64 needs { godot.Engine } {
+    this.as_node().get_multiplayer_authority()
+}
+
+pub fn Area2D.is_multiplayer_authority(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_node().is_multiplayer_authority()
+}
+
+pub fn Area2D.get_multiplayer(this: godot.Area2D) -> godot.MultiplayerAPI needs { godot.Engine } {
+    this.as_node().get_multiplayer()
+}
+
+pub fn Area2D.rpc_config<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Area2D, method: A, config: B) needs { godot.Engine } {
+    this.as_node().rpc_config(method, config)
+}
+
+pub fn Area2D.get_node_rpc_config(this: godot.Area2D) -> godot.Variant needs { godot.Engine } {
+    this.as_node().get_node_rpc_config()
+}
+
+pub fn Area2D.set_editor_description<A: ?Discard + godot.Text>(this: godot.Area2D, editor_description: A) needs { godot.Engine } {
+    this.as_node().set_editor_description(editor_description)
+}
+
+pub fn Area2D.get_editor_description(this: godot.Area2D) -> godot.GString needs { godot.Engine } {
+    this.as_node().get_editor_description()
+}
+
+pub fn Area2D.set_unique_name_in_owner(this: godot.Area2D, enable: bool) needs { godot.Engine } {
+    this.as_node().set_unique_name_in_owner(enable)
+}
+
+pub fn Area2D.is_unique_name_in_owner(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_node().is_unique_name_in_owner()
+}
+
+pub fn Area2D.atr<A: ?Discard + godot.Text>(this: godot.Area2D, message: A, context: str = "") -> godot.GString needs { godot.Engine } {
+    this.as_node().atr(message, context)
+}
+
+pub fn Area2D.atr_n<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.Area2D, message: A, plural_message: B, n: i64, context: str = "") -> godot.GString needs { godot.Engine } {
+    this.as_node().atr_n(message, plural_message, n, context)
+}
+
+pub fn Area2D.rpc<A: ?Discard + godot.Argument>(this: godot.Area2D, method: A, extra_args: [godot.Arg]) -> godot.Error needs { godot.Engine } {
+    this.as_node().rpc(method, extra_args)
+}
+
+pub fn Area2D.rpc_id<A: ?Discard + godot.Argument, B: ?Discard + godot.Argument>(this: godot.Area2D, peer_id: A, method: B, extra_args: [godot.Arg]) -> godot.Error needs { godot.Engine } {
+    this.as_node().rpc_id(peer_id, method, extra_args)
+}
+
+pub fn Area2D.update_configuration_warnings(this: godot.Area2D) needs { godot.Engine } {
+    this.as_node().update_configuration_warnings()
+}
+
+pub fn Area2D.call_deferred_thread_group<A: ?Discard + godot.Argument>(this: godot.Area2D, method: A, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    this.as_node().call_deferred_thread_group(method, extra_args)
+}
+
+pub fn Area2D.set_deferred_thread_group<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Area2D, property: A, value: B) needs { godot.Engine } {
+    this.as_node().set_deferred_thread_group(property, value)
+}
+
+pub fn Area2D.notify_deferred_thread_group(this: godot.Area2D, what: i64) needs { godot.Engine } {
+    this.as_node().notify_deferred_thread_group(what)
+}
+
+pub fn Area2D.call_thread_safe<A: ?Discard + godot.Argument>(this: godot.Area2D, method: A, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    this.as_node().call_thread_safe(method, extra_args)
+}
+
+pub fn Area2D.set_thread_safe<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Area2D, property: A, value: B) needs { godot.Engine } {
+    this.as_node().set_thread_safe(property, value)
+}
+
+pub fn Area2D.notify_thread_safe(this: godot.Area2D, what: i64) needs { godot.Engine } {
+    this.as_node().notify_thread_safe(what)
+}
+
+pub fn Area2D.get_class(this: godot.Area2D) -> godot.GString needs { godot.Engine } {
+    this.as_object().get_class()
+}
+
+pub fn Area2D.is_class<A: ?Discard + godot.Text>(this: godot.Area2D, class: A) -> bool needs { godot.Engine } {
+    this.as_object().is_class(class)
+}
+
+pub fn Area2D.set<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Area2D, property: A, value: B) needs { godot.Engine } {
+    this.as_object().set(property, value)
+}
+
+pub fn Area2D.get<A: ?Discard + godot.Text>(this: godot.Area2D, property: A) -> godot.Variant needs { godot.Engine } {
+    this.as_object().get(property)
+}
+
+pub fn Area2D.set_indexed<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Area2D, property_path: A, value: B) needs { godot.Engine } {
+    this.as_object().set_indexed(property_path, value)
+}
+
+pub fn Area2D.get_indexed<A: ?Discard + godot.Text>(this: godot.Area2D, property_path: A) -> godot.Variant needs { godot.Engine } {
+    this.as_object().get_indexed(property_path)
+}
+
+pub fn Area2D.get_property_list(this: godot.Area2D) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_property_list()
+}
+
+pub fn Area2D.get_method_list(this: godot.Area2D) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_method_list()
+}
+
+pub fn Area2D.property_can_revert<A: ?Discard + godot.Text>(this: godot.Area2D, property: A) -> bool needs { godot.Engine } {
+    this.as_object().property_can_revert(property)
+}
+
+pub fn Area2D.property_get_revert<A: ?Discard + godot.Text>(this: godot.Area2D, property: A) -> godot.Variant needs { godot.Engine } {
+    this.as_object().property_get_revert(property)
+}
+
+pub fn Area2D.notification(this: godot.Area2D, what: i64, reversed: bool = false) needs { godot.Engine } {
+    this.as_object().notification(what, reversed)
+}
+
+pub fn Area2D.to_string(this: godot.Area2D) -> godot.GString needs { godot.Engine } {
+    this.as_object().to_string()
+}
+
+pub fn Area2D.get_instance_id(this: godot.Area2D) -> i64 needs { godot.Engine } {
+    this.as_object().get_instance_id()
+}
+
+pub fn Area2D.set_script<A: ?Discard + godot.Argument>(this: godot.Area2D, script: A) needs { godot.Engine } {
+    this.as_object().set_script(script)
+}
+
+pub fn Area2D.get_script(this: godot.Area2D) -> godot.Variant needs { godot.Engine } {
+    this.as_object().get_script()
+}
+
+pub fn Area2D.set_meta<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Area2D, name: A, value: B) needs { godot.Engine } {
+    this.as_object().set_meta(name, value)
+}
+
+pub fn Area2D.remove_meta<A: ?Discard + godot.Text>(this: godot.Area2D, name: A) needs { godot.Engine } {
+    this.as_object().remove_meta(name)
+}
+
+pub fn Area2D.get_meta<A: ?Discard + godot.Text>(this: godot.Area2D, name: A, r#default: Option<view godot.Variant> = .None) -> godot.Variant needs { godot.Engine } {
+    this.as_object().get_meta(name, r#default)
+}
+
+pub fn Area2D.has_meta<A: ?Discard + godot.Text>(this: godot.Area2D, name: A) -> bool needs { godot.Engine } {
+    this.as_object().has_meta(name)
+}
+
+pub fn Area2D.get_meta_list(this: godot.Area2D) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_meta_list()
+}
+
+pub fn Area2D.add_user_signal<A: ?Discard + godot.Text>(this: godot.Area2D, signal: A, arguments: Option<view godot.Array> = .None) needs { godot.Engine } {
+    this.as_object().add_user_signal(signal, arguments)
+}
+
+pub fn Area2D.has_user_signal<A: ?Discard + godot.Text>(this: godot.Area2D, signal: A) -> bool needs { godot.Engine } {
+    this.as_object().has_user_signal(signal)
+}
+
+pub fn Area2D.remove_user_signal<A: ?Discard + godot.Text>(this: godot.Area2D, signal: A) needs { godot.Engine } {
+    this.as_object().remove_user_signal(signal)
+}
+
+pub fn Area2D.emit_signal<A: ?Discard + godot.Argument>(this: godot.Area2D, signal: A, extra_args: [godot.Arg]) -> godot.Error needs { godot.Engine } {
+    this.as_object().emit_signal(signal, extra_args)
+}
+
+pub fn Area2D.call<A: ?Discard + godot.Argument>(this: godot.Area2D, method: A, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    this.as_object().call(method, extra_args)
+}
+
+pub fn Area2D.call_deferred<A: ?Discard + godot.Argument>(this: godot.Area2D, method: A, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    this.as_object().call_deferred(method, extra_args)
+}
+
+pub fn Area2D.set_deferred<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Area2D, property: A, value: B) needs { godot.Engine } {
+    this.as_object().set_deferred(property, value)
+}
+
+pub fn Area2D.callv<A: ?Discard + godot.Text>(this: godot.Area2D, method: A, arg_array: godot.Array) -> godot.Variant needs { godot.Engine } {
+    this.as_object().callv(method, arg_array)
+}
+
+pub fn Area2D.has_method<A: ?Discard + godot.Text>(this: godot.Area2D, method: A) -> bool needs { godot.Engine } {
+    this.as_object().has_method(method)
+}
+
+pub fn Area2D.get_method_argument_count<A: ?Discard + godot.Text>(this: godot.Area2D, method: A) -> i64 needs { godot.Engine } {
+    this.as_object().get_method_argument_count(method)
+}
+
+pub fn Area2D.has_signal<A: ?Discard + godot.Text>(this: godot.Area2D, signal: A) -> bool needs { godot.Engine } {
+    this.as_object().has_signal(signal)
+}
+
+pub fn Area2D.get_signal_list(this: godot.Area2D) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_signal_list()
+}
+
+pub fn Area2D.get_signal_connection_list<A: ?Discard + godot.Text>(this: godot.Area2D, signal: A) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_signal_connection_list(signal)
+}
+
+pub fn Area2D.get_incoming_connections(this: godot.Area2D) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_incoming_connections()
+}
+
+pub fn Area2D.connect<A: ?Discard + godot.Text>(this: godot.Area2D, signal: A, callable: godot.Callable, flags: i64 = 0) -> godot.Error needs { godot.Engine } {
+    this.as_object().connect(signal, callable, flags)
+}
+
+pub fn Area2D.disconnect<A: ?Discard + godot.Text>(this: godot.Area2D, signal: A, callable: godot.Callable) needs { godot.Engine } {
+    this.as_object().disconnect(signal, callable)
+}
+
+pub fn Area2D.is_connected<A: ?Discard + godot.Text>(this: godot.Area2D, signal: A, callable: godot.Callable) -> bool needs { godot.Engine } {
+    this.as_object().is_connected(signal, callable)
+}
+
+pub fn Area2D.has_connections<A: ?Discard + godot.Text>(this: godot.Area2D, signal: A) -> bool needs { godot.Engine } {
+    this.as_object().has_connections(signal)
+}
+
+pub fn Area2D.set_block_signals(this: godot.Area2D, enable: bool) needs { godot.Engine } {
+    this.as_object().set_block_signals(enable)
+}
+
+pub fn Area2D.is_blocking_signals(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_object().is_blocking_signals()
+}
+
+pub fn Area2D.notify_property_list_changed(this: godot.Area2D) needs { godot.Engine } {
+    this.as_object().notify_property_list_changed()
+}
+
+pub fn Area2D.set_message_translation(this: godot.Area2D, enable: bool) needs { godot.Engine } {
+    this.as_object().set_message_translation(enable)
+}
+
+pub fn Area2D.can_translate_messages(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_object().can_translate_messages()
+}
+
+pub fn Area2D.tr<A: ?Discard + godot.Text>(this: godot.Area2D, message: A, context: str = "") -> godot.GString needs { godot.Engine } {
+    this.as_object().tr(message, context)
+}
+
+pub fn Area2D.tr_n<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.Area2D, message: A, plural_message: B, n: i64, context: str = "") -> godot.GString needs { godot.Engine } {
+    this.as_object().tr_n(message, plural_message, n, context)
+}
+
+pub fn Area2D.get_translation_domain(this: godot.Area2D) -> godot.StringName needs { godot.Engine } {
+    this.as_object().get_translation_domain()
+}
+
+pub fn Area2D.set_translation_domain<A: ?Discard + godot.Text>(this: godot.Area2D, domain: A) needs { godot.Engine } {
+    this.as_object().set_translation_domain(domain)
+}
+
+pub fn Area2D.is_queued_for_deletion(this: godot.Area2D) -> bool needs { godot.Engine } {
+    this.as_object().is_queued_for_deletion()
+}
+
+pub fn Area2D.cancel_free(this: godot.Area2D) needs { godot.Engine } {
+    this.as_object().cancel_free()
+}

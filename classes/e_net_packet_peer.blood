@@ -1,0 +1,193 @@
+namespace godot
+
+pub linear struct ENetPacketPeer { priv parent: godot.PacketPeer }
+
+impl godot.EngineObject for ENetPacketPeer {
+    fn class_slot() -> u32 { 212 }
+    fn class_name() -> str { "ENetPacketPeer" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ENetPacketPeer { godot.ENetPacketPeer { parent: godot.PacketPeer { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for ENetPacketPeer {
+    fn object_address(this: ENetPacketPeer) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn ENetPacketPeer.as_packet_peer(this: godot.ENetPacketPeer) -> view godot.PacketPeer { this.parent }
+
+pub fn ENetPacketPeer.as_ref_counted(this: godot.ENetPacketPeer) -> view godot.RefCounted { this.parent.parent }
+
+pub fn ENetPacketPeer.as_object(this: godot.ENetPacketPeer) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn ENetPacketPeer.is_null(this: godot.ENetPacketPeer) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn ENetPacketPeer.cast<T: ?Discard + godot.EngineObject>(this: godot.ENetPacketPeer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ENetPacketPeer.retain(this: godot.ENetPacketPeer) -> godot.ENetPacketPeer needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.ENetPacketPeer.from_address(this.parent.parent.pointer)
+}
+
+pub fn ENetPacketPeer.release(move this: godot.ENetPacketPeer) needs { godot.Engine } {
+    let ENetPacketPeer { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct ENetPacketPeer.PeerState { pub value: i64 }
+
+pub const ENetPacketPeer.STATE_DISCONNECTED: godot.ENetPacketPeer.PeerState = godot.ENetPacketPeer.PeerState { value: 0 }
+pub const ENetPacketPeer.STATE_CONNECTING: godot.ENetPacketPeer.PeerState = godot.ENetPacketPeer.PeerState { value: 1 }
+pub const ENetPacketPeer.STATE_ACKNOWLEDGING_CONNECT: godot.ENetPacketPeer.PeerState = godot.ENetPacketPeer.PeerState { value: 2 }
+pub const ENetPacketPeer.STATE_CONNECTION_PENDING: godot.ENetPacketPeer.PeerState = godot.ENetPacketPeer.PeerState { value: 3 }
+pub const ENetPacketPeer.STATE_CONNECTION_SUCCEEDED: godot.ENetPacketPeer.PeerState = godot.ENetPacketPeer.PeerState { value: 4 }
+pub const ENetPacketPeer.STATE_CONNECTED: godot.ENetPacketPeer.PeerState = godot.ENetPacketPeer.PeerState { value: 5 }
+pub const ENetPacketPeer.STATE_DISCONNECT_LATER: godot.ENetPacketPeer.PeerState = godot.ENetPacketPeer.PeerState { value: 6 }
+pub const ENetPacketPeer.STATE_DISCONNECTING: godot.ENetPacketPeer.PeerState = godot.ENetPacketPeer.PeerState { value: 7 }
+pub const ENetPacketPeer.STATE_ACKNOWLEDGING_DISCONNECT: godot.ENetPacketPeer.PeerState = godot.ENetPacketPeer.PeerState { value: 8 }
+pub const ENetPacketPeer.STATE_ZOMBIE: godot.ENetPacketPeer.PeerState = godot.ENetPacketPeer.PeerState { value: 9 }
+
+@derive(Copy, Eq)
+pub struct ENetPacketPeer.PeerStatistic { pub value: i64 }
+
+pub const ENetPacketPeer.PEER_PACKET_LOSS: godot.ENetPacketPeer.PeerStatistic = godot.ENetPacketPeer.PeerStatistic { value: 0 }
+pub const ENetPacketPeer.PEER_PACKET_LOSS_VARIANCE: godot.ENetPacketPeer.PeerStatistic = godot.ENetPacketPeer.PeerStatistic { value: 1 }
+pub const ENetPacketPeer.PEER_PACKET_LOSS_EPOCH: godot.ENetPacketPeer.PeerStatistic = godot.ENetPacketPeer.PeerStatistic { value: 2 }
+pub const ENetPacketPeer.PEER_ROUND_TRIP_TIME: godot.ENetPacketPeer.PeerStatistic = godot.ENetPacketPeer.PeerStatistic { value: 3 }
+pub const ENetPacketPeer.PEER_ROUND_TRIP_TIME_VARIANCE: godot.ENetPacketPeer.PeerStatistic = godot.ENetPacketPeer.PeerStatistic { value: 4 }
+pub const ENetPacketPeer.PEER_LAST_ROUND_TRIP_TIME: godot.ENetPacketPeer.PeerStatistic = godot.ENetPacketPeer.PeerStatistic { value: 5 }
+pub const ENetPacketPeer.PEER_LAST_ROUND_TRIP_TIME_VARIANCE: godot.ENetPacketPeer.PeerStatistic = godot.ENetPacketPeer.PeerStatistic { value: 6 }
+pub const ENetPacketPeer.PEER_PACKET_THROTTLE: godot.ENetPacketPeer.PeerStatistic = godot.ENetPacketPeer.PeerStatistic { value: 7 }
+pub const ENetPacketPeer.PEER_PACKET_THROTTLE_LIMIT: godot.ENetPacketPeer.PeerStatistic = godot.ENetPacketPeer.PeerStatistic { value: 8 }
+pub const ENetPacketPeer.PEER_PACKET_THROTTLE_COUNTER: godot.ENetPacketPeer.PeerStatistic = godot.ENetPacketPeer.PeerStatistic { value: 9 }
+pub const ENetPacketPeer.PEER_PACKET_THROTTLE_EPOCH: godot.ENetPacketPeer.PeerStatistic = godot.ENetPacketPeer.PeerStatistic { value: 10 }
+pub const ENetPacketPeer.PEER_PACKET_THROTTLE_ACCELERATION: godot.ENetPacketPeer.PeerStatistic = godot.ENetPacketPeer.PeerStatistic { value: 11 }
+pub const ENetPacketPeer.PEER_PACKET_THROTTLE_DECELERATION: godot.ENetPacketPeer.PeerStatistic = godot.ENetPacketPeer.PeerStatistic { value: 12 }
+pub const ENetPacketPeer.PEER_PACKET_THROTTLE_INTERVAL: godot.ENetPacketPeer.PeerStatistic = godot.ENetPacketPeer.PeerStatistic { value: 13 }
+
+pub const ENetPacketPeer.PACKET_LOSS_SCALE: i64 = 65536
+pub const ENetPacketPeer.PACKET_THROTTLE_SCALE: i64 = 32
+pub const ENetPacketPeer.FLAG_RELIABLE: i64 = 1
+pub const ENetPacketPeer.FLAG_UNSEQUENCED: i64 = 2
+pub const ENetPacketPeer.FLAG_UNRELIABLE_FRAGMENT: i64 = 8
+
+pub fn ENetPacketPeer.peer_disconnect(this: godot.ENetPacketPeer, data: i64 = 0) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [data.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3516, "ENetPacketPeer", "peer_disconnect", 1995695955, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ENetPacketPeer.peer_disconnect_later(this: godot.ENetPacketPeer, data: i64 = 0) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [data.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3517, "ENetPacketPeer", "peer_disconnect_later", 1995695955, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ENetPacketPeer.peer_disconnect_now(this: godot.ENetPacketPeer, data: i64 = 0) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [data.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3518, "ENetPacketPeer", "peer_disconnect_now", 1995695955, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ENetPacketPeer.ping(this: godot.ENetPacketPeer) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3519, "ENetPacketPeer", "ping", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ENetPacketPeer.ping_interval(this: godot.ENetPacketPeer, ping_interval: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [ping_interval.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3520, "ENetPacketPeer", "ping_interval", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ENetPacketPeer.reset(this: godot.ENetPacketPeer) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3521, "ENetPacketPeer", "reset", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ENetPacketPeer.send(this: godot.ENetPacketPeer, channel: i64, packet: godot.PackedByteArray, flags: i64) -> godot.Error needs { godot.Engine } {
+    let packet_words = packet.raw_words()
+    let engine_args: [u64; 4] = [channel.to_u64(), packet_words[0], packet_words[1], flags.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3522, "ENetPacketPeer", "send", 120522849, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn ENetPacketPeer.throttle_configure(this: godot.ENetPacketPeer, interval: i64, acceleration: i64, deceleration: i64) needs { godot.Engine } {
+    let engine_args: [u64; 3] = [interval.to_u64(), acceleration.to_u64(), deceleration.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3523, "ENetPacketPeer", "throttle_configure", 1649997291, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ENetPacketPeer.set_timeout(this: godot.ENetPacketPeer, timeout: i64, timeout_min: i64, timeout_max: i64) needs { godot.Engine } {
+    let engine_args: [u64; 3] = [timeout.to_u64(), timeout_min.to_u64(), timeout_max.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3524, "ENetPacketPeer", "set_timeout", 1649997291, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ENetPacketPeer.get_packet_flags(this: godot.ENetPacketPeer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3525, "ENetPacketPeer", "get_packet_flags", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn ENetPacketPeer.get_remote_address(this: godot.ENetPacketPeer) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3526, "ENetPacketPeer", "get_remote_address", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn ENetPacketPeer.get_remote_port(this: godot.ENetPacketPeer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3527, "ENetPacketPeer", "get_remote_port", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn ENetPacketPeer.get_statistic(this: godot.ENetPacketPeer, statistic: godot.ENetPacketPeer.PeerStatistic) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [statistic.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3528, "ENetPacketPeer", "get_statistic", 1642578323, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn ENetPacketPeer.get_state(this: godot.ENetPacketPeer) -> godot.ENetPacketPeer.PeerState needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3529, "ENetPacketPeer", "get_state", 711068532, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.ENetPacketPeer.PeerState { value: engine_ret[0].to_i64() }
+}
+
+pub fn ENetPacketPeer.get_channels(this: godot.ENetPacketPeer) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3530, "ENetPacketPeer", "get_channels", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn ENetPacketPeer.is_active(this: godot.ENetPacketPeer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3531, "ENetPacketPeer", "is_active", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

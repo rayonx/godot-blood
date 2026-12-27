@@ -1,0 +1,48 @@
+namespace godot
+
+pub linear struct CompressedCubemap { priv parent: godot.CompressedTextureLayered }
+
+impl godot.EngineObject for CompressedCubemap {
+    fn class_slot() -> u32 { 173 }
+    fn class_name() -> str { "CompressedCubemap" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> CompressedCubemap { godot.CompressedCubemap { parent: godot.CompressedTextureLayered { parent: godot.TextureLayered { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } } }
+}
+
+impl godot.Handle for CompressedCubemap {
+    fn object_address(this: CompressedCubemap) -> u64 { this.parent.parent.parent.parent.parent.pointer }
+}
+
+impl IsTextureLayered for CompressedCubemap {}
+impl IsTexture for CompressedCubemap {}
+impl IsResource for CompressedCubemap {}
+
+pub fn CompressedCubemap.as_compressed_texture_layered(this: godot.CompressedCubemap) -> view godot.CompressedTextureLayered { this.parent }
+
+pub fn CompressedCubemap.as_texture_layered(this: godot.CompressedCubemap) -> view godot.TextureLayered { this.parent.parent }
+
+pub fn CompressedCubemap.as_texture(this: godot.CompressedCubemap) -> view godot.Texture { this.parent.parent.parent }
+
+pub fn CompressedCubemap.as_resource(this: godot.CompressedCubemap) -> view godot.Resource { this.parent.parent.parent.parent }
+
+pub fn CompressedCubemap.as_ref_counted(this: godot.CompressedCubemap) -> view godot.RefCounted { this.parent.parent.parent.parent.parent }
+
+pub fn CompressedCubemap.as_object(this: godot.CompressedCubemap) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.parent.pointer) }
+
+pub fn CompressedCubemap.is_null(this: godot.CompressedCubemap) -> bool { this.parent.parent.parent.parent.parent.pointer == 0 }
+
+pub fn CompressedCubemap.cast<T: ?Discard + godot.EngineObject>(this: godot.CompressedCubemap) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn CompressedCubemap.new() -> godot.CompressedCubemap needs { godot.Engine } {
+    godot.CompressedCubemap.from_address(godot.Classes.create("CompressedCubemap"))
+}
+
+pub fn CompressedCubemap.retain(this: godot.CompressedCubemap) -> godot.CompressedCubemap needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.parent.pointer)
+    godot.CompressedCubemap.from_address(this.parent.parent.parent.parent.parent.pointer)
+}
+
+pub fn CompressedCubemap.release(move this: godot.CompressedCubemap) needs { godot.Engine } {
+    let CompressedCubemap { parent } = move this
+    parent.release()
+}

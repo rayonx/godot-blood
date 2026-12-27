@@ -1,0 +1,81 @@
+namespace godot
+
+pub linear struct Expression { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for Expression {
+    fn class_slot() -> u32 { 272 }
+    fn class_name() -> str { "Expression" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> Expression { godot.Expression { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for Expression {
+    fn object_address(this: Expression) -> u64 { this.parent.pointer }
+}
+
+pub trait IsExpression {}
+
+impl IsExpression for godot.Null {}
+
+impl IsExpression for Expression {}
+
+pub fn Expression.as_ref_counted(this: godot.Expression) -> view godot.RefCounted { this.parent }
+
+pub fn Expression.as_object(this: godot.Expression) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn Expression.is_null(this: godot.Expression) -> bool { this.parent.pointer == 0 }
+
+pub fn Expression.cast<T: ?Discard + godot.EngineObject>(this: godot.Expression) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Expression.new() -> godot.Expression needs { godot.Engine } {
+    godot.Expression.from_address(godot.Classes.create("Expression"))
+}
+
+pub fn Expression.retain(this: godot.Expression) -> godot.Expression needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.Expression.from_address(this.parent.pointer)
+}
+
+pub fn Expression.release(move this: godot.Expression) needs { godot.Engine } {
+    let Expression { parent } = move this
+    parent.release()
+}
+
+pub fn Expression.parse<A: ?Discard + godot.Text>(this: godot.Expression, expression: A, input_names: Option<view godot.PackedStringArray> = .None) -> godot.Error needs { godot.Engine } {
+    let expression_held = godot.Passed.text(4, expression)
+    defer godot.Passed.drop(move expression_held)
+    let input_names_words: [u64; 2] = if input_names is .Some(given) { given.raw_words() } else { [0, 0] }
+    let engine_args: [u64; 3] = [expression_held.word(0), input_names_words[0], input_names_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4231, "Expression", "parse", 3069722906, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn Expression.execute(this: godot.Expression, inputs: Option<view godot.Array> = .None, base_instance: Option<view godot.Object> = .None, show_error: bool = true, const_calls_only: bool = false) -> godot.Variant needs { godot.Engine } {
+    let inputs_held = godot.Passed.empty(28)
+    defer godot.Passed.drop(move inputs_held)
+    let inputs_words: [u64; 1] = if inputs is .Some(given) { given.raw_words() } else { [inputs_held.word(0)] }
+    let base_instance_address: u64 = if base_instance is .Some(given) { given.object_address() } else { 0 }
+    let engine_args: [u64; 4] = [inputs_words[0], base_instance_address, if show_error { 1 } else { 0 }, if const_calls_only { 1 } else { 0 }]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(4232, "Expression", "execute", 3712471238, this.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn Expression.has_execute_failed(this: godot.Expression) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4233, "Expression", "has_execute_failed", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Expression.get_error_text(this: godot.Expression) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4234, "Expression", "get_error_text", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}

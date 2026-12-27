@@ -1,0 +1,40 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct PanelContainer { priv pointer: u64 }
+
+impl godot.EngineObject for PanelContainer {
+    fn class_slot() -> u32 { 567 }
+    fn class_name() -> str { "PanelContainer" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> PanelContainer { godot.PanelContainer { pointer: address } }
+}
+
+impl godot.Handle for PanelContainer {
+    fn object_address(this: PanelContainer) -> u64 { this.pointer }
+}
+
+impl IsControl for PanelContainer {}
+impl IsNode for PanelContainer {}
+
+pub fn PanelContainer.as_container(this: godot.PanelContainer) -> godot.Container { godot.Container.from_address(this.pointer) }
+
+pub fn PanelContainer.as_control(this: godot.PanelContainer) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn PanelContainer.as_canvas_item(this: godot.PanelContainer) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn PanelContainer.as_node(this: godot.PanelContainer) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn PanelContainer.as_object(this: godot.PanelContainer) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn PanelContainer.is_null(this: godot.PanelContainer) -> bool { this.pointer == 0 }
+
+pub fn PanelContainer.cast<T: ?Discard + godot.EngineObject>(this: godot.PanelContainer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn PanelContainer.new() -> godot.PanelContainer needs { godot.Engine } {
+    godot.PanelContainer.from_address(godot.Classes.create("PanelContainer"))
+}
+
+pub fn PanelContainer.free(this: godot.PanelContainer) needs { godot.Engine } {
+    this.as_object().free()
+}

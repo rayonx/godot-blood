@@ -1,0 +1,76 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct EditorResourcePreview { priv pointer: u64 }
+
+impl godot.EngineObject for EditorResourcePreview {
+    fn class_slot() -> u32 { 247 }
+    fn class_name() -> str { "EditorResourcePreview" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> EditorResourcePreview { godot.EditorResourcePreview { pointer: address } }
+}
+
+impl godot.Handle for EditorResourcePreview {
+    fn object_address(this: EditorResourcePreview) -> u64 { this.pointer }
+}
+
+impl IsNode for EditorResourcePreview {}
+
+pub fn EditorResourcePreview.as_node(this: godot.EditorResourcePreview) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn EditorResourcePreview.as_object(this: godot.EditorResourcePreview) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn EditorResourcePreview.is_null(this: godot.EditorResourcePreview) -> bool { this.pointer == 0 }
+
+pub fn EditorResourcePreview.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorResourcePreview) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorResourcePreview.free(this: godot.EditorResourcePreview) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn EditorResourcePreview.queue_resource_preview<A: ?Discard + godot.Text, B: ?Discard + godot.Handle, C: ?Discard + godot.Text, D: ?Discard + godot.Argument>(this: godot.EditorResourcePreview, path: A, receiver: B, receiver_func: C, userdata: D) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let receiver_func_held = godot.Passed.text(21, receiver_func)
+    defer godot.Passed.drop(move receiver_func_held)
+    let userdata_held = godot.Passed.variant(userdata)
+    defer godot.Passed.drop(move userdata_held)
+    let engine_args: [u64; 6] = [path_held.word(0), receiver.object_address(), receiver_func_held.word(0), userdata_held.word(0), userdata_held.word(1), userdata_held.word(2)]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3893, "EditorResourcePreview", "queue_resource_preview", 233177534, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorResourcePreview.queue_edited_resource_preview<A: ?Discard + godot.Handle + godot.IsResource, B: ?Discard + godot.Handle, C: ?Discard + godot.Text, D: ?Discard + godot.Argument>(this: godot.EditorResourcePreview, resource: A, receiver: B, receiver_func: C, userdata: D) needs { godot.Engine } {
+    let receiver_func_held = godot.Passed.text(21, receiver_func)
+    defer godot.Passed.drop(move receiver_func_held)
+    let userdata_held = godot.Passed.variant(userdata)
+    defer godot.Passed.drop(move userdata_held)
+    let engine_args: [u64; 6] = [resource.object_address(), receiver.object_address(), receiver_func_held.word(0), userdata_held.word(0), userdata_held.word(1), userdata_held.word(2)]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3894, "EditorResourcePreview", "queue_edited_resource_preview", 1608376650, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorResourcePreview.add_preview_generator<A: ?Discard + godot.Handle + godot.IsEditorResourcePreviewGenerator>(this: godot.EditorResourcePreview, generator: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [generator.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3895, "EditorResourcePreview", "add_preview_generator", 332288124, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorResourcePreview.remove_preview_generator<A: ?Discard + godot.Handle + godot.IsEditorResourcePreviewGenerator>(this: godot.EditorResourcePreview, generator: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [generator.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3896, "EditorResourcePreview", "remove_preview_generator", 332288124, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorResourcePreview.check_for_invalidation<A: ?Discard + godot.Text>(this: godot.EditorResourcePreview, path: A) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3897, "EditorResourcePreview", "check_for_invalidation", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

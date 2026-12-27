@@ -1,0 +1,34 @@
+namespace class_runner
+
+pub struct ClassRunner {}
+
+priv fn read_input<T: ?Discard + godot.Convert>(inputs: godot.Array, index: i64) -> T needs { godot.Engine } {
+    inputs.get_index(index).into<T>()
+}
+
+priv fn read_object<T: ?Discard + godot.EngineObject>(inputs: godot.Array, index: i64) -> Option<T> needs { godot.Engine } {
+    let object = read_input<godot.Object>(inputs, index)
+    if object.is_null() { return .Some(T.from_address(0)) }
+    object.cast<T>()
+}
+
+priv fn wrong_class() -> godot.Variant needs { godot.Engine } {
+    godot.Variant.from("Blood could not cast an input to its class")
+}
+
+fn ClassRunner.call_engine(mut runner: ClassRunner, index: i64, inputs: godot.Array) -> godot.Variant needs { godot.Engine } {
+    call_number(index, inputs)
+}
+
+fn ClassRunner.make(mut runner: ClassRunner, index: i64) -> godot.Variant needs { godot.Engine } { make_number(index) }
+
+@export("godot_blood_init")
+pub fn init(get_proc_address: u64, handle: u64, initialization: u64) -> u8 needs { godot.Engine } {
+    godot.run(get_proc_address, handle, initialization) { library =>
+        library.class("ClassRunner", "RefCounted", { => ClassRunner {} }) { class =>
+            class.method2("call_engine", "index", "inputs", ClassRunner.call_engine)
+            class.method1("make", "index", ClassRunner.make)
+            describe_checks(mut class)
+        }
+    }
+}

@@ -1,0 +1,38 @@
+namespace godot
+
+pub linear struct ResourceImporterBitMap { priv parent: godot.ResourceImporter }
+
+impl godot.EngineObject for ResourceImporterBitMap {
+    fn class_slot() -> u32 { 687 }
+    fn class_name() -> str { "ResourceImporterBitMap" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ResourceImporterBitMap { godot.ResourceImporterBitMap { parent: godot.ResourceImporter { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for ResourceImporterBitMap {
+    fn object_address(this: ResourceImporterBitMap) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn ResourceImporterBitMap.as_resource_importer(this: godot.ResourceImporterBitMap) -> view godot.ResourceImporter { this.parent }
+
+pub fn ResourceImporterBitMap.as_ref_counted(this: godot.ResourceImporterBitMap) -> view godot.RefCounted { this.parent.parent }
+
+pub fn ResourceImporterBitMap.as_object(this: godot.ResourceImporterBitMap) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn ResourceImporterBitMap.is_null(this: godot.ResourceImporterBitMap) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn ResourceImporterBitMap.cast<T: ?Discard + godot.EngineObject>(this: godot.ResourceImporterBitMap) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ResourceImporterBitMap.new() -> godot.ResourceImporterBitMap needs { godot.Engine } {
+    godot.ResourceImporterBitMap.from_address(godot.Classes.create("ResourceImporterBitMap"))
+}
+
+pub fn ResourceImporterBitMap.retain(this: godot.ResourceImporterBitMap) -> godot.ResourceImporterBitMap needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.ResourceImporterBitMap.from_address(this.parent.parent.pointer)
+}
+
+pub fn ResourceImporterBitMap.release(move this: godot.ResourceImporterBitMap) needs { godot.Engine } {
+    let ResourceImporterBitMap { parent } = move this
+    parent.release()
+}

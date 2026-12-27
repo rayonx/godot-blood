@@ -1,0 +1,47 @@
+namespace runner
+
+fn BloodRunner.usage(mut runner: BloodRunner, name: str) -> godot.PackedStringArray needs { godot.Engine } {
+    let start = godot.Vector2.new(1.0, 2.0)
+    let step = start.add(godot.Vector2.RIGHT).multiply_float(2.0)
+    let height = godot.lerp(0.0f64, 10.0f64, 0.25f64).into<f64>()
+
+    let path = godot.GString.from_str("res://levels/$name.tscn")
+    defer godot.GString.release(move path)
+    let parts = path.split("/", false)
+    defer godot.PackedStringArray.release(move parts)
+
+    let scores = godot.Dictionary.new()
+    defer godot.Dictionary.release(move scores)
+    scores.set_key(name, 3i64)
+    scores.set_key(path, step)
+    let score = scores.get_key(name).into<i64>()
+
+    let lines = godot.PackedStringArray.new()
+    let _ = lines.push_back("${step.x} ${step.y} ${step.length()}")
+    let _ = lines.push_back("$height $score ${scores.size()} ${parts.size()}")
+    let _ = lines.push_back(path.get_file().into_str())
+    let _ = lines.push_back(godot.str_with([
+        godot.arg("a"),
+        godot.arg(1i64),
+        godot.arg(true),
+        godot.arg(2.5f64),
+        godot.arg(path),
+        godot.arg(step),
+        godot.arg(godot.Nil {}),
+        godot.arg("h"),
+        godot.arg("i"),
+        godot.arg("j")
+    ]).into_str())
+    let same = godot.Variant.from(step)
+    defer godot.Variant.release(move same)
+    let _ = lines.push_back("${step.equal_variant(same)} ${step.equal_variant(godot.Vector2.ZERO)}")
+    let _ = lines.push_back(godot.Color.from_code("red").to_html().into_str())
+    let missing = scores.get_default("missing")
+    defer godot.Variant.release(move missing)
+    let words = godot.GString.from_str("a b")
+    defer godot.GString.release(move words)
+    let letters = words.split_default()
+    defer godot.PackedStringArray.release(move letters)
+    let _ = lines.push_back("${missing.type_code()} ${letters.size()} ${words.lpad_default(5).into_str()} ${godot.Vector3.AXIS_Z.value}")
+    lines
+}

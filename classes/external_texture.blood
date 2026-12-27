@@ -1,0 +1,69 @@
+namespace godot
+
+pub linear struct ExternalTexture { priv parent: godot.Texture2D }
+
+impl godot.EngineObject for ExternalTexture {
+    fn class_slot() -> u32 { 273 }
+    fn class_name() -> str { "ExternalTexture" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> ExternalTexture { godot.ExternalTexture { parent: godot.Texture2D { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for ExternalTexture {
+    fn object_address(this: ExternalTexture) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsTexture2D for ExternalTexture {}
+impl IsTexture for ExternalTexture {}
+impl IsResource for ExternalTexture {}
+
+pub fn ExternalTexture.as_texture2d(this: godot.ExternalTexture) -> view godot.Texture2D { this.parent }
+
+pub fn ExternalTexture.as_texture(this: godot.ExternalTexture) -> view godot.Texture { this.parent.parent }
+
+pub fn ExternalTexture.as_resource(this: godot.ExternalTexture) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn ExternalTexture.as_ref_counted(this: godot.ExternalTexture) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn ExternalTexture.as_object(this: godot.ExternalTexture) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn ExternalTexture.is_null(this: godot.ExternalTexture) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn ExternalTexture.cast<T: ?Discard + godot.EngineObject>(this: godot.ExternalTexture) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn ExternalTexture.new() -> godot.ExternalTexture needs { godot.Engine } {
+    godot.ExternalTexture.from_address(godot.Classes.create("ExternalTexture"))
+}
+
+pub fn ExternalTexture.retain(this: godot.ExternalTexture) -> godot.ExternalTexture needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.ExternalTexture.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn ExternalTexture.release(move this: godot.ExternalTexture) needs { godot.Engine } {
+    let ExternalTexture { parent } = move this
+    parent.release()
+}
+
+pub fn ExternalTexture.set_size(this: godot.ExternalTexture, size: godot.Vector2) needs { godot.Engine } {
+    let size_words = size.raw_words()
+    let engine_args: [u64; 1] = [size_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4235, "ExternalTexture", "set_size", 743155724, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn ExternalTexture.get_external_texture_id(this: godot.ExternalTexture) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4236, "ExternalTexture", "get_external_texture_id", 3905245786, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn ExternalTexture.set_external_buffer_id(this: godot.ExternalTexture, external_buffer_id: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [external_buffer_id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4237, "ExternalTexture", "set_external_buffer_id", 1286410249, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

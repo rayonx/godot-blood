@@ -1,0 +1,1396 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct Camera3D { priv pointer: u64 }
+
+impl godot.EngineObject for Camera3D {
+    fn class_slot() -> u32 { 134 }
+    fn class_name() -> str { "Camera3D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> Camera3D { godot.Camera3D { pointer: address } }
+}
+
+impl godot.Handle for Camera3D {
+    fn object_address(this: Camera3D) -> u64 { this.pointer }
+}
+
+pub trait IsCamera3D {}
+
+impl IsCamera3D for godot.Null {}
+
+impl IsCamera3D for Camera3D {}
+impl IsNode for Camera3D {}
+
+pub fn Camera3D.as_node3d(this: godot.Camera3D) -> godot.Node3D { godot.Node3D.from_address(this.pointer) }
+
+pub fn Camera3D.as_node(this: godot.Camera3D) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn Camera3D.as_object(this: godot.Camera3D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn Camera3D.is_null(this: godot.Camera3D) -> bool { this.pointer == 0 }
+
+pub fn Camera3D.cast<T: ?Discard + godot.EngineObject>(this: godot.Camera3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Camera3D.new() -> godot.Camera3D needs { godot.Engine } {
+    godot.Camera3D.from_address(godot.Classes.create("Camera3D"))
+}
+
+pub fn Camera3D.free(this: godot.Camera3D) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct Camera3D.ProjectionType { pub value: i64 }
+
+pub const Camera3D.PROJECTION_PERSPECTIVE: godot.Camera3D.ProjectionType = godot.Camera3D.ProjectionType { value: 0 }
+pub const Camera3D.PROJECTION_ORTHOGONAL: godot.Camera3D.ProjectionType = godot.Camera3D.ProjectionType { value: 1 }
+pub const Camera3D.PROJECTION_FRUSTUM: godot.Camera3D.ProjectionType = godot.Camera3D.ProjectionType { value: 2 }
+
+@derive(Copy, Eq)
+pub struct Camera3D.KeepAspect { pub value: i64 }
+
+pub const Camera3D.KEEP_WIDTH: godot.Camera3D.KeepAspect = godot.Camera3D.KeepAspect { value: 0 }
+pub const Camera3D.KEEP_HEIGHT: godot.Camera3D.KeepAspect = godot.Camera3D.KeepAspect { value: 1 }
+
+@derive(Copy, Eq)
+pub struct Camera3D.DopplerTracking { pub value: i64 }
+
+pub const Camera3D.DOPPLER_TRACKING_DISABLED: godot.Camera3D.DopplerTracking = godot.Camera3D.DopplerTracking { value: 0 }
+pub const Camera3D.DOPPLER_TRACKING_IDLE_STEP: godot.Camera3D.DopplerTracking = godot.Camera3D.DopplerTracking { value: 1 }
+pub const Camera3D.DOPPLER_TRACKING_PHYSICS_STEP: godot.Camera3D.DopplerTracking = godot.Camera3D.DopplerTracking { value: 2 }
+
+pub fn Camera3D.project_ray_normal(this: godot.Camera3D, screen_point: godot.Vector2) -> godot.Vector3 needs { godot.Engine } {
+    let screen_point_words = screen_point.raw_words()
+    let engine_args: [u64; 1] = [screen_point_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(1912, "Camera3D", "project_ray_normal", 1718073306, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn Camera3D.project_local_ray_normal(this: godot.Camera3D, screen_point: godot.Vector2) -> godot.Vector3 needs { godot.Engine } {
+    let screen_point_words = screen_point.raw_words()
+    let engine_args: [u64; 1] = [screen_point_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(1913, "Camera3D", "project_local_ray_normal", 1718073306, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn Camera3D.project_ray_origin(this: godot.Camera3D, screen_point: godot.Vector2) -> godot.Vector3 needs { godot.Engine } {
+    let screen_point_words = screen_point.raw_words()
+    let engine_args: [u64; 1] = [screen_point_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(1914, "Camera3D", "project_ray_origin", 1718073306, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn Camera3D.unproject_position(this: godot.Camera3D, world_point: godot.Vector3) -> godot.Vector2 needs { godot.Engine } {
+    let world_point_words = world_point.raw_words()
+    let engine_args: [u64; 2] = [world_point_words[0], world_point_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1915, "Camera3D", "unproject_position", 3758901831, this.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn Camera3D.is_position_behind(this: godot.Camera3D, world_point: godot.Vector3) -> bool needs { godot.Engine } {
+    let world_point_words = world_point.raw_words()
+    let engine_args: [u64; 2] = [world_point_words[0], world_point_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1916, "Camera3D", "is_position_behind", 3108956480, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Camera3D.project_position(this: godot.Camera3D, screen_point: godot.Vector2, z_depth: f64) -> godot.Vector3 needs { godot.Engine } {
+    let screen_point_words = screen_point.raw_words()
+    let engine_args: [u64; 2] = [screen_point_words[0], z_depth.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(1917, "Camera3D", "project_position", 2171975744, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn Camera3D.set_perspective(this: godot.Camera3D, fov: f64, z_near: f64, z_far: f64) needs { godot.Engine } {
+    let engine_args: [u64; 3] = [fov.to_bits(), z_near.to_bits(), z_far.to_bits()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1918, "Camera3D", "set_perspective", 2385087082, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Camera3D.set_orthogonal(this: godot.Camera3D, size: f64, z_near: f64, z_far: f64) needs { godot.Engine } {
+    let engine_args: [u64; 3] = [size.to_bits(), z_near.to_bits(), z_far.to_bits()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1919, "Camera3D", "set_orthogonal", 2385087082, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Camera3D.set_frustum(this: godot.Camera3D, size: f64, offset: godot.Vector2, z_near: f64, z_far: f64) needs { godot.Engine } {
+    let offset_words = offset.raw_words()
+    let engine_args: [u64; 4] = [size.to_bits(), offset_words[0], z_near.to_bits(), z_far.to_bits()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1920, "Camera3D", "set_frustum", 354890663, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Camera3D.make_current(this: godot.Camera3D) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1921, "Camera3D", "make_current", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Camera3D.clear_current(this: godot.Camera3D, enable_next: bool = true) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable_next { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1922, "Camera3D", "clear_current", 3216645846, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Camera3D.set_current(this: godot.Camera3D, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1923, "Camera3D", "set_current", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Camera3D.is_current(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1924, "Camera3D", "is_current", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Camera3D.get_camera_transform(this: godot.Camera3D) -> godot.Transform3D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 6] = [0, 0, 0, 0, 0, 0]
+    godot.Classes.call(1925, "Camera3D", "get_camera_transform", 3229777777, this.pointer, engine_args, engine_offsets, 18, mut engine_ret)
+    godot.Transform3D.from_raw_words(engine_ret)
+}
+
+pub fn Camera3D.get_camera_projection(this: godot.Camera3D) -> godot.Projection needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 8] = [0, 0, 0, 0, 0, 0, 0, 0]
+    godot.Classes.call(1926, "Camera3D", "get_camera_projection", 2910717950, this.pointer, engine_args, engine_offsets, 19, mut engine_ret)
+    godot.Projection.from_raw_words(engine_ret)
+}
+
+pub fn Camera3D.get_fov(this: godot.Camera3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1927, "Camera3D", "get_fov", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Camera3D.get_frustum_offset(this: godot.Camera3D) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1928, "Camera3D", "get_frustum_offset", 3341600327, this.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}
+
+pub fn Camera3D.get_size(this: godot.Camera3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1929, "Camera3D", "get_size", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Camera3D.get_far(this: godot.Camera3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1930, "Camera3D", "get_far", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Camera3D.get_near(this: godot.Camera3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1931, "Camera3D", "get_near", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Camera3D.set_fov(this: godot.Camera3D, fov: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [fov.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1932, "Camera3D", "set_fov", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Camera3D.set_frustum_offset(this: godot.Camera3D, offset: godot.Vector2) needs { godot.Engine } {
+    let offset_words = offset.raw_words()
+    let engine_args: [u64; 1] = [offset_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1933, "Camera3D", "set_frustum_offset", 743155724, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Camera3D.set_size(this: godot.Camera3D, size: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [size.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1934, "Camera3D", "set_size", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Camera3D.set_far(this: godot.Camera3D, far: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [far.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1935, "Camera3D", "set_far", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Camera3D.set_near(this: godot.Camera3D, near: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [near.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1936, "Camera3D", "set_near", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Camera3D.get_projection(this: godot.Camera3D) -> godot.Camera3D.ProjectionType needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1937, "Camera3D", "get_projection", 2624185235, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Camera3D.ProjectionType { value: engine_ret[0].to_i64() }
+}
+
+pub fn Camera3D.set_projection(this: godot.Camera3D, mode: godot.Camera3D.ProjectionType) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1938, "Camera3D", "set_projection", 4218540108, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Camera3D.set_h_offset(this: godot.Camera3D, offset: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [offset.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1939, "Camera3D", "set_h_offset", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Camera3D.get_h_offset(this: godot.Camera3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1940, "Camera3D", "get_h_offset", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Camera3D.set_v_offset(this: godot.Camera3D, offset: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [offset.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1941, "Camera3D", "set_v_offset", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Camera3D.get_v_offset(this: godot.Camera3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1942, "Camera3D", "get_v_offset", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Camera3D.set_cull_mask(this: godot.Camera3D, mask: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mask.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1943, "Camera3D", "set_cull_mask", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Camera3D.get_cull_mask(this: godot.Camera3D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1944, "Camera3D", "get_cull_mask", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Camera3D.set_environment<A: ?Discard + godot.Handle + godot.IsEnvironment>(this: godot.Camera3D, env: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [env.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1945, "Camera3D", "set_environment", 4143518816, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Camera3D.get_environment(this: godot.Camera3D) -> godot.Environment needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1946, "Camera3D", "get_environment", 3082064660, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Environment.from_address(engine_ret[0])
+}
+
+pub fn Camera3D.set_attributes<A: ?Discard + godot.Handle + godot.IsCameraAttributes>(this: godot.Camera3D, env: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [env.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1947, "Camera3D", "set_attributes", 2817810567, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Camera3D.get_attributes(this: godot.Camera3D) -> godot.CameraAttributes needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1948, "Camera3D", "get_attributes", 3921283215, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.CameraAttributes.from_address(engine_ret[0])
+}
+
+pub fn Camera3D.set_compositor<A: ?Discard + godot.Handle + godot.IsCompositor>(this: godot.Camera3D, compositor: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [compositor.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1949, "Camera3D", "set_compositor", 1586754307, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Camera3D.get_compositor(this: godot.Camera3D) -> godot.Compositor needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1950, "Camera3D", "get_compositor", 3647707413, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Compositor.from_address(engine_ret[0])
+}
+
+pub fn Camera3D.set_keep_aspect_mode(this: godot.Camera3D, mode: godot.Camera3D.KeepAspect) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1951, "Camera3D", "set_keep_aspect_mode", 1740651252, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Camera3D.get_keep_aspect_mode(this: godot.Camera3D) -> godot.Camera3D.KeepAspect needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1952, "Camera3D", "get_keep_aspect_mode", 2790278316, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Camera3D.KeepAspect { value: engine_ret[0].to_i64() }
+}
+
+pub fn Camera3D.set_doppler_tracking(this: godot.Camera3D, mode: godot.Camera3D.DopplerTracking) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1953, "Camera3D", "set_doppler_tracking", 3109431270, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Camera3D.get_doppler_tracking(this: godot.Camera3D) -> godot.Camera3D.DopplerTracking needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1954, "Camera3D", "get_doppler_tracking", 1584483649, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Camera3D.DopplerTracking { value: engine_ret[0].to_i64() }
+}
+
+pub fn Camera3D.get_frustum(this: godot.Camera3D) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1955, "Camera3D", "get_frustum", 3995934104, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Camera3D.is_position_in_frustum(this: godot.Camera3D, world_point: godot.Vector3) -> bool needs { godot.Engine } {
+    let world_point_words = world_point.raw_words()
+    let engine_args: [u64; 2] = [world_point_words[0], world_point_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1956, "Camera3D", "is_position_in_frustum", 3108956480, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Camera3D.get_camera_rid(this: godot.Camera3D) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1957, "Camera3D", "get_camera_rid", 2944877500, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn Camera3D.get_pyramid_shape_rid(this: godot.Camera3D) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1958, "Camera3D", "get_pyramid_shape_rid", 529393457, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn Camera3D.set_cull_mask_value(this: godot.Camera3D, layer_number: i64, value: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [layer_number.to_u64(), if value { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1959, "Camera3D", "set_cull_mask_value", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Camera3D.get_cull_mask_value(this: godot.Camera3D, layer_number: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [layer_number.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1960, "Camera3D", "get_cull_mask_value", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Camera3D.set_transform(this: godot.Camera3D, local: godot.Transform3D) needs { godot.Engine } {
+    this.as_node3d().set_transform(local)
+}
+
+pub fn Camera3D.get_transform(this: godot.Camera3D) -> godot.Transform3D needs { godot.Engine } {
+    this.as_node3d().get_transform()
+}
+
+pub fn Camera3D.set_position(this: godot.Camera3D, position: godot.Vector3) needs { godot.Engine } {
+    this.as_node3d().set_position(position)
+}
+
+pub fn Camera3D.get_position(this: godot.Camera3D) -> godot.Vector3 needs { godot.Engine } {
+    this.as_node3d().get_position()
+}
+
+pub fn Camera3D.set_rotation(this: godot.Camera3D, euler_radians: godot.Vector3) needs { godot.Engine } {
+    this.as_node3d().set_rotation(euler_radians)
+}
+
+pub fn Camera3D.get_rotation(this: godot.Camera3D) -> godot.Vector3 needs { godot.Engine } {
+    this.as_node3d().get_rotation()
+}
+
+pub fn Camera3D.set_rotation_degrees(this: godot.Camera3D, euler_degrees: godot.Vector3) needs { godot.Engine } {
+    this.as_node3d().set_rotation_degrees(euler_degrees)
+}
+
+pub fn Camera3D.get_rotation_degrees(this: godot.Camera3D) -> godot.Vector3 needs { godot.Engine } {
+    this.as_node3d().get_rotation_degrees()
+}
+
+pub fn Camera3D.set_rotation_order(this: godot.Camera3D, order: godot.EulerOrder) needs { godot.Engine } {
+    this.as_node3d().set_rotation_order(order)
+}
+
+pub fn Camera3D.get_rotation_order(this: godot.Camera3D) -> godot.EulerOrder needs { godot.Engine } {
+    this.as_node3d().get_rotation_order()
+}
+
+pub fn Camera3D.set_rotation_edit_mode(this: godot.Camera3D, edit_mode: godot.Node3D.RotationEditMode) needs { godot.Engine } {
+    this.as_node3d().set_rotation_edit_mode(edit_mode)
+}
+
+pub fn Camera3D.get_rotation_edit_mode(this: godot.Camera3D) -> godot.Node3D.RotationEditMode needs { godot.Engine } {
+    this.as_node3d().get_rotation_edit_mode()
+}
+
+pub fn Camera3D.set_scale(this: godot.Camera3D, scale: godot.Vector3) needs { godot.Engine } {
+    this.as_node3d().set_scale(scale)
+}
+
+pub fn Camera3D.get_scale(this: godot.Camera3D) -> godot.Vector3 needs { godot.Engine } {
+    this.as_node3d().get_scale()
+}
+
+pub fn Camera3D.set_quaternion(this: godot.Camera3D, quaternion: godot.Quaternion) needs { godot.Engine } {
+    this.as_node3d().set_quaternion(quaternion)
+}
+
+pub fn Camera3D.get_quaternion(this: godot.Camera3D) -> godot.Quaternion needs { godot.Engine } {
+    this.as_node3d().get_quaternion()
+}
+
+pub fn Camera3D.set_basis(this: godot.Camera3D, basis: godot.Basis) needs { godot.Engine } {
+    this.as_node3d().set_basis(basis)
+}
+
+pub fn Camera3D.get_basis(this: godot.Camera3D) -> godot.Basis needs { godot.Engine } {
+    this.as_node3d().get_basis()
+}
+
+pub fn Camera3D.set_global_transform(this: godot.Camera3D, global: godot.Transform3D) needs { godot.Engine } {
+    this.as_node3d().set_global_transform(global)
+}
+
+pub fn Camera3D.get_global_transform(this: godot.Camera3D) -> godot.Transform3D needs { godot.Engine } {
+    this.as_node3d().get_global_transform()
+}
+
+pub fn Camera3D.get_global_transform_interpolated(this: godot.Camera3D) -> godot.Transform3D needs { godot.Engine } {
+    this.as_node3d().get_global_transform_interpolated()
+}
+
+pub fn Camera3D.set_global_position(this: godot.Camera3D, position: godot.Vector3) needs { godot.Engine } {
+    this.as_node3d().set_global_position(position)
+}
+
+pub fn Camera3D.get_global_position(this: godot.Camera3D) -> godot.Vector3 needs { godot.Engine } {
+    this.as_node3d().get_global_position()
+}
+
+pub fn Camera3D.set_global_basis(this: godot.Camera3D, basis: godot.Basis) needs { godot.Engine } {
+    this.as_node3d().set_global_basis(basis)
+}
+
+pub fn Camera3D.get_global_basis(this: godot.Camera3D) -> godot.Basis needs { godot.Engine } {
+    this.as_node3d().get_global_basis()
+}
+
+pub fn Camera3D.set_global_rotation(this: godot.Camera3D, euler_radians: godot.Vector3) needs { godot.Engine } {
+    this.as_node3d().set_global_rotation(euler_radians)
+}
+
+pub fn Camera3D.get_global_rotation(this: godot.Camera3D) -> godot.Vector3 needs { godot.Engine } {
+    this.as_node3d().get_global_rotation()
+}
+
+pub fn Camera3D.set_global_rotation_degrees(this: godot.Camera3D, euler_degrees: godot.Vector3) needs { godot.Engine } {
+    this.as_node3d().set_global_rotation_degrees(euler_degrees)
+}
+
+pub fn Camera3D.get_global_rotation_degrees(this: godot.Camera3D) -> godot.Vector3 needs { godot.Engine } {
+    this.as_node3d().get_global_rotation_degrees()
+}
+
+pub fn Camera3D.get_parent_node_3d(this: godot.Camera3D) -> godot.Node3D needs { godot.Engine } {
+    this.as_node3d().get_parent_node_3d()
+}
+
+pub fn Camera3D.set_ignore_transform_notification(this: godot.Camera3D, enabled: bool) needs { godot.Engine } {
+    this.as_node3d().set_ignore_transform_notification(enabled)
+}
+
+pub fn Camera3D.set_as_top_level(this: godot.Camera3D, enable: bool) needs { godot.Engine } {
+    this.as_node3d().set_as_top_level(enable)
+}
+
+pub fn Camera3D.is_set_as_top_level(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node3d().is_set_as_top_level()
+}
+
+pub fn Camera3D.set_disable_scale(this: godot.Camera3D, disable: bool) needs { godot.Engine } {
+    this.as_node3d().set_disable_scale(disable)
+}
+
+pub fn Camera3D.is_scale_disabled(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node3d().is_scale_disabled()
+}
+
+pub fn Camera3D.get_world_3d(this: godot.Camera3D) -> godot.World3D needs { godot.Engine } {
+    this.as_node3d().get_world_3d()
+}
+
+pub fn Camera3D.force_update_transform(this: godot.Camera3D) needs { godot.Engine } {
+    this.as_node3d().force_update_transform()
+}
+
+pub fn Camera3D.set_visibility_parent<A: ?Discard + godot.Text>(this: godot.Camera3D, path: A) needs { godot.Engine } {
+    this.as_node3d().set_visibility_parent(path)
+}
+
+pub fn Camera3D.get_visibility_parent(this: godot.Camera3D) -> godot.NodePath needs { godot.Engine } {
+    this.as_node3d().get_visibility_parent()
+}
+
+pub fn Camera3D.update_gizmos(this: godot.Camera3D) needs { godot.Engine } {
+    this.as_node3d().update_gizmos()
+}
+
+pub fn Camera3D.add_gizmo<A: ?Discard + godot.Handle + godot.IsNode3DGizmo>(this: godot.Camera3D, gizmo: A) needs { godot.Engine } {
+    this.as_node3d().add_gizmo(gizmo)
+}
+
+pub fn Camera3D.get_gizmos(this: godot.Camera3D) -> godot.Array needs { godot.Engine } {
+    this.as_node3d().get_gizmos()
+}
+
+pub fn Camera3D.clear_gizmos(this: godot.Camera3D) needs { godot.Engine } {
+    this.as_node3d().clear_gizmos()
+}
+
+pub fn Camera3D.set_subgizmo_selection<A: ?Discard + godot.Handle + godot.IsNode3DGizmo>(this: godot.Camera3D, gizmo: A, id: i64, transform: godot.Transform3D) needs { godot.Engine } {
+    this.as_node3d().set_subgizmo_selection(gizmo, id, transform)
+}
+
+pub fn Camera3D.clear_subgizmo_selection(this: godot.Camera3D) needs { godot.Engine } {
+    this.as_node3d().clear_subgizmo_selection()
+}
+
+pub fn Camera3D.set_visible(this: godot.Camera3D, visible: bool) needs { godot.Engine } {
+    this.as_node3d().set_visible(visible)
+}
+
+pub fn Camera3D.is_visible(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node3d().is_visible()
+}
+
+pub fn Camera3D.is_visible_in_tree(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node3d().is_visible_in_tree()
+}
+
+pub fn Camera3D.show(this: godot.Camera3D) needs { godot.Engine } {
+    this.as_node3d().show()
+}
+
+pub fn Camera3D.hide(this: godot.Camera3D) needs { godot.Engine } {
+    this.as_node3d().hide()
+}
+
+pub fn Camera3D.set_notify_local_transform(this: godot.Camera3D, enable: bool) needs { godot.Engine } {
+    this.as_node3d().set_notify_local_transform(enable)
+}
+
+pub fn Camera3D.is_local_transform_notification_enabled(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node3d().is_local_transform_notification_enabled()
+}
+
+pub fn Camera3D.set_notify_transform(this: godot.Camera3D, enable: bool) needs { godot.Engine } {
+    this.as_node3d().set_notify_transform(enable)
+}
+
+pub fn Camera3D.is_transform_notification_enabled(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node3d().is_transform_notification_enabled()
+}
+
+pub fn Camera3D.rotate(this: godot.Camera3D, axis: godot.Vector3, angle: f64) needs { godot.Engine } {
+    this.as_node3d().rotate(axis, angle)
+}
+
+pub fn Camera3D.global_rotate(this: godot.Camera3D, axis: godot.Vector3, angle: f64) needs { godot.Engine } {
+    this.as_node3d().global_rotate(axis, angle)
+}
+
+pub fn Camera3D.global_scale(this: godot.Camera3D, scale: godot.Vector3) needs { godot.Engine } {
+    this.as_node3d().global_scale(scale)
+}
+
+pub fn Camera3D.global_translate(this: godot.Camera3D, offset: godot.Vector3) needs { godot.Engine } {
+    this.as_node3d().global_translate(offset)
+}
+
+pub fn Camera3D.rotate_object_local(this: godot.Camera3D, axis: godot.Vector3, angle: f64) needs { godot.Engine } {
+    this.as_node3d().rotate_object_local(axis, angle)
+}
+
+pub fn Camera3D.scale_object_local(this: godot.Camera3D, scale: godot.Vector3) needs { godot.Engine } {
+    this.as_node3d().scale_object_local(scale)
+}
+
+pub fn Camera3D.translate_object_local(this: godot.Camera3D, offset: godot.Vector3) needs { godot.Engine } {
+    this.as_node3d().translate_object_local(offset)
+}
+
+pub fn Camera3D.rotate_x(this: godot.Camera3D, angle: f64) needs { godot.Engine } {
+    this.as_node3d().rotate_x(angle)
+}
+
+pub fn Camera3D.rotate_y(this: godot.Camera3D, angle: f64) needs { godot.Engine } {
+    this.as_node3d().rotate_y(angle)
+}
+
+pub fn Camera3D.rotate_z(this: godot.Camera3D, angle: f64) needs { godot.Engine } {
+    this.as_node3d().rotate_z(angle)
+}
+
+pub fn Camera3D.translate(this: godot.Camera3D, offset: godot.Vector3) needs { godot.Engine } {
+    this.as_node3d().translate(offset)
+}
+
+pub fn Camera3D.orthonormalize(this: godot.Camera3D) needs { godot.Engine } {
+    this.as_node3d().orthonormalize()
+}
+
+pub fn Camera3D.set_identity(this: godot.Camera3D) needs { godot.Engine } {
+    this.as_node3d().set_identity()
+}
+
+pub fn Camera3D.look_at(this: godot.Camera3D, target: godot.Vector3, up: godot.Vector3 = godot.Vector3 { x: 0.0, y: 1.0, z: 0.0 }, use_model_front: bool = false) needs { godot.Engine } {
+    this.as_node3d().look_at(target, up, use_model_front)
+}
+
+pub fn Camera3D.look_at_from_position(this: godot.Camera3D, position: godot.Vector3, target: godot.Vector3, up: godot.Vector3 = godot.Vector3 { x: 0.0, y: 1.0, z: 0.0 }, use_model_front: bool = false) needs { godot.Engine } {
+    this.as_node3d().look_at_from_position(position, target, up, use_model_front)
+}
+
+pub fn Camera3D.to_local(this: godot.Camera3D, global_point: godot.Vector3) -> godot.Vector3 needs { godot.Engine } {
+    this.as_node3d().to_local(global_point)
+}
+
+pub fn Camera3D.to_global(this: godot.Camera3D, local_point: godot.Vector3) -> godot.Vector3 needs { godot.Engine } {
+    this.as_node3d().to_global(local_point)
+}
+
+pub fn Camera3D.add_sibling<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Camera3D, sibling: A, force_readable_name: bool = false) needs { godot.Engine } {
+    this.as_node().add_sibling(sibling, force_readable_name)
+}
+
+pub fn Camera3D.set_name<A: ?Discard + godot.Text>(this: godot.Camera3D, name: A) needs { godot.Engine } {
+    this.as_node().set_name(name)
+}
+
+pub fn Camera3D.get_name(this: godot.Camera3D) -> godot.StringName needs { godot.Engine } {
+    this.as_node().get_name()
+}
+
+pub fn Camera3D.add_child<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Camera3D, node: A, force_readable_name: bool = false, internal: godot.Node.InternalMode = godot.Node.INTERNAL_MODE_DISABLED) needs { godot.Engine } {
+    this.as_node().add_child(node, force_readable_name, internal)
+}
+
+pub fn Camera3D.remove_child<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Camera3D, node: A) needs { godot.Engine } {
+    this.as_node().remove_child(node)
+}
+
+pub fn Camera3D.reparent<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Camera3D, new_parent: A, keep_global_transform: bool = true) needs { godot.Engine } {
+    this.as_node().reparent(new_parent, keep_global_transform)
+}
+
+pub fn Camera3D.get_child_count(this: godot.Camera3D, include_internal: bool = false) -> i64 needs { godot.Engine } {
+    this.as_node().get_child_count(include_internal)
+}
+
+pub fn Camera3D.get_children(this: godot.Camera3D, include_internal: bool = false) -> godot.Array needs { godot.Engine } {
+    this.as_node().get_children(include_internal)
+}
+
+pub fn Camera3D.get_child(this: godot.Camera3D, idx: i64, include_internal: bool = false) -> godot.Node needs { godot.Engine } {
+    this.as_node().get_child(idx, include_internal)
+}
+
+pub fn Camera3D.has_node<A: ?Discard + godot.Text>(this: godot.Camera3D, path: A) -> bool needs { godot.Engine } {
+    this.as_node().has_node(path)
+}
+
+pub fn Camera3D.get_node<A: ?Discard + godot.Text>(this: godot.Camera3D, path: A) -> godot.Node needs { godot.Engine } {
+    this.as_node().get_node(path)
+}
+
+pub fn Camera3D.get_node_or_null<A: ?Discard + godot.Text>(this: godot.Camera3D, path: A) -> godot.Node needs { godot.Engine } {
+    this.as_node().get_node_or_null(path)
+}
+
+pub fn Camera3D.get_parent(this: godot.Camera3D) -> godot.Node needs { godot.Engine } {
+    this.as_node().get_parent()
+}
+
+pub fn Camera3D.find_child<A: ?Discard + godot.Text>(this: godot.Camera3D, pattern: A, recursive: bool = true, owned: bool = true) -> godot.Node needs { godot.Engine } {
+    this.as_node().find_child(pattern, recursive, owned)
+}
+
+pub fn Camera3D.find_children<A: ?Discard + godot.Text>(this: godot.Camera3D, pattern: A, r#type: str = "", recursive: bool = true, owned: bool = true) -> godot.Array needs { godot.Engine } {
+    this.as_node().find_children(pattern, r#type, recursive, owned)
+}
+
+pub fn Camera3D.find_parent<A: ?Discard + godot.Text>(this: godot.Camera3D, pattern: A) -> godot.Node needs { godot.Engine } {
+    this.as_node().find_parent(pattern)
+}
+
+pub fn Camera3D.has_node_and_resource<A: ?Discard + godot.Text>(this: godot.Camera3D, path: A) -> bool needs { godot.Engine } {
+    this.as_node().has_node_and_resource(path)
+}
+
+pub fn Camera3D.get_node_and_resource<A: ?Discard + godot.Text>(this: godot.Camera3D, path: A) -> godot.Array needs { godot.Engine } {
+    this.as_node().get_node_and_resource(path)
+}
+
+pub fn Camera3D.is_inside_tree(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node().is_inside_tree()
+}
+
+pub fn Camera3D.is_part_of_edited_scene(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node().is_part_of_edited_scene()
+}
+
+pub fn Camera3D.is_ancestor_of<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Camera3D, node: A) -> bool needs { godot.Engine } {
+    this.as_node().is_ancestor_of(node)
+}
+
+pub fn Camera3D.is_greater_than<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Camera3D, node: A) -> bool needs { godot.Engine } {
+    this.as_node().is_greater_than(node)
+}
+
+pub fn Camera3D.get_path(this: godot.Camera3D) -> godot.NodePath needs { godot.Engine } {
+    this.as_node().get_path()
+}
+
+pub fn Camera3D.get_path_to<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Camera3D, node: A, use_unique_path: bool = false) -> godot.NodePath needs { godot.Engine } {
+    this.as_node().get_path_to(node, use_unique_path)
+}
+
+pub fn Camera3D.add_to_group<A: ?Discard + godot.Text>(this: godot.Camera3D, group: A, persistent: bool = false) needs { godot.Engine } {
+    this.as_node().add_to_group(group, persistent)
+}
+
+pub fn Camera3D.remove_from_group<A: ?Discard + godot.Text>(this: godot.Camera3D, group: A) needs { godot.Engine } {
+    this.as_node().remove_from_group(group)
+}
+
+pub fn Camera3D.is_in_group<A: ?Discard + godot.Text>(this: godot.Camera3D, group: A) -> bool needs { godot.Engine } {
+    this.as_node().is_in_group(group)
+}
+
+pub fn Camera3D.move_child<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Camera3D, child_node: A, to_index: i64) needs { godot.Engine } {
+    this.as_node().move_child(child_node, to_index)
+}
+
+pub fn Camera3D.get_groups(this: godot.Camera3D) -> godot.Array needs { godot.Engine } {
+    this.as_node().get_groups()
+}
+
+pub fn Camera3D.set_owner<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Camera3D, owner: A) needs { godot.Engine } {
+    this.as_node().set_owner(owner)
+}
+
+pub fn Camera3D.get_owner(this: godot.Camera3D) -> godot.Node needs { godot.Engine } {
+    this.as_node().get_owner()
+}
+
+pub fn Camera3D.get_index(this: godot.Camera3D, include_internal: bool = false) -> i64 needs { godot.Engine } {
+    this.as_node().get_index(include_internal)
+}
+
+pub fn Camera3D.print_tree(this: godot.Camera3D) needs { godot.Engine } {
+    this.as_node().print_tree()
+}
+
+pub fn Camera3D.print_tree_pretty(this: godot.Camera3D) needs { godot.Engine } {
+    this.as_node().print_tree_pretty()
+}
+
+pub fn Camera3D.get_tree_string(this: godot.Camera3D) -> godot.GString needs { godot.Engine } {
+    this.as_node().get_tree_string()
+}
+
+pub fn Camera3D.get_tree_string_pretty(this: godot.Camera3D) -> godot.GString needs { godot.Engine } {
+    this.as_node().get_tree_string_pretty()
+}
+
+pub fn Camera3D.set_scene_file_path<A: ?Discard + godot.Text>(this: godot.Camera3D, scene_file_path: A) needs { godot.Engine } {
+    this.as_node().set_scene_file_path(scene_file_path)
+}
+
+pub fn Camera3D.get_scene_file_path(this: godot.Camera3D) -> godot.GString needs { godot.Engine } {
+    this.as_node().get_scene_file_path()
+}
+
+pub fn Camera3D.propagate_notification(this: godot.Camera3D, what: i64) needs { godot.Engine } {
+    this.as_node().propagate_notification(what)
+}
+
+pub fn Camera3D.propagate_call<A: ?Discard + godot.Text>(this: godot.Camera3D, method: A, args: Option<view godot.Array> = .None, parent_first: bool = false) needs { godot.Engine } {
+    this.as_node().propagate_call(method, args, parent_first)
+}
+
+pub fn Camera3D.set_physics_process(this: godot.Camera3D, enable: bool) needs { godot.Engine } {
+    this.as_node().set_physics_process(enable)
+}
+
+pub fn Camera3D.get_physics_process_delta_time(this: godot.Camera3D) -> f64 needs { godot.Engine } {
+    this.as_node().get_physics_process_delta_time()
+}
+
+pub fn Camera3D.is_physics_processing(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node().is_physics_processing()
+}
+
+pub fn Camera3D.get_process_delta_time(this: godot.Camera3D) -> f64 needs { godot.Engine } {
+    this.as_node().get_process_delta_time()
+}
+
+pub fn Camera3D.set_process(this: godot.Camera3D, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process(enable)
+}
+
+pub fn Camera3D.set_process_priority(this: godot.Camera3D, priority: i64) needs { godot.Engine } {
+    this.as_node().set_process_priority(priority)
+}
+
+pub fn Camera3D.get_process_priority(this: godot.Camera3D) -> i64 needs { godot.Engine } {
+    this.as_node().get_process_priority()
+}
+
+pub fn Camera3D.set_physics_process_priority(this: godot.Camera3D, priority: i64) needs { godot.Engine } {
+    this.as_node().set_physics_process_priority(priority)
+}
+
+pub fn Camera3D.get_physics_process_priority(this: godot.Camera3D) -> i64 needs { godot.Engine } {
+    this.as_node().get_physics_process_priority()
+}
+
+pub fn Camera3D.is_processing(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node().is_processing()
+}
+
+pub fn Camera3D.set_process_input(this: godot.Camera3D, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process_input(enable)
+}
+
+pub fn Camera3D.is_processing_input(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node().is_processing_input()
+}
+
+pub fn Camera3D.set_process_shortcut_input(this: godot.Camera3D, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process_shortcut_input(enable)
+}
+
+pub fn Camera3D.is_processing_shortcut_input(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node().is_processing_shortcut_input()
+}
+
+pub fn Camera3D.set_process_unhandled_input(this: godot.Camera3D, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process_unhandled_input(enable)
+}
+
+pub fn Camera3D.is_processing_unhandled_input(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node().is_processing_unhandled_input()
+}
+
+pub fn Camera3D.set_process_unhandled_key_input(this: godot.Camera3D, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process_unhandled_key_input(enable)
+}
+
+pub fn Camera3D.is_processing_unhandled_key_input(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node().is_processing_unhandled_key_input()
+}
+
+pub fn Camera3D.set_process_mode(this: godot.Camera3D, mode: godot.Node.ProcessMode) needs { godot.Engine } {
+    this.as_node().set_process_mode(mode)
+}
+
+pub fn Camera3D.get_process_mode(this: godot.Camera3D) -> godot.Node.ProcessMode needs { godot.Engine } {
+    this.as_node().get_process_mode()
+}
+
+pub fn Camera3D.can_process(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node().can_process()
+}
+
+pub fn Camera3D.set_process_thread_group(this: godot.Camera3D, mode: godot.Node.ProcessThreadGroup) needs { godot.Engine } {
+    this.as_node().set_process_thread_group(mode)
+}
+
+pub fn Camera3D.get_process_thread_group(this: godot.Camera3D) -> godot.Node.ProcessThreadGroup needs { godot.Engine } {
+    this.as_node().get_process_thread_group()
+}
+
+pub fn Camera3D.set_process_thread_messages(this: godot.Camera3D, flags: godot.Node.ProcessThreadMessages) needs { godot.Engine } {
+    this.as_node().set_process_thread_messages(flags)
+}
+
+pub fn Camera3D.get_process_thread_messages(this: godot.Camera3D) -> godot.Node.ProcessThreadMessages needs { godot.Engine } {
+    this.as_node().get_process_thread_messages()
+}
+
+pub fn Camera3D.set_process_thread_group_order(this: godot.Camera3D, order: i64) needs { godot.Engine } {
+    this.as_node().set_process_thread_group_order(order)
+}
+
+pub fn Camera3D.get_process_thread_group_order(this: godot.Camera3D) -> i64 needs { godot.Engine } {
+    this.as_node().get_process_thread_group_order()
+}
+
+pub fn Camera3D.queue_accessibility_update(this: godot.Camera3D) needs { godot.Engine } {
+    this.as_node().queue_accessibility_update()
+}
+
+pub fn Camera3D.get_accessibility_element(this: godot.Camera3D) -> godot.RID needs { godot.Engine } {
+    this.as_node().get_accessibility_element()
+}
+
+pub fn Camera3D.set_display_folded(this: godot.Camera3D, fold: bool) needs { godot.Engine } {
+    this.as_node().set_display_folded(fold)
+}
+
+pub fn Camera3D.is_displayed_folded(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node().is_displayed_folded()
+}
+
+pub fn Camera3D.set_process_internal(this: godot.Camera3D, enable: bool) needs { godot.Engine } {
+    this.as_node().set_process_internal(enable)
+}
+
+pub fn Camera3D.is_processing_internal(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node().is_processing_internal()
+}
+
+pub fn Camera3D.set_physics_process_internal(this: godot.Camera3D, enable: bool) needs { godot.Engine } {
+    this.as_node().set_physics_process_internal(enable)
+}
+
+pub fn Camera3D.is_physics_processing_internal(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node().is_physics_processing_internal()
+}
+
+pub fn Camera3D.set_physics_interpolation_mode(this: godot.Camera3D, mode: godot.Node.PhysicsInterpolationMode) needs { godot.Engine } {
+    this.as_node().set_physics_interpolation_mode(mode)
+}
+
+pub fn Camera3D.get_physics_interpolation_mode(this: godot.Camera3D) -> godot.Node.PhysicsInterpolationMode needs { godot.Engine } {
+    this.as_node().get_physics_interpolation_mode()
+}
+
+pub fn Camera3D.is_physics_interpolated(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node().is_physics_interpolated()
+}
+
+pub fn Camera3D.is_physics_interpolated_and_enabled(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node().is_physics_interpolated_and_enabled()
+}
+
+pub fn Camera3D.reset_physics_interpolation(this: godot.Camera3D) needs { godot.Engine } {
+    this.as_node().reset_physics_interpolation()
+}
+
+pub fn Camera3D.set_auto_translate_mode(this: godot.Camera3D, mode: godot.Node.AutoTranslateMode) needs { godot.Engine } {
+    this.as_node().set_auto_translate_mode(mode)
+}
+
+pub fn Camera3D.get_auto_translate_mode(this: godot.Camera3D) -> godot.Node.AutoTranslateMode needs { godot.Engine } {
+    this.as_node().get_auto_translate_mode()
+}
+
+pub fn Camera3D.can_auto_translate(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node().can_auto_translate()
+}
+
+pub fn Camera3D.set_translation_domain_inherited(this: godot.Camera3D) needs { godot.Engine } {
+    this.as_node().set_translation_domain_inherited()
+}
+
+pub fn Camera3D.get_window(this: godot.Camera3D) -> godot.Window needs { godot.Engine } {
+    this.as_node().get_window()
+}
+
+pub fn Camera3D.get_last_exclusive_window(this: godot.Camera3D) -> godot.Window needs { godot.Engine } {
+    this.as_node().get_last_exclusive_window()
+}
+
+pub fn Camera3D.get_tree(this: godot.Camera3D) -> godot.SceneTree needs { godot.Engine } {
+    this.as_node().get_tree()
+}
+
+pub fn Camera3D.create_tween(this: godot.Camera3D) -> godot.Tween needs { godot.Engine } {
+    this.as_node().create_tween()
+}
+
+pub fn Camera3D.duplicate(this: godot.Camera3D, flags: i64 = 15) -> godot.Node needs { godot.Engine } {
+    this.as_node().duplicate(flags)
+}
+
+pub fn Camera3D.replace_by<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Camera3D, node: A, keep_groups: bool = false) needs { godot.Engine } {
+    this.as_node().replace_by(node, keep_groups)
+}
+
+pub fn Camera3D.set_scene_instance_load_placeholder(this: godot.Camera3D, load_placeholder: bool) needs { godot.Engine } {
+    this.as_node().set_scene_instance_load_placeholder(load_placeholder)
+}
+
+pub fn Camera3D.get_scene_instance_load_placeholder(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node().get_scene_instance_load_placeholder()
+}
+
+pub fn Camera3D.set_editable_instance<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Camera3D, node: A, is_editable: bool) needs { godot.Engine } {
+    this.as_node().set_editable_instance(node, is_editable)
+}
+
+pub fn Camera3D.is_editable_instance<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Camera3D, node: A) -> bool needs { godot.Engine } {
+    this.as_node().is_editable_instance(node)
+}
+
+pub fn Camera3D.get_viewport(this: godot.Camera3D) -> godot.Viewport needs { godot.Engine } {
+    this.as_node().get_viewport()
+}
+
+pub fn Camera3D.queue_free(this: godot.Camera3D) needs { godot.Engine } {
+    this.as_node().queue_free()
+}
+
+pub fn Camera3D.request_ready(this: godot.Camera3D) needs { godot.Engine } {
+    this.as_node().request_ready()
+}
+
+pub fn Camera3D.is_node_ready(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node().is_node_ready()
+}
+
+pub fn Camera3D.set_multiplayer_authority(this: godot.Camera3D, id: i64, recursive: bool = true) needs { godot.Engine } {
+    this.as_node().set_multiplayer_authority(id, recursive)
+}
+
+pub fn Camera3D.get_multiplayer_authority(this: godot.Camera3D) -> i64 needs { godot.Engine } {
+    this.as_node().get_multiplayer_authority()
+}
+
+pub fn Camera3D.is_multiplayer_authority(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node().is_multiplayer_authority()
+}
+
+pub fn Camera3D.get_multiplayer(this: godot.Camera3D) -> godot.MultiplayerAPI needs { godot.Engine } {
+    this.as_node().get_multiplayer()
+}
+
+pub fn Camera3D.rpc_config<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Camera3D, method: A, config: B) needs { godot.Engine } {
+    this.as_node().rpc_config(method, config)
+}
+
+pub fn Camera3D.get_node_rpc_config(this: godot.Camera3D) -> godot.Variant needs { godot.Engine } {
+    this.as_node().get_node_rpc_config()
+}
+
+pub fn Camera3D.set_editor_description<A: ?Discard + godot.Text>(this: godot.Camera3D, editor_description: A) needs { godot.Engine } {
+    this.as_node().set_editor_description(editor_description)
+}
+
+pub fn Camera3D.get_editor_description(this: godot.Camera3D) -> godot.GString needs { godot.Engine } {
+    this.as_node().get_editor_description()
+}
+
+pub fn Camera3D.set_unique_name_in_owner(this: godot.Camera3D, enable: bool) needs { godot.Engine } {
+    this.as_node().set_unique_name_in_owner(enable)
+}
+
+pub fn Camera3D.is_unique_name_in_owner(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_node().is_unique_name_in_owner()
+}
+
+pub fn Camera3D.atr<A: ?Discard + godot.Text>(this: godot.Camera3D, message: A, context: str = "") -> godot.GString needs { godot.Engine } {
+    this.as_node().atr(message, context)
+}
+
+pub fn Camera3D.atr_n<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.Camera3D, message: A, plural_message: B, n: i64, context: str = "") -> godot.GString needs { godot.Engine } {
+    this.as_node().atr_n(message, plural_message, n, context)
+}
+
+pub fn Camera3D.rpc<A: ?Discard + godot.Argument>(this: godot.Camera3D, method: A, extra_args: [godot.Arg]) -> godot.Error needs { godot.Engine } {
+    this.as_node().rpc(method, extra_args)
+}
+
+pub fn Camera3D.rpc_id<A: ?Discard + godot.Argument, B: ?Discard + godot.Argument>(this: godot.Camera3D, peer_id: A, method: B, extra_args: [godot.Arg]) -> godot.Error needs { godot.Engine } {
+    this.as_node().rpc_id(peer_id, method, extra_args)
+}
+
+pub fn Camera3D.update_configuration_warnings(this: godot.Camera3D) needs { godot.Engine } {
+    this.as_node().update_configuration_warnings()
+}
+
+pub fn Camera3D.call_deferred_thread_group<A: ?Discard + godot.Argument>(this: godot.Camera3D, method: A, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    this.as_node().call_deferred_thread_group(method, extra_args)
+}
+
+pub fn Camera3D.set_deferred_thread_group<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Camera3D, property: A, value: B) needs { godot.Engine } {
+    this.as_node().set_deferred_thread_group(property, value)
+}
+
+pub fn Camera3D.notify_deferred_thread_group(this: godot.Camera3D, what: i64) needs { godot.Engine } {
+    this.as_node().notify_deferred_thread_group(what)
+}
+
+pub fn Camera3D.call_thread_safe<A: ?Discard + godot.Argument>(this: godot.Camera3D, method: A, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    this.as_node().call_thread_safe(method, extra_args)
+}
+
+pub fn Camera3D.set_thread_safe<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Camera3D, property: A, value: B) needs { godot.Engine } {
+    this.as_node().set_thread_safe(property, value)
+}
+
+pub fn Camera3D.notify_thread_safe(this: godot.Camera3D, what: i64) needs { godot.Engine } {
+    this.as_node().notify_thread_safe(what)
+}
+
+pub fn Camera3D.get_class(this: godot.Camera3D) -> godot.GString needs { godot.Engine } {
+    this.as_object().get_class()
+}
+
+pub fn Camera3D.is_class<A: ?Discard + godot.Text>(this: godot.Camera3D, class: A) -> bool needs { godot.Engine } {
+    this.as_object().is_class(class)
+}
+
+pub fn Camera3D.set<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Camera3D, property: A, value: B) needs { godot.Engine } {
+    this.as_object().set(property, value)
+}
+
+pub fn Camera3D.get<A: ?Discard + godot.Text>(this: godot.Camera3D, property: A) -> godot.Variant needs { godot.Engine } {
+    this.as_object().get(property)
+}
+
+pub fn Camera3D.set_indexed<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Camera3D, property_path: A, value: B) needs { godot.Engine } {
+    this.as_object().set_indexed(property_path, value)
+}
+
+pub fn Camera3D.get_indexed<A: ?Discard + godot.Text>(this: godot.Camera3D, property_path: A) -> godot.Variant needs { godot.Engine } {
+    this.as_object().get_indexed(property_path)
+}
+
+pub fn Camera3D.get_property_list(this: godot.Camera3D) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_property_list()
+}
+
+pub fn Camera3D.get_method_list(this: godot.Camera3D) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_method_list()
+}
+
+pub fn Camera3D.property_can_revert<A: ?Discard + godot.Text>(this: godot.Camera3D, property: A) -> bool needs { godot.Engine } {
+    this.as_object().property_can_revert(property)
+}
+
+pub fn Camera3D.property_get_revert<A: ?Discard + godot.Text>(this: godot.Camera3D, property: A) -> godot.Variant needs { godot.Engine } {
+    this.as_object().property_get_revert(property)
+}
+
+pub fn Camera3D.notification(this: godot.Camera3D, what: i64, reversed: bool = false) needs { godot.Engine } {
+    this.as_object().notification(what, reversed)
+}
+
+pub fn Camera3D.to_string(this: godot.Camera3D) -> godot.GString needs { godot.Engine } {
+    this.as_object().to_string()
+}
+
+pub fn Camera3D.get_instance_id(this: godot.Camera3D) -> i64 needs { godot.Engine } {
+    this.as_object().get_instance_id()
+}
+
+pub fn Camera3D.set_script<A: ?Discard + godot.Argument>(this: godot.Camera3D, script: A) needs { godot.Engine } {
+    this.as_object().set_script(script)
+}
+
+pub fn Camera3D.get_script(this: godot.Camera3D) -> godot.Variant needs { godot.Engine } {
+    this.as_object().get_script()
+}
+
+pub fn Camera3D.set_meta<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Camera3D, name: A, value: B) needs { godot.Engine } {
+    this.as_object().set_meta(name, value)
+}
+
+pub fn Camera3D.remove_meta<A: ?Discard + godot.Text>(this: godot.Camera3D, name: A) needs { godot.Engine } {
+    this.as_object().remove_meta(name)
+}
+
+pub fn Camera3D.get_meta<A: ?Discard + godot.Text>(this: godot.Camera3D, name: A, r#default: Option<view godot.Variant> = .None) -> godot.Variant needs { godot.Engine } {
+    this.as_object().get_meta(name, r#default)
+}
+
+pub fn Camera3D.has_meta<A: ?Discard + godot.Text>(this: godot.Camera3D, name: A) -> bool needs { godot.Engine } {
+    this.as_object().has_meta(name)
+}
+
+pub fn Camera3D.get_meta_list(this: godot.Camera3D) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_meta_list()
+}
+
+pub fn Camera3D.add_user_signal<A: ?Discard + godot.Text>(this: godot.Camera3D, signal: A, arguments: Option<view godot.Array> = .None) needs { godot.Engine } {
+    this.as_object().add_user_signal(signal, arguments)
+}
+
+pub fn Camera3D.has_user_signal<A: ?Discard + godot.Text>(this: godot.Camera3D, signal: A) -> bool needs { godot.Engine } {
+    this.as_object().has_user_signal(signal)
+}
+
+pub fn Camera3D.remove_user_signal<A: ?Discard + godot.Text>(this: godot.Camera3D, signal: A) needs { godot.Engine } {
+    this.as_object().remove_user_signal(signal)
+}
+
+pub fn Camera3D.emit_signal<A: ?Discard + godot.Argument>(this: godot.Camera3D, signal: A, extra_args: [godot.Arg]) -> godot.Error needs { godot.Engine } {
+    this.as_object().emit_signal(signal, extra_args)
+}
+
+pub fn Camera3D.call<A: ?Discard + godot.Argument>(this: godot.Camera3D, method: A, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    this.as_object().call(method, extra_args)
+}
+
+pub fn Camera3D.call_deferred<A: ?Discard + godot.Argument>(this: godot.Camera3D, method: A, extra_args: [godot.Arg]) -> godot.Variant needs { godot.Engine } {
+    this.as_object().call_deferred(method, extra_args)
+}
+
+pub fn Camera3D.set_deferred<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.Camera3D, property: A, value: B) needs { godot.Engine } {
+    this.as_object().set_deferred(property, value)
+}
+
+pub fn Camera3D.callv<A: ?Discard + godot.Text>(this: godot.Camera3D, method: A, arg_array: godot.Array) -> godot.Variant needs { godot.Engine } {
+    this.as_object().callv(method, arg_array)
+}
+
+pub fn Camera3D.has_method<A: ?Discard + godot.Text>(this: godot.Camera3D, method: A) -> bool needs { godot.Engine } {
+    this.as_object().has_method(method)
+}
+
+pub fn Camera3D.get_method_argument_count<A: ?Discard + godot.Text>(this: godot.Camera3D, method: A) -> i64 needs { godot.Engine } {
+    this.as_object().get_method_argument_count(method)
+}
+
+pub fn Camera3D.has_signal<A: ?Discard + godot.Text>(this: godot.Camera3D, signal: A) -> bool needs { godot.Engine } {
+    this.as_object().has_signal(signal)
+}
+
+pub fn Camera3D.get_signal_list(this: godot.Camera3D) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_signal_list()
+}
+
+pub fn Camera3D.get_signal_connection_list<A: ?Discard + godot.Text>(this: godot.Camera3D, signal: A) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_signal_connection_list(signal)
+}
+
+pub fn Camera3D.get_incoming_connections(this: godot.Camera3D) -> godot.Array needs { godot.Engine } {
+    this.as_object().get_incoming_connections()
+}
+
+pub fn Camera3D.connect<A: ?Discard + godot.Text>(this: godot.Camera3D, signal: A, callable: godot.Callable, flags: i64 = 0) -> godot.Error needs { godot.Engine } {
+    this.as_object().connect(signal, callable, flags)
+}
+
+pub fn Camera3D.disconnect<A: ?Discard + godot.Text>(this: godot.Camera3D, signal: A, callable: godot.Callable) needs { godot.Engine } {
+    this.as_object().disconnect(signal, callable)
+}
+
+pub fn Camera3D.is_connected<A: ?Discard + godot.Text>(this: godot.Camera3D, signal: A, callable: godot.Callable) -> bool needs { godot.Engine } {
+    this.as_object().is_connected(signal, callable)
+}
+
+pub fn Camera3D.has_connections<A: ?Discard + godot.Text>(this: godot.Camera3D, signal: A) -> bool needs { godot.Engine } {
+    this.as_object().has_connections(signal)
+}
+
+pub fn Camera3D.set_block_signals(this: godot.Camera3D, enable: bool) needs { godot.Engine } {
+    this.as_object().set_block_signals(enable)
+}
+
+pub fn Camera3D.is_blocking_signals(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_object().is_blocking_signals()
+}
+
+pub fn Camera3D.notify_property_list_changed(this: godot.Camera3D) needs { godot.Engine } {
+    this.as_object().notify_property_list_changed()
+}
+
+pub fn Camera3D.set_message_translation(this: godot.Camera3D, enable: bool) needs { godot.Engine } {
+    this.as_object().set_message_translation(enable)
+}
+
+pub fn Camera3D.can_translate_messages(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_object().can_translate_messages()
+}
+
+pub fn Camera3D.tr<A: ?Discard + godot.Text>(this: godot.Camera3D, message: A, context: str = "") -> godot.GString needs { godot.Engine } {
+    this.as_object().tr(message, context)
+}
+
+pub fn Camera3D.tr_n<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.Camera3D, message: A, plural_message: B, n: i64, context: str = "") -> godot.GString needs { godot.Engine } {
+    this.as_object().tr_n(message, plural_message, n, context)
+}
+
+pub fn Camera3D.get_translation_domain(this: godot.Camera3D) -> godot.StringName needs { godot.Engine } {
+    this.as_object().get_translation_domain()
+}
+
+pub fn Camera3D.set_translation_domain<A: ?Discard + godot.Text>(this: godot.Camera3D, domain: A) needs { godot.Engine } {
+    this.as_object().set_translation_domain(domain)
+}
+
+pub fn Camera3D.is_queued_for_deletion(this: godot.Camera3D) -> bool needs { godot.Engine } {
+    this.as_object().is_queued_for_deletion()
+}
+
+pub fn Camera3D.cancel_free(this: godot.Camera3D) needs { godot.Engine } {
+    this.as_object().cancel_free()
+}

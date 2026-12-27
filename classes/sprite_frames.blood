@@ -1,0 +1,240 @@
+namespace godot
+
+pub linear struct SpriteFrames { priv parent: godot.Resource }
+
+impl godot.EngineObject for SpriteFrames {
+    fn class_slot() -> u32 { 781 }
+    fn class_name() -> str { "SpriteFrames" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> SpriteFrames { godot.SpriteFrames { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for SpriteFrames {
+    fn object_address(this: SpriteFrames) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsSpriteFrames {}
+
+impl IsSpriteFrames for godot.Null {}
+
+impl IsSpriteFrames for SpriteFrames {}
+impl IsResource for SpriteFrames {}
+
+pub fn SpriteFrames.as_resource(this: godot.SpriteFrames) -> view godot.Resource { this.parent }
+
+pub fn SpriteFrames.as_ref_counted(this: godot.SpriteFrames) -> view godot.RefCounted { this.parent.parent }
+
+pub fn SpriteFrames.as_object(this: godot.SpriteFrames) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn SpriteFrames.is_null(this: godot.SpriteFrames) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn SpriteFrames.cast<T: ?Discard + godot.EngineObject>(this: godot.SpriteFrames) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn SpriteFrames.new() -> godot.SpriteFrames needs { godot.Engine } {
+    godot.SpriteFrames.from_address(godot.Classes.create("SpriteFrames"))
+}
+
+pub fn SpriteFrames.retain(this: godot.SpriteFrames) -> godot.SpriteFrames needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.SpriteFrames.from_address(this.parent.parent.pointer)
+}
+
+pub fn SpriteFrames.release(move this: godot.SpriteFrames) needs { godot.Engine } {
+    let SpriteFrames { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct SpriteFrames.LoopMode { pub value: i64 }
+
+pub const SpriteFrames.LOOP_NONE: godot.SpriteFrames.LoopMode = godot.SpriteFrames.LoopMode { value: 0 }
+pub const SpriteFrames.LOOP_LINEAR: godot.SpriteFrames.LoopMode = godot.SpriteFrames.LoopMode { value: 1 }
+pub const SpriteFrames.LOOP_PINGPONG: godot.SpriteFrames.LoopMode = godot.SpriteFrames.LoopMode { value: 2 }
+
+pub fn SpriteFrames.add_animation<A: ?Discard + godot.Text>(this: godot.SpriteFrames, anim: A) needs { godot.Engine } {
+    let anim_held = godot.Passed.text(21, anim)
+    defer godot.Passed.drop(move anim_held)
+    let engine_args: [u64; 1] = [anim_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12363, "SpriteFrames", "add_animation", 3304788590, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SpriteFrames.has_animation<A: ?Discard + godot.Text>(this: godot.SpriteFrames, anim: A) -> bool needs { godot.Engine } {
+    let anim_held = godot.Passed.text(21, anim)
+    defer godot.Passed.drop(move anim_held)
+    let engine_args: [u64; 1] = [anim_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12364, "SpriteFrames", "has_animation", 2619796661, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn SpriteFrames.duplicate_animation<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.SpriteFrames, anim_from: A, anim_to: B) needs { godot.Engine } {
+    let anim_from_held = godot.Passed.text(21, anim_from)
+    defer godot.Passed.drop(move anim_from_held)
+    let anim_to_held = godot.Passed.text(21, anim_to)
+    defer godot.Passed.drop(move anim_to_held)
+    let engine_args: [u64; 2] = [anim_from_held.word(0), anim_to_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12365, "SpriteFrames", "duplicate_animation", 3740211285, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SpriteFrames.remove_animation<A: ?Discard + godot.Text>(this: godot.SpriteFrames, anim: A) needs { godot.Engine } {
+    let anim_held = godot.Passed.text(21, anim)
+    defer godot.Passed.drop(move anim_held)
+    let engine_args: [u64; 1] = [anim_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12366, "SpriteFrames", "remove_animation", 3304788590, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SpriteFrames.rename_animation<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.SpriteFrames, anim: A, newname: B) needs { godot.Engine } {
+    let anim_held = godot.Passed.text(21, anim)
+    defer godot.Passed.drop(move anim_held)
+    let newname_held = godot.Passed.text(21, newname)
+    defer godot.Passed.drop(move newname_held)
+    let engine_args: [u64; 2] = [anim_held.word(0), newname_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12367, "SpriteFrames", "rename_animation", 3740211285, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SpriteFrames.get_animation_names(this: godot.SpriteFrames) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(12368, "SpriteFrames", "get_animation_names", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn SpriteFrames.set_animation_speed<A: ?Discard + godot.Text>(this: godot.SpriteFrames, anim: A, fps: f64) needs { godot.Engine } {
+    let anim_held = godot.Passed.text(21, anim)
+    defer godot.Passed.drop(move anim_held)
+    let engine_args: [u64; 2] = [anim_held.word(0), fps.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12369, "SpriteFrames", "set_animation_speed", 4135858297, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SpriteFrames.get_animation_speed<A: ?Discard + godot.Text>(this: godot.SpriteFrames, anim: A) -> f64 needs { godot.Engine } {
+    let anim_held = godot.Passed.text(21, anim)
+    defer godot.Passed.drop(move anim_held)
+    let engine_args: [u64; 1] = [anim_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12370, "SpriteFrames", "get_animation_speed", 2349060816, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn SpriteFrames.set_animation_loop<A: ?Discard + godot.Text>(this: godot.SpriteFrames, anim: A, r#loop: bool) needs { godot.Engine } {
+    let anim_held = godot.Passed.text(21, anim)
+    defer godot.Passed.drop(move anim_held)
+    let engine_args: [u64; 2] = [anim_held.word(0), if r#loop { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12371, "SpriteFrames", "set_animation_loop", 2524380260, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SpriteFrames.get_animation_loop<A: ?Discard + godot.Text>(this: godot.SpriteFrames, anim: A) -> bool needs { godot.Engine } {
+    let anim_held = godot.Passed.text(21, anim)
+    defer godot.Passed.drop(move anim_held)
+    let engine_args: [u64; 1] = [anim_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12372, "SpriteFrames", "get_animation_loop", 2619796661, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn SpriteFrames.set_animation_loop_mode<A: ?Discard + godot.Text>(this: godot.SpriteFrames, anim: A, loop_mode: godot.SpriteFrames.LoopMode) needs { godot.Engine } {
+    let anim_held = godot.Passed.text(21, anim)
+    defer godot.Passed.drop(move anim_held)
+    let engine_args: [u64; 2] = [anim_held.word(0), loop_mode.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12373, "SpriteFrames", "set_animation_loop_mode", 918068248, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SpriteFrames.get_animation_loop_mode<A: ?Discard + godot.Text>(this: godot.SpriteFrames, anim: A) -> godot.SpriteFrames.LoopMode needs { godot.Engine } {
+    let anim_held = godot.Passed.text(21, anim)
+    defer godot.Passed.drop(move anim_held)
+    let engine_args: [u64; 1] = [anim_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12374, "SpriteFrames", "get_animation_loop_mode", 3606360228, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.SpriteFrames.LoopMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn SpriteFrames.add_frame<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.SpriteFrames, anim: A, texture: B, duration: f64 = 1.0, at_position: i64 = -1) needs { godot.Engine } {
+    let anim_held = godot.Passed.text(21, anim)
+    defer godot.Passed.drop(move anim_held)
+    let engine_args: [u64; 4] = [anim_held.word(0), texture.object_address(), duration.to_bits(), at_position.to_u64()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12375, "SpriteFrames", "add_frame", 1351332740, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SpriteFrames.set_frame<A: ?Discard + godot.Text, C: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.SpriteFrames, anim: A, idx: i64, texture: C, duration: f64 = 1.0) needs { godot.Engine } {
+    let anim_held = godot.Passed.text(21, anim)
+    defer godot.Passed.drop(move anim_held)
+    let engine_args: [u64; 4] = [anim_held.word(0), idx.to_u64(), texture.object_address(), duration.to_bits()]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12376, "SpriteFrames", "set_frame", 56804795, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SpriteFrames.remove_frame<A: ?Discard + godot.Text>(this: godot.SpriteFrames, anim: A, idx: i64) needs { godot.Engine } {
+    let anim_held = godot.Passed.text(21, anim)
+    defer godot.Passed.drop(move anim_held)
+    let engine_args: [u64; 2] = [anim_held.word(0), idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12377, "SpriteFrames", "remove_frame", 2415702435, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SpriteFrames.get_frame_count<A: ?Discard + godot.Text>(this: godot.SpriteFrames, anim: A) -> i64 needs { godot.Engine } {
+    let anim_held = godot.Passed.text(21, anim)
+    defer godot.Passed.drop(move anim_held)
+    let engine_args: [u64; 1] = [anim_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12378, "SpriteFrames", "get_frame_count", 2458036349, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn SpriteFrames.get_frame_texture<A: ?Discard + godot.Text>(this: godot.SpriteFrames, anim: A, idx: i64) -> godot.Texture2D needs { godot.Engine } {
+    let anim_held = godot.Passed.text(21, anim)
+    defer godot.Passed.drop(move anim_held)
+    let engine_args: [u64; 2] = [anim_held.word(0), idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12379, "SpriteFrames", "get_frame_texture", 2900517879, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Texture2D.from_address(engine_ret[0])
+}
+
+pub fn SpriteFrames.get_frame_duration<A: ?Discard + godot.Text>(this: godot.SpriteFrames, anim: A, idx: i64) -> f64 needs { godot.Engine } {
+    let anim_held = godot.Passed.text(21, anim)
+    defer godot.Passed.drop(move anim_held)
+    let engine_args: [u64; 2] = [anim_held.word(0), idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12380, "SpriteFrames", "get_frame_duration", 1129309260, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn SpriteFrames.clear<A: ?Discard + godot.Text>(this: godot.SpriteFrames, anim: A) needs { godot.Engine } {
+    let anim_held = godot.Passed.text(21, anim)
+    defer godot.Passed.drop(move anim_held)
+    let engine_args: [u64; 1] = [anim_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12381, "SpriteFrames", "clear", 3304788590, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SpriteFrames.clear_all(this: godot.SpriteFrames) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12382, "SpriteFrames", "clear_all", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

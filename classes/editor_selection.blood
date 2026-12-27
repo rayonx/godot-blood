@@ -1,0 +1,74 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct EditorSelection { priv pointer: u64 }
+
+impl godot.EngineObject for EditorSelection {
+    fn class_slot() -> u32 { 259 }
+    fn class_name() -> str { "EditorSelection" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> EditorSelection { godot.EditorSelection { pointer: address } }
+}
+
+impl godot.Handle for EditorSelection {
+    fn object_address(this: EditorSelection) -> u64 { this.pointer }
+}
+
+pub fn EditorSelection.as_object(this: godot.EditorSelection) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn EditorSelection.is_null(this: godot.EditorSelection) -> bool { this.pointer == 0 }
+
+pub fn EditorSelection.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorSelection) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorSelection.new() -> godot.EditorSelection needs { godot.Engine } {
+    godot.EditorSelection.from_address(godot.Classes.create("EditorSelection"))
+}
+
+pub fn EditorSelection.free(this: godot.EditorSelection) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn EditorSelection.clear(this: godot.EditorSelection) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3911, "EditorSelection", "clear", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorSelection.add_node<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.EditorSelection, node: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [node.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3912, "EditorSelection", "add_node", 1078189570, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorSelection.remove_node<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.EditorSelection, node: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [node.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3913, "EditorSelection", "remove_node", 1078189570, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorSelection.get_selected_nodes(this: godot.EditorSelection) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3914, "EditorSelection", "get_selected_nodes", 2915620761, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn EditorSelection.get_top_selected_nodes(this: godot.EditorSelection) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3915, "EditorSelection", "get_top_selected_nodes", 2915620761, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn EditorSelection.get_transformable_selected_nodes(this: godot.EditorSelection) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3916, "EditorSelection", "get_transformable_selected_nodes", 2915620761, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}

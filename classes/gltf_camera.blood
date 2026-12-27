@@ -1,0 +1,148 @@
+namespace godot
+
+pub linear struct GLTFCamera { priv parent: godot.Resource }
+
+impl godot.EngineObject for GLTFCamera {
+    fn class_slot() -> u32 { 300 }
+    fn class_name() -> str { "GLTFCamera" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> GLTFCamera { godot.GLTFCamera { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for GLTFCamera {
+    fn object_address(this: GLTFCamera) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsResource for GLTFCamera {}
+
+pub fn GLTFCamera.as_resource(this: godot.GLTFCamera) -> view godot.Resource { this.parent }
+
+pub fn GLTFCamera.as_ref_counted(this: godot.GLTFCamera) -> view godot.RefCounted { this.parent.parent }
+
+pub fn GLTFCamera.as_object(this: godot.GLTFCamera) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn GLTFCamera.is_null(this: godot.GLTFCamera) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn GLTFCamera.cast<T: ?Discard + godot.EngineObject>(this: godot.GLTFCamera) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn GLTFCamera.new() -> godot.GLTFCamera needs { godot.Engine } {
+    godot.GLTFCamera.from_address(godot.Classes.create("GLTFCamera"))
+}
+
+pub fn GLTFCamera.retain(this: godot.GLTFCamera) -> godot.GLTFCamera needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.GLTFCamera.from_address(this.parent.parent.pointer)
+}
+
+pub fn GLTFCamera.release(move this: godot.GLTFCamera) needs { godot.Engine } {
+    let GLTFCamera { parent } = move this
+    parent.release()
+}
+
+pub fn GLTFCamera.from_node<A: ?Discard + godot.Handle + godot.IsCamera3D>(camera_node: A) -> godot.GLTFCamera needs { godot.Engine } {
+    let engine_args: [u64; 1] = [camera_node.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(4717, "GLTFCamera", "from_node", 237784, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.GLTFCamera.from_address(engine_ret[0])
+}
+
+pub fn GLTFCamera.to_node(this: godot.GLTFCamera) -> godot.Camera3D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4718, "GLTFCamera", "to_node", 2285090890, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Camera3D.from_address(engine_ret[0])
+}
+
+pub fn GLTFCamera.from_dictionary(dictionary: godot.Dictionary) -> godot.GLTFCamera needs { godot.Engine } {
+    let dictionary_words = dictionary.raw_words()
+    let engine_args: [u64; 1] = [dictionary_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(4719, "GLTFCamera", "from_dictionary", 2495512509, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.GLTFCamera.from_address(engine_ret[0])
+}
+
+pub fn GLTFCamera.to_dictionary(this: godot.GLTFCamera) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4720, "GLTFCamera", "to_dictionary", 3102165223, this.parent.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn GLTFCamera.get_perspective(this: godot.GLTFCamera) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4721, "GLTFCamera", "get_perspective", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GLTFCamera.set_perspective(this: godot.GLTFCamera, perspective: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if perspective { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4722, "GLTFCamera", "set_perspective", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GLTFCamera.get_fov(this: godot.GLTFCamera) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4723, "GLTFCamera", "get_fov", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn GLTFCamera.set_fov(this: godot.GLTFCamera, fov: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [fov.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4724, "GLTFCamera", "set_fov", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GLTFCamera.get_size_mag(this: godot.GLTFCamera) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4725, "GLTFCamera", "get_size_mag", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn GLTFCamera.set_size_mag(this: godot.GLTFCamera, size_mag: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [size_mag.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4726, "GLTFCamera", "set_size_mag", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GLTFCamera.get_depth_far(this: godot.GLTFCamera) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4727, "GLTFCamera", "get_depth_far", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn GLTFCamera.set_depth_far(this: godot.GLTFCamera, zdepth_far: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [zdepth_far.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4728, "GLTFCamera", "set_depth_far", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GLTFCamera.get_depth_near(this: godot.GLTFCamera) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4729, "GLTFCamera", "get_depth_near", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn GLTFCamera.set_depth_near(this: godot.GLTFCamera, zdepth_near: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [zdepth_near.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4730, "GLTFCamera", "set_depth_near", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

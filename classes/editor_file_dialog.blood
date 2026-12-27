@@ -1,0 +1,68 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct EditorFileDialog { priv pointer: u64 }
+
+impl godot.EngineObject for EditorFileDialog {
+    fn class_slot() -> u32 { 232 }
+    fn class_name() -> str { "EditorFileDialog" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> EditorFileDialog { godot.EditorFileDialog { pointer: address } }
+}
+
+impl godot.Handle for EditorFileDialog {
+    fn object_address(this: EditorFileDialog) -> u64 { this.pointer }
+}
+
+impl IsWindow for EditorFileDialog {}
+impl IsNode for EditorFileDialog {}
+
+pub fn EditorFileDialog.as_file_dialog(this: godot.EditorFileDialog) -> godot.FileDialog { godot.FileDialog.from_address(this.pointer) }
+
+pub fn EditorFileDialog.as_confirmation_dialog(this: godot.EditorFileDialog) -> godot.ConfirmationDialog { godot.ConfirmationDialog.from_address(this.pointer) }
+
+pub fn EditorFileDialog.as_accept_dialog(this: godot.EditorFileDialog) -> godot.AcceptDialog { godot.AcceptDialog.from_address(this.pointer) }
+
+pub fn EditorFileDialog.as_window(this: godot.EditorFileDialog) -> godot.Window { godot.Window.from_address(this.pointer) }
+
+pub fn EditorFileDialog.as_viewport(this: godot.EditorFileDialog) -> godot.Viewport { godot.Viewport.from_address(this.pointer) }
+
+pub fn EditorFileDialog.as_node(this: godot.EditorFileDialog) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn EditorFileDialog.as_object(this: godot.EditorFileDialog) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn EditorFileDialog.is_null(this: godot.EditorFileDialog) -> bool { this.pointer == 0 }
+
+pub fn EditorFileDialog.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorFileDialog) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorFileDialog.new() -> godot.EditorFileDialog needs { godot.Engine } {
+    godot.EditorFileDialog.from_address(godot.Classes.create("EditorFileDialog"))
+}
+
+pub fn EditorFileDialog.free(this: godot.EditorFileDialog) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn EditorFileDialog.add_side_menu<A: ?Discard + godot.Handle + godot.IsControl>(this: godot.EditorFileDialog, menu: A, title: str = "") needs { godot.Engine } {
+    let title_held = godot.Passed.text(4, title)
+    defer godot.Passed.drop(move title_held)
+    let engine_args: [u64; 2] = [menu.object_address(), title_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3663, "EditorFileDialog", "add_side_menu", 402368861, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorFileDialog.set_disable_overwrite_warning(this: godot.EditorFileDialog, disable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if disable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3664, "EditorFileDialog", "set_disable_overwrite_warning", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorFileDialog.is_overwrite_warning_disabled(this: godot.EditorFileDialog) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3665, "EditorFileDialog", "is_overwrite_warning_disabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

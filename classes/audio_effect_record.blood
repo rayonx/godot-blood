@@ -1,0 +1,81 @@
+namespace godot
+
+pub linear struct AudioEffectRecord { priv parent: godot.AudioEffect }
+
+impl godot.EngineObject for AudioEffectRecord {
+    fn class_slot() -> u32 { 71 }
+    fn class_name() -> str { "AudioEffectRecord" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioEffectRecord { godot.AudioEffectRecord { parent: godot.AudioEffect { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for AudioEffectRecord {
+    fn object_address(this: AudioEffectRecord) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsAudioEffect for AudioEffectRecord {}
+impl IsResource for AudioEffectRecord {}
+
+pub fn AudioEffectRecord.as_audio_effect(this: godot.AudioEffectRecord) -> view godot.AudioEffect { this.parent }
+
+pub fn AudioEffectRecord.as_resource(this: godot.AudioEffectRecord) -> view godot.Resource { this.parent.parent }
+
+pub fn AudioEffectRecord.as_ref_counted(this: godot.AudioEffectRecord) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn AudioEffectRecord.as_object(this: godot.AudioEffectRecord) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn AudioEffectRecord.is_null(this: godot.AudioEffectRecord) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn AudioEffectRecord.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioEffectRecord) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioEffectRecord.new() -> godot.AudioEffectRecord needs { godot.Engine } {
+    godot.AudioEffectRecord.from_address(godot.Classes.create("AudioEffectRecord"))
+}
+
+pub fn AudioEffectRecord.retain(this: godot.AudioEffectRecord) -> godot.AudioEffectRecord needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.AudioEffectRecord.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn AudioEffectRecord.release(move this: godot.AudioEffectRecord) needs { godot.Engine } {
+    let AudioEffectRecord { parent } = move this
+    parent.release()
+}
+
+pub fn AudioEffectRecord.set_recording_active(this: godot.AudioEffectRecord, record: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if record { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(911, "AudioEffectRecord", "set_recording_active", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioEffectRecord.is_recording_active(this: godot.AudioEffectRecord) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(912, "AudioEffectRecord", "is_recording_active", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AudioEffectRecord.set_format(this: godot.AudioEffectRecord, format: godot.AudioStreamWAV.Format) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [format.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(913, "AudioEffectRecord", "set_format", 60648488, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioEffectRecord.get_format(this: godot.AudioEffectRecord) -> godot.AudioStreamWAV.Format needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(914, "AudioEffectRecord", "get_format", 3151724922, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.AudioStreamWAV.Format { value: engine_ret[0].to_i64() }
+}
+
+pub fn AudioEffectRecord.get_recording(this: godot.AudioEffectRecord) -> godot.AudioStreamWAV needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(915, "AudioEffectRecord", "get_recording", 2964110865, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.AudioStreamWAV.from_address(engine_ret[0])
+}

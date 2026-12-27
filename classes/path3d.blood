@@ -1,0 +1,66 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct Path3D { priv pointer: u64 }
+
+impl godot.EngineObject for Path3D {
+    fn class_slot() -> u32 { 574 }
+    fn class_name() -> str { "Path3D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> Path3D { godot.Path3D { pointer: address } }
+}
+
+impl godot.Handle for Path3D {
+    fn object_address(this: Path3D) -> u64 { this.pointer }
+}
+
+impl IsNode for Path3D {}
+
+pub fn Path3D.as_node3d(this: godot.Path3D) -> godot.Node3D { godot.Node3D.from_address(this.pointer) }
+
+pub fn Path3D.as_node(this: godot.Path3D) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn Path3D.as_object(this: godot.Path3D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn Path3D.is_null(this: godot.Path3D) -> bool { this.pointer == 0 }
+
+pub fn Path3D.cast<T: ?Discard + godot.EngineObject>(this: godot.Path3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Path3D.new() -> godot.Path3D needs { godot.Engine } {
+    godot.Path3D.from_address(godot.Classes.create("Path3D"))
+}
+
+pub fn Path3D.free(this: godot.Path3D) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn Path3D.set_curve<A: ?Discard + godot.Handle + godot.IsCurve3D>(this: godot.Path3D, curve: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [curve.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8952, "Path3D", "set_curve", 408955118, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Path3D.get_curve(this: godot.Path3D) -> godot.Curve3D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8953, "Path3D", "get_curve", 4244715212, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Curve3D.from_address(engine_ret[0])
+}
+
+pub fn Path3D.set_debug_custom_color(this: godot.Path3D, debug_custom_color: godot.Color) needs { godot.Engine } {
+    let debug_custom_color_words = debug_custom_color.raw_words()
+    let engine_args: [u64; 2] = [debug_custom_color_words[0], debug_custom_color_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8954, "Path3D", "set_debug_custom_color", 2920490490, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Path3D.get_debug_custom_color(this: godot.Path3D) -> godot.Color needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(8955, "Path3D", "get_debug_custom_color", 3444240500, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    godot.Color.from_raw_words(engine_ret)
+}

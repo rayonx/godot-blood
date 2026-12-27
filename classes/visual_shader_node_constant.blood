@@ -1,0 +1,39 @@
+namespace godot
+
+pub linear struct VisualShaderNodeConstant { priv parent: godot.VisualShaderNode }
+
+impl godot.EngineObject for VisualShaderNodeConstant {
+    fn class_slot() -> u32 { 895 }
+    fn class_name() -> str { "VisualShaderNodeConstant" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> VisualShaderNodeConstant { godot.VisualShaderNodeConstant { parent: godot.VisualShaderNode { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for VisualShaderNodeConstant {
+    fn object_address(this: VisualShaderNodeConstant) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsVisualShaderNode for VisualShaderNodeConstant {}
+impl IsResource for VisualShaderNodeConstant {}
+
+pub fn VisualShaderNodeConstant.as_visual_shader_node(this: godot.VisualShaderNodeConstant) -> view godot.VisualShaderNode { this.parent }
+
+pub fn VisualShaderNodeConstant.as_resource(this: godot.VisualShaderNodeConstant) -> view godot.Resource { this.parent.parent }
+
+pub fn VisualShaderNodeConstant.as_ref_counted(this: godot.VisualShaderNodeConstant) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn VisualShaderNodeConstant.as_object(this: godot.VisualShaderNodeConstant) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn VisualShaderNodeConstant.is_null(this: godot.VisualShaderNodeConstant) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn VisualShaderNodeConstant.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeConstant) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn VisualShaderNodeConstant.retain(this: godot.VisualShaderNodeConstant) -> godot.VisualShaderNodeConstant needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.VisualShaderNodeConstant.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn VisualShaderNodeConstant.release(move this: godot.VisualShaderNodeConstant) needs { godot.Engine } {
+    let VisualShaderNodeConstant { parent } = move this
+    parent.release()
+}

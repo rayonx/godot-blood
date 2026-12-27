@@ -1,0 +1,89 @@
+namespace godot
+
+pub linear struct RDUniform { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for RDUniform {
+    fn class_slot() -> u32 { 656 }
+    fn class_name() -> str { "RDUniform" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> RDUniform { godot.RDUniform { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for RDUniform {
+    fn object_address(this: RDUniform) -> u64 { this.parent.pointer }
+}
+
+pub fn RDUniform.as_ref_counted(this: godot.RDUniform) -> view godot.RefCounted { this.parent }
+
+pub fn RDUniform.as_object(this: godot.RDUniform) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn RDUniform.is_null(this: godot.RDUniform) -> bool { this.parent.pointer == 0 }
+
+pub fn RDUniform.cast<T: ?Discard + godot.EngineObject>(this: godot.RDUniform) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn RDUniform.new() -> godot.RDUniform needs { godot.Engine } {
+    godot.RDUniform.from_address(godot.Classes.create("RDUniform"))
+}
+
+pub fn RDUniform.retain(this: godot.RDUniform) -> godot.RDUniform needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.RDUniform.from_address(this.parent.pointer)
+}
+
+pub fn RDUniform.release(move this: godot.RDUniform) needs { godot.Engine } {
+    let RDUniform { parent } = move this
+    parent.release()
+}
+
+pub fn RDUniform.set_uniform_type(this: godot.RDUniform, p_member: godot.RenderingDevice.UniformType) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [p_member.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10187, "RDUniform", "set_uniform_type", 1664894931, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RDUniform.get_uniform_type(this: godot.RDUniform) -> godot.RenderingDevice.UniformType needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10188, "RDUniform", "get_uniform_type", 475470040, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.RenderingDevice.UniformType { value: engine_ret[0].to_i64() }
+}
+
+pub fn RDUniform.set_binding(this: godot.RDUniform, p_member: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [p_member.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10189, "RDUniform", "set_binding", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RDUniform.get_binding(this: godot.RDUniform) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10190, "RDUniform", "get_binding", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn RDUniform.add_id(this: godot.RDUniform, id: godot.RID) needs { godot.Engine } {
+    let id_words = id.raw_words()
+    let engine_args: [u64; 1] = [id_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10191, "RDUniform", "add_id", 2722037293, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RDUniform.clear_ids(this: godot.RDUniform) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10192, "RDUniform", "clear_ids", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn RDUniform.get_ids(this: godot.RDUniform) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10193, "RDUniform", "get_ids", 3995934104, this.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}

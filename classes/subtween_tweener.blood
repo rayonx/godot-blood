@@ -1,0 +1,46 @@
+namespace godot
+
+pub linear struct SubtweenTweener { priv parent: godot.Tweener }
+
+impl godot.EngineObject for SubtweenTweener {
+    fn class_slot() -> u32 { 801 }
+    fn class_name() -> str { "SubtweenTweener" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> SubtweenTweener { godot.SubtweenTweener { parent: godot.Tweener { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for SubtweenTweener {
+    fn object_address(this: SubtweenTweener) -> u64 { this.parent.parent.pointer }
+}
+
+pub fn SubtweenTweener.as_tweener(this: godot.SubtweenTweener) -> view godot.Tweener { this.parent }
+
+pub fn SubtweenTweener.as_ref_counted(this: godot.SubtweenTweener) -> view godot.RefCounted { this.parent.parent }
+
+pub fn SubtweenTweener.as_object(this: godot.SubtweenTweener) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn SubtweenTweener.is_null(this: godot.SubtweenTweener) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn SubtweenTweener.cast<T: ?Discard + godot.EngineObject>(this: godot.SubtweenTweener) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn SubtweenTweener.new() -> godot.SubtweenTweener needs { godot.Engine } {
+    godot.SubtweenTweener.from_address(godot.Classes.create("SubtweenTweener"))
+}
+
+pub fn SubtweenTweener.retain(this: godot.SubtweenTweener) -> godot.SubtweenTweener needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.SubtweenTweener.from_address(this.parent.parent.pointer)
+}
+
+pub fn SubtweenTweener.release(move this: godot.SubtweenTweener) needs { godot.Engine } {
+    let SubtweenTweener { parent } = move this
+    parent.release()
+}
+
+pub fn SubtweenTweener.set_delay(this: godot.SubtweenTweener, delay: f64) -> godot.SubtweenTweener needs { godot.Engine } {
+    let engine_args: [u64; 1] = [delay.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12556, "SubtweenTweener", "set_delay", 449181780, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.SubtweenTweener.from_address(engine_ret[0])
+}

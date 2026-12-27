@@ -1,0 +1,612 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct EditorInterface { priv pointer: u64 }
+
+impl godot.EngineObject for EditorInterface {
+    fn class_slot() -> u32 { 239 }
+    fn class_name() -> str { "EditorInterface" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> EditorInterface { godot.EditorInterface { pointer: address } }
+}
+
+impl godot.Handle for EditorInterface {
+    fn object_address(this: EditorInterface) -> u64 { this.pointer }
+}
+
+pub fn EditorInterface.as_object(this: godot.EditorInterface) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn EditorInterface.is_null(this: godot.EditorInterface) -> bool { this.pointer == 0 }
+
+pub fn EditorInterface.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorInterface) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorInterface.singleton() -> godot.EditorInterface needs { godot.Engine } {
+    godot.EditorInterface.from_address(godot.Classes.singleton(239, "EditorInterface"))
+}
+
+pub fn EditorInterface.restart_editor(this: godot.EditorInterface, save: bool = true) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if save { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3702, "EditorInterface", "restart_editor", 3216645846, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.get_command_palette(this: godot.EditorInterface) -> godot.EditorCommandPalette needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3703, "EditorInterface", "get_command_palette", 2471163807, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.EditorCommandPalette.from_address(engine_ret[0])
+}
+
+pub fn EditorInterface.get_resource_filesystem(this: godot.EditorInterface) -> godot.EditorFileSystem needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3704, "EditorInterface", "get_resource_filesystem", 780151678, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.EditorFileSystem.from_address(engine_ret[0])
+}
+
+pub fn EditorInterface.get_editor_paths(this: godot.EditorInterface) -> godot.EditorPaths needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3705, "EditorInterface", "get_editor_paths", 1595760068, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.EditorPaths.from_address(engine_ret[0])
+}
+
+pub fn EditorInterface.get_resource_previewer(this: godot.EditorInterface) -> godot.EditorResourcePreview needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3706, "EditorInterface", "get_resource_previewer", 943486957, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.EditorResourcePreview.from_address(engine_ret[0])
+}
+
+pub fn EditorInterface.get_selection(this: godot.EditorInterface) -> godot.EditorSelection needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3707, "EditorInterface", "get_selection", 2690272531, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.EditorSelection.from_address(engine_ret[0])
+}
+
+pub fn EditorInterface.get_editor_settings(this: godot.EditorInterface) -> godot.EditorSettings needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3708, "EditorInterface", "get_editor_settings", 4086932459, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.EditorSettings.from_address(engine_ret[0])
+}
+
+pub fn EditorInterface.get_editor_toaster(this: godot.EditorInterface) -> godot.EditorToaster needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3709, "EditorInterface", "get_editor_toaster", 3612675797, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.EditorToaster.from_address(engine_ret[0])
+}
+
+pub fn EditorInterface.get_editor_undo_redo(this: godot.EditorInterface) -> godot.EditorUndoRedoManager needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3710, "EditorInterface", "get_editor_undo_redo", 3819628421, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.EditorUndoRedoManager.from_address(engine_ret[0])
+}
+
+pub fn EditorInterface.make_mesh_previews(this: godot.EditorInterface, meshes: godot.Array, preview_size: i64) -> godot.Array needs { godot.Engine } {
+    let meshes_words = meshes.raw_words()
+    let engine_args: [u64; 2] = [meshes_words[0], preview_size.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3711, "EditorInterface", "make_mesh_previews", 878078554, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn EditorInterface.set_plugin_enabled<A: ?Discard + godot.Text>(this: godot.EditorInterface, plugin: A, enabled: bool) needs { godot.Engine } {
+    let plugin_held = godot.Passed.text(4, plugin)
+    defer godot.Passed.drop(move plugin_held)
+    let engine_args: [u64; 2] = [plugin_held.word(0), if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3712, "EditorInterface", "set_plugin_enabled", 2678287736, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.is_plugin_enabled<A: ?Discard + godot.Text>(this: godot.EditorInterface, plugin: A) -> bool needs { godot.Engine } {
+    let plugin_held = godot.Passed.text(4, plugin)
+    defer godot.Passed.drop(move plugin_held)
+    let engine_args: [u64; 1] = [plugin_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3713, "EditorInterface", "is_plugin_enabled", 3927539163, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn EditorInterface.get_editor_theme(this: godot.EditorInterface) -> godot.Theme needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3714, "EditorInterface", "get_editor_theme", 3846893731, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Theme.from_address(engine_ret[0])
+}
+
+pub fn EditorInterface.get_base_control(this: godot.EditorInterface) -> godot.Control needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3715, "EditorInterface", "get_base_control", 2783021301, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Control.from_address(engine_ret[0])
+}
+
+pub fn EditorInterface.get_editor_main_screen(this: godot.EditorInterface) -> godot.VBoxContainer needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3716, "EditorInterface", "get_editor_main_screen", 1706218421, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.VBoxContainer.from_address(engine_ret[0])
+}
+
+pub fn EditorInterface.get_script_editor(this: godot.EditorInterface) -> godot.ScriptEditor needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3717, "EditorInterface", "get_script_editor", 90868003, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.ScriptEditor.from_address(engine_ret[0])
+}
+
+pub fn EditorInterface.get_editor_viewport_2d(this: godot.EditorInterface) -> godot.SubViewport needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3718, "EditorInterface", "get_editor_viewport_2d", 3750751911, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.SubViewport.from_address(engine_ret[0])
+}
+
+pub fn EditorInterface.get_editor_viewport_3d(this: godot.EditorInterface, idx: i64 = 0) -> godot.SubViewport needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3719, "EditorInterface", "get_editor_viewport_3d", 1970834490, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.SubViewport.from_address(engine_ret[0])
+}
+
+pub fn EditorInterface.set_main_screen_editor<A: ?Discard + godot.Text>(this: godot.EditorInterface, name: A) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3720, "EditorInterface", "set_main_screen_editor", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.set_distraction_free_mode(this: godot.EditorInterface, enter: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enter { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3721, "EditorInterface", "set_distraction_free_mode", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.is_distraction_free_mode_enabled(this: godot.EditorInterface) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3722, "EditorInterface", "is_distraction_free_mode_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn EditorInterface.is_multi_window_enabled(this: godot.EditorInterface) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3723, "EditorInterface", "is_multi_window_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn EditorInterface.get_editor_scale(this: godot.EditorInterface) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3724, "EditorInterface", "get_editor_scale", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn EditorInterface.get_editor_language(this: godot.EditorInterface) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3725, "EditorInterface", "get_editor_language", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn EditorInterface.is_node_3d_snap_enabled(this: godot.EditorInterface) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3726, "EditorInterface", "is_node_3d_snap_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn EditorInterface.get_node_3d_translate_snap(this: godot.EditorInterface) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3727, "EditorInterface", "get_node_3d_translate_snap", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn EditorInterface.get_node_3d_rotate_snap(this: godot.EditorInterface) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3728, "EditorInterface", "get_node_3d_rotate_snap", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn EditorInterface.get_node_3d_scale_snap(this: godot.EditorInterface) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3729, "EditorInterface", "get_node_3d_scale_snap", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn EditorInterface.popup_dialog<A: ?Discard + godot.Handle + godot.IsWindow>(this: godot.EditorInterface, dialog: A, rect: godot.Rect2i = godot.Rect2i { position: godot.Vector2i { x: 0, y: 0 }, size: godot.Vector2i { x: 0, y: 0 } }) needs { godot.Engine } {
+    let rect_words = rect.raw_words()
+    let engine_args: [u64; 3] = [dialog.object_address(), rect_words[0], rect_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3730, "EditorInterface", "popup_dialog", 2015770942, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.popup_dialog_centered<A: ?Discard + godot.Handle + godot.IsWindow>(this: godot.EditorInterface, dialog: A, minsize: godot.Vector2i = godot.Vector2i { x: 0, y: 0 }) needs { godot.Engine } {
+    let minsize_words = minsize.raw_words()
+    let engine_args: [u64; 2] = [dialog.object_address(), minsize_words[0]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3731, "EditorInterface", "popup_dialog_centered", 346557367, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.popup_dialog_centered_ratio<A: ?Discard + godot.Handle + godot.IsWindow>(this: godot.EditorInterface, dialog: A, ratio: f64 = 0.8) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [dialog.object_address(), ratio.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3732, "EditorInterface", "popup_dialog_centered_ratio", 2093669136, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.popup_dialog_centered_clamped<A: ?Discard + godot.Handle + godot.IsWindow>(this: godot.EditorInterface, dialog: A, minsize: godot.Vector2i = godot.Vector2i { x: 0, y: 0 }, fallback_ratio: f64 = 0.75) needs { godot.Engine } {
+    let minsize_words = minsize.raw_words()
+    let engine_args: [u64; 3] = [dialog.object_address(), minsize_words[0], fallback_ratio.to_bits()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3733, "EditorInterface", "popup_dialog_centered_clamped", 3763385571, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.get_current_feature_profile(this: godot.EditorInterface) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3734, "EditorInterface", "get_current_feature_profile", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn EditorInterface.set_current_feature_profile<A: ?Discard + godot.Text>(this: godot.EditorInterface, profile_name: A) needs { godot.Engine } {
+    let profile_name_held = godot.Passed.text(4, profile_name)
+    defer godot.Passed.drop(move profile_name_held)
+    let engine_args: [u64; 1] = [profile_name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3735, "EditorInterface", "set_current_feature_profile", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.popup_node_selector(this: godot.EditorInterface, callback: godot.Callable, valid_types: Option<view godot.Array> = .None, current_value: Option<view godot.Node> = .None) needs { godot.Engine } {
+    let callback_words = callback.raw_words()
+    let valid_types_held = godot.Passed.empty(28)
+    defer godot.Passed.drop(move valid_types_held)
+    let valid_types_words: [u64; 1] = if valid_types is .Some(given) { given.raw_words() } else { [valid_types_held.word(0)] }
+    let current_value_address: u64 = if current_value is .Some(given) { given.object_address() } else { 0 }
+    let engine_args: [u64; 4] = [callback_words[0], callback_words[1], valid_types_words[0], current_value_address]
+    let engine_offsets: [u32; 3] = [0, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3736, "EditorInterface", "popup_node_selector", 2444591477, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.popup_property_selector<A: ?Discard + godot.Handle>(this: godot.EditorInterface, object: A, callback: godot.Callable, type_filter: Option<view godot.PackedInt32Array> = .None, current_value: str = "") needs { godot.Engine } {
+    let callback_words = callback.raw_words()
+    let type_filter_words: [u64; 2] = if type_filter is .Some(given) { given.raw_words() } else { [0, 0] }
+    let current_value_held = godot.Passed.text(4, current_value)
+    defer godot.Passed.drop(move current_value_held)
+    let engine_args: [u64; 6] = [object.object_address(), callback_words[0], callback_words[1], type_filter_words[0], type_filter_words[1], current_value_held.word(0)]
+    let engine_offsets: [u32; 4] = [0, 1, 3, 5]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3737, "EditorInterface", "popup_property_selector", 2955609011, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.popup_method_selector<A: ?Discard + godot.Handle>(this: godot.EditorInterface, object: A, callback: godot.Callable, current_value: str = "") needs { godot.Engine } {
+    let callback_words = callback.raw_words()
+    let current_value_held = godot.Passed.text(4, current_value)
+    defer godot.Passed.drop(move current_value_held)
+    let engine_args: [u64; 4] = [object.object_address(), callback_words[0], callback_words[1], current_value_held.word(0)]
+    let engine_offsets: [u32; 3] = [0, 1, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3738, "EditorInterface", "popup_method_selector", 3585505226, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.popup_quick_open(this: godot.EditorInterface, callback: godot.Callable, base_types: Option<view godot.Array> = .None) needs { godot.Engine } {
+    let callback_words = callback.raw_words()
+    let base_types_held = godot.Passed.empty(28)
+    defer godot.Passed.drop(move base_types_held)
+    let base_types_words: [u64; 1] = if base_types is .Some(given) { given.raw_words() } else { [base_types_held.word(0)] }
+    let engine_args: [u64; 3] = [callback_words[0], callback_words[1], base_types_words[0]]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3739, "EditorInterface", "popup_quick_open", 2271411043, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.popup_create_dialog(this: godot.EditorInterface, callback: godot.Callable, base_type: str = "", current_type: str = "", dialog_title: str = "", type_blocklist: Option<view godot.Array> = .None) needs { godot.Engine } {
+    let callback_words = callback.raw_words()
+    let base_type_held = godot.Passed.text(21, base_type)
+    defer godot.Passed.drop(move base_type_held)
+    let current_type_held = godot.Passed.text(4, current_type)
+    defer godot.Passed.drop(move current_type_held)
+    let dialog_title_held = godot.Passed.text(4, dialog_title)
+    defer godot.Passed.drop(move dialog_title_held)
+    let type_blocklist_held = godot.Passed.empty(28)
+    defer godot.Passed.drop(move type_blocklist_held)
+    let type_blocklist_words: [u64; 1] = if type_blocklist is .Some(given) { given.raw_words() } else { [type_blocklist_held.word(0)] }
+    let engine_args: [u64; 6] = [callback_words[0], callback_words[1], base_type_held.word(0), current_type_held.word(0), dialog_title_held.word(0), type_blocklist_words[0]]
+    let engine_offsets: [u32; 5] = [0, 2, 3, 4, 5]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3740, "EditorInterface", "popup_create_dialog", 495277124, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.get_file_system_dock(this: godot.EditorInterface) -> godot.FileSystemDock needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3741, "EditorInterface", "get_file_system_dock", 3751012327, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.FileSystemDock.from_address(engine_ret[0])
+}
+
+pub fn EditorInterface.select_file<A: ?Discard + godot.Text>(this: godot.EditorInterface, file: A) needs { godot.Engine } {
+    let file_held = godot.Passed.text(4, file)
+    defer godot.Passed.drop(move file_held)
+    let engine_args: [u64; 1] = [file_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3742, "EditorInterface", "select_file", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.get_selected_paths(this: godot.EditorInterface) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(3743, "EditorInterface", "get_selected_paths", 1139954409, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn EditorInterface.get_current_path(this: godot.EditorInterface) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3744, "EditorInterface", "get_current_path", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn EditorInterface.get_current_directory(this: godot.EditorInterface) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3745, "EditorInterface", "get_current_directory", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn EditorInterface.get_inspector(this: godot.EditorInterface) -> godot.EditorInspector needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3746, "EditorInterface", "get_inspector", 3517113938, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.EditorInspector.from_address(engine_ret[0])
+}
+
+pub fn EditorInterface.inspect_object<A: ?Discard + godot.Handle>(this: godot.EditorInterface, object: A, for_property: str = "", inspector_only: bool = false) needs { godot.Engine } {
+    let for_property_held = godot.Passed.text(4, for_property)
+    defer godot.Passed.drop(move for_property_held)
+    let engine_args: [u64; 3] = [object.object_address(), for_property_held.word(0), if inspector_only { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3747, "EditorInterface", "inspect_object", 127962172, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.edit_resource<A: ?Discard + godot.Handle + godot.IsResource>(this: godot.EditorInterface, resource: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [resource.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3748, "EditorInterface", "edit_resource", 968641751, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.edit_node<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.EditorInterface, node: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [node.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3749, "EditorInterface", "edit_node", 1078189570, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.edit_script<A: ?Discard + godot.Handle + godot.IsScript>(this: godot.EditorInterface, script: A, line: i64 = -1, column: i64 = 0, grab_focus: bool = true) needs { godot.Engine } {
+    let engine_args: [u64; 4] = [script.object_address(), line.to_u64(), column.to_u64(), if grab_focus { 1 } else { 0 }]
+    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3750, "EditorInterface", "edit_script", 219829402, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.open_scene_from_path<A: ?Discard + godot.Text>(this: godot.EditorInterface, scene_filepath: A, set_inherited: bool = false) needs { godot.Engine } {
+    let scene_filepath_held = godot.Passed.text(4, scene_filepath)
+    defer godot.Passed.drop(move scene_filepath_held)
+    let engine_args: [u64; 2] = [scene_filepath_held.word(0), if set_inherited { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3751, "EditorInterface", "open_scene_from_path", 1168363258, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.reload_scene_from_path<A: ?Discard + godot.Text>(this: godot.EditorInterface, scene_filepath: A) needs { godot.Engine } {
+    let scene_filepath_held = godot.Passed.text(4, scene_filepath)
+    defer godot.Passed.drop(move scene_filepath_held)
+    let engine_args: [u64; 1] = [scene_filepath_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3752, "EditorInterface", "reload_scene_from_path", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.set_object_edited<A: ?Discard + godot.Handle>(this: godot.EditorInterface, object: A, edited: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [object.object_address(), if edited { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3753, "EditorInterface", "set_object_edited", 1462101905, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.is_object_edited<A: ?Discard + godot.Handle>(this: godot.EditorInterface, object: A) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [object.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3754, "EditorInterface", "is_object_edited", 397768994, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn EditorInterface.get_open_scenes(this: godot.EditorInterface) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(3755, "EditorInterface", "get_open_scenes", 1139954409, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn EditorInterface.get_unsaved_scenes(this: godot.EditorInterface) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(3756, "EditorInterface", "get_unsaved_scenes", 1139954409, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn EditorInterface.get_open_scene_roots(this: godot.EditorInterface) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3757, "EditorInterface", "get_open_scene_roots", 3995934104, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn EditorInterface.get_edited_scene_root(this: godot.EditorInterface) -> godot.Node needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3758, "EditorInterface", "get_edited_scene_root", 3160264692, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Node.from_address(engine_ret[0])
+}
+
+pub fn EditorInterface.add_root_node<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.EditorInterface, node: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [node.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3759, "EditorInterface", "add_root_node", 1078189570, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.save_scene(this: godot.EditorInterface) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3760, "EditorInterface", "save_scene", 166280745, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn EditorInterface.save_scene_as<A: ?Discard + godot.Text>(this: godot.EditorInterface, path: A, with_preview: bool = true) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 2] = [path_held.word(0), if with_preview { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3761, "EditorInterface", "save_scene_as", 3647332257, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.save_all_scenes(this: godot.EditorInterface) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3762, "EditorInterface", "save_all_scenes", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.close_scene(this: godot.EditorInterface) -> godot.Error needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3763, "EditorInterface", "close_scene", 166280745, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Error { value: engine_ret[0].to_i64() }
+}
+
+pub fn EditorInterface.mark_scene_as_unsaved(this: godot.EditorInterface) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3764, "EditorInterface", "mark_scene_as_unsaved", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.play_main_scene(this: godot.EditorInterface) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3765, "EditorInterface", "play_main_scene", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.play_current_scene(this: godot.EditorInterface) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3766, "EditorInterface", "play_current_scene", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.play_custom_scene<A: ?Discard + godot.Text>(this: godot.EditorInterface, scene_filepath: A) needs { godot.Engine } {
+    let scene_filepath_held = godot.Passed.text(4, scene_filepath)
+    defer godot.Passed.drop(move scene_filepath_held)
+    let engine_args: [u64; 1] = [scene_filepath_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3767, "EditorInterface", "play_custom_scene", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.stop_playing_scene(this: godot.EditorInterface) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3768, "EditorInterface", "stop_playing_scene", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.is_playing_scene(this: godot.EditorInterface) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3769, "EditorInterface", "is_playing_scene", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn EditorInterface.get_playing_scene(this: godot.EditorInterface) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3770, "EditorInterface", "get_playing_scene", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn EditorInterface.set_movie_maker_enabled(this: godot.EditorInterface, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3771, "EditorInterface", "set_movie_maker_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorInterface.is_movie_maker_enabled(this: godot.EditorInterface) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3772, "EditorInterface", "is_movie_maker_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

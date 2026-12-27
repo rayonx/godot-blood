@@ -1,0 +1,150 @@
+namespace godot
+
+pub linear struct AudioStreamPlayback { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for AudioStreamPlayback {
+    fn class_slot() -> u32 { 88 }
+    fn class_name() -> str { "AudioStreamPlayback" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioStreamPlayback { godot.AudioStreamPlayback { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for AudioStreamPlayback {
+    fn object_address(this: AudioStreamPlayback) -> u64 { this.parent.pointer }
+}
+
+pub fn AudioStreamPlayback.as_ref_counted(this: godot.AudioStreamPlayback) -> view godot.RefCounted { this.parent }
+
+pub fn AudioStreamPlayback.as_object(this: godot.AudioStreamPlayback) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn AudioStreamPlayback.is_null(this: godot.AudioStreamPlayback) -> bool { this.parent.pointer == 0 }
+
+pub fn AudioStreamPlayback.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioStreamPlayback) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioStreamPlayback.new() -> godot.AudioStreamPlayback needs { godot.Engine } {
+    godot.AudioStreamPlayback.from_address(godot.Classes.create("AudioStreamPlayback"))
+}
+
+pub fn AudioStreamPlayback.retain(this: godot.AudioStreamPlayback) -> godot.AudioStreamPlayback needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.AudioStreamPlayback.from_address(this.parent.pointer)
+}
+
+pub fn AudioStreamPlayback.release(move this: godot.AudioStreamPlayback) needs { godot.Engine } {
+    let AudioStreamPlayback { parent } = move this
+    parent.release()
+}
+
+pub fn AudioStreamPlayback.set_sample_playback<A: ?Discard + godot.Handle + godot.IsAudioSamplePlayback>(this: godot.AudioStreamPlayback, playback_sample: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [playback_sample.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1080, "AudioStreamPlayback", "set_sample_playback", 3195455091, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlayback.get_sample_playback(this: godot.AudioStreamPlayback) -> godot.AudioSamplePlayback needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1081, "AudioStreamPlayback", "get_sample_playback", 3482738536, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.AudioSamplePlayback.from_address(engine_ret[0])
+}
+
+pub fn AudioStreamPlayback.mix_audio(this: godot.AudioStreamPlayback, rate_scale: f64, frames: i64) -> godot.PackedVector2Array needs { godot.Engine } {
+    let engine_args: [u64; 2] = [rate_scale.to_bits(), frames.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(1082, "AudioStreamPlayback", "mix_audio", 3341291446, this.parent.pointer, engine_args, engine_offsets, 35, mut engine_ret)
+    godot.PackedVector2Array.from_raw_words(engine_ret)
+}
+
+pub fn AudioStreamPlayback.start(this: godot.AudioStreamPlayback, from_pos: f64 = 0.0) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [from_pos.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1083, "AudioStreamPlayback", "start", 1958160172, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlayback.seek(this: godot.AudioStreamPlayback, time: f64 = 0.0) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [time.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1084, "AudioStreamPlayback", "seek", 1958160172, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlayback.stop(this: godot.AudioStreamPlayback) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1085, "AudioStreamPlayback", "stop", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AudioStreamPlayback.get_loop_count(this: godot.AudioStreamPlayback) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1086, "AudioStreamPlayback", "get_loop_count", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn AudioStreamPlayback.get_playback_position(this: godot.AudioStreamPlayback) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1087, "AudioStreamPlayback", "get_playback_position", 1740695150, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn AudioStreamPlayback.is_playing(this: godot.AudioStreamPlayback) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1088, "AudioStreamPlayback", "is_playing", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn AudioStreamPlayback.on_start<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, f64) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_start", 373806689, 40, 0) { instance, call => body(mut instance, call.read<f64>(0)) }
+}
+
+pub fn AudioStreamPlayback.on_stop<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_stop", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn AudioStreamPlayback.on_is_playing<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_is_playing", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn AudioStreamPlayback.on_get_loop_count<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_loop_count", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn AudioStreamPlayback.on_get_playback_position<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> f64) needs { godot.Engine } {
+    class.bind_virtual("_get_playback_position", 1740695150, 3, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn AudioStreamPlayback.on_seek<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, f64) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_seek", 373806689, 40, 0) { instance, call => body(mut instance, call.read<f64>(0)) }
+}
+
+pub fn AudioStreamPlayback.on_tag_used_streams<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_tag_used_streams", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn AudioStreamPlayback.on_set_parameter<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.StringName, godot.Variant) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_set_parameter", 3776071444, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.StringName>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg1 = call.read<godot.Variant>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        body(mut instance, arg0, arg1)
+    }
+}
+
+pub fn AudioStreamPlayback.on_get_parameter<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.StringName) -> godot.Variant) needs { godot.Engine } {
+    class.bind_virtual("_get_parameter", 2760726917, 39, 0) { instance, call =>
+        let arg0 = call.read<godot.StringName>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0))
+    }
+}

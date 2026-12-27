@@ -1,0 +1,143 @@
+namespace godot
+
+pub linear struct TextureLayered { priv parent: godot.Texture }
+
+impl godot.EngineObject for TextureLayered {
+    fn class_slot() -> u32 { 828 }
+    fn class_name() -> str { "TextureLayered" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> TextureLayered { godot.TextureLayered { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for TextureLayered {
+    fn object_address(this: TextureLayered) -> u64 { this.parent.parent.parent.pointer }
+}
+
+pub trait IsTextureLayered {}
+
+impl IsTextureLayered for godot.Null {}
+
+impl IsTextureLayered for TextureLayered {}
+impl IsTexture for TextureLayered {}
+impl IsResource for TextureLayered {}
+
+pub fn TextureLayered.as_texture(this: godot.TextureLayered) -> view godot.Texture { this.parent }
+
+pub fn TextureLayered.as_resource(this: godot.TextureLayered) -> view godot.Resource { this.parent.parent }
+
+pub fn TextureLayered.as_ref_counted(this: godot.TextureLayered) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn TextureLayered.as_object(this: godot.TextureLayered) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn TextureLayered.is_null(this: godot.TextureLayered) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn TextureLayered.cast<T: ?Discard + godot.EngineObject>(this: godot.TextureLayered) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn TextureLayered.new() -> godot.TextureLayered needs { godot.Engine } {
+    godot.TextureLayered.from_address(godot.Classes.create("TextureLayered"))
+}
+
+pub fn TextureLayered.retain(this: godot.TextureLayered) -> godot.TextureLayered needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.TextureLayered.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn TextureLayered.release(move this: godot.TextureLayered) needs { godot.Engine } {
+    let TextureLayered { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct TextureLayered.LayeredType { pub value: i64 }
+
+pub const TextureLayered.LAYERED_TYPE_2D_ARRAY: godot.TextureLayered.LayeredType = godot.TextureLayered.LayeredType { value: 0 }
+pub const TextureLayered.LAYERED_TYPE_CUBEMAP: godot.TextureLayered.LayeredType = godot.TextureLayered.LayeredType { value: 1 }
+pub const TextureLayered.LAYERED_TYPE_CUBEMAP_ARRAY: godot.TextureLayered.LayeredType = godot.TextureLayered.LayeredType { value: 2 }
+
+pub fn TextureLayered.get_format(this: godot.TextureLayered) -> godot.Image.Format needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13431, "TextureLayered", "get_format", 3847873762, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Image.Format { value: engine_ret[0].to_i64() }
+}
+
+pub fn TextureLayered.get_layered_type(this: godot.TextureLayered) -> godot.TextureLayered.LayeredType needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13432, "TextureLayered", "get_layered_type", 518123893, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextureLayered.LayeredType { value: engine_ret[0].to_i64() }
+}
+
+pub fn TextureLayered.get_width(this: godot.TextureLayered) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13433, "TextureLayered", "get_width", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextureLayered.get_height(this: godot.TextureLayered) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13434, "TextureLayered", "get_height", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextureLayered.get_layers(this: godot.TextureLayered) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13435, "TextureLayered", "get_layers", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn TextureLayered.has_mipmaps(this: godot.TextureLayered) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13436, "TextureLayered", "has_mipmaps", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn TextureLayered.get_layer_data(this: godot.TextureLayered, r#layer: i64) -> godot.Image needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#layer.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13437, "TextureLayered", "get_layer_data", 3655284255, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Image.from_address(engine_ret[0])
+}
+
+pub fn TextureLayered.on_get_format<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Image.Format) needs { godot.Engine } {
+    class.bind_virtual("_get_format", 3847873762, 2, 0) { instance, call => call.write(body(mut instance).value) }
+}
+
+pub fn TextureLayered.on_get_layered_type<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_layered_type", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn TextureLayered.on_get_width<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_width", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn TextureLayered.on_get_height<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_height", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn TextureLayered.on_get_layers<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_layers", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn TextureLayered.on_has_mipmaps<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_has_mipmaps", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn TextureLayered.on_get_layer_data<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64) -> godot.Image) needs { godot.Engine } {
+    class.bind_virtual("_get_layer_data", 3655284255, 24, 1) { instance, call =>
+        let result = body(mut instance, call.read<i64>(0))
+        call.write_ref(result)
+        result.release()
+    }
+}

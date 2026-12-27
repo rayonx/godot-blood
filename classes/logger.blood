@@ -1,0 +1,74 @@
+namespace godot
+
+pub linear struct Logger { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for Logger {
+    fn class_slot() -> u32 { 419 }
+    fn class_name() -> str { "Logger" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> Logger { godot.Logger { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for Logger {
+    fn object_address(this: Logger) -> u64 { this.parent.pointer }
+}
+
+pub trait IsLogger {}
+
+impl IsLogger for godot.Null {}
+
+impl IsLogger for Logger {}
+
+pub fn Logger.as_ref_counted(this: godot.Logger) -> view godot.RefCounted { this.parent }
+
+pub fn Logger.as_object(this: godot.Logger) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn Logger.is_null(this: godot.Logger) -> bool { this.parent.pointer == 0 }
+
+pub fn Logger.cast<T: ?Discard + godot.EngineObject>(this: godot.Logger) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Logger.new() -> godot.Logger needs { godot.Engine } {
+    godot.Logger.from_address(godot.Classes.create("Logger"))
+}
+
+pub fn Logger.retain(this: godot.Logger) -> godot.Logger needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.Logger.from_address(this.parent.pointer)
+}
+
+pub fn Logger.release(move this: godot.Logger) needs { godot.Engine } {
+    let Logger { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct Logger.ErrorType { pub value: i64 }
+
+pub const Logger.ERROR_TYPE_ERROR: godot.Logger.ErrorType = godot.Logger.ErrorType { value: 0 }
+pub const Logger.ERROR_TYPE_WARNING: godot.Logger.ErrorType = godot.Logger.ErrorType { value: 1 }
+pub const Logger.ERROR_TYPE_SCRIPT: godot.Logger.ErrorType = godot.Logger.ErrorType { value: 2 }
+pub const Logger.ERROR_TYPE_SHADER: godot.Logger.ErrorType = godot.Logger.ErrorType { value: 3 }
+
+pub fn Logger.on_log_error<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, godot.GString, i64, godot.GString, godot.GString, bool, i64, godot.Array) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_log_error", 27079556, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg1 = call.read<godot.GString>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        let arg3 = call.read<godot.GString>(3)
+        defer godot.VirtualCall.drop(move arg3)
+        let arg4 = call.read<godot.GString>(4)
+        defer godot.VirtualCall.drop(move arg4)
+        let arg7 = call.read<godot.Array>(7)
+        defer godot.VirtualCall.drop(move arg7)
+        body(mut instance, arg0, arg1, call.read<i64>(2), arg3, arg4, call.read<bool>(5), call.read<i64>(6), arg7)
+    }
+}
+
+pub fn Logger.on_log_message<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, bool) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_log_message", 2678287736, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        body(mut instance, arg0, call.read<bool>(1))
+    }
+}

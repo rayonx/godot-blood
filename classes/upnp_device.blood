@@ -1,0 +1,194 @@
+namespace godot
+
+pub linear struct UPNPDevice { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for UPNPDevice {
+    fn class_slot() -> u32 { 860 }
+    fn class_name() -> str { "UPNPDevice" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> UPNPDevice { godot.UPNPDevice { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for UPNPDevice {
+    fn object_address(this: UPNPDevice) -> u64 { this.parent.pointer }
+}
+
+pub trait IsUPNPDevice {}
+
+impl IsUPNPDevice for godot.Null {}
+
+impl IsUPNPDevice for UPNPDevice {}
+
+pub fn UPNPDevice.as_ref_counted(this: godot.UPNPDevice) -> view godot.RefCounted { this.parent }
+
+pub fn UPNPDevice.as_object(this: godot.UPNPDevice) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn UPNPDevice.is_null(this: godot.UPNPDevice) -> bool { this.parent.pointer == 0 }
+
+pub fn UPNPDevice.cast<T: ?Discard + godot.EngineObject>(this: godot.UPNPDevice) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn UPNPDevice.new() -> godot.UPNPDevice needs { godot.Engine } {
+    godot.UPNPDevice.from_address(godot.Classes.create("UPNPDevice"))
+}
+
+pub fn UPNPDevice.retain(this: godot.UPNPDevice) -> godot.UPNPDevice needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.UPNPDevice.from_address(this.parent.pointer)
+}
+
+pub fn UPNPDevice.release(move this: godot.UPNPDevice) needs { godot.Engine } {
+    let UPNPDevice { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct UPNPDevice.IGDStatus { pub value: i64 }
+
+pub const UPNPDevice.IGD_STATUS_OK: godot.UPNPDevice.IGDStatus = godot.UPNPDevice.IGDStatus { value: 0 }
+pub const UPNPDevice.IGD_STATUS_HTTP_ERROR: godot.UPNPDevice.IGDStatus = godot.UPNPDevice.IGDStatus { value: 1 }
+pub const UPNPDevice.IGD_STATUS_HTTP_EMPTY: godot.UPNPDevice.IGDStatus = godot.UPNPDevice.IGDStatus { value: 2 }
+pub const UPNPDevice.IGD_STATUS_NO_URLS: godot.UPNPDevice.IGDStatus = godot.UPNPDevice.IGDStatus { value: 3 }
+pub const UPNPDevice.IGD_STATUS_NO_IGD: godot.UPNPDevice.IGDStatus = godot.UPNPDevice.IGDStatus { value: 4 }
+pub const UPNPDevice.IGD_STATUS_DISCONNECTED: godot.UPNPDevice.IGDStatus = godot.UPNPDevice.IGDStatus { value: 5 }
+pub const UPNPDevice.IGD_STATUS_UNKNOWN_DEVICE: godot.UPNPDevice.IGDStatus = godot.UPNPDevice.IGDStatus { value: 6 }
+pub const UPNPDevice.IGD_STATUS_INVALID_CONTROL: godot.UPNPDevice.IGDStatus = godot.UPNPDevice.IGDStatus { value: 7 }
+pub const UPNPDevice.IGD_STATUS_MALLOC_ERROR: godot.UPNPDevice.IGDStatus = godot.UPNPDevice.IGDStatus { value: 8 }
+pub const UPNPDevice.IGD_STATUS_UNKNOWN_ERROR: godot.UPNPDevice.IGDStatus = godot.UPNPDevice.IGDStatus { value: 9 }
+
+pub fn UPNPDevice.is_valid_gateway(this: godot.UPNPDevice) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14336, "UPNPDevice", "is_valid_gateway", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn UPNPDevice.query_external_address(this: godot.UPNPDevice) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14337, "UPNPDevice", "query_external_address", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn UPNPDevice.add_port_mapping(this: godot.UPNPDevice, port: i64, port_internal: i64 = 0, desc: str = "", proto: str = "UDP", duration: i64 = 0) -> i64 needs { godot.Engine } {
+    let desc_held = godot.Passed.text(4, desc)
+    defer godot.Passed.drop(move desc_held)
+    let proto_held = godot.Passed.text(4, proto)
+    defer godot.Passed.drop(move proto_held)
+    let engine_args: [u64; 5] = [port.to_u64(), port_internal.to_u64(), desc_held.word(0), proto_held.word(0), duration.to_u64()]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14338, "UPNPDevice", "add_port_mapping", 818314583, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn UPNPDevice.delete_port_mapping(this: godot.UPNPDevice, port: i64, proto: str = "UDP") -> i64 needs { godot.Engine } {
+    let proto_held = godot.Passed.text(4, proto)
+    defer godot.Passed.drop(move proto_held)
+    let engine_args: [u64; 2] = [port.to_u64(), proto_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14339, "UPNPDevice", "delete_port_mapping", 3444187325, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn UPNPDevice.set_description_url<A: ?Discard + godot.Text>(this: godot.UPNPDevice, url: A) needs { godot.Engine } {
+    let url_held = godot.Passed.text(4, url)
+    defer godot.Passed.drop(move url_held)
+    let engine_args: [u64; 1] = [url_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14340, "UPNPDevice", "set_description_url", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn UPNPDevice.get_description_url(this: godot.UPNPDevice) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14341, "UPNPDevice", "get_description_url", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn UPNPDevice.set_service_type<A: ?Discard + godot.Text>(this: godot.UPNPDevice, r#type: A) needs { godot.Engine } {
+    let type_held = godot.Passed.text(4, r#type)
+    defer godot.Passed.drop(move type_held)
+    let engine_args: [u64; 1] = [type_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14342, "UPNPDevice", "set_service_type", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn UPNPDevice.get_service_type(this: godot.UPNPDevice) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14343, "UPNPDevice", "get_service_type", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn UPNPDevice.set_igd_control_url<A: ?Discard + godot.Text>(this: godot.UPNPDevice, url: A) needs { godot.Engine } {
+    let url_held = godot.Passed.text(4, url)
+    defer godot.Passed.drop(move url_held)
+    let engine_args: [u64; 1] = [url_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14344, "UPNPDevice", "set_igd_control_url", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn UPNPDevice.get_igd_control_url(this: godot.UPNPDevice) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14345, "UPNPDevice", "get_igd_control_url", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn UPNPDevice.set_igd_service_type<A: ?Discard + godot.Text>(this: godot.UPNPDevice, r#type: A) needs { godot.Engine } {
+    let type_held = godot.Passed.text(4, r#type)
+    defer godot.Passed.drop(move type_held)
+    let engine_args: [u64; 1] = [type_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14346, "UPNPDevice", "set_igd_service_type", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn UPNPDevice.get_igd_service_type(this: godot.UPNPDevice) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14347, "UPNPDevice", "get_igd_service_type", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn UPNPDevice.set_igd_our_addr<A: ?Discard + godot.Text>(this: godot.UPNPDevice, addr: A) needs { godot.Engine } {
+    let addr_held = godot.Passed.text(4, addr)
+    defer godot.Passed.drop(move addr_held)
+    let engine_args: [u64; 1] = [addr_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14348, "UPNPDevice", "set_igd_our_addr", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn UPNPDevice.get_igd_our_addr(this: godot.UPNPDevice) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14349, "UPNPDevice", "get_igd_our_addr", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn UPNPDevice.set_igd_status(this: godot.UPNPDevice, status: godot.UPNPDevice.IGDStatus) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [status.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14350, "UPNPDevice", "set_igd_status", 519504122, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn UPNPDevice.get_igd_status(this: godot.UPNPDevice) -> godot.UPNPDevice.IGDStatus needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(14351, "UPNPDevice", "get_igd_status", 180887011, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.UPNPDevice.IGDStatus { value: engine_ret[0].to_i64() }
+}

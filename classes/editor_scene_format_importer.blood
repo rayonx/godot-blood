@@ -1,0 +1,113 @@
+namespace godot
+
+pub linear struct EditorSceneFormatImporter { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for EditorSceneFormatImporter {
+    fn class_slot() -> u32 { 250 }
+    fn class_name() -> str { "EditorSceneFormatImporter" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> EditorSceneFormatImporter { godot.EditorSceneFormatImporter { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for EditorSceneFormatImporter {
+    fn object_address(this: EditorSceneFormatImporter) -> u64 { this.parent.pointer }
+}
+
+pub trait IsEditorSceneFormatImporter {}
+
+impl IsEditorSceneFormatImporter for godot.Null {}
+
+impl IsEditorSceneFormatImporter for EditorSceneFormatImporter {}
+
+pub fn EditorSceneFormatImporter.as_ref_counted(this: godot.EditorSceneFormatImporter) -> view godot.RefCounted { this.parent }
+
+pub fn EditorSceneFormatImporter.as_object(this: godot.EditorSceneFormatImporter) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn EditorSceneFormatImporter.is_null(this: godot.EditorSceneFormatImporter) -> bool { this.parent.pointer == 0 }
+
+pub fn EditorSceneFormatImporter.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorSceneFormatImporter) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorSceneFormatImporter.new() -> godot.EditorSceneFormatImporter needs { godot.Engine } {
+    godot.EditorSceneFormatImporter.from_address(godot.Classes.create("EditorSceneFormatImporter"))
+}
+
+pub fn EditorSceneFormatImporter.retain(this: godot.EditorSceneFormatImporter) -> godot.EditorSceneFormatImporter needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.EditorSceneFormatImporter.from_address(this.parent.pointer)
+}
+
+pub fn EditorSceneFormatImporter.release(move this: godot.EditorSceneFormatImporter) needs { godot.Engine } {
+    let EditorSceneFormatImporter { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct EditorSceneFormatImporter.ImportFlags { pub value: i64 }
+
+pub fn EditorSceneFormatImporter.ImportFlags.with(this: godot.EditorSceneFormatImporter.ImportFlags, other: godot.EditorSceneFormatImporter.ImportFlags) -> godot.EditorSceneFormatImporter.ImportFlags { godot.EditorSceneFormatImporter.ImportFlags { value: this.value | other.value } }
+
+pub fn EditorSceneFormatImporter.ImportFlags.has(this: godot.EditorSceneFormatImporter.ImportFlags, other: godot.EditorSceneFormatImporter.ImportFlags) -> bool { this.value & other.value == other.value }
+
+pub const EditorSceneFormatImporter.IMPORT_SCENE: godot.EditorSceneFormatImporter.ImportFlags = godot.EditorSceneFormatImporter.ImportFlags { value: 1 }
+pub const EditorSceneFormatImporter.IMPORT_ANIMATION: godot.EditorSceneFormatImporter.ImportFlags = godot.EditorSceneFormatImporter.ImportFlags { value: 2 }
+pub const EditorSceneFormatImporter.IMPORT_FAIL_ON_MISSING_DEPENDENCIES: godot.EditorSceneFormatImporter.ImportFlags = godot.EditorSceneFormatImporter.ImportFlags { value: 4 }
+pub const EditorSceneFormatImporter.IMPORT_GENERATE_TANGENT_ARRAYS: godot.EditorSceneFormatImporter.ImportFlags = godot.EditorSceneFormatImporter.ImportFlags { value: 8 }
+pub const EditorSceneFormatImporter.IMPORT_USE_NAMED_SKIN_BINDS: godot.EditorSceneFormatImporter.ImportFlags = godot.EditorSceneFormatImporter.ImportFlags { value: 16 }
+pub const EditorSceneFormatImporter.IMPORT_DISCARD_MESHES_AND_MATERIALS: godot.EditorSceneFormatImporter.ImportFlags = godot.EditorSceneFormatImporter.ImportFlags { value: 32 }
+pub const EditorSceneFormatImporter.IMPORT_FORCE_DISABLE_MESH_COMPRESSION: godot.EditorSceneFormatImporter.ImportFlags = godot.EditorSceneFormatImporter.ImportFlags { value: 64 }
+
+pub fn EditorSceneFormatImporter.add_import_option<A: ?Discard + godot.Text, B: ?Discard + godot.Argument>(this: godot.EditorSceneFormatImporter, name: A, value: B) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let engine_args: [u64; 4] = [name_held.word(0), value_held.word(0), value_held.word(1), value_held.word(2)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3900, "EditorSceneFormatImporter", "add_import_option", 402577236, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorSceneFormatImporter.add_import_option_advanced<B: ?Discard + godot.Text, C: ?Discard + godot.Argument>(this: godot.EditorSceneFormatImporter, r#type: godot.Variant.Type, name: B, default_value: C, hint: godot.PropertyHint = godot.PROPERTY_HINT_NONE, hint_string: str = "", usage_flags: i64 = 6) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let default_value_held = godot.Passed.variant(default_value)
+    defer godot.Passed.drop(move default_value_held)
+    let hint_string_held = godot.Passed.text(4, hint_string)
+    defer godot.Passed.drop(move hint_string_held)
+    let engine_args: [u64; 8] = [r#type.value.to_u64(), name_held.word(0), default_value_held.word(0), default_value_held.word(1), default_value_held.word(2), hint.value.to_u64(), hint_string_held.word(0), usage_flags.to_u64()]
+    let engine_offsets: [u32; 6] = [0, 1, 2, 5, 6, 7]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3901, "EditorSceneFormatImporter", "add_import_option_advanced", 3674075649, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorSceneFormatImporter.on_get_extensions<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.PackedStringArray) needs { godot.Engine } {
+    class.bind_virtual("_get_extensions", 1139954409, 34, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorSceneFormatImporter.on_import_scene<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, i64, godot.Dictionary) -> godot.Object) needs { godot.Engine } {
+    class.bind_virtual("_import_scene", 3749238728, 24, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg2 = call.read<godot.Dictionary>(2)
+        defer godot.VirtualCall.drop(move arg2)
+        call.write(body(mut instance, arg0, call.read<i64>(1), arg2))
+    }
+}
+
+pub fn EditorSceneFormatImporter.on_get_import_options<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_get_import_options", 83702148, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        body(mut instance, arg0)
+    }
+}
+
+pub fn EditorSceneFormatImporter.on_get_option_visibility<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, bool, godot.GString) -> godot.Variant) needs { godot.Engine } {
+    class.bind_virtual("_get_option_visibility", 298836892, 39, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg2 = call.read<godot.GString>(2)
+        defer godot.VirtualCall.drop(move arg2)
+        call.write(body(mut instance, arg0, call.read<bool>(1), arg2))
+    }
+}

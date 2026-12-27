@@ -1,0 +1,43 @@
+namespace godot
+
+pub linear struct AudioStreamMicrophone { priv parent: godot.AudioStream }
+
+impl godot.EngineObject for AudioStreamMicrophone {
+    fn class_slot() -> u32 { 86 }
+    fn class_name() -> str { "AudioStreamMicrophone" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AudioStreamMicrophone { godot.AudioStreamMicrophone { parent: godot.AudioStream { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for AudioStreamMicrophone {
+    fn object_address(this: AudioStreamMicrophone) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsAudioStream for AudioStreamMicrophone {}
+impl IsResource for AudioStreamMicrophone {}
+
+pub fn AudioStreamMicrophone.as_audio_stream(this: godot.AudioStreamMicrophone) -> view godot.AudioStream { this.parent }
+
+pub fn AudioStreamMicrophone.as_resource(this: godot.AudioStreamMicrophone) -> view godot.Resource { this.parent.parent }
+
+pub fn AudioStreamMicrophone.as_ref_counted(this: godot.AudioStreamMicrophone) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn AudioStreamMicrophone.as_object(this: godot.AudioStreamMicrophone) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn AudioStreamMicrophone.is_null(this: godot.AudioStreamMicrophone) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn AudioStreamMicrophone.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioStreamMicrophone) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AudioStreamMicrophone.new() -> godot.AudioStreamMicrophone needs { godot.Engine } {
+    godot.AudioStreamMicrophone.from_address(godot.Classes.create("AudioStreamMicrophone"))
+}
+
+pub fn AudioStreamMicrophone.retain(this: godot.AudioStreamMicrophone) -> godot.AudioStreamMicrophone needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.AudioStreamMicrophone.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn AudioStreamMicrophone.release(move this: godot.AudioStreamMicrophone) needs { godot.Engine } {
+    let AudioStreamMicrophone { parent } = move this
+    parent.release()
+}

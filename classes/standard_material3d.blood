@@ -1,0 +1,50 @@
+namespace godot
+
+pub linear struct StandardMaterial3D { priv parent: godot.BaseMaterial3D }
+
+impl godot.EngineObject for StandardMaterial3D {
+    fn class_slot() -> u32 { 782 }
+    fn class_name() -> str { "StandardMaterial3D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> StandardMaterial3D { godot.StandardMaterial3D { parent: godot.BaseMaterial3D { parent: godot.Material { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for StandardMaterial3D {
+    fn object_address(this: StandardMaterial3D) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+pub trait IsStandardMaterial3D {}
+
+impl IsStandardMaterial3D for godot.Null {}
+
+impl IsStandardMaterial3D for StandardMaterial3D {}
+impl IsMaterial for StandardMaterial3D {}
+impl IsResource for StandardMaterial3D {}
+
+pub fn StandardMaterial3D.as_base_material3d(this: godot.StandardMaterial3D) -> view godot.BaseMaterial3D { this.parent }
+
+pub fn StandardMaterial3D.as_material(this: godot.StandardMaterial3D) -> view godot.Material { this.parent.parent }
+
+pub fn StandardMaterial3D.as_resource(this: godot.StandardMaterial3D) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn StandardMaterial3D.as_ref_counted(this: godot.StandardMaterial3D) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn StandardMaterial3D.as_object(this: godot.StandardMaterial3D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn StandardMaterial3D.is_null(this: godot.StandardMaterial3D) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn StandardMaterial3D.cast<T: ?Discard + godot.EngineObject>(this: godot.StandardMaterial3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn StandardMaterial3D.new() -> godot.StandardMaterial3D needs { godot.Engine } {
+    godot.StandardMaterial3D.from_address(godot.Classes.create("StandardMaterial3D"))
+}
+
+pub fn StandardMaterial3D.retain(this: godot.StandardMaterial3D) -> godot.StandardMaterial3D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.StandardMaterial3D.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn StandardMaterial3D.release(move this: godot.StandardMaterial3D) needs { godot.Engine } {
+    let StandardMaterial3D { parent } = move this
+    parent.release()
+}

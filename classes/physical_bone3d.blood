@@ -1,0 +1,346 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct PhysicalBone3D { priv pointer: u64 }
+
+impl godot.EngineObject for PhysicalBone3D {
+    fn class_slot() -> u32 { 579 }
+    fn class_name() -> str { "PhysicalBone3D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> PhysicalBone3D { godot.PhysicalBone3D { pointer: address } }
+}
+
+impl godot.Handle for PhysicalBone3D {
+    fn object_address(this: PhysicalBone3D) -> u64 { this.pointer }
+}
+
+impl IsCollisionObject3D for PhysicalBone3D {}
+impl IsNode for PhysicalBone3D {}
+
+pub fn PhysicalBone3D.as_physics_body3d(this: godot.PhysicalBone3D) -> godot.PhysicsBody3D { godot.PhysicsBody3D.from_address(this.pointer) }
+
+pub fn PhysicalBone3D.as_collision_object3d(this: godot.PhysicalBone3D) -> godot.CollisionObject3D { godot.CollisionObject3D.from_address(this.pointer) }
+
+pub fn PhysicalBone3D.as_node3d(this: godot.PhysicalBone3D) -> godot.Node3D { godot.Node3D.from_address(this.pointer) }
+
+pub fn PhysicalBone3D.as_node(this: godot.PhysicalBone3D) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn PhysicalBone3D.as_object(this: godot.PhysicalBone3D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn PhysicalBone3D.is_null(this: godot.PhysicalBone3D) -> bool { this.pointer == 0 }
+
+pub fn PhysicalBone3D.cast<T: ?Discard + godot.EngineObject>(this: godot.PhysicalBone3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn PhysicalBone3D.new() -> godot.PhysicalBone3D needs { godot.Engine } {
+    godot.PhysicalBone3D.from_address(godot.Classes.create("PhysicalBone3D"))
+}
+
+pub fn PhysicalBone3D.free(this: godot.PhysicalBone3D) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct PhysicalBone3D.DampMode { pub value: i64 }
+
+pub const PhysicalBone3D.DAMP_MODE_COMBINE: godot.PhysicalBone3D.DampMode = godot.PhysicalBone3D.DampMode { value: 0 }
+pub const PhysicalBone3D.DAMP_MODE_REPLACE: godot.PhysicalBone3D.DampMode = godot.PhysicalBone3D.DampMode { value: 1 }
+
+@derive(Copy, Eq)
+pub struct PhysicalBone3D.JointType { pub value: i64 }
+
+pub const PhysicalBone3D.JOINT_TYPE_NONE: godot.PhysicalBone3D.JointType = godot.PhysicalBone3D.JointType { value: 0 }
+pub const PhysicalBone3D.JOINT_TYPE_PIN: godot.PhysicalBone3D.JointType = godot.PhysicalBone3D.JointType { value: 1 }
+pub const PhysicalBone3D.JOINT_TYPE_CONE: godot.PhysicalBone3D.JointType = godot.PhysicalBone3D.JointType { value: 2 }
+pub const PhysicalBone3D.JOINT_TYPE_HINGE: godot.PhysicalBone3D.JointType = godot.PhysicalBone3D.JointType { value: 3 }
+pub const PhysicalBone3D.JOINT_TYPE_SLIDER: godot.PhysicalBone3D.JointType = godot.PhysicalBone3D.JointType { value: 4 }
+pub const PhysicalBone3D.JOINT_TYPE_6DOF: godot.PhysicalBone3D.JointType = godot.PhysicalBone3D.JointType { value: 5 }
+
+pub fn PhysicalBone3D.apply_central_impulse(this: godot.PhysicalBone3D, impulse: godot.Vector3) needs { godot.Engine } {
+    let impulse_words = impulse.raw_words()
+    let engine_args: [u64; 2] = [impulse_words[0], impulse_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9009, "PhysicalBone3D", "apply_central_impulse", 3460891852, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicalBone3D.apply_impulse(this: godot.PhysicalBone3D, impulse: godot.Vector3, position: godot.Vector3 = godot.Vector3 { x: 0.0, y: 0.0, z: 0.0 }) needs { godot.Engine } {
+    let impulse_words = impulse.raw_words()
+    let position_words = position.raw_words()
+    let engine_args: [u64; 4] = [impulse_words[0], impulse_words[1], position_words[0], position_words[1]]
+    let engine_offsets: [u32; 2] = [0, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9010, "PhysicalBone3D", "apply_impulse", 2754756483, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicalBone3D.set_joint_type(this: godot.PhysicalBone3D, joint_type: godot.PhysicalBone3D.JointType) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [joint_type.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9011, "PhysicalBone3D", "set_joint_type", 2289552604, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicalBone3D.get_joint_type(this: godot.PhysicalBone3D) -> godot.PhysicalBone3D.JointType needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9012, "PhysicalBone3D", "get_joint_type", 931347320, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.PhysicalBone3D.JointType { value: engine_ret[0].to_i64() }
+}
+
+pub fn PhysicalBone3D.set_joint_offset(this: godot.PhysicalBone3D, offset: godot.Transform3D) needs { godot.Engine } {
+    let offset_words = offset.raw_words()
+    let engine_args: [u64; 6] = [offset_words[0], offset_words[1], offset_words[2], offset_words[3], offset_words[4], offset_words[5]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9013, "PhysicalBone3D", "set_joint_offset", 2952846383, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicalBone3D.get_joint_offset(this: godot.PhysicalBone3D) -> godot.Transform3D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 6] = [0, 0, 0, 0, 0, 0]
+    godot.Classes.call(9014, "PhysicalBone3D", "get_joint_offset", 3229777777, this.pointer, engine_args, engine_offsets, 18, mut engine_ret)
+    godot.Transform3D.from_raw_words(engine_ret)
+}
+
+pub fn PhysicalBone3D.set_joint_rotation(this: godot.PhysicalBone3D, euler: godot.Vector3) needs { godot.Engine } {
+    let euler_words = euler.raw_words()
+    let engine_args: [u64; 2] = [euler_words[0], euler_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9015, "PhysicalBone3D", "set_joint_rotation", 3460891852, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicalBone3D.get_joint_rotation(this: godot.PhysicalBone3D) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(9016, "PhysicalBone3D", "get_joint_rotation", 3360562783, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn PhysicalBone3D.set_body_offset(this: godot.PhysicalBone3D, offset: godot.Transform3D) needs { godot.Engine } {
+    let offset_words = offset.raw_words()
+    let engine_args: [u64; 6] = [offset_words[0], offset_words[1], offset_words[2], offset_words[3], offset_words[4], offset_words[5]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9017, "PhysicalBone3D", "set_body_offset", 2952846383, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicalBone3D.get_body_offset(this: godot.PhysicalBone3D) -> godot.Transform3D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 6] = [0, 0, 0, 0, 0, 0]
+    godot.Classes.call(9018, "PhysicalBone3D", "get_body_offset", 3229777777, this.pointer, engine_args, engine_offsets, 18, mut engine_ret)
+    godot.Transform3D.from_raw_words(engine_ret)
+}
+
+pub fn PhysicalBone3D.get_simulate_physics(this: godot.PhysicalBone3D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9019, "PhysicalBone3D", "get_simulate_physics", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PhysicalBone3D.is_simulating_physics(this: godot.PhysicalBone3D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9020, "PhysicalBone3D", "is_simulating_physics", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PhysicalBone3D.get_bone_id(this: godot.PhysicalBone3D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9021, "PhysicalBone3D", "get_bone_id", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn PhysicalBone3D.set_mass(this: godot.PhysicalBone3D, mass: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mass.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9022, "PhysicalBone3D", "set_mass", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicalBone3D.get_mass(this: godot.PhysicalBone3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9023, "PhysicalBone3D", "get_mass", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn PhysicalBone3D.set_friction(this: godot.PhysicalBone3D, friction: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [friction.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9024, "PhysicalBone3D", "set_friction", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicalBone3D.get_friction(this: godot.PhysicalBone3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9025, "PhysicalBone3D", "get_friction", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn PhysicalBone3D.set_bounce(this: godot.PhysicalBone3D, bounce: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bounce.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9026, "PhysicalBone3D", "set_bounce", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicalBone3D.get_bounce(this: godot.PhysicalBone3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9027, "PhysicalBone3D", "get_bounce", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn PhysicalBone3D.set_gravity_scale(this: godot.PhysicalBone3D, gravity_scale: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [gravity_scale.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9028, "PhysicalBone3D", "set_gravity_scale", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicalBone3D.get_gravity_scale(this: godot.PhysicalBone3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9029, "PhysicalBone3D", "get_gravity_scale", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn PhysicalBone3D.set_linear_damp_mode(this: godot.PhysicalBone3D, linear_damp_mode: godot.PhysicalBone3D.DampMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [linear_damp_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9030, "PhysicalBone3D", "set_linear_damp_mode", 1244972221, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicalBone3D.get_linear_damp_mode(this: godot.PhysicalBone3D) -> godot.PhysicalBone3D.DampMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9031, "PhysicalBone3D", "get_linear_damp_mode", 205884699, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.PhysicalBone3D.DampMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn PhysicalBone3D.set_angular_damp_mode(this: godot.PhysicalBone3D, angular_damp_mode: godot.PhysicalBone3D.DampMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [angular_damp_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9032, "PhysicalBone3D", "set_angular_damp_mode", 1244972221, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicalBone3D.get_angular_damp_mode(this: godot.PhysicalBone3D) -> godot.PhysicalBone3D.DampMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9033, "PhysicalBone3D", "get_angular_damp_mode", 205884699, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.PhysicalBone3D.DampMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn PhysicalBone3D.set_linear_damp(this: godot.PhysicalBone3D, linear_damp: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [linear_damp.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9034, "PhysicalBone3D", "set_linear_damp", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicalBone3D.get_linear_damp(this: godot.PhysicalBone3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9035, "PhysicalBone3D", "get_linear_damp", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn PhysicalBone3D.set_angular_damp(this: godot.PhysicalBone3D, angular_damp: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [angular_damp.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9036, "PhysicalBone3D", "set_angular_damp", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicalBone3D.get_angular_damp(this: godot.PhysicalBone3D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9037, "PhysicalBone3D", "get_angular_damp", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn PhysicalBone3D.set_linear_velocity(this: godot.PhysicalBone3D, linear_velocity: godot.Vector3) needs { godot.Engine } {
+    let linear_velocity_words = linear_velocity.raw_words()
+    let engine_args: [u64; 2] = [linear_velocity_words[0], linear_velocity_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9038, "PhysicalBone3D", "set_linear_velocity", 3460891852, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicalBone3D.get_linear_velocity(this: godot.PhysicalBone3D) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(9039, "PhysicalBone3D", "get_linear_velocity", 3360562783, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn PhysicalBone3D.set_angular_velocity(this: godot.PhysicalBone3D, angular_velocity: godot.Vector3) needs { godot.Engine } {
+    let angular_velocity_words = angular_velocity.raw_words()
+    let engine_args: [u64; 2] = [angular_velocity_words[0], angular_velocity_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9040, "PhysicalBone3D", "set_angular_velocity", 3460891852, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicalBone3D.get_angular_velocity(this: godot.PhysicalBone3D) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(9041, "PhysicalBone3D", "get_angular_velocity", 3360562783, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn PhysicalBone3D.set_use_custom_integrator(this: godot.PhysicalBone3D, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9042, "PhysicalBone3D", "set_use_custom_integrator", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicalBone3D.is_using_custom_integrator(this: godot.PhysicalBone3D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9043, "PhysicalBone3D", "is_using_custom_integrator", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PhysicalBone3D.set_can_sleep(this: godot.PhysicalBone3D, able_to_sleep: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if able_to_sleep { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9044, "PhysicalBone3D", "set_can_sleep", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn PhysicalBone3D.is_able_to_sleep(this: godot.PhysicalBone3D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(9045, "PhysicalBone3D", "is_able_to_sleep", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn PhysicalBone3D.on_integrate_forces<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.PhysicsDirectBodyState3D) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_integrate_forces", 420958145, 40, 0) { instance, call => body(mut instance, call.read_object<godot.PhysicsDirectBodyState3D>(0)) }
+}

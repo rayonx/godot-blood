@@ -1,0 +1,410 @@
+namespace godot
+
+pub linear struct FastNoiseLite { priv parent: godot.Noise }
+
+impl godot.EngineObject for FastNoiseLite {
+    fn class_slot() -> u32 { 277 }
+    fn class_name() -> str { "FastNoiseLite" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> FastNoiseLite { godot.FastNoiseLite { parent: godot.Noise { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for FastNoiseLite {
+    fn object_address(this: FastNoiseLite) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsNoise for FastNoiseLite {}
+impl IsResource for FastNoiseLite {}
+
+pub fn FastNoiseLite.as_noise(this: godot.FastNoiseLite) -> view godot.Noise { this.parent }
+
+pub fn FastNoiseLite.as_resource(this: godot.FastNoiseLite) -> view godot.Resource { this.parent.parent }
+
+pub fn FastNoiseLite.as_ref_counted(this: godot.FastNoiseLite) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn FastNoiseLite.as_object(this: godot.FastNoiseLite) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn FastNoiseLite.is_null(this: godot.FastNoiseLite) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn FastNoiseLite.cast<T: ?Discard + godot.EngineObject>(this: godot.FastNoiseLite) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn FastNoiseLite.new() -> godot.FastNoiseLite needs { godot.Engine } {
+    godot.FastNoiseLite.from_address(godot.Classes.create("FastNoiseLite"))
+}
+
+pub fn FastNoiseLite.retain(this: godot.FastNoiseLite) -> godot.FastNoiseLite needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.FastNoiseLite.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn FastNoiseLite.release(move this: godot.FastNoiseLite) needs { godot.Engine } {
+    let FastNoiseLite { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct FastNoiseLite.NoiseType { pub value: i64 }
+
+pub const FastNoiseLite.TYPE_VALUE: godot.FastNoiseLite.NoiseType = godot.FastNoiseLite.NoiseType { value: 5 }
+pub const FastNoiseLite.TYPE_VALUE_CUBIC: godot.FastNoiseLite.NoiseType = godot.FastNoiseLite.NoiseType { value: 4 }
+pub const FastNoiseLite.TYPE_PERLIN: godot.FastNoiseLite.NoiseType = godot.FastNoiseLite.NoiseType { value: 3 }
+pub const FastNoiseLite.TYPE_CELLULAR: godot.FastNoiseLite.NoiseType = godot.FastNoiseLite.NoiseType { value: 2 }
+pub const FastNoiseLite.TYPE_SIMPLEX: godot.FastNoiseLite.NoiseType = godot.FastNoiseLite.NoiseType { value: 0 }
+pub const FastNoiseLite.TYPE_SIMPLEX_SMOOTH: godot.FastNoiseLite.NoiseType = godot.FastNoiseLite.NoiseType { value: 1 }
+
+@derive(Copy, Eq)
+pub struct FastNoiseLite.FractalType { pub value: i64 }
+
+pub const FastNoiseLite.FRACTAL_NONE: godot.FastNoiseLite.FractalType = godot.FastNoiseLite.FractalType { value: 0 }
+pub const FastNoiseLite.FRACTAL_FBM: godot.FastNoiseLite.FractalType = godot.FastNoiseLite.FractalType { value: 1 }
+pub const FastNoiseLite.FRACTAL_RIDGED: godot.FastNoiseLite.FractalType = godot.FastNoiseLite.FractalType { value: 2 }
+pub const FastNoiseLite.FRACTAL_PING_PONG: godot.FastNoiseLite.FractalType = godot.FastNoiseLite.FractalType { value: 3 }
+
+@derive(Copy, Eq)
+pub struct FastNoiseLite.CellularDistanceFunction { pub value: i64 }
+
+pub const FastNoiseLite.DISTANCE_EUCLIDEAN: godot.FastNoiseLite.CellularDistanceFunction = godot.FastNoiseLite.CellularDistanceFunction { value: 0 }
+pub const FastNoiseLite.DISTANCE_EUCLIDEAN_SQUARED: godot.FastNoiseLite.CellularDistanceFunction = godot.FastNoiseLite.CellularDistanceFunction { value: 1 }
+pub const FastNoiseLite.DISTANCE_MANHATTAN: godot.FastNoiseLite.CellularDistanceFunction = godot.FastNoiseLite.CellularDistanceFunction { value: 2 }
+pub const FastNoiseLite.DISTANCE_HYBRID: godot.FastNoiseLite.CellularDistanceFunction = godot.FastNoiseLite.CellularDistanceFunction { value: 3 }
+
+@derive(Copy, Eq)
+pub struct FastNoiseLite.CellularReturnType { pub value: i64 }
+
+pub const FastNoiseLite.RETURN_CELL_VALUE: godot.FastNoiseLite.CellularReturnType = godot.FastNoiseLite.CellularReturnType { value: 0 }
+pub const FastNoiseLite.RETURN_DISTANCE: godot.FastNoiseLite.CellularReturnType = godot.FastNoiseLite.CellularReturnType { value: 1 }
+pub const FastNoiseLite.RETURN_DISTANCE2: godot.FastNoiseLite.CellularReturnType = godot.FastNoiseLite.CellularReturnType { value: 2 }
+pub const FastNoiseLite.RETURN_DISTANCE2_ADD: godot.FastNoiseLite.CellularReturnType = godot.FastNoiseLite.CellularReturnType { value: 3 }
+pub const FastNoiseLite.RETURN_DISTANCE2_SUB: godot.FastNoiseLite.CellularReturnType = godot.FastNoiseLite.CellularReturnType { value: 4 }
+pub const FastNoiseLite.RETURN_DISTANCE2_MUL: godot.FastNoiseLite.CellularReturnType = godot.FastNoiseLite.CellularReturnType { value: 5 }
+pub const FastNoiseLite.RETURN_DISTANCE2_DIV: godot.FastNoiseLite.CellularReturnType = godot.FastNoiseLite.CellularReturnType { value: 6 }
+
+@derive(Copy, Eq)
+pub struct FastNoiseLite.DomainWarpType { pub value: i64 }
+
+pub const FastNoiseLite.DOMAIN_WARP_SIMPLEX: godot.FastNoiseLite.DomainWarpType = godot.FastNoiseLite.DomainWarpType { value: 0 }
+pub const FastNoiseLite.DOMAIN_WARP_SIMPLEX_REDUCED: godot.FastNoiseLite.DomainWarpType = godot.FastNoiseLite.DomainWarpType { value: 1 }
+pub const FastNoiseLite.DOMAIN_WARP_BASIC_GRID: godot.FastNoiseLite.DomainWarpType = godot.FastNoiseLite.DomainWarpType { value: 2 }
+
+@derive(Copy, Eq)
+pub struct FastNoiseLite.DomainWarpFractalType { pub value: i64 }
+
+pub const FastNoiseLite.DOMAIN_WARP_FRACTAL_NONE: godot.FastNoiseLite.DomainWarpFractalType = godot.FastNoiseLite.DomainWarpFractalType { value: 0 }
+pub const FastNoiseLite.DOMAIN_WARP_FRACTAL_PROGRESSIVE: godot.FastNoiseLite.DomainWarpFractalType = godot.FastNoiseLite.DomainWarpFractalType { value: 1 }
+pub const FastNoiseLite.DOMAIN_WARP_FRACTAL_INDEPENDENT: godot.FastNoiseLite.DomainWarpFractalType = godot.FastNoiseLite.DomainWarpFractalType { value: 2 }
+
+pub fn FastNoiseLite.set_noise_type(this: godot.FastNoiseLite, r#type: godot.FastNoiseLite.NoiseType) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#type.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4240, "FastNoiseLite", "set_noise_type", 2624461392, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FastNoiseLite.get_noise_type(this: godot.FastNoiseLite) -> godot.FastNoiseLite.NoiseType needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4241, "FastNoiseLite", "get_noise_type", 1458108610, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.FastNoiseLite.NoiseType { value: engine_ret[0].to_i64() }
+}
+
+pub fn FastNoiseLite.set_seed(this: godot.FastNoiseLite, seed: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [seed.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4242, "FastNoiseLite", "set_seed", 1286410249, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FastNoiseLite.get_seed(this: godot.FastNoiseLite) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4243, "FastNoiseLite", "get_seed", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn FastNoiseLite.set_frequency(this: godot.FastNoiseLite, freq: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [freq.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4244, "FastNoiseLite", "set_frequency", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FastNoiseLite.get_frequency(this: godot.FastNoiseLite) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4245, "FastNoiseLite", "get_frequency", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn FastNoiseLite.set_offset(this: godot.FastNoiseLite, offset: godot.Vector3) needs { godot.Engine } {
+    let offset_words = offset.raw_words()
+    let engine_args: [u64; 2] = [offset_words[0], offset_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4246, "FastNoiseLite", "set_offset", 3460891852, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FastNoiseLite.get_offset(this: godot.FastNoiseLite) -> godot.Vector3 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(4247, "FastNoiseLite", "get_offset", 3360562783, this.parent.parent.parent.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    godot.Vector3.from_raw_words(engine_ret)
+}
+
+pub fn FastNoiseLite.set_fractal_type(this: godot.FastNoiseLite, r#type: godot.FastNoiseLite.FractalType) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [r#type.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4248, "FastNoiseLite", "set_fractal_type", 4132731174, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FastNoiseLite.get_fractal_type(this: godot.FastNoiseLite) -> godot.FastNoiseLite.FractalType needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4249, "FastNoiseLite", "get_fractal_type", 1036889279, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.FastNoiseLite.FractalType { value: engine_ret[0].to_i64() }
+}
+
+pub fn FastNoiseLite.set_fractal_octaves(this: godot.FastNoiseLite, octave_count: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [octave_count.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4250, "FastNoiseLite", "set_fractal_octaves", 1286410249, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FastNoiseLite.get_fractal_octaves(this: godot.FastNoiseLite) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4251, "FastNoiseLite", "get_fractal_octaves", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn FastNoiseLite.set_fractal_lacunarity(this: godot.FastNoiseLite, lacunarity: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [lacunarity.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4252, "FastNoiseLite", "set_fractal_lacunarity", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FastNoiseLite.get_fractal_lacunarity(this: godot.FastNoiseLite) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4253, "FastNoiseLite", "get_fractal_lacunarity", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn FastNoiseLite.set_fractal_gain(this: godot.FastNoiseLite, gain: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [gain.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4254, "FastNoiseLite", "set_fractal_gain", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FastNoiseLite.get_fractal_gain(this: godot.FastNoiseLite) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4255, "FastNoiseLite", "get_fractal_gain", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn FastNoiseLite.set_fractal_weighted_strength(this: godot.FastNoiseLite, weighted_strength: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [weighted_strength.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4256, "FastNoiseLite", "set_fractal_weighted_strength", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FastNoiseLite.get_fractal_weighted_strength(this: godot.FastNoiseLite) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4257, "FastNoiseLite", "get_fractal_weighted_strength", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn FastNoiseLite.set_fractal_ping_pong_strength(this: godot.FastNoiseLite, ping_pong_strength: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [ping_pong_strength.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4258, "FastNoiseLite", "set_fractal_ping_pong_strength", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FastNoiseLite.get_fractal_ping_pong_strength(this: godot.FastNoiseLite) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4259, "FastNoiseLite", "get_fractal_ping_pong_strength", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn FastNoiseLite.set_cellular_distance_function(this: godot.FastNoiseLite, func: godot.FastNoiseLite.CellularDistanceFunction) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [func.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4260, "FastNoiseLite", "set_cellular_distance_function", 1006013267, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FastNoiseLite.get_cellular_distance_function(this: godot.FastNoiseLite) -> godot.FastNoiseLite.CellularDistanceFunction needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4261, "FastNoiseLite", "get_cellular_distance_function", 2021274088, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.FastNoiseLite.CellularDistanceFunction { value: engine_ret[0].to_i64() }
+}
+
+pub fn FastNoiseLite.set_cellular_jitter(this: godot.FastNoiseLite, jitter: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [jitter.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4262, "FastNoiseLite", "set_cellular_jitter", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FastNoiseLite.get_cellular_jitter(this: godot.FastNoiseLite) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4263, "FastNoiseLite", "get_cellular_jitter", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn FastNoiseLite.set_cellular_return_type(this: godot.FastNoiseLite, ret: godot.FastNoiseLite.CellularReturnType) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [ret.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4264, "FastNoiseLite", "set_cellular_return_type", 2654169698, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FastNoiseLite.get_cellular_return_type(this: godot.FastNoiseLite) -> godot.FastNoiseLite.CellularReturnType needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4265, "FastNoiseLite", "get_cellular_return_type", 3699796343, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.FastNoiseLite.CellularReturnType { value: engine_ret[0].to_i64() }
+}
+
+pub fn FastNoiseLite.set_domain_warp_enabled(this: godot.FastNoiseLite, domain_warp_enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if domain_warp_enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4266, "FastNoiseLite", "set_domain_warp_enabled", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FastNoiseLite.is_domain_warp_enabled(this: godot.FastNoiseLite) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4267, "FastNoiseLite", "is_domain_warp_enabled", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn FastNoiseLite.set_domain_warp_type(this: godot.FastNoiseLite, domain_warp_type: godot.FastNoiseLite.DomainWarpType) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [domain_warp_type.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4268, "FastNoiseLite", "set_domain_warp_type", 3629692980, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FastNoiseLite.get_domain_warp_type(this: godot.FastNoiseLite) -> godot.FastNoiseLite.DomainWarpType needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4269, "FastNoiseLite", "get_domain_warp_type", 2980162020, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.FastNoiseLite.DomainWarpType { value: engine_ret[0].to_i64() }
+}
+
+pub fn FastNoiseLite.set_domain_warp_amplitude(this: godot.FastNoiseLite, domain_warp_amplitude: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [domain_warp_amplitude.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4270, "FastNoiseLite", "set_domain_warp_amplitude", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FastNoiseLite.get_domain_warp_amplitude(this: godot.FastNoiseLite) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4271, "FastNoiseLite", "get_domain_warp_amplitude", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn FastNoiseLite.set_domain_warp_frequency(this: godot.FastNoiseLite, domain_warp_frequency: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [domain_warp_frequency.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4272, "FastNoiseLite", "set_domain_warp_frequency", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FastNoiseLite.get_domain_warp_frequency(this: godot.FastNoiseLite) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4273, "FastNoiseLite", "get_domain_warp_frequency", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn FastNoiseLite.set_domain_warp_fractal_type(this: godot.FastNoiseLite, domain_warp_fractal_type: godot.FastNoiseLite.DomainWarpFractalType) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [domain_warp_fractal_type.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4274, "FastNoiseLite", "set_domain_warp_fractal_type", 3999408287, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FastNoiseLite.get_domain_warp_fractal_type(this: godot.FastNoiseLite) -> godot.FastNoiseLite.DomainWarpFractalType needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4275, "FastNoiseLite", "get_domain_warp_fractal_type", 407716934, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.FastNoiseLite.DomainWarpFractalType { value: engine_ret[0].to_i64() }
+}
+
+pub fn FastNoiseLite.set_domain_warp_fractal_octaves(this: godot.FastNoiseLite, domain_warp_octave_count: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [domain_warp_octave_count.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4276, "FastNoiseLite", "set_domain_warp_fractal_octaves", 1286410249, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FastNoiseLite.get_domain_warp_fractal_octaves(this: godot.FastNoiseLite) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4277, "FastNoiseLite", "get_domain_warp_fractal_octaves", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn FastNoiseLite.set_domain_warp_fractal_lacunarity(this: godot.FastNoiseLite, domain_warp_lacunarity: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [domain_warp_lacunarity.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4278, "FastNoiseLite", "set_domain_warp_fractal_lacunarity", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FastNoiseLite.get_domain_warp_fractal_lacunarity(this: godot.FastNoiseLite) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4279, "FastNoiseLite", "get_domain_warp_fractal_lacunarity", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn FastNoiseLite.set_domain_warp_fractal_gain(this: godot.FastNoiseLite, domain_warp_gain: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [domain_warp_gain.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4280, "FastNoiseLite", "set_domain_warp_fractal_gain", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FastNoiseLite.get_domain_warp_fractal_gain(this: godot.FastNoiseLite) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4281, "FastNoiseLite", "get_domain_warp_fractal_gain", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}

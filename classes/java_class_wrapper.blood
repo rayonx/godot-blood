@@ -1,0 +1,63 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct JavaClassWrapper { priv pointer: u64 }
+
+impl godot.EngineObject for JavaClassWrapper {
+    fn class_slot() -> u32 { 394 }
+    fn class_name() -> str { "JavaClassWrapper" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> JavaClassWrapper { godot.JavaClassWrapper { pointer: address } }
+}
+
+impl godot.Handle for JavaClassWrapper {
+    fn object_address(this: JavaClassWrapper) -> u64 { this.pointer }
+}
+
+pub fn JavaClassWrapper.as_object(this: godot.JavaClassWrapper) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn JavaClassWrapper.is_null(this: godot.JavaClassWrapper) -> bool { this.pointer == 0 }
+
+pub fn JavaClassWrapper.cast<T: ?Discard + godot.EngineObject>(this: godot.JavaClassWrapper) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn JavaClassWrapper.singleton() -> godot.JavaClassWrapper needs { godot.Engine } {
+    godot.JavaClassWrapper.from_address(godot.Classes.singleton(394, "JavaClassWrapper"))
+}
+
+pub fn JavaClassWrapper.wrap<A: ?Discard + godot.Text>(this: godot.JavaClassWrapper, name: A) -> godot.JavaClass needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 1] = [name_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6090, "JavaClassWrapper", "wrap", 1124367868, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.JavaClass.from_address(engine_ret[0])
+}
+
+pub fn JavaClassWrapper.get_exception(this: godot.JavaClassWrapper) -> godot.JavaObject needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6091, "JavaClassWrapper", "get_exception", 3277089691, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.JavaObject.from_address(engine_ret[0])
+}
+
+pub fn JavaClassWrapper.create_sam_callback<A: ?Discard + godot.Text>(this: godot.JavaClassWrapper, sam_interface: A, callable: godot.Callable) -> godot.JavaObject needs { godot.Engine } {
+    let sam_interface_held = godot.Passed.text(4, sam_interface)
+    defer godot.Passed.drop(move sam_interface_held)
+    let callable_words = callable.raw_words()
+    let engine_args: [u64; 3] = [sam_interface_held.word(0), callable_words[0], callable_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6092, "JavaClassWrapper", "create_sam_callback", 2479014754, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.JavaObject.from_address(engine_ret[0])
+}
+
+pub fn JavaClassWrapper.create_proxy<A: ?Discard + godot.Handle>(this: godot.JavaClassWrapper, object: A, interfaces: godot.PackedStringArray) -> godot.JavaObject needs { godot.Engine } {
+    let interfaces_words = interfaces.raw_words()
+    let engine_args: [u64; 3] = [object.object_address(), interfaces_words[0], interfaces_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(6093, "JavaClassWrapper", "create_proxy", 2694931752, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.JavaObject.from_address(engine_ret[0])
+}

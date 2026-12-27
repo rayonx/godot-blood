@@ -1,0 +1,108 @@
+namespace godot
+
+pub linear struct AtlasTexture { priv parent: godot.Texture2D }
+
+impl godot.EngineObject for AtlasTexture {
+    fn class_slot() -> u32 { 44 }
+    fn class_name() -> str { "AtlasTexture" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AtlasTexture { godot.AtlasTexture { parent: godot.Texture2D { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } }
+}
+
+impl godot.Handle for AtlasTexture {
+    fn object_address(this: AtlasTexture) -> u64 { this.parent.parent.parent.parent.pointer }
+}
+
+impl IsTexture2D for AtlasTexture {}
+impl IsTexture for AtlasTexture {}
+impl IsResource for AtlasTexture {}
+
+pub fn AtlasTexture.as_texture2d(this: godot.AtlasTexture) -> view godot.Texture2D { this.parent }
+
+pub fn AtlasTexture.as_texture(this: godot.AtlasTexture) -> view godot.Texture { this.parent.parent }
+
+pub fn AtlasTexture.as_resource(this: godot.AtlasTexture) -> view godot.Resource { this.parent.parent.parent }
+
+pub fn AtlasTexture.as_ref_counted(this: godot.AtlasTexture) -> view godot.RefCounted { this.parent.parent.parent.parent }
+
+pub fn AtlasTexture.as_object(this: godot.AtlasTexture) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.pointer) }
+
+pub fn AtlasTexture.is_null(this: godot.AtlasTexture) -> bool { this.parent.parent.parent.parent.pointer == 0 }
+
+pub fn AtlasTexture.cast<T: ?Discard + godot.EngineObject>(this: godot.AtlasTexture) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AtlasTexture.new() -> godot.AtlasTexture needs { godot.Engine } {
+    godot.AtlasTexture.from_address(godot.Classes.create("AtlasTexture"))
+}
+
+pub fn AtlasTexture.retain(this: godot.AtlasTexture) -> godot.AtlasTexture needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.pointer)
+    godot.AtlasTexture.from_address(this.parent.parent.parent.parent.pointer)
+}
+
+pub fn AtlasTexture.release(move this: godot.AtlasTexture) needs { godot.Engine } {
+    let AtlasTexture { parent } = move this
+    parent.release()
+}
+
+pub fn AtlasTexture.set_atlas<A: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.AtlasTexture, atlas: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [atlas.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(779, "AtlasTexture", "set_atlas", 4051416890, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AtlasTexture.get_atlas(this: godot.AtlasTexture) -> godot.Texture2D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(780, "AtlasTexture", "get_atlas", 3635182373, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Texture2D.from_address(engine_ret[0])
+}
+
+pub fn AtlasTexture.set_region(this: godot.AtlasTexture, r#region: godot.Rect2) needs { godot.Engine } {
+    let region_words = r#region.raw_words()
+    let engine_args: [u64; 2] = [region_words[0], region_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(781, "AtlasTexture", "set_region", 2046264180, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AtlasTexture.get_region(this: godot.AtlasTexture) -> godot.Rect2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(782, "AtlasTexture", "get_region", 1639390495, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 7, mut engine_ret)
+    godot.Rect2.from_raw_words(engine_ret)
+}
+
+pub fn AtlasTexture.set_margin(this: godot.AtlasTexture, margin: godot.Rect2) needs { godot.Engine } {
+    let margin_words = margin.raw_words()
+    let engine_args: [u64; 2] = [margin_words[0], margin_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(783, "AtlasTexture", "set_margin", 2046264180, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AtlasTexture.get_margin(this: godot.AtlasTexture) -> godot.Rect2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(784, "AtlasTexture", "get_margin", 1639390495, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 7, mut engine_ret)
+    godot.Rect2.from_raw_words(engine_ret)
+}
+
+pub fn AtlasTexture.set_filter_clip(this: godot.AtlasTexture, enable: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(785, "AtlasTexture", "set_filter_clip", 2586408642, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn AtlasTexture.has_filter_clip(this: godot.AtlasTexture) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(786, "AtlasTexture", "has_filter_clip", 36873697, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}

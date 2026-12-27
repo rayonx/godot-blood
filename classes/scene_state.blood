@@ -1,0 +1,224 @@
+namespace godot
+
+pub linear struct SceneState { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for SceneState {
+    fn class_slot() -> u32 { 715 }
+    fn class_name() -> str { "SceneState" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> SceneState { godot.SceneState { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for SceneState {
+    fn object_address(this: SceneState) -> u64 { this.parent.pointer }
+}
+
+pub fn SceneState.as_ref_counted(this: godot.SceneState) -> view godot.RefCounted { this.parent }
+
+pub fn SceneState.as_object(this: godot.SceneState) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn SceneState.is_null(this: godot.SceneState) -> bool { this.parent.pointer == 0 }
+
+pub fn SceneState.cast<T: ?Discard + godot.EngineObject>(this: godot.SceneState) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn SceneState.retain(this: godot.SceneState) -> godot.SceneState needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.SceneState.from_address(this.parent.pointer)
+}
+
+pub fn SceneState.release(move this: godot.SceneState) needs { godot.Engine } {
+    let SceneState { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct SceneState.GenEditState { pub value: i64 }
+
+pub const SceneState.GEN_EDIT_STATE_DISABLED: godot.SceneState.GenEditState = godot.SceneState.GenEditState { value: 0 }
+pub const SceneState.GEN_EDIT_STATE_INSTANCE: godot.SceneState.GenEditState = godot.SceneState.GenEditState { value: 1 }
+pub const SceneState.GEN_EDIT_STATE_MAIN: godot.SceneState.GenEditState = godot.SceneState.GenEditState { value: 2 }
+pub const SceneState.GEN_EDIT_STATE_MAIN_INHERITED: godot.SceneState.GenEditState = godot.SceneState.GenEditState { value: 3 }
+
+pub fn SceneState.get_path(this: godot.SceneState) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11498, "SceneState", "get_path", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn SceneState.get_base_scene_state(this: godot.SceneState) -> godot.SceneState needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11499, "SceneState", "get_base_scene_state", 3479783971, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.SceneState.from_address(engine_ret[0])
+}
+
+pub fn SceneState.get_node_count(this: godot.SceneState) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11500, "SceneState", "get_node_count", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn SceneState.get_node_type(this: godot.SceneState, idx: i64) -> godot.StringName needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11501, "SceneState", "get_node_type", 659327637, this.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn SceneState.get_node_name(this: godot.SceneState, idx: i64) -> godot.StringName needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11502, "SceneState", "get_node_name", 659327637, this.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn SceneState.get_node_path(this: godot.SceneState, idx: i64, for_parent: bool = false) -> godot.NodePath needs { godot.Engine } {
+    let engine_args: [u64; 2] = [idx.to_u64(), if for_parent { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11503, "SceneState", "get_node_path", 2272487792, this.parent.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    godot.NodePath.from_raw_words(engine_ret)
+}
+
+pub fn SceneState.get_node_owner_path(this: godot.SceneState, idx: i64) -> godot.NodePath needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11504, "SceneState", "get_node_owner_path", 408788394, this.parent.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    godot.NodePath.from_raw_words(engine_ret)
+}
+
+pub fn SceneState.is_node_instance_placeholder(this: godot.SceneState, idx: i64) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11505, "SceneState", "is_node_instance_placeholder", 1116898809, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn SceneState.get_node_instance_placeholder(this: godot.SceneState, idx: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11506, "SceneState", "get_node_instance_placeholder", 844755477, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn SceneState.get_node_instance(this: godot.SceneState, idx: i64) -> godot.PackedScene needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11507, "SceneState", "get_node_instance", 511017218, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.PackedScene.from_address(engine_ret[0])
+}
+
+pub fn SceneState.get_node_groups(this: godot.SceneState, idx: i64) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(11508, "SceneState", "get_node_groups", 647634434, this.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn SceneState.get_node_index(this: godot.SceneState, idx: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11509, "SceneState", "get_node_index", 923996154, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn SceneState.get_node_property_count(this: godot.SceneState, idx: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11510, "SceneState", "get_node_property_count", 923996154, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn SceneState.get_node_property_name(this: godot.SceneState, idx: i64, prop_idx: i64) -> godot.StringName needs { godot.Engine } {
+    let engine_args: [u64; 2] = [idx.to_u64(), prop_idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11511, "SceneState", "get_node_property_name", 351665558, this.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn SceneState.get_node_property_value(this: godot.SceneState, idx: i64, prop_idx: i64) -> godot.Variant needs { godot.Engine } {
+    let engine_args: [u64; 2] = [idx.to_u64(), prop_idx.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(11512, "SceneState", "get_node_property_value", 678354945, this.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    godot.Variant.from_raw_words(engine_ret)
+}
+
+pub fn SceneState.get_connection_count(this: godot.SceneState) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11513, "SceneState", "get_connection_count", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn SceneState.get_connection_source(this: godot.SceneState, idx: i64) -> godot.NodePath needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11514, "SceneState", "get_connection_source", 408788394, this.parent.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    godot.NodePath.from_raw_words(engine_ret)
+}
+
+pub fn SceneState.get_connection_signal(this: godot.SceneState, idx: i64) -> godot.StringName needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11515, "SceneState", "get_connection_signal", 659327637, this.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn SceneState.get_connection_target(this: godot.SceneState, idx: i64) -> godot.NodePath needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11516, "SceneState", "get_connection_target", 408788394, this.parent.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    godot.NodePath.from_raw_words(engine_ret)
+}
+
+pub fn SceneState.get_connection_method(this: godot.SceneState, idx: i64) -> godot.StringName needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11517, "SceneState", "get_connection_method", 659327637, this.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    godot.StringName.from_raw_words(engine_ret)
+}
+
+pub fn SceneState.get_connection_flags(this: godot.SceneState, idx: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11518, "SceneState", "get_connection_flags", 923996154, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn SceneState.get_connection_binds(this: godot.SceneState, idx: i64) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11519, "SceneState", "get_connection_binds", 663333327, this.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn SceneState.get_connection_unbinds(this: godot.SceneState, idx: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [idx.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11520, "SceneState", "get_connection_unbinds", 923996154, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

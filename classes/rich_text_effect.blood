@@ -1,0 +1,53 @@
+namespace godot
+
+pub linear struct RichTextEffect { priv parent: godot.Resource }
+
+impl godot.EngineObject for RichTextEffect {
+    fn class_slot() -> u32 { 708 }
+    fn class_name() -> str { "RichTextEffect" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> RichTextEffect { godot.RichTextEffect { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for RichTextEffect {
+    fn object_address(this: RichTextEffect) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsRichTextEffect {}
+
+impl IsRichTextEffect for godot.Null {}
+
+impl IsRichTextEffect for RichTextEffect {}
+impl IsResource for RichTextEffect {}
+
+pub fn RichTextEffect.as_resource(this: godot.RichTextEffect) -> view godot.Resource { this.parent }
+
+pub fn RichTextEffect.as_ref_counted(this: godot.RichTextEffect) -> view godot.RefCounted { this.parent.parent }
+
+pub fn RichTextEffect.as_object(this: godot.RichTextEffect) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn RichTextEffect.is_null(this: godot.RichTextEffect) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn RichTextEffect.cast<T: ?Discard + godot.EngineObject>(this: godot.RichTextEffect) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn RichTextEffect.new() -> godot.RichTextEffect needs { godot.Engine } {
+    godot.RichTextEffect.from_address(godot.Classes.create("RichTextEffect"))
+}
+
+pub fn RichTextEffect.retain(this: godot.RichTextEffect) -> godot.RichTextEffect needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.RichTextEffect.from_address(this.parent.parent.pointer)
+}
+
+pub fn RichTextEffect.release(move this: godot.RichTextEffect) needs { godot.Engine } {
+    let RichTextEffect { parent } = move this
+    parent.release()
+}
+
+pub fn RichTextEffect.on_process_custom_fx<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.CharFXTransform) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_process_custom_fx", 31984339, 1, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.CharFXTransform>(0)
+        defer arg0.release()
+        call.write(body(mut instance, arg0))
+    }
+}

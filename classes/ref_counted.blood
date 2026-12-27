@@ -1,0 +1,66 @@
+namespace godot
+
+pub linear struct RefCounted { priv pointer: u64 }
+
+impl godot.EngineObject for RefCounted {
+    fn class_slot() -> u32 { 663 }
+    fn class_name() -> str { "RefCounted" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> RefCounted { godot.RefCounted { pointer: address } }
+}
+
+impl godot.Handle for RefCounted {
+    fn object_address(this: RefCounted) -> u64 { this.pointer }
+}
+
+pub fn RefCounted.as_object(this: godot.RefCounted) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn RefCounted.is_null(this: godot.RefCounted) -> bool { this.pointer == 0 }
+
+pub fn RefCounted.cast<T: ?Discard + godot.EngineObject>(this: godot.RefCounted) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn RefCounted.new() -> godot.RefCounted needs { godot.Engine } {
+    godot.RefCounted.from_address(godot.Classes.create("RefCounted"))
+}
+
+pub fn RefCounted.retain(this: godot.RefCounted) -> godot.RefCounted needs { godot.Engine } {
+    godot.Classes.retain(this.pointer)
+    godot.RefCounted.from_address(this.pointer)
+}
+
+pub fn RefCounted.release(move this: godot.RefCounted) needs { godot.Engine } {
+    let RefCounted { pointer } = move this
+    godot.Classes.release(pointer)
+}
+
+pub fn RefCounted.init_ref(this: godot.RefCounted) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10305, "RefCounted", "init_ref", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RefCounted.reference(this: godot.RefCounted) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10306, "RefCounted", "reference", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RefCounted.unreference(this: godot.RefCounted) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10307, "RefCounted", "unreference", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn RefCounted.get_reference_count(this: godot.RefCounted) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(10308, "RefCounted", "get_reference_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}

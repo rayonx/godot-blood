@@ -1,0 +1,56 @@
+namespace godot
+
+pub linear struct Texture2DArray { priv parent: godot.ImageTextureLayered }
+
+impl godot.EngineObject for Texture2DArray {
+    fn class_slot() -> u32 { 820 }
+    fn class_name() -> str { "Texture2DArray" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> Texture2DArray { godot.Texture2DArray { parent: godot.ImageTextureLayered { parent: godot.TextureLayered { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } } }
+}
+
+impl godot.Handle for Texture2DArray {
+    fn object_address(this: Texture2DArray) -> u64 { this.parent.parent.parent.parent.parent.pointer }
+}
+
+impl IsTextureLayered for Texture2DArray {}
+impl IsTexture for Texture2DArray {}
+impl IsResource for Texture2DArray {}
+
+pub fn Texture2DArray.as_image_texture_layered(this: godot.Texture2DArray) -> view godot.ImageTextureLayered { this.parent }
+
+pub fn Texture2DArray.as_texture_layered(this: godot.Texture2DArray) -> view godot.TextureLayered { this.parent.parent }
+
+pub fn Texture2DArray.as_texture(this: godot.Texture2DArray) -> view godot.Texture { this.parent.parent.parent }
+
+pub fn Texture2DArray.as_resource(this: godot.Texture2DArray) -> view godot.Resource { this.parent.parent.parent.parent }
+
+pub fn Texture2DArray.as_ref_counted(this: godot.Texture2DArray) -> view godot.RefCounted { this.parent.parent.parent.parent.parent }
+
+pub fn Texture2DArray.as_object(this: godot.Texture2DArray) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.parent.pointer) }
+
+pub fn Texture2DArray.is_null(this: godot.Texture2DArray) -> bool { this.parent.parent.parent.parent.parent.pointer == 0 }
+
+pub fn Texture2DArray.cast<T: ?Discard + godot.EngineObject>(this: godot.Texture2DArray) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Texture2DArray.new() -> godot.Texture2DArray needs { godot.Engine } {
+    godot.Texture2DArray.from_address(godot.Classes.create("Texture2DArray"))
+}
+
+pub fn Texture2DArray.retain(this: godot.Texture2DArray) -> godot.Texture2DArray needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.parent.pointer)
+    godot.Texture2DArray.from_address(this.parent.parent.parent.parent.parent.pointer)
+}
+
+pub fn Texture2DArray.release(move this: godot.Texture2DArray) needs { godot.Engine } {
+    let Texture2DArray { parent } = move this
+    parent.release()
+}
+
+pub fn Texture2DArray.create_placeholder(this: godot.Texture2DArray) -> godot.Resource needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(13399, "Texture2DArray", "create_placeholder", 121922552, this.parent.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Resource.from_address(engine_ret[0])
+}

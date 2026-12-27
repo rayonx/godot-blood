@@ -1,0 +1,130 @@
+namespace godot
+
+pub linear struct MultiplayerPeerExtension { priv parent: godot.MultiplayerPeer }
+
+impl godot.EngineObject for MultiplayerPeerExtension {
+    fn class_slot() -> u32 { 448 }
+    fn class_name() -> str { "MultiplayerPeerExtension" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> MultiplayerPeerExtension { godot.MultiplayerPeerExtension { parent: godot.MultiplayerPeer { parent: godot.PacketPeer { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for MultiplayerPeerExtension {
+    fn object_address(this: MultiplayerPeerExtension) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsMultiplayerPeer for MultiplayerPeerExtension {}
+
+pub fn MultiplayerPeerExtension.as_multiplayer_peer(this: godot.MultiplayerPeerExtension) -> view godot.MultiplayerPeer { this.parent }
+
+pub fn MultiplayerPeerExtension.as_packet_peer(this: godot.MultiplayerPeerExtension) -> view godot.PacketPeer { this.parent.parent }
+
+pub fn MultiplayerPeerExtension.as_ref_counted(this: godot.MultiplayerPeerExtension) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn MultiplayerPeerExtension.as_object(this: godot.MultiplayerPeerExtension) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn MultiplayerPeerExtension.is_null(this: godot.MultiplayerPeerExtension) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn MultiplayerPeerExtension.cast<T: ?Discard + godot.EngineObject>(this: godot.MultiplayerPeerExtension) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn MultiplayerPeerExtension.new() -> godot.MultiplayerPeerExtension needs { godot.Engine } {
+    godot.MultiplayerPeerExtension.from_address(godot.Classes.create("MultiplayerPeerExtension"))
+}
+
+pub fn MultiplayerPeerExtension.retain(this: godot.MultiplayerPeerExtension) -> godot.MultiplayerPeerExtension needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.MultiplayerPeerExtension.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn MultiplayerPeerExtension.release(move this: godot.MultiplayerPeerExtension) needs { godot.Engine } {
+    let MultiplayerPeerExtension { parent } = move this
+    parent.release()
+}
+
+pub fn MultiplayerPeerExtension.on_get_available_packet_count<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_available_packet_count", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn MultiplayerPeerExtension.on_get_max_packet_size<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_max_packet_size", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn MultiplayerPeerExtension.on_get_packet_script<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.PackedByteArray) needs { godot.Engine } {
+    class.bind_virtual("_get_packet_script", 2115431945, 29, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn MultiplayerPeerExtension.on_put_packet_script<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.PackedByteArray) -> godot.Error) needs { godot.Engine } {
+    class.bind_virtual("_put_packet_script", 680677267, 2, 0) { instance, call =>
+        let arg0 = call.read<godot.PackedByteArray>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0).value)
+    }
+}
+
+pub fn MultiplayerPeerExtension.on_get_packet_channel<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_packet_channel", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn MultiplayerPeerExtension.on_get_packet_mode<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.MultiplayerPeer.TransferMode) needs { godot.Engine } {
+    class.bind_virtual("_get_packet_mode", 3369852622, 2, 0) { instance, call => call.write(body(mut instance).value) }
+}
+
+pub fn MultiplayerPeerExtension.on_set_transfer_channel<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_set_transfer_channel", 1286410249, 40, 0) { instance, call => body(mut instance, call.read<i64>(0)) }
+}
+
+pub fn MultiplayerPeerExtension.on_get_transfer_channel<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_transfer_channel", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn MultiplayerPeerExtension.on_set_transfer_mode<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.MultiplayerPeer.TransferMode) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_set_transfer_mode", 950411049, 40, 0) { instance, call => body(mut instance, godot.MultiplayerPeer.TransferMode { value: call.read<i64>(0) }) }
+}
+
+pub fn MultiplayerPeerExtension.on_get_transfer_mode<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.MultiplayerPeer.TransferMode) needs { godot.Engine } {
+    class.bind_virtual("_get_transfer_mode", 3369852622, 2, 0) { instance, call => call.write(body(mut instance).value) }
+}
+
+pub fn MultiplayerPeerExtension.on_set_target_peer<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_set_target_peer", 1286410249, 40, 0) { instance, call => body(mut instance, call.read<i64>(0)) }
+}
+
+pub fn MultiplayerPeerExtension.on_get_packet_peer<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_packet_peer", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn MultiplayerPeerExtension.on_is_server<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_is_server", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn MultiplayerPeerExtension.on_poll<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_poll", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn MultiplayerPeerExtension.on_close<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_close", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn MultiplayerPeerExtension.on_disconnect_peer<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64, bool) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_disconnect_peer", 300928843, 40, 0) { instance, call => body(mut instance, call.read<i64>(0), call.read<bool>(1)) }
+}
+
+pub fn MultiplayerPeerExtension.on_get_unique_id<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
+    class.bind_virtual("_get_unique_id", 3905245786, 2, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn MultiplayerPeerExtension.on_set_refuse_new_connections<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, bool) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_set_refuse_new_connections", 2586408642, 40, 0) { instance, call => body(mut instance, call.read<bool>(0)) }
+}
+
+pub fn MultiplayerPeerExtension.on_is_refusing_new_connections<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_is_refusing_new_connections", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn MultiplayerPeerExtension.on_is_server_relay_supported<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_is_server_relay_supported", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn MultiplayerPeerExtension.on_get_connection_status<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.MultiplayerPeer.ConnectionStatus) needs { godot.Engine } {
+    class.bind_virtual("_get_connection_status", 2147374275, 2, 0) { instance, call => call.write(body(mut instance).value) }
+}

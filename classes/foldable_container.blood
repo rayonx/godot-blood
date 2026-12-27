@@ -1,0 +1,198 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct FoldableContainer { priv pointer: u64 }
+
+impl godot.EngineObject for FoldableContainer {
+    fn class_slot() -> u32 { 284 }
+    fn class_name() -> str { "FoldableContainer" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> FoldableContainer { godot.FoldableContainer { pointer: address } }
+}
+
+impl godot.Handle for FoldableContainer {
+    fn object_address(this: FoldableContainer) -> u64 { this.pointer }
+}
+
+impl IsControl for FoldableContainer {}
+impl IsNode for FoldableContainer {}
+
+pub fn FoldableContainer.as_container(this: godot.FoldableContainer) -> godot.Container { godot.Container.from_address(this.pointer) }
+
+pub fn FoldableContainer.as_control(this: godot.FoldableContainer) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn FoldableContainer.as_canvas_item(this: godot.FoldableContainer) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn FoldableContainer.as_node(this: godot.FoldableContainer) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn FoldableContainer.as_object(this: godot.FoldableContainer) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn FoldableContainer.is_null(this: godot.FoldableContainer) -> bool { this.pointer == 0 }
+
+pub fn FoldableContainer.cast<T: ?Discard + godot.EngineObject>(this: godot.FoldableContainer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn FoldableContainer.new() -> godot.FoldableContainer needs { godot.Engine } {
+    godot.FoldableContainer.from_address(godot.Classes.create("FoldableContainer"))
+}
+
+pub fn FoldableContainer.free(this: godot.FoldableContainer) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct FoldableContainer.TitlePosition { pub value: i64 }
+
+pub const FoldableContainer.POSITION_TOP: godot.FoldableContainer.TitlePosition = godot.FoldableContainer.TitlePosition { value: 0 }
+pub const FoldableContainer.POSITION_BOTTOM: godot.FoldableContainer.TitlePosition = godot.FoldableContainer.TitlePosition { value: 1 }
+
+pub fn FoldableContainer.fold(this: godot.FoldableContainer) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4430, "FoldableContainer", "fold", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FoldableContainer.expand(this: godot.FoldableContainer) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4431, "FoldableContainer", "expand", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FoldableContainer.set_folded(this: godot.FoldableContainer, folded: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if folded { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4432, "FoldableContainer", "set_folded", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FoldableContainer.is_folded(this: godot.FoldableContainer) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4433, "FoldableContainer", "is_folded", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn FoldableContainer.set_foldable_group<A: ?Discard + godot.Handle + godot.IsFoldableGroup>(this: godot.FoldableContainer, button_group: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [button_group.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4434, "FoldableContainer", "set_foldable_group", 3001390597, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FoldableContainer.get_foldable_group(this: godot.FoldableContainer) -> godot.FoldableGroup needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4435, "FoldableContainer", "get_foldable_group", 66499518, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.FoldableGroup.from_address(engine_ret[0])
+}
+
+pub fn FoldableContainer.set_title<A: ?Discard + godot.Text>(this: godot.FoldableContainer, text: A) needs { godot.Engine } {
+    let text_held = godot.Passed.text(4, text)
+    defer godot.Passed.drop(move text_held)
+    let engine_args: [u64; 1] = [text_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4436, "FoldableContainer", "set_title", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FoldableContainer.get_title(this: godot.FoldableContainer) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4437, "FoldableContainer", "get_title", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn FoldableContainer.set_title_alignment(this: godot.FoldableContainer, alignment: godot.HorizontalAlignment) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [alignment.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4438, "FoldableContainer", "set_title_alignment", 2312603777, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FoldableContainer.get_title_alignment(this: godot.FoldableContainer) -> godot.HorizontalAlignment needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4439, "FoldableContainer", "get_title_alignment", 341400642, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.HorizontalAlignment { value: engine_ret[0].to_i64() }
+}
+
+pub fn FoldableContainer.set_language<A: ?Discard + godot.Text>(this: godot.FoldableContainer, language: A) needs { godot.Engine } {
+    let language_held = godot.Passed.text(4, language)
+    defer godot.Passed.drop(move language_held)
+    let engine_args: [u64; 1] = [language_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4440, "FoldableContainer", "set_language", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FoldableContainer.get_language(this: godot.FoldableContainer) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4441, "FoldableContainer", "get_language", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn FoldableContainer.set_title_text_direction(this: godot.FoldableContainer, text_direction: godot.Control.TextDirection) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [text_direction.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4442, "FoldableContainer", "set_title_text_direction", 119160795, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FoldableContainer.get_title_text_direction(this: godot.FoldableContainer) -> godot.Control.TextDirection needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4443, "FoldableContainer", "get_title_text_direction", 797257663, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Control.TextDirection { value: engine_ret[0].to_i64() }
+}
+
+pub fn FoldableContainer.set_title_text_overrun_behavior(this: godot.FoldableContainer, overrun_behavior: godot.TextServer.OverrunBehavior) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [overrun_behavior.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4444, "FoldableContainer", "set_title_text_overrun_behavior", 1008890932, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FoldableContainer.get_title_text_overrun_behavior(this: godot.FoldableContainer) -> godot.TextServer.OverrunBehavior needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4445, "FoldableContainer", "get_title_text_overrun_behavior", 3779142101, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.TextServer.OverrunBehavior { value: engine_ret[0].to_i64() }
+}
+
+pub fn FoldableContainer.set_title_position(this: godot.FoldableContainer, title_position: godot.FoldableContainer.TitlePosition) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [title_position.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4446, "FoldableContainer", "set_title_position", 2276829442, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FoldableContainer.get_title_position(this: godot.FoldableContainer) -> godot.FoldableContainer.TitlePosition needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4447, "FoldableContainer", "get_title_position", 3028840207, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.FoldableContainer.TitlePosition { value: engine_ret[0].to_i64() }
+}
+
+pub fn FoldableContainer.add_title_bar_control<A: ?Discard + godot.Handle + godot.IsControl>(this: godot.FoldableContainer, control: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [control.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4448, "FoldableContainer", "add_title_bar_control", 1496901182, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FoldableContainer.remove_title_bar_control<A: ?Discard + godot.Handle + godot.IsControl>(this: godot.FoldableContainer, control: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [control.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4449, "FoldableContainer", "remove_title_bar_control", 1496901182, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

@@ -1,0 +1,48 @@
+namespace godot
+
+pub linear struct AnimationRootNode { priv parent: godot.AnimationNode }
+
+impl godot.EngineObject for AnimationRootNode {
+    fn class_slot() -> u32 { 36 }
+    fn class_name() -> str { "AnimationRootNode" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AnimationRootNode { godot.AnimationRootNode { parent: godot.AnimationNode { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for AnimationRootNode {
+    fn object_address(this: AnimationRootNode) -> u64 { this.parent.parent.parent.pointer }
+}
+
+pub trait IsAnimationRootNode {}
+
+impl IsAnimationRootNode for godot.Null {}
+
+impl IsAnimationRootNode for AnimationRootNode {}
+impl IsAnimationNode for AnimationRootNode {}
+impl IsResource for AnimationRootNode {}
+
+pub fn AnimationRootNode.as_animation_node(this: godot.AnimationRootNode) -> view godot.AnimationNode { this.parent }
+
+pub fn AnimationRootNode.as_resource(this: godot.AnimationRootNode) -> view godot.Resource { this.parent.parent }
+
+pub fn AnimationRootNode.as_ref_counted(this: godot.AnimationRootNode) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn AnimationRootNode.as_object(this: godot.AnimationRootNode) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn AnimationRootNode.is_null(this: godot.AnimationRootNode) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn AnimationRootNode.cast<T: ?Discard + godot.EngineObject>(this: godot.AnimationRootNode) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AnimationRootNode.new() -> godot.AnimationRootNode needs { godot.Engine } {
+    godot.AnimationRootNode.from_address(godot.Classes.create("AnimationRootNode"))
+}
+
+pub fn AnimationRootNode.retain(this: godot.AnimationRootNode) -> godot.AnimationRootNode needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.AnimationRootNode.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn AnimationRootNode.release(move this: godot.AnimationRootNode) needs { godot.Engine } {
+    let AnimationRootNode { parent } = move this
+    parent.release()
+}

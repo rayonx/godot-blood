@@ -1,0 +1,115 @@
+namespace godot
+
+pub linear struct Noise { priv parent: godot.Resource }
+
+impl godot.EngineObject for Noise {
+    fn class_slot() -> u32 { 479 }
+    fn class_name() -> str { "Noise" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> Noise { godot.Noise { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for Noise {
+    fn object_address(this: Noise) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsNoise {}
+
+impl IsNoise for godot.Null {}
+
+impl IsNoise for Noise {}
+impl IsResource for Noise {}
+
+pub fn Noise.as_resource(this: godot.Noise) -> view godot.Resource { this.parent }
+
+pub fn Noise.as_ref_counted(this: godot.Noise) -> view godot.RefCounted { this.parent.parent }
+
+pub fn Noise.as_object(this: godot.Noise) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn Noise.is_null(this: godot.Noise) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn Noise.cast<T: ?Discard + godot.EngineObject>(this: godot.Noise) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Noise.retain(this: godot.Noise) -> godot.Noise needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.Noise.from_address(this.parent.parent.pointer)
+}
+
+pub fn Noise.release(move this: godot.Noise) needs { godot.Engine } {
+    let Noise { parent } = move this
+    parent.release()
+}
+
+pub fn Noise.get_noise_1d(this: godot.Noise, x: f64) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [x.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8086, "Noise", "get_noise_1d", 3919130443, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Noise.get_noise_2d(this: godot.Noise, x: f64, y: f64) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 2] = [x.to_bits(), y.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8087, "Noise", "get_noise_2d", 2753205203, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Noise.get_noise_2dv(this: godot.Noise, v: godot.Vector2) -> f64 needs { godot.Engine } {
+    let v_words = v.raw_words()
+    let engine_args: [u64; 1] = [v_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8088, "Noise", "get_noise_2dv", 2276447920, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Noise.get_noise_3d(this: godot.Noise, x: f64, y: f64, z: f64) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 3] = [x.to_bits(), y.to_bits(), z.to_bits()]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8089, "Noise", "get_noise_3d", 973811851, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Noise.get_noise_3dv(this: godot.Noise, v: godot.Vector3) -> f64 needs { godot.Engine } {
+    let v_words = v.raw_words()
+    let engine_args: [u64; 2] = [v_words[0], v_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8090, "Noise", "get_noise_3dv", 1109078154, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Noise.get_image(this: godot.Noise, width: i64, height: i64, invert: bool = false, in_3d_space: bool = false, normalize: bool = true) -> godot.Image needs { godot.Engine } {
+    let engine_args: [u64; 5] = [width.to_u64(), height.to_u64(), if invert { 1 } else { 0 }, if in_3d_space { 1 } else { 0 }, if normalize { 1 } else { 0 }]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8091, "Noise", "get_image", 3180683109, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Image.from_address(engine_ret[0])
+}
+
+pub fn Noise.get_seamless_image(this: godot.Noise, width: i64, height: i64, invert: bool = false, in_3d_space: bool = false, skirt: f64 = 0.1, normalize: bool = true) -> godot.Image needs { godot.Engine } {
+    let engine_args: [u64; 6] = [width.to_u64(), height.to_u64(), if invert { 1 } else { 0 }, if in_3d_space { 1 } else { 0 }, skirt.to_bits(), if normalize { 1 } else { 0 }]
+    let engine_offsets: [u32; 6] = [0, 1, 2, 3, 4, 5]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8092, "Noise", "get_seamless_image", 2770743602, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Image.from_address(engine_ret[0])
+}
+
+pub fn Noise.get_image_3d(this: godot.Noise, width: i64, height: i64, depth: i64, invert: bool = false, normalize: bool = true) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 5] = [width.to_u64(), height.to_u64(), depth.to_u64(), if invert { 1 } else { 0 }, if normalize { 1 } else { 0 }]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8093, "Noise", "get_image_3d", 3977814329, this.parent.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn Noise.get_seamless_image_3d(this: godot.Noise, width: i64, height: i64, depth: i64, invert: bool = false, skirt: f64 = 0.1, normalize: bool = true) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 6] = [width.to_u64(), height.to_u64(), depth.to_u64(), if invert { 1 } else { 0 }, skirt.to_bits(), if normalize { 1 } else { 0 }]
+    let engine_offsets: [u32; 6] = [0, 1, 2, 3, 4, 5]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(8094, "Noise", "get_seamless_image_3d", 451006340, this.parent.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}

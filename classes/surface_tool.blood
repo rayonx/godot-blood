@@ -1,0 +1,315 @@
+namespace godot
+
+pub linear struct SurfaceTool { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for SurfaceTool {
+    fn class_slot() -> u32 { 802 }
+    fn class_name() -> str { "SurfaceTool" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> SurfaceTool { godot.SurfaceTool { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for SurfaceTool {
+    fn object_address(this: SurfaceTool) -> u64 { this.parent.pointer }
+}
+
+pub fn SurfaceTool.as_ref_counted(this: godot.SurfaceTool) -> view godot.RefCounted { this.parent }
+
+pub fn SurfaceTool.as_object(this: godot.SurfaceTool) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn SurfaceTool.is_null(this: godot.SurfaceTool) -> bool { this.parent.pointer == 0 }
+
+pub fn SurfaceTool.cast<T: ?Discard + godot.EngineObject>(this: godot.SurfaceTool) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn SurfaceTool.new() -> godot.SurfaceTool needs { godot.Engine } {
+    godot.SurfaceTool.from_address(godot.Classes.create("SurfaceTool"))
+}
+
+pub fn SurfaceTool.retain(this: godot.SurfaceTool) -> godot.SurfaceTool needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.SurfaceTool.from_address(this.parent.pointer)
+}
+
+pub fn SurfaceTool.release(move this: godot.SurfaceTool) needs { godot.Engine } {
+    let SurfaceTool { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct SurfaceTool.CustomFormat { pub value: i64 }
+
+pub const SurfaceTool.CUSTOM_RGBA8_UNORM: godot.SurfaceTool.CustomFormat = godot.SurfaceTool.CustomFormat { value: 0 }
+pub const SurfaceTool.CUSTOM_RGBA8_SNORM: godot.SurfaceTool.CustomFormat = godot.SurfaceTool.CustomFormat { value: 1 }
+pub const SurfaceTool.CUSTOM_RG_HALF: godot.SurfaceTool.CustomFormat = godot.SurfaceTool.CustomFormat { value: 2 }
+pub const SurfaceTool.CUSTOM_RGBA_HALF: godot.SurfaceTool.CustomFormat = godot.SurfaceTool.CustomFormat { value: 3 }
+pub const SurfaceTool.CUSTOM_R_FLOAT: godot.SurfaceTool.CustomFormat = godot.SurfaceTool.CustomFormat { value: 4 }
+pub const SurfaceTool.CUSTOM_RG_FLOAT: godot.SurfaceTool.CustomFormat = godot.SurfaceTool.CustomFormat { value: 5 }
+pub const SurfaceTool.CUSTOM_RGB_FLOAT: godot.SurfaceTool.CustomFormat = godot.SurfaceTool.CustomFormat { value: 6 }
+pub const SurfaceTool.CUSTOM_RGBA_FLOAT: godot.SurfaceTool.CustomFormat = godot.SurfaceTool.CustomFormat { value: 7 }
+pub const SurfaceTool.CUSTOM_MAX: godot.SurfaceTool.CustomFormat = godot.SurfaceTool.CustomFormat { value: 8 }
+
+@derive(Copy, Eq)
+pub struct SurfaceTool.SkinWeightCount { pub value: i64 }
+
+pub const SurfaceTool.SKIN_4_WEIGHTS: godot.SurfaceTool.SkinWeightCount = godot.SurfaceTool.SkinWeightCount { value: 0 }
+pub const SurfaceTool.SKIN_8_WEIGHTS: godot.SurfaceTool.SkinWeightCount = godot.SurfaceTool.SkinWeightCount { value: 1 }
+
+pub fn SurfaceTool.set_skin_weight_count(this: godot.SurfaceTool, count: godot.SurfaceTool.SkinWeightCount) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [count.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12557, "SurfaceTool", "set_skin_weight_count", 618679515, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.get_skin_weight_count(this: godot.SurfaceTool) -> godot.SurfaceTool.SkinWeightCount needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12558, "SurfaceTool", "get_skin_weight_count", 1072401130, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.SurfaceTool.SkinWeightCount { value: engine_ret[0].to_i64() }
+}
+
+pub fn SurfaceTool.set_custom_format(this: godot.SurfaceTool, channel_index: i64, format: godot.SurfaceTool.CustomFormat) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [channel_index.to_u64(), format.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12559, "SurfaceTool", "set_custom_format", 4087759856, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.get_custom_format(this: godot.SurfaceTool, channel_index: i64) -> godot.SurfaceTool.CustomFormat needs { godot.Engine } {
+    let engine_args: [u64; 1] = [channel_index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12560, "SurfaceTool", "get_custom_format", 839863283, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.SurfaceTool.CustomFormat { value: engine_ret[0].to_i64() }
+}
+
+pub fn SurfaceTool.begin(this: godot.SurfaceTool, primitive: godot.Mesh.PrimitiveType) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [primitive.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12561, "SurfaceTool", "begin", 2230304113, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.add_vertex(this: godot.SurfaceTool, vertex: godot.Vector3) needs { godot.Engine } {
+    let vertex_words = vertex.raw_words()
+    let engine_args: [u64; 2] = [vertex_words[0], vertex_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12562, "SurfaceTool", "add_vertex", 3460891852, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.set_color(this: godot.SurfaceTool, color: godot.Color) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 2] = [color_words[0], color_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12563, "SurfaceTool", "set_color", 2920490490, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.set_normal(this: godot.SurfaceTool, normal: godot.Vector3) needs { godot.Engine } {
+    let normal_words = normal.raw_words()
+    let engine_args: [u64; 2] = [normal_words[0], normal_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12564, "SurfaceTool", "set_normal", 3460891852, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.set_tangent(this: godot.SurfaceTool, tangent: godot.Plane) needs { godot.Engine } {
+    let tangent_words = tangent.raw_words()
+    let engine_args: [u64; 2] = [tangent_words[0], tangent_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12565, "SurfaceTool", "set_tangent", 3505987427, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.set_uv(this: godot.SurfaceTool, uv: godot.Vector2) needs { godot.Engine } {
+    let uv_words = uv.raw_words()
+    let engine_args: [u64; 1] = [uv_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12566, "SurfaceTool", "set_uv", 743155724, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.set_uv2(this: godot.SurfaceTool, uv2: godot.Vector2) needs { godot.Engine } {
+    let uv2_words = uv2.raw_words()
+    let engine_args: [u64; 1] = [uv2_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12567, "SurfaceTool", "set_uv2", 743155724, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.set_bones(this: godot.SurfaceTool, bones: godot.PackedInt32Array) needs { godot.Engine } {
+    let bones_words = bones.raw_words()
+    let engine_args: [u64; 2] = [bones_words[0], bones_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12568, "SurfaceTool", "set_bones", 3614634198, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.set_weights(this: godot.SurfaceTool, weights: godot.PackedFloat32Array) needs { godot.Engine } {
+    let weights_words = weights.raw_words()
+    let engine_args: [u64; 2] = [weights_words[0], weights_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12569, "SurfaceTool", "set_weights", 2899603908, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.set_custom(this: godot.SurfaceTool, channel_index: i64, custom_color: godot.Color) needs { godot.Engine } {
+    let custom_color_words = custom_color.raw_words()
+    let engine_args: [u64; 3] = [channel_index.to_u64(), custom_color_words[0], custom_color_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12570, "SurfaceTool", "set_custom", 2878471219, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.set_smooth_group(this: godot.SurfaceTool, index: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12571, "SurfaceTool", "set_smooth_group", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.add_triangle_fan(this: godot.SurfaceTool, vertices: godot.PackedVector3Array, uvs: Option<view godot.PackedVector2Array> = .None, colors: Option<view godot.PackedColorArray> = .None, uv2s: Option<view godot.PackedVector2Array> = .None, normals: Option<view godot.PackedVector3Array> = .None, tangents: Option<view godot.Array> = .None) needs { godot.Engine } {
+    let vertices_words = vertices.raw_words()
+    let uvs_words: [u64; 2] = if uvs is .Some(given) { given.raw_words() } else { [0, 0] }
+    let colors_words: [u64; 2] = if colors is .Some(given) { given.raw_words() } else { [0, 0] }
+    let uv2s_words: [u64; 2] = if uv2s is .Some(given) { given.raw_words() } else { [0, 0] }
+    let normals_words: [u64; 2] = if normals is .Some(given) { given.raw_words() } else { [0, 0] }
+    let tangents_held = godot.Passed.empty(28)
+    defer godot.Passed.drop(move tangents_held)
+    let tangents_words: [u64; 1] = if tangents is .Some(given) { given.raw_words() } else { [tangents_held.word(0)] }
+    let engine_args: [u64; 11] = [vertices_words[0], vertices_words[1], uvs_words[0], uvs_words[1], colors_words[0], colors_words[1], uv2s_words[0], uv2s_words[1], normals_words[0], normals_words[1], tangents_words[0]]
+    let engine_offsets: [u32; 6] = [0, 2, 4, 6, 8, 10]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12572, "SurfaceTool", "add_triangle_fan", 2235017613, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.add_index(this: godot.SurfaceTool, index: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [index.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12573, "SurfaceTool", "add_index", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.index(this: godot.SurfaceTool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12574, "SurfaceTool", "index", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.deindex(this: godot.SurfaceTool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12575, "SurfaceTool", "deindex", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.generate_normals(this: godot.SurfaceTool, flip: bool = false) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if flip { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12576, "SurfaceTool", "generate_normals", 107499316, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.generate_tangents(this: godot.SurfaceTool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12577, "SurfaceTool", "generate_tangents", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.optimize_indices_for_cache(this: godot.SurfaceTool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12578, "SurfaceTool", "optimize_indices_for_cache", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.get_aabb(this: godot.SurfaceTool) -> godot.AABB needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(12579, "SurfaceTool", "get_aabb", 1068685055, this.parent.pointer, engine_args, engine_offsets, 16, mut engine_ret)
+    godot.AABB.from_raw_words(engine_ret)
+}
+
+pub fn SurfaceTool.generate_lod(this: godot.SurfaceTool, nd_threshold: f64, target_index_count: i64 = 3) -> godot.PackedInt32Array needs { godot.Engine } {
+    let engine_args: [u64; 2] = [nd_threshold.to_bits(), target_index_count.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(12580, "SurfaceTool", "generate_lod", 1938056459, this.parent.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    godot.PackedInt32Array.from_raw_words(engine_ret)
+}
+
+pub fn SurfaceTool.set_material<A: ?Discard + godot.Handle + godot.IsMaterial>(this: godot.SurfaceTool, material: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [material.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12581, "SurfaceTool", "set_material", 2757459619, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.get_primitive_type(this: godot.SurfaceTool) -> godot.Mesh.PrimitiveType needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12582, "SurfaceTool", "get_primitive_type", 768822145, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Mesh.PrimitiveType { value: engine_ret[0].to_i64() }
+}
+
+pub fn SurfaceTool.clear(this: godot.SurfaceTool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12583, "SurfaceTool", "clear", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.create_from<A: ?Discard + godot.Handle + godot.IsMesh>(this: godot.SurfaceTool, existing: A, surface: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [existing.object_address(), surface.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12584, "SurfaceTool", "create_from", 1767024570, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.create_from_arrays(this: godot.SurfaceTool, arrays: godot.Array, primitive_type: godot.Mesh.PrimitiveType = godot.Mesh.PRIMITIVE_TRIANGLES) needs { godot.Engine } {
+    let arrays_words = arrays.raw_words()
+    let engine_args: [u64; 2] = [arrays_words[0], primitive_type.value.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12585, "SurfaceTool", "create_from_arrays", 1894639680, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.create_from_blend_shape<A: ?Discard + godot.Handle + godot.IsMesh, C: ?Discard + godot.Text>(this: godot.SurfaceTool, existing: A, surface: i64, blend_shape: C) needs { godot.Engine } {
+    let blend_shape_held = godot.Passed.text(4, blend_shape)
+    defer godot.Passed.drop(move blend_shape_held)
+    let engine_args: [u64; 3] = [existing.object_address(), surface.to_u64(), blend_shape_held.word(0)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12586, "SurfaceTool", "create_from_blend_shape", 1306185582, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.append_from<A: ?Discard + godot.Handle + godot.IsMesh>(this: godot.SurfaceTool, existing: A, surface: i64, transform: godot.Transform3D) needs { godot.Engine } {
+    let transform_words = transform.raw_words()
+    let engine_args: [u64; 8] = [existing.object_address(), surface.to_u64(), transform_words[0], transform_words[1], transform_words[2], transform_words[3], transform_words[4], transform_words[5]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12587, "SurfaceTool", "append_from", 2217967155, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn SurfaceTool.commit(this: godot.SurfaceTool, existing: Option<view godot.ArrayMesh> = .None, flags: i64 = 0) -> godot.ArrayMesh needs { godot.Engine } {
+    let existing_address: u64 = if existing is .Some(given) { given.object_address() } else { 0 }
+    let engine_args: [u64; 2] = [existing_address, flags.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12588, "SurfaceTool", "commit", 4107864055, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.ArrayMesh.from_address(engine_ret[0])
+}
+
+pub fn SurfaceTool.commit_to_arrays(this: godot.SurfaceTool) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12589, "SurfaceTool", "commit_to_arrays", 2915620761, this.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}

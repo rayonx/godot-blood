@@ -1,0 +1,548 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct FileDialog { priv pointer: u64 }
+
+impl godot.EngineObject for FileDialog {
+    fn class_slot() -> u32 { 279 }
+    fn class_name() -> str { "FileDialog" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> FileDialog { godot.FileDialog { pointer: address } }
+}
+
+impl godot.Handle for FileDialog {
+    fn object_address(this: FileDialog) -> u64 { this.pointer }
+}
+
+impl IsWindow for FileDialog {}
+impl IsNode for FileDialog {}
+
+pub fn FileDialog.as_confirmation_dialog(this: godot.FileDialog) -> godot.ConfirmationDialog { godot.ConfirmationDialog.from_address(this.pointer) }
+
+pub fn FileDialog.as_accept_dialog(this: godot.FileDialog) -> godot.AcceptDialog { godot.AcceptDialog.from_address(this.pointer) }
+
+pub fn FileDialog.as_window(this: godot.FileDialog) -> godot.Window { godot.Window.from_address(this.pointer) }
+
+pub fn FileDialog.as_viewport(this: godot.FileDialog) -> godot.Viewport { godot.Viewport.from_address(this.pointer) }
+
+pub fn FileDialog.as_node(this: godot.FileDialog) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn FileDialog.as_object(this: godot.FileDialog) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn FileDialog.is_null(this: godot.FileDialog) -> bool { this.pointer == 0 }
+
+pub fn FileDialog.cast<T: ?Discard + godot.EngineObject>(this: godot.FileDialog) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn FileDialog.new() -> godot.FileDialog needs { godot.Engine } {
+    godot.FileDialog.from_address(godot.Classes.create("FileDialog"))
+}
+
+pub fn FileDialog.free(this: godot.FileDialog) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct FileDialog.FileMode { pub value: i64 }
+
+pub const FileDialog.FILE_MODE_OPEN_FILE: godot.FileDialog.FileMode = godot.FileDialog.FileMode { value: 0 }
+pub const FileDialog.FILE_MODE_OPEN_FILES: godot.FileDialog.FileMode = godot.FileDialog.FileMode { value: 1 }
+pub const FileDialog.FILE_MODE_OPEN_DIR: godot.FileDialog.FileMode = godot.FileDialog.FileMode { value: 2 }
+pub const FileDialog.FILE_MODE_OPEN_ANY: godot.FileDialog.FileMode = godot.FileDialog.FileMode { value: 3 }
+pub const FileDialog.FILE_MODE_SAVE_FILE: godot.FileDialog.FileMode = godot.FileDialog.FileMode { value: 4 }
+
+@derive(Copy, Eq)
+pub struct FileDialog.Access { pub value: i64 }
+
+pub const FileDialog.ACCESS_RESOURCES: godot.FileDialog.Access = godot.FileDialog.Access { value: 0 }
+pub const FileDialog.ACCESS_USERDATA: godot.FileDialog.Access = godot.FileDialog.Access { value: 1 }
+pub const FileDialog.ACCESS_FILESYSTEM: godot.FileDialog.Access = godot.FileDialog.Access { value: 2 }
+
+@derive(Copy, Eq)
+pub struct FileDialog.DisplayMode { pub value: i64 }
+
+pub const FileDialog.DISPLAY_THUMBNAILS: godot.FileDialog.DisplayMode = godot.FileDialog.DisplayMode { value: 0 }
+pub const FileDialog.DISPLAY_LIST: godot.FileDialog.DisplayMode = godot.FileDialog.DisplayMode { value: 1 }
+
+@derive(Copy, Eq)
+pub struct FileDialog.Customization { pub value: i64 }
+
+pub const FileDialog.CUSTOMIZATION_HIDDEN_FILES: godot.FileDialog.Customization = godot.FileDialog.Customization { value: 0 }
+pub const FileDialog.CUSTOMIZATION_CREATE_FOLDER: godot.FileDialog.Customization = godot.FileDialog.Customization { value: 1 }
+pub const FileDialog.CUSTOMIZATION_FILE_FILTER: godot.FileDialog.Customization = godot.FileDialog.Customization { value: 2 }
+pub const FileDialog.CUSTOMIZATION_FILE_SORT: godot.FileDialog.Customization = godot.FileDialog.Customization { value: 3 }
+pub const FileDialog.CUSTOMIZATION_FAVORITES: godot.FileDialog.Customization = godot.FileDialog.Customization { value: 4 }
+pub const FileDialog.CUSTOMIZATION_RECENT: godot.FileDialog.Customization = godot.FileDialog.Customization { value: 5 }
+pub const FileDialog.CUSTOMIZATION_LAYOUT: godot.FileDialog.Customization = godot.FileDialog.Customization { value: 6 }
+pub const FileDialog.CUSTOMIZATION_OVERWRITE_WARNING: godot.FileDialog.Customization = godot.FileDialog.Customization { value: 7 }
+pub const FileDialog.CUSTOMIZATION_DELETE: godot.FileDialog.Customization = godot.FileDialog.Customization { value: 8 }
+
+pub fn FileDialog.clear_filters(this: godot.FileDialog) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4350, "FileDialog", "clear_filters", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.add_filter<A: ?Discard + godot.Text>(this: godot.FileDialog, filter: A, description: str = "", mime_type: str = "") needs { godot.Engine } {
+    let filter_held = godot.Passed.text(4, filter)
+    defer godot.Passed.drop(move filter_held)
+    let description_held = godot.Passed.text(4, description)
+    defer godot.Passed.drop(move description_held)
+    let mime_type_held = godot.Passed.text(4, mime_type)
+    defer godot.Passed.drop(move mime_type_held)
+    let engine_args: [u64; 3] = [filter_held.word(0), description_held.word(0), mime_type_held.word(0)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4351, "FileDialog", "add_filter", 914921954, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.set_filters(this: godot.FileDialog, filters: godot.PackedStringArray) needs { godot.Engine } {
+    let filters_words = filters.raw_words()
+    let engine_args: [u64; 2] = [filters_words[0], filters_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4352, "FileDialog", "set_filters", 4015028928, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.get_filters(this: godot.FileDialog) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(4353, "FileDialog", "get_filters", 1139954409, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn FileDialog.clear_filename_filter(this: godot.FileDialog) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4354, "FileDialog", "clear_filename_filter", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.set_filename_filter<A: ?Discard + godot.Text>(this: godot.FileDialog, filter: A) needs { godot.Engine } {
+    let filter_held = godot.Passed.text(4, filter)
+    defer godot.Passed.drop(move filter_held)
+    let engine_args: [u64; 1] = [filter_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4355, "FileDialog", "set_filename_filter", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.get_filename_filter(this: godot.FileDialog) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4356, "FileDialog", "get_filename_filter", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn FileDialog.get_option_name(this: godot.FileDialog, option: i64) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [option.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4357, "FileDialog", "get_option_name", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn FileDialog.get_option_values(this: godot.FileDialog, option: i64) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [option.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(4358, "FileDialog", "get_option_values", 647634434, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn FileDialog.get_option_default(this: godot.FileDialog, option: i64) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [option.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4359, "FileDialog", "get_option_default", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn FileDialog.set_option_name<B: ?Discard + godot.Text>(this: godot.FileDialog, option: i64, name: B) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let engine_args: [u64; 2] = [option.to_u64(), name_held.word(0)]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4360, "FileDialog", "set_option_name", 501894301, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.set_option_values(this: godot.FileDialog, option: i64, values: godot.PackedStringArray) needs { godot.Engine } {
+    let values_words = values.raw_words()
+    let engine_args: [u64; 3] = [option.to_u64(), values_words[0], values_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4361, "FileDialog", "set_option_values", 3353661094, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.set_option_default(this: godot.FileDialog, option: i64, default_value_index: i64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [option.to_u64(), default_value_index.to_u64()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4362, "FileDialog", "set_option_default", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.set_option_count(this: godot.FileDialog, count: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [count.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4363, "FileDialog", "set_option_count", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.get_option_count(this: godot.FileDialog) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4364, "FileDialog", "get_option_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn FileDialog.add_option<A: ?Discard + godot.Text>(this: godot.FileDialog, name: A, values: godot.PackedStringArray, default_value_index: i64) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let values_words = values.raw_words()
+    let engine_args: [u64; 4] = [name_held.word(0), values_words[0], values_words[1], default_value_index.to_u64()]
+    let engine_offsets: [u32; 3] = [0, 1, 3]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4365, "FileDialog", "add_option", 149592325, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.get_selected_options(this: godot.FileDialog) -> godot.Dictionary needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4366, "FileDialog", "get_selected_options", 3102165223, this.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Dictionary.from_raw_words(engine_ret)
+}
+
+pub fn FileDialog.get_current_dir(this: godot.FileDialog) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4367, "FileDialog", "get_current_dir", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn FileDialog.get_current_file(this: godot.FileDialog) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4368, "FileDialog", "get_current_file", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn FileDialog.get_current_path(this: godot.FileDialog) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4369, "FileDialog", "get_current_path", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn FileDialog.set_current_dir<A: ?Discard + godot.Text>(this: godot.FileDialog, dir: A) needs { godot.Engine } {
+    let dir_held = godot.Passed.text(4, dir)
+    defer godot.Passed.drop(move dir_held)
+    let engine_args: [u64; 1] = [dir_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4370, "FileDialog", "set_current_dir", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.set_current_file<A: ?Discard + godot.Text>(this: godot.FileDialog, file: A) needs { godot.Engine } {
+    let file_held = godot.Passed.text(4, file)
+    defer godot.Passed.drop(move file_held)
+    let engine_args: [u64; 1] = [file_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4371, "FileDialog", "set_current_file", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.set_current_path<A: ?Discard + godot.Text>(this: godot.FileDialog, path: A) needs { godot.Engine } {
+    let path_held = godot.Passed.text(4, path)
+    defer godot.Passed.drop(move path_held)
+    let engine_args: [u64; 1] = [path_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4372, "FileDialog", "set_current_path", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.set_mode_overrides_title(this: godot.FileDialog, override: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if override { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4373, "FileDialog", "set_mode_overrides_title", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.is_mode_overriding_title(this: godot.FileDialog) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4374, "FileDialog", "is_mode_overriding_title", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn FileDialog.set_file_mode(this: godot.FileDialog, mode: godot.FileDialog.FileMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4375, "FileDialog", "set_file_mode", 3654936397, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.get_file_mode(this: godot.FileDialog) -> godot.FileDialog.FileMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4376, "FileDialog", "get_file_mode", 4074825319, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.FileDialog.FileMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn FileDialog.set_display_mode(this: godot.FileDialog, mode: godot.FileDialog.DisplayMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4377, "FileDialog", "set_display_mode", 2692197101, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.get_display_mode(this: godot.FileDialog) -> godot.FileDialog.DisplayMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4378, "FileDialog", "get_display_mode", 1092104624, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.FileDialog.DisplayMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn FileDialog.get_vbox(this: godot.FileDialog) -> godot.VBoxContainer needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4379, "FileDialog", "get_vbox", 915758477, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.VBoxContainer.from_address(engine_ret[0])
+}
+
+pub fn FileDialog.get_line_edit(this: godot.FileDialog) -> godot.LineEdit needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4380, "FileDialog", "get_line_edit", 4071694264, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.LineEdit.from_address(engine_ret[0])
+}
+
+pub fn FileDialog.set_access(this: godot.FileDialog, access: godot.FileDialog.Access) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [access.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4381, "FileDialog", "set_access", 4104413466, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.get_access(this: godot.FileDialog) -> godot.FileDialog.Access needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4382, "FileDialog", "get_access", 3344081076, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.FileDialog.Access { value: engine_ret[0].to_i64() }
+}
+
+pub fn FileDialog.set_root_subfolder<A: ?Discard + godot.Text>(this: godot.FileDialog, dir: A) needs { godot.Engine } {
+    let dir_held = godot.Passed.text(4, dir)
+    defer godot.Passed.drop(move dir_held)
+    let engine_args: [u64; 1] = [dir_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4383, "FileDialog", "set_root_subfolder", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.get_root_subfolder(this: godot.FileDialog) -> godot.GString needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4384, "FileDialog", "get_root_subfolder", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn FileDialog.set_show_hidden_files(this: godot.FileDialog, show: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if show { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4385, "FileDialog", "set_show_hidden_files", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.is_showing_hidden_files(this: godot.FileDialog) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4386, "FileDialog", "is_showing_hidden_files", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn FileDialog.set_use_native_dialog(this: godot.FileDialog, native: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if native { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4387, "FileDialog", "set_use_native_dialog", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.get_use_native_dialog(this: godot.FileDialog) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4388, "FileDialog", "get_use_native_dialog", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn FileDialog.set_customization_flag_enabled(this: godot.FileDialog, flag: godot.FileDialog.Customization, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [flag.value.to_u64(), if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4389, "FileDialog", "set_customization_flag_enabled", 3849177100, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.is_customization_flag_enabled(this: godot.FileDialog, flag: godot.FileDialog.Customization) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [flag.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4390, "FileDialog", "is_customization_flag_enabled", 3722277863, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn FileDialog.deselect_all(this: godot.FileDialog) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4391, "FileDialog", "deselect_all", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.set_favorite_list(favorites: godot.PackedStringArray) needs { godot.Engine } {
+    let favorites_words = favorites.raw_words()
+    let engine_args: [u64; 2] = [favorites_words[0], favorites_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(4392, "FileDialog", "set_favorite_list", 4015028928, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.get_favorite_list() -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call_static(4393, "FileDialog", "get_favorite_list", 2981934095, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn FileDialog.set_recent_list(recents: godot.PackedStringArray) needs { godot.Engine } {
+    let recents_words = recents.raw_words()
+    let engine_args: [u64; 2] = [recents_words[0], recents_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(4394, "FileDialog", "set_recent_list", 4015028928, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.get_recent_list() -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call_static(4395, "FileDialog", "get_recent_list", 2981934095, engine_args, engine_offsets, 34, mut engine_ret)
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn FileDialog.set_get_icon_callback(callback: godot.Callable) needs { godot.Engine } {
+    let callback_words = callback.raw_words()
+    let engine_args: [u64; 2] = [callback_words[0], callback_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(4396, "FileDialog", "set_get_icon_callback", 1611583062, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.set_get_thumbnail_callback(callback: godot.Callable) needs { godot.Engine } {
+    let callback_words = callback.raw_words()
+    let engine_args: [u64; 2] = [callback_words[0], callback_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(4397, "FileDialog", "set_get_thumbnail_callback", 1611583062, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.popup_file_dialog(this: godot.FileDialog) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4398, "FileDialog", "popup_file_dialog", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.invalidate(this: godot.FileDialog) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(4399, "FileDialog", "invalidate", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn FileDialog.get_hidden_files_toggle_enabled(this: godot.FileDialog) -> bool needs { godot.Engine } {
+    this.is_customization_flag_enabled(godot.FileDialog.CUSTOMIZATION_HIDDEN_FILES)
+}
+
+pub fn FileDialog.set_hidden_files_toggle_enabled(this: godot.FileDialog, enabled: bool) needs { godot.Engine } {
+    this.set_customization_flag_enabled(godot.FileDialog.CUSTOMIZATION_HIDDEN_FILES, enabled)
+}
+
+pub fn FileDialog.get_file_filter_toggle_enabled(this: godot.FileDialog) -> bool needs { godot.Engine } {
+    this.is_customization_flag_enabled(godot.FileDialog.CUSTOMIZATION_FILE_FILTER)
+}
+
+pub fn FileDialog.set_file_filter_toggle_enabled(this: godot.FileDialog, enabled: bool) needs { godot.Engine } {
+    this.set_customization_flag_enabled(godot.FileDialog.CUSTOMIZATION_FILE_FILTER, enabled)
+}
+
+pub fn FileDialog.get_file_sort_options_enabled(this: godot.FileDialog) -> bool needs { godot.Engine } {
+    this.is_customization_flag_enabled(godot.FileDialog.CUSTOMIZATION_FILE_SORT)
+}
+
+pub fn FileDialog.set_file_sort_options_enabled(this: godot.FileDialog, enabled: bool) needs { godot.Engine } {
+    this.set_customization_flag_enabled(godot.FileDialog.CUSTOMIZATION_FILE_SORT, enabled)
+}
+
+pub fn FileDialog.get_folder_creation_enabled(this: godot.FileDialog) -> bool needs { godot.Engine } {
+    this.is_customization_flag_enabled(godot.FileDialog.CUSTOMIZATION_CREATE_FOLDER)
+}
+
+pub fn FileDialog.set_folder_creation_enabled(this: godot.FileDialog, enabled: bool) needs { godot.Engine } {
+    this.set_customization_flag_enabled(godot.FileDialog.CUSTOMIZATION_CREATE_FOLDER, enabled)
+}
+
+pub fn FileDialog.get_favorites_enabled(this: godot.FileDialog) -> bool needs { godot.Engine } {
+    this.is_customization_flag_enabled(godot.FileDialog.CUSTOMIZATION_FAVORITES)
+}
+
+pub fn FileDialog.set_favorites_enabled(this: godot.FileDialog, enabled: bool) needs { godot.Engine } {
+    this.set_customization_flag_enabled(godot.FileDialog.CUSTOMIZATION_FAVORITES, enabled)
+}
+
+pub fn FileDialog.get_recent_list_enabled(this: godot.FileDialog) -> bool needs { godot.Engine } {
+    this.is_customization_flag_enabled(godot.FileDialog.CUSTOMIZATION_RECENT)
+}
+
+pub fn FileDialog.set_recent_list_enabled(this: godot.FileDialog, enabled: bool) needs { godot.Engine } {
+    this.set_customization_flag_enabled(godot.FileDialog.CUSTOMIZATION_RECENT, enabled)
+}
+
+pub fn FileDialog.get_layout_toggle_enabled(this: godot.FileDialog) -> bool needs { godot.Engine } {
+    this.is_customization_flag_enabled(godot.FileDialog.CUSTOMIZATION_LAYOUT)
+}
+
+pub fn FileDialog.set_layout_toggle_enabled(this: godot.FileDialog, enabled: bool) needs { godot.Engine } {
+    this.set_customization_flag_enabled(godot.FileDialog.CUSTOMIZATION_LAYOUT, enabled)
+}
+
+pub fn FileDialog.get_overwrite_warning_enabled(this: godot.FileDialog) -> bool needs { godot.Engine } {
+    this.is_customization_flag_enabled(godot.FileDialog.CUSTOMIZATION_OVERWRITE_WARNING)
+}
+
+pub fn FileDialog.set_overwrite_warning_enabled(this: godot.FileDialog, enabled: bool) needs { godot.Engine } {
+    this.set_customization_flag_enabled(godot.FileDialog.CUSTOMIZATION_OVERWRITE_WARNING, enabled)
+}
+
+pub fn FileDialog.get_deleting_enabled(this: godot.FileDialog) -> bool needs { godot.Engine } {
+    this.is_customization_flag_enabled(godot.FileDialog.CUSTOMIZATION_DELETE)
+}
+
+pub fn FileDialog.set_deleting_enabled(this: godot.FileDialog, enabled: bool) needs { godot.Engine } {
+    this.set_customization_flag_enabled(godot.FileDialog.CUSTOMIZATION_DELETE, enabled)
+}

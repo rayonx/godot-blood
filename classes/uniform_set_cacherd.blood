@@ -1,0 +1,39 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct UniformSetCacheRD { priv pointer: u64 }
+
+impl godot.EngineObject for UniformSetCacheRD {
+    fn class_slot() -> u32 { 862 }
+    fn class_name() -> str { "UniformSetCacheRD" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> UniformSetCacheRD { godot.UniformSetCacheRD { pointer: address } }
+}
+
+impl godot.Handle for UniformSetCacheRD {
+    fn object_address(this: UniformSetCacheRD) -> u64 { this.pointer }
+}
+
+pub fn UniformSetCacheRD.as_object(this: godot.UniformSetCacheRD) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn UniformSetCacheRD.is_null(this: godot.UniformSetCacheRD) -> bool { this.pointer == 0 }
+
+pub fn UniformSetCacheRD.cast<T: ?Discard + godot.EngineObject>(this: godot.UniformSetCacheRD) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn UniformSetCacheRD.new() -> godot.UniformSetCacheRD needs { godot.Engine } {
+    godot.UniformSetCacheRD.from_address(godot.Classes.create("UniformSetCacheRD"))
+}
+
+pub fn UniformSetCacheRD.free(this: godot.UniformSetCacheRD) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn UniformSetCacheRD.get_cache(shader: godot.RID, set: i64, uniforms: godot.Array) -> godot.RID needs { godot.Engine } {
+    let shader_words = shader.raw_words()
+    let uniforms_words = uniforms.raw_words()
+    let engine_args: [u64; 3] = [shader_words[0], set.to_u64(), uniforms_words[0]]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call_static(14375, "UniformSetCacheRD", "get_cache", 658571723, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}

@@ -1,0 +1,154 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct InputMap { priv pointer: u64 }
+
+impl godot.EngineObject for InputMap {
+    fn class_slot() -> u32 { 384 }
+    fn class_name() -> str { "InputMap" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> InputMap { godot.InputMap { pointer: address } }
+}
+
+impl godot.Handle for InputMap {
+    fn object_address(this: InputMap) -> u64 { this.pointer }
+}
+
+pub fn InputMap.as_object(this: godot.InputMap) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn InputMap.is_null(this: godot.InputMap) -> bool { this.pointer == 0 }
+
+pub fn InputMap.cast<T: ?Discard + godot.EngineObject>(this: godot.InputMap) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn InputMap.singleton() -> godot.InputMap needs { godot.Engine } {
+    godot.InputMap.from_address(godot.Classes.singleton(384, "InputMap"))
+}
+
+pub fn InputMap.has_action<A: ?Discard + godot.Text>(this: godot.InputMap, action: A) -> bool needs { godot.Engine } {
+    let action_held = godot.Passed.text(21, action)
+    defer godot.Passed.drop(move action_held)
+    let engine_args: [u64; 1] = [action_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5944, "InputMap", "has_action", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn InputMap.get_actions(this: godot.InputMap) -> godot.Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5945, "InputMap", "get_actions", 2915620761, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn InputMap.add_action<A: ?Discard + godot.Text>(this: godot.InputMap, action: A, deadzone: f64 = 0.2) needs { godot.Engine } {
+    let action_held = godot.Passed.text(21, action)
+    defer godot.Passed.drop(move action_held)
+    let engine_args: [u64; 2] = [action_held.word(0), deadzone.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5946, "InputMap", "add_action", 1195233573, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn InputMap.erase_action<A: ?Discard + godot.Text>(this: godot.InputMap, action: A) needs { godot.Engine } {
+    let action_held = godot.Passed.text(21, action)
+    defer godot.Passed.drop(move action_held)
+    let engine_args: [u64; 1] = [action_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5947, "InputMap", "erase_action", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn InputMap.get_action_description<A: ?Discard + godot.Text>(this: godot.InputMap, action: A) -> godot.GString needs { godot.Engine } {
+    let action_held = godot.Passed.text(21, action)
+    defer godot.Passed.drop(move action_held)
+    let engine_args: [u64; 1] = [action_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5948, "InputMap", "get_action_description", 957595536, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.GString.from_raw_words(engine_ret)
+}
+
+pub fn InputMap.action_set_deadzone<A: ?Discard + godot.Text>(this: godot.InputMap, action: A, deadzone: f64) needs { godot.Engine } {
+    let action_held = godot.Passed.text(21, action)
+    defer godot.Passed.drop(move action_held)
+    let engine_args: [u64; 2] = [action_held.word(0), deadzone.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5949, "InputMap", "action_set_deadzone", 4135858297, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn InputMap.action_get_deadzone<A: ?Discard + godot.Text>(this: godot.InputMap, action: A) -> f64 needs { godot.Engine } {
+    let action_held = godot.Passed.text(21, action)
+    defer godot.Passed.drop(move action_held)
+    let engine_args: [u64; 1] = [action_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5950, "InputMap", "action_get_deadzone", 1391627649, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn InputMap.action_add_event<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsInputEvent>(this: godot.InputMap, action: A, event: B) needs { godot.Engine } {
+    let action_held = godot.Passed.text(21, action)
+    defer godot.Passed.drop(move action_held)
+    let engine_args: [u64; 2] = [action_held.word(0), event.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5951, "InputMap", "action_add_event", 518302593, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn InputMap.action_has_event<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsInputEvent>(this: godot.InputMap, action: A, event: B) -> bool needs { godot.Engine } {
+    let action_held = godot.Passed.text(21, action)
+    defer godot.Passed.drop(move action_held)
+    let engine_args: [u64; 2] = [action_held.word(0), event.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5952, "InputMap", "action_has_event", 1185871985, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn InputMap.action_erase_event<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsInputEvent>(this: godot.InputMap, action: A, event: B) needs { godot.Engine } {
+    let action_held = godot.Passed.text(21, action)
+    defer godot.Passed.drop(move action_held)
+    let engine_args: [u64; 2] = [action_held.word(0), event.object_address()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5953, "InputMap", "action_erase_event", 518302593, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn InputMap.action_erase_events<A: ?Discard + godot.Text>(this: godot.InputMap, action: A) needs { godot.Engine } {
+    let action_held = godot.Passed.text(21, action)
+    defer godot.Passed.drop(move action_held)
+    let engine_args: [u64; 1] = [action_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5954, "InputMap", "action_erase_events", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn InputMap.action_get_events<A: ?Discard + godot.Text>(this: godot.InputMap, action: A) -> godot.Array needs { godot.Engine } {
+    let action_held = godot.Passed.text(21, action)
+    defer godot.Passed.drop(move action_held)
+    let engine_args: [u64; 1] = [action_held.word(0)]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5955, "InputMap", "action_get_events", 689397652, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Array.from_raw_words(engine_ret)
+}
+
+pub fn InputMap.event_is_action<A: ?Discard + godot.Handle + godot.IsInputEvent, B: ?Discard + godot.Text>(this: godot.InputMap, event: A, action: B, exact_match: bool = false) -> bool needs { godot.Engine } {
+    let action_held = godot.Passed.text(21, action)
+    defer godot.Passed.drop(move action_held)
+    let engine_args: [u64; 3] = [event.object_address(), action_held.word(0), if exact_match { 1 } else { 0 }]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5956, "InputMap", "event_is_action", 3193353650, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn InputMap.load_from_project_settings(this: godot.InputMap) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5957, "InputMap", "load_from_project_settings", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

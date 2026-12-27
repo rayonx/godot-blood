@@ -1,0 +1,234 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct BaseButton { priv pointer: u64 }
+
+impl godot.EngineObject for BaseButton {
+    fn class_slot() -> u32 { 105 }
+    fn class_name() -> str { "BaseButton" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> BaseButton { godot.BaseButton { pointer: address } }
+}
+
+impl godot.Handle for BaseButton {
+    fn object_address(this: BaseButton) -> u64 { this.pointer }
+}
+
+impl IsControl for BaseButton {}
+impl IsNode for BaseButton {}
+
+pub fn BaseButton.as_control(this: godot.BaseButton) -> godot.Control { godot.Control.from_address(this.pointer) }
+
+pub fn BaseButton.as_canvas_item(this: godot.BaseButton) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn BaseButton.as_node(this: godot.BaseButton) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn BaseButton.as_object(this: godot.BaseButton) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn BaseButton.is_null(this: godot.BaseButton) -> bool { this.pointer == 0 }
+
+pub fn BaseButton.cast<T: ?Discard + godot.EngineObject>(this: godot.BaseButton) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn BaseButton.new() -> godot.BaseButton needs { godot.Engine } {
+    godot.BaseButton.from_address(godot.Classes.create("BaseButton"))
+}
+
+pub fn BaseButton.free(this: godot.BaseButton) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct BaseButton.DrawMode { pub value: i64 }
+
+pub const BaseButton.DRAW_NORMAL: godot.BaseButton.DrawMode = godot.BaseButton.DrawMode { value: 0 }
+pub const BaseButton.DRAW_PRESSED: godot.BaseButton.DrawMode = godot.BaseButton.DrawMode { value: 1 }
+pub const BaseButton.DRAW_HOVER: godot.BaseButton.DrawMode = godot.BaseButton.DrawMode { value: 2 }
+pub const BaseButton.DRAW_DISABLED: godot.BaseButton.DrawMode = godot.BaseButton.DrawMode { value: 3 }
+pub const BaseButton.DRAW_HOVER_PRESSED: godot.BaseButton.DrawMode = godot.BaseButton.DrawMode { value: 4 }
+
+@derive(Copy, Eq)
+pub struct BaseButton.ActionMode { pub value: i64 }
+
+pub const BaseButton.ACTION_MODE_BUTTON_PRESS: godot.BaseButton.ActionMode = godot.BaseButton.ActionMode { value: 0 }
+pub const BaseButton.ACTION_MODE_BUTTON_RELEASE: godot.BaseButton.ActionMode = godot.BaseButton.ActionMode { value: 1 }
+
+pub fn BaseButton.set_pressed(this: godot.BaseButton, pressed: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if pressed { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1270, "BaseButton", "set_pressed", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BaseButton.is_pressed(this: godot.BaseButton) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1271, "BaseButton", "is_pressed", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn BaseButton.set_pressed_no_signal(this: godot.BaseButton, pressed: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if pressed { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1272, "BaseButton", "set_pressed_no_signal", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BaseButton.is_hovered(this: godot.BaseButton) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1273, "BaseButton", "is_hovered", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn BaseButton.set_toggle_mode(this: godot.BaseButton, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1274, "BaseButton", "set_toggle_mode", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BaseButton.is_toggle_mode(this: godot.BaseButton) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1275, "BaseButton", "is_toggle_mode", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn BaseButton.set_shortcut_in_tooltip(this: godot.BaseButton, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1276, "BaseButton", "set_shortcut_in_tooltip", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BaseButton.is_shortcut_in_tooltip_enabled(this: godot.BaseButton) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1277, "BaseButton", "is_shortcut_in_tooltip_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn BaseButton.set_disabled(this: godot.BaseButton, disabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if disabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1278, "BaseButton", "set_disabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BaseButton.is_disabled(this: godot.BaseButton) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1279, "BaseButton", "is_disabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn BaseButton.set_action_mode(this: godot.BaseButton, mode: godot.BaseButton.ActionMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1280, "BaseButton", "set_action_mode", 1985162088, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BaseButton.get_action_mode(this: godot.BaseButton) -> godot.BaseButton.ActionMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1281, "BaseButton", "get_action_mode", 2589712189, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.BaseButton.ActionMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn BaseButton.set_button_mask(this: godot.BaseButton, mask: godot.MouseButtonMask) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [mask.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1282, "BaseButton", "set_button_mask", 3950145251, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BaseButton.get_button_mask(this: godot.BaseButton) -> godot.MouseButtonMask needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1283, "BaseButton", "get_button_mask", 2512161324, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.MouseButtonMask { value: engine_ret[0].to_i64() }
+}
+
+pub fn BaseButton.get_draw_mode(this: godot.BaseButton) -> godot.BaseButton.DrawMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1284, "BaseButton", "get_draw_mode", 2492721305, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.BaseButton.DrawMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn BaseButton.set_keep_pressed_outside(this: godot.BaseButton, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1285, "BaseButton", "set_keep_pressed_outside", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BaseButton.is_keep_pressed_outside(this: godot.BaseButton) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1286, "BaseButton", "is_keep_pressed_outside", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn BaseButton.set_shortcut_feedback(this: godot.BaseButton, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1287, "BaseButton", "set_shortcut_feedback", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BaseButton.is_shortcut_feedback(this: godot.BaseButton) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1288, "BaseButton", "is_shortcut_feedback", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn BaseButton.set_shortcut<A: ?Discard + godot.Handle + godot.IsShortcut>(this: godot.BaseButton, shortcut: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [shortcut.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1289, "BaseButton", "set_shortcut", 857163497, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BaseButton.get_shortcut(this: godot.BaseButton) -> godot.Shortcut needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1290, "BaseButton", "get_shortcut", 3415666916, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Shortcut.from_address(engine_ret[0])
+}
+
+pub fn BaseButton.set_button_group<A: ?Discard + godot.Handle + godot.IsButtonGroup>(this: godot.BaseButton, button_group: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [button_group.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1291, "BaseButton", "set_button_group", 1794463739, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn BaseButton.get_button_group(this: godot.BaseButton) -> godot.ButtonGroup needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1292, "BaseButton", "get_button_group", 281644053, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.ButtonGroup.from_address(engine_ret[0])
+}
+
+pub fn BaseButton.on_pressed<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_pressed", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}
+
+pub fn BaseButton.on_toggled<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, bool) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_toggled", 2586408642, 40, 0) { instance, call => body(mut instance, call.read<bool>(0)) }
+}

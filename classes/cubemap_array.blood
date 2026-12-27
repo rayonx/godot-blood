@@ -1,0 +1,56 @@
+namespace godot
+
+pub linear struct CubemapArray { priv parent: godot.ImageTextureLayered }
+
+impl godot.EngineObject for CubemapArray {
+    fn class_slot() -> u32 { 193 }
+    fn class_name() -> str { "CubemapArray" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> CubemapArray { godot.CubemapArray { parent: godot.ImageTextureLayered { parent: godot.TextureLayered { parent: godot.Texture { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } } } }
+}
+
+impl godot.Handle for CubemapArray {
+    fn object_address(this: CubemapArray) -> u64 { this.parent.parent.parent.parent.parent.pointer }
+}
+
+impl IsTextureLayered for CubemapArray {}
+impl IsTexture for CubemapArray {}
+impl IsResource for CubemapArray {}
+
+pub fn CubemapArray.as_image_texture_layered(this: godot.CubemapArray) -> view godot.ImageTextureLayered { this.parent }
+
+pub fn CubemapArray.as_texture_layered(this: godot.CubemapArray) -> view godot.TextureLayered { this.parent.parent }
+
+pub fn CubemapArray.as_texture(this: godot.CubemapArray) -> view godot.Texture { this.parent.parent.parent }
+
+pub fn CubemapArray.as_resource(this: godot.CubemapArray) -> view godot.Resource { this.parent.parent.parent.parent }
+
+pub fn CubemapArray.as_ref_counted(this: godot.CubemapArray) -> view godot.RefCounted { this.parent.parent.parent.parent.parent }
+
+pub fn CubemapArray.as_object(this: godot.CubemapArray) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.parent.parent.pointer) }
+
+pub fn CubemapArray.is_null(this: godot.CubemapArray) -> bool { this.parent.parent.parent.parent.parent.pointer == 0 }
+
+pub fn CubemapArray.cast<T: ?Discard + godot.EngineObject>(this: godot.CubemapArray) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn CubemapArray.new() -> godot.CubemapArray needs { godot.Engine } {
+    godot.CubemapArray.from_address(godot.Classes.create("CubemapArray"))
+}
+
+pub fn CubemapArray.retain(this: godot.CubemapArray) -> godot.CubemapArray needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.parent.parent.pointer)
+    godot.CubemapArray.from_address(this.parent.parent.parent.parent.parent.pointer)
+}
+
+pub fn CubemapArray.release(move this: godot.CubemapArray) needs { godot.Engine } {
+    let CubemapArray { parent } = move this
+    parent.release()
+}
+
+pub fn CubemapArray.create_placeholder(this: godot.CubemapArray) -> godot.Resource needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2980, "CubemapArray", "create_placeholder", 121922552, this.parent.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Resource.from_address(engine_ret[0])
+}

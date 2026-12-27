@@ -1,0 +1,158 @@
+namespace class_runner
+
+fn ClassRunner.count_references(mut runner: ClassRunner, rounds: i64) -> str needs { godot.Engine } {
+    let made = godot.Resource.new()
+    let id = made.as_object().get_instance_id()
+    let fresh = made.as_ref_counted().get_reference_count()
+    let second = made.retain()
+    let shared = made.as_ref_counted().get_reference_count()
+    second.release()
+    let single = made.as_ref_counted().get_reference_count()
+    made.release()
+    let is_gone = godot.Object.from_instance_id(id).is_null()
+    "$fresh $shared $single $is_gone"
+}
+
+fn ClassRunner.returned_references(mut runner: ClassRunner, rounds: i64) -> str needs { godot.Engine } {
+    let sprite = godot.Sprite2D.new()
+    let texture = godot.PlaceholderTexture2D.new()
+    let id = texture.as_object().get_instance_id()
+    sprite.set_texture(texture)
+    let held = texture.as_ref_counted().get_reference_count()
+    let returned = sprite.get_texture()
+    let again = texture.as_ref_counted().get_reference_count()
+    returned.release()
+    texture.release()
+    let is_kept = !godot.Object.from_instance_id(id).is_null()
+    sprite.set_texture(godot.NULL)
+    let is_gone = godot.Object.from_instance_id(id).is_null()
+    let empty = sprite.get_texture()
+    let is_empty = empty.is_null()
+    empty.release()
+    sprite.free()
+    "$held $again $is_kept $is_gone $is_empty"
+}
+
+fn ClassRunner.casts(mut runner: ClassRunner, rounds: i64) -> str needs { godot.Engine } {
+    let sprite = godot.Sprite2D.new()
+    defer sprite.free()
+    let node = sprite.as_node()
+    let is_sprite = node.cast<godot.Sprite2D>() is .Some(_)
+    let is_button = node.cast<godot.Button>() is .Some(_)
+    let texture = godot.PlaceholderTexture2D.new()
+    defer texture.release()
+    let .Some(found) = texture.as_object().cast<godot.Texture2D>() else { return "lost" }
+    let counted = texture.as_ref_counted().get_reference_count()
+    found.release()
+    let after = texture.as_ref_counted().get_reference_count()
+    let is_nothing = godot.Object.from_pointer(0).cast<godot.Node>() is .None
+    "$is_sprite $is_button $counted $after $is_nothing"
+}
+
+fn ClassRunner.inherited_calls(mut runner: ClassRunner, rounds: i64) -> str needs { godot.Engine } {
+    let sprite = godot.Sprite2D.new()
+    defer sprite.free()
+    let child = godot.Label.new()
+    sprite.add_child(child)
+    child.set_text("score")
+    child.set_offset_left(12.5)
+    sprite.set_position(godot.Vector2 { x: 1.0, y: 2.0 })
+    sprite.set_process_mode(godot.Node.PROCESS_MODE_ALWAYS)
+    let text = child.get_text().into_str()
+    let at = sprite.get_position()
+    let is_always = sprite.get_process_mode() == godot.Node.PROCESS_MODE_ALWAYS
+    "${sprite.get_child_count()} $text ${child.get_offset_left()} ${at.x.to_f64()} ${at.y.to_f64()} $is_always"
+}
+
+fn ClassRunner.variadic_calls(mut runner: ClassRunner, rounds: i64) -> str needs { godot.Engine } {
+    let object = godot.Object.new()
+    defer object.free()
+    object.call("set_meta", [godot.arg("lives"), godot.arg(3i64)]).release()
+    let lives = object.get_meta("lives").into<i64>()
+    object.add_user_signal("hit")
+    let sent = object.emit_signal("hit", []) == godot.OK
+    let refused = object.emit_signal("missing", []) == godot.OK
+    "$lives $sent $refused"
+}
+
+fn ClassRunner.static_calls(mut runner: ClassRunner, rounds: i64) -> str needs { godot.Engine } {
+    let image = godot.Image.create(4, 3, false, godot.Image.FORMAT_RGBA8)
+    defer image.release()
+    image.fill(godot.Color { r: 1.0, g: 0.0, b: 0.0, a: 1.0 })
+    let color = image.get_pixel(2, 1)
+    let missing = godot.FileAccess.open("res://no_such_file", godot.FileAccess.READ)
+    let is_missing = missing.is_null()
+    missing.release()
+    "${image.get_width()} ${image.get_height()} ${color.r.to_f64()} ${color.g.to_f64()} $is_missing"
+}
+
+fn ClassRunner.wide_arguments(mut runner: ClassRunner, rounds: i64) -> str needs { godot.Engine } {
+    let mesh = godot.MeshInstance3D.new()
+    defer mesh.free()
+    mesh.set_transform(godot.Transform3D { basis: godot.Basis.IDENTITY, origin: godot.Vector3 { x: 4.0, y: 5.0, z: 6.0 } })
+    let shape = godot.ConvexPolygonShape2D.new()
+    defer shape.release()
+    let points = godot.PackedVector2Array.new()
+    defer points.release()
+    points.push_back(godot.Vector2 { x: 7.0, y: 8.0 })
+    shape.set_points(points)
+    let kept = shape.get_points()
+    defer kept.release()
+    let options = godot.PhysicsRayQueryParameters2D.create(godot.Vector2 { x: 1.0, y: 2.0 }, godot.Vector2 { x: 3.0, y: 4.0 }, 5)
+    defer options.release()
+    let end = options.get_to()
+    let origin = mesh.get_transform().origin
+    "${origin.x.to_f64()} ${origin.z.to_f64()} ${kept.size()} ${end.x.to_f64()} ${options.get_collision_mask()}"
+}
+
+fn ClassRunner.null_calls(mut runner: ClassRunner, rounds: i64) -> str needs { godot.Engine } {
+    let nothing = godot.Node.from_address(0)
+    let children = nothing.get_children()
+    defer children.release()
+    let text = nothing.get_name()
+    defer text.release()
+    "${nothing.get_child_count()} ${children.size()} ${text.length()}"
+}
+
+fn ClassRunner.free_counted(mut runner: ClassRunner, rounds: i64) -> str needs { godot.Engine } {
+    let made = godot.Resource.new()
+    defer made.release()
+    made.as_object().free()
+    "${made.as_ref_counted().get_reference_count()}"
+}
+
+fn ClassRunner.repeat(mut runner: ClassRunner, rounds: i64) -> str needs { godot.Engine } {
+    let last: str = ""
+    for _ in 0..rounds.to_u64() {
+        last = runner.count_references(0)
+        last = runner.returned_references(0)
+        last = runner.casts(0)
+        last = runner.inherited_calls(0)
+        last = runner.static_calls(0)
+        last = runner.wide_arguments(0)
+    }
+    last
+}
+
+fn ClassRunner.time_calls(mut runner: ClassRunner, rounds: i64) -> i64 needs { godot.Engine } {
+    let node = godot.Node2D.new()
+    defer node.free()
+    let clock = godot.Time.singleton()
+    let start = clock.get_ticks_usec()
+    for i in 0..rounds.to_u64() { node.set_position(godot.Vector2 { x: i.to_f64().to_f32(), y: 1.0 }) }
+    clock.get_ticks_usec() - start
+}
+
+priv fn describe_checks(mut class: godot.Class<ClassRunner>) needs { godot.Engine } {
+    class.method1("count_references", "rounds", ClassRunner.count_references)
+    class.method1("returned_references", "rounds", ClassRunner.returned_references)
+    class.method1("casts", "rounds", ClassRunner.casts)
+    class.method1("inherited_calls", "rounds", ClassRunner.inherited_calls)
+    class.method1("variadic_calls", "rounds", ClassRunner.variadic_calls)
+    class.method1("static_calls", "rounds", ClassRunner.static_calls)
+    class.method1("wide_arguments", "rounds", ClassRunner.wide_arguments)
+    class.method1("null_calls", "rounds", ClassRunner.null_calls)
+    class.method1("free_counted", "rounds", ClassRunner.free_counted)
+    class.method1("repeat", "rounds", ClassRunner.repeat)
+    class.method1("time_calls", "rounds", ClassRunner.time_calls)
+}

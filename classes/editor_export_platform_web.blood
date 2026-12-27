@@ -1,0 +1,40 @@
+namespace godot
+
+pub linear struct EditorExportPlatformWeb { priv parent: godot.EditorExportPlatform }
+
+impl godot.EngineObject for EditorExportPlatformWeb {
+    fn class_slot() -> u32 { 227 }
+    fn class_name() -> str { "EditorExportPlatformWeb" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> EditorExportPlatformWeb { godot.EditorExportPlatformWeb { parent: godot.EditorExportPlatform { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for EditorExportPlatformWeb {
+    fn object_address(this: EditorExportPlatformWeb) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsEditorExportPlatform for EditorExportPlatformWeb {}
+
+pub fn EditorExportPlatformWeb.as_editor_export_platform(this: godot.EditorExportPlatformWeb) -> view godot.EditorExportPlatform { this.parent }
+
+pub fn EditorExportPlatformWeb.as_ref_counted(this: godot.EditorExportPlatformWeb) -> view godot.RefCounted { this.parent.parent }
+
+pub fn EditorExportPlatformWeb.as_object(this: godot.EditorExportPlatformWeb) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn EditorExportPlatformWeb.is_null(this: godot.EditorExportPlatformWeb) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn EditorExportPlatformWeb.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorExportPlatformWeb) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorExportPlatformWeb.new() -> godot.EditorExportPlatformWeb needs { godot.Engine } {
+    godot.EditorExportPlatformWeb.from_address(godot.Classes.create("EditorExportPlatformWeb"))
+}
+
+pub fn EditorExportPlatformWeb.retain(this: godot.EditorExportPlatformWeb) -> godot.EditorExportPlatformWeb needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.EditorExportPlatformWeb.from_address(this.parent.parent.pointer)
+}
+
+pub fn EditorExportPlatformWeb.release(move this: godot.EditorExportPlatformWeb) needs { godot.Engine } {
+    let EditorExportPlatformWeb { parent } = move this
+    parent.release()
+}

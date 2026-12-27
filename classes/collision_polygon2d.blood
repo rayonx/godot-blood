@@ -1,0 +1,135 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct CollisionPolygon2D { priv pointer: u64 }
+
+impl godot.EngineObject for CollisionPolygon2D {
+    fn class_slot() -> u32 { 163 }
+    fn class_name() -> str { "CollisionPolygon2D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> CollisionPolygon2D { godot.CollisionPolygon2D { pointer: address } }
+}
+
+impl godot.Handle for CollisionPolygon2D {
+    fn object_address(this: CollisionPolygon2D) -> u64 { this.pointer }
+}
+
+impl IsNode for CollisionPolygon2D {}
+
+pub fn CollisionPolygon2D.as_node2d(this: godot.CollisionPolygon2D) -> godot.Node2D { godot.Node2D.from_address(this.pointer) }
+
+pub fn CollisionPolygon2D.as_canvas_item(this: godot.CollisionPolygon2D) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn CollisionPolygon2D.as_node(this: godot.CollisionPolygon2D) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn CollisionPolygon2D.as_object(this: godot.CollisionPolygon2D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn CollisionPolygon2D.is_null(this: godot.CollisionPolygon2D) -> bool { this.pointer == 0 }
+
+pub fn CollisionPolygon2D.cast<T: ?Discard + godot.EngineObject>(this: godot.CollisionPolygon2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn CollisionPolygon2D.new() -> godot.CollisionPolygon2D needs { godot.Engine } {
+    godot.CollisionPolygon2D.from_address(godot.Classes.create("CollisionPolygon2D"))
+}
+
+pub fn CollisionPolygon2D.free(this: godot.CollisionPolygon2D) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct CollisionPolygon2D.BuildMode { pub value: i64 }
+
+pub const CollisionPolygon2D.BUILD_SOLIDS: godot.CollisionPolygon2D.BuildMode = godot.CollisionPolygon2D.BuildMode { value: 0 }
+pub const CollisionPolygon2D.BUILD_SEGMENTS: godot.CollisionPolygon2D.BuildMode = godot.CollisionPolygon2D.BuildMode { value: 1 }
+
+pub fn CollisionPolygon2D.set_polygon(this: godot.CollisionPolygon2D, polygon: godot.PackedVector2Array) needs { godot.Engine } {
+    let polygon_words = polygon.raw_words()
+    let engine_args: [u64; 2] = [polygon_words[0], polygon_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2589, "CollisionPolygon2D", "set_polygon", 1509147220, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CollisionPolygon2D.get_polygon(this: godot.CollisionPolygon2D) -> godot.PackedVector2Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(2590, "CollisionPolygon2D", "get_polygon", 2961356807, this.pointer, engine_args, engine_offsets, 35, mut engine_ret)
+    godot.PackedVector2Array.from_raw_words(engine_ret)
+}
+
+pub fn CollisionPolygon2D.set_build_mode(this: godot.CollisionPolygon2D, build_mode: godot.CollisionPolygon2D.BuildMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [build_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2591, "CollisionPolygon2D", "set_build_mode", 2780803135, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CollisionPolygon2D.get_build_mode(this: godot.CollisionPolygon2D) -> godot.CollisionPolygon2D.BuildMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2592, "CollisionPolygon2D", "get_build_mode", 3044948800, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.CollisionPolygon2D.BuildMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn CollisionPolygon2D.set_disabled(this: godot.CollisionPolygon2D, disabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if disabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2593, "CollisionPolygon2D", "set_disabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CollisionPolygon2D.is_disabled(this: godot.CollisionPolygon2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2594, "CollisionPolygon2D", "is_disabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn CollisionPolygon2D.set_one_way_collision(this: godot.CollisionPolygon2D, enabled: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2595, "CollisionPolygon2D", "set_one_way_collision", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CollisionPolygon2D.is_one_way_collision_enabled(this: godot.CollisionPolygon2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2596, "CollisionPolygon2D", "is_one_way_collision_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn CollisionPolygon2D.set_one_way_collision_margin(this: godot.CollisionPolygon2D, margin: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [margin.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2597, "CollisionPolygon2D", "set_one_way_collision_margin", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CollisionPolygon2D.get_one_way_collision_margin(this: godot.CollisionPolygon2D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2598, "CollisionPolygon2D", "get_one_way_collision_margin", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn CollisionPolygon2D.set_one_way_collision_direction(this: godot.CollisionPolygon2D, direction: godot.Vector2) needs { godot.Engine } {
+    let direction_words = direction.raw_words()
+    let engine_args: [u64; 1] = [direction_words[0]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2599, "CollisionPolygon2D", "set_one_way_collision_direction", 743155724, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CollisionPolygon2D.get_one_way_collision_direction(this: godot.CollisionPolygon2D) -> godot.Vector2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2600, "CollisionPolygon2D", "get_one_way_collision_direction", 3341600327, this.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    godot.Vector2.from_raw_words(engine_ret)
+}

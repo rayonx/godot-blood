@@ -1,0 +1,54 @@
+namespace godot
+
+pub linear struct SkinReference { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for SkinReference {
+    fn class_slot() -> u32 { 759 }
+    fn class_name() -> str { "SkinReference" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> SkinReference { godot.SkinReference { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for SkinReference {
+    fn object_address(this: SkinReference) -> u64 { this.parent.pointer }
+}
+
+pub trait IsSkinReference {}
+
+impl IsSkinReference for godot.Null {}
+
+impl IsSkinReference for SkinReference {}
+
+pub fn SkinReference.as_ref_counted(this: godot.SkinReference) -> view godot.RefCounted { this.parent }
+
+pub fn SkinReference.as_object(this: godot.SkinReference) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn SkinReference.is_null(this: godot.SkinReference) -> bool { this.parent.pointer == 0 }
+
+pub fn SkinReference.cast<T: ?Discard + godot.EngineObject>(this: godot.SkinReference) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn SkinReference.retain(this: godot.SkinReference) -> godot.SkinReference needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.SkinReference.from_address(this.parent.pointer)
+}
+
+pub fn SkinReference.release(move this: godot.SkinReference) needs { godot.Engine } {
+    let SkinReference { parent } = move this
+    parent.release()
+}
+
+pub fn SkinReference.get_skeleton(this: godot.SkinReference) -> godot.RID needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12043, "SkinReference", "get_skeleton", 2944877500, this.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.RID.from_raw_words(engine_ret)
+}
+
+pub fn SkinReference.get_skin(this: godot.SkinReference) -> godot.Skin needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(12044, "SkinReference", "get_skin", 2074563878, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Skin.from_address(engine_ret[0])
+}

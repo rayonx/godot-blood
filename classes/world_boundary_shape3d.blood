@@ -1,0 +1,59 @@
+namespace godot
+
+pub linear struct WorldBoundaryShape3D { priv parent: godot.Shape3D }
+
+impl godot.EngineObject for WorldBoundaryShape3D {
+    fn class_slot() -> u32 { 1011 }
+    fn class_name() -> str { "WorldBoundaryShape3D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> WorldBoundaryShape3D { godot.WorldBoundaryShape3D { parent: godot.Shape3D { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for WorldBoundaryShape3D {
+    fn object_address(this: WorldBoundaryShape3D) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsShape3D for WorldBoundaryShape3D {}
+impl IsResource for WorldBoundaryShape3D {}
+
+pub fn WorldBoundaryShape3D.as_shape3d(this: godot.WorldBoundaryShape3D) -> view godot.Shape3D { this.parent }
+
+pub fn WorldBoundaryShape3D.as_resource(this: godot.WorldBoundaryShape3D) -> view godot.Resource { this.parent.parent }
+
+pub fn WorldBoundaryShape3D.as_ref_counted(this: godot.WorldBoundaryShape3D) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn WorldBoundaryShape3D.as_object(this: godot.WorldBoundaryShape3D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn WorldBoundaryShape3D.is_null(this: godot.WorldBoundaryShape3D) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn WorldBoundaryShape3D.cast<T: ?Discard + godot.EngineObject>(this: godot.WorldBoundaryShape3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn WorldBoundaryShape3D.new() -> godot.WorldBoundaryShape3D needs { godot.Engine } {
+    godot.WorldBoundaryShape3D.from_address(godot.Classes.create("WorldBoundaryShape3D"))
+}
+
+pub fn WorldBoundaryShape3D.retain(this: godot.WorldBoundaryShape3D) -> godot.WorldBoundaryShape3D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.WorldBoundaryShape3D.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn WorldBoundaryShape3D.release(move this: godot.WorldBoundaryShape3D) needs { godot.Engine } {
+    let WorldBoundaryShape3D { parent } = move this
+    parent.release()
+}
+
+pub fn WorldBoundaryShape3D.set_plane(this: godot.WorldBoundaryShape3D, plane: godot.Plane) needs { godot.Engine } {
+    let plane_words = plane.raw_words()
+    let engine_args: [u64; 2] = [plane_words[0], plane_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(15190, "WorldBoundaryShape3D", "set_plane", 3505987427, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn WorldBoundaryShape3D.get_plane(this: godot.WorldBoundaryShape3D) -> godot.Plane needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(15191, "WorldBoundaryShape3D", "get_plane", 2753500971, this.parent.parent.parent.pointer, engine_args, engine_offsets, 14, mut engine_ret)
+    godot.Plane.from_raw_words(engine_ret)
+}

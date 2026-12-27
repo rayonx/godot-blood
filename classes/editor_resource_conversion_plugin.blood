@@ -1,0 +1,64 @@
+namespace godot
+
+pub linear struct EditorResourceConversionPlugin { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for EditorResourceConversionPlugin {
+    fn class_slot() -> u32 { 245 }
+    fn class_name() -> str { "EditorResourceConversionPlugin" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> EditorResourceConversionPlugin { godot.EditorResourceConversionPlugin { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for EditorResourceConversionPlugin {
+    fn object_address(this: EditorResourceConversionPlugin) -> u64 { this.parent.pointer }
+}
+
+pub trait IsEditorResourceConversionPlugin {}
+
+impl IsEditorResourceConversionPlugin for godot.Null {}
+
+impl IsEditorResourceConversionPlugin for EditorResourceConversionPlugin {}
+
+pub fn EditorResourceConversionPlugin.as_ref_counted(this: godot.EditorResourceConversionPlugin) -> view godot.RefCounted { this.parent }
+
+pub fn EditorResourceConversionPlugin.as_object(this: godot.EditorResourceConversionPlugin) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn EditorResourceConversionPlugin.is_null(this: godot.EditorResourceConversionPlugin) -> bool { this.parent.pointer == 0 }
+
+pub fn EditorResourceConversionPlugin.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorResourceConversionPlugin) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorResourceConversionPlugin.new() -> godot.EditorResourceConversionPlugin needs { godot.Engine } {
+    godot.EditorResourceConversionPlugin.from_address(godot.Classes.create("EditorResourceConversionPlugin"))
+}
+
+pub fn EditorResourceConversionPlugin.retain(this: godot.EditorResourceConversionPlugin) -> godot.EditorResourceConversionPlugin needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.EditorResourceConversionPlugin.from_address(this.parent.pointer)
+}
+
+pub fn EditorResourceConversionPlugin.release(move this: godot.EditorResourceConversionPlugin) needs { godot.Engine } {
+    let EditorResourceConversionPlugin { parent } = move this
+    parent.release()
+}
+
+pub fn EditorResourceConversionPlugin.on_converts_to<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_converts_to", 201670096, 4, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn EditorResourceConversionPlugin.on_handles<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Resource) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_handles", 3190994482, 1, 0) { instance, call =>
+        let arg0 = call.read_ref<godot.Resource>(0)
+        defer arg0.release()
+        call.write(body(mut instance, arg0))
+    }
+}
+
+pub fn EditorResourceConversionPlugin.on_convert<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Resource) -> godot.Resource) needs { godot.Engine } {
+    class.bind_virtual("_convert", 325183270, 24, 1) { instance, call =>
+        let arg0 = call.read_ref<godot.Resource>(0)
+        defer arg0.release()
+        let result = body(mut instance, arg0)
+        call.write_ref(result)
+        result.release()
+    }
+}

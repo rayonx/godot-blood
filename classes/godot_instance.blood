@@ -1,0 +1,77 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct GodotInstance { priv pointer: u64 }
+
+impl godot.EngineObject for GodotInstance {
+    fn class_slot() -> u32 { 331 }
+    fn class_name() -> str { "GodotInstance" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> GodotInstance { godot.GodotInstance { pointer: address } }
+}
+
+impl godot.Handle for GodotInstance {
+    fn object_address(this: GodotInstance) -> u64 { this.pointer }
+}
+
+pub fn GodotInstance.as_object(this: godot.GodotInstance) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn GodotInstance.is_null(this: godot.GodotInstance) -> bool { this.pointer == 0 }
+
+pub fn GodotInstance.cast<T: ?Discard + godot.EngineObject>(this: godot.GodotInstance) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn GodotInstance.free(this: godot.GodotInstance) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn GodotInstance.start(this: godot.GodotInstance) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5249, "GodotInstance", "start", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GodotInstance.is_started(this: godot.GodotInstance) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5250, "GodotInstance", "is_started", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GodotInstance.iteration(this: godot.GodotInstance) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5251, "GodotInstance", "iteration", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn GodotInstance.focus_in(this: godot.GodotInstance) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5252, "GodotInstance", "focus_in", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GodotInstance.focus_out(this: godot.GodotInstance) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5253, "GodotInstance", "focus_out", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GodotInstance.pause(this: godot.GodotInstance) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5254, "GodotInstance", "pause", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn GodotInstance.resume(this: godot.GodotInstance) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5255, "GodotInstance", "resume", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

@@ -1,0 +1,190 @@
+namespace godot
+
+pub linear struct Gradient { priv parent: godot.Resource }
+
+impl godot.EngineObject for Gradient {
+    fn class_slot() -> u32 { 332 }
+    fn class_name() -> str { "Gradient" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> Gradient { godot.Gradient { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for Gradient {
+    fn object_address(this: Gradient) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsGradient {}
+
+impl IsGradient for godot.Null {}
+
+impl IsGradient for Gradient {}
+impl IsResource for Gradient {}
+
+pub fn Gradient.as_resource(this: godot.Gradient) -> view godot.Resource { this.parent }
+
+pub fn Gradient.as_ref_counted(this: godot.Gradient) -> view godot.RefCounted { this.parent.parent }
+
+pub fn Gradient.as_object(this: godot.Gradient) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn Gradient.is_null(this: godot.Gradient) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn Gradient.cast<T: ?Discard + godot.EngineObject>(this: godot.Gradient) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Gradient.new() -> godot.Gradient needs { godot.Engine } {
+    godot.Gradient.from_address(godot.Classes.create("Gradient"))
+}
+
+pub fn Gradient.retain(this: godot.Gradient) -> godot.Gradient needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.Gradient.from_address(this.parent.parent.pointer)
+}
+
+pub fn Gradient.release(move this: godot.Gradient) needs { godot.Engine } {
+    let Gradient { parent } = move this
+    parent.release()
+}
+
+@derive(Copy, Eq)
+pub struct Gradient.InterpolationMode { pub value: i64 }
+
+pub const Gradient.GRADIENT_INTERPOLATE_LINEAR: godot.Gradient.InterpolationMode = godot.Gradient.InterpolationMode { value: 0 }
+pub const Gradient.GRADIENT_INTERPOLATE_CONSTANT: godot.Gradient.InterpolationMode = godot.Gradient.InterpolationMode { value: 1 }
+pub const Gradient.GRADIENT_INTERPOLATE_CUBIC: godot.Gradient.InterpolationMode = godot.Gradient.InterpolationMode { value: 2 }
+
+@derive(Copy, Eq)
+pub struct Gradient.ColorSpace { pub value: i64 }
+
+pub const Gradient.GRADIENT_COLOR_SPACE_SRGB: godot.Gradient.ColorSpace = godot.Gradient.ColorSpace { value: 0 }
+pub const Gradient.GRADIENT_COLOR_SPACE_LINEAR_SRGB: godot.Gradient.ColorSpace = godot.Gradient.ColorSpace { value: 1 }
+pub const Gradient.GRADIENT_COLOR_SPACE_OKLAB: godot.Gradient.ColorSpace = godot.Gradient.ColorSpace { value: 2 }
+
+pub fn Gradient.add_point(this: godot.Gradient, offset: f64, color: godot.Color) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 3] = [offset.to_bits(), color_words[0], color_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5256, "Gradient", "add_point", 3629403827, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Gradient.remove_point(this: godot.Gradient, point: i64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [point.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5257, "Gradient", "remove_point", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Gradient.set_offset(this: godot.Gradient, point: i64, offset: f64) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [point.to_u64(), offset.to_bits()]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5258, "Gradient", "set_offset", 1602489585, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Gradient.get_offset(this: godot.Gradient, point: i64) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [point.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5259, "Gradient", "get_offset", 4025615559, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Gradient.reverse(this: godot.Gradient) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5260, "Gradient", "reverse", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Gradient.set_color(this: godot.Gradient, point: i64, color: godot.Color) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 3] = [point.to_u64(), color_words[0], color_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5261, "Gradient", "set_color", 2878471219, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Gradient.get_color(this: godot.Gradient, point: i64) -> godot.Color needs { godot.Engine } {
+    let engine_args: [u64; 1] = [point.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(5262, "Gradient", "get_color", 2624840992, this.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    godot.Color.from_raw_words(engine_ret)
+}
+
+pub fn Gradient.sample(this: godot.Gradient, offset: f64) -> godot.Color needs { godot.Engine } {
+    let engine_args: [u64; 1] = [offset.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(5263, "Gradient", "sample", 1250405064, this.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    godot.Color.from_raw_words(engine_ret)
+}
+
+pub fn Gradient.get_point_count(this: godot.Gradient) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5264, "Gradient", "get_point_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Gradient.set_offsets(this: godot.Gradient, offsets: godot.PackedFloat32Array) needs { godot.Engine } {
+    let offsets_words = offsets.raw_words()
+    let engine_args: [u64; 2] = [offsets_words[0], offsets_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5265, "Gradient", "set_offsets", 2899603908, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Gradient.get_offsets(this: godot.Gradient) -> godot.PackedFloat32Array needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(5266, "Gradient", "get_offsets", 675695659, this.parent.parent.pointer, engine_args, engine_offsets, 32, mut engine_ret)
+    godot.PackedFloat32Array.from_raw_words(engine_ret)
+}
+
+pub fn Gradient.set_colors(this: godot.Gradient, colors: godot.PackedColorArray) needs { godot.Engine } {
+    let colors_words = colors.raw_words()
+    let engine_args: [u64; 2] = [colors_words[0], colors_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5267, "Gradient", "set_colors", 3546319833, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Gradient.get_colors(this: godot.Gradient) -> godot.PackedColorArray needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(5268, "Gradient", "get_colors", 1392750486, this.parent.parent.pointer, engine_args, engine_offsets, 37, mut engine_ret)
+    godot.PackedColorArray.from_raw_words(engine_ret)
+}
+
+pub fn Gradient.set_interpolation_mode(this: godot.Gradient, interpolation_mode: godot.Gradient.InterpolationMode) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [interpolation_mode.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5269, "Gradient", "set_interpolation_mode", 1971444490, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Gradient.get_interpolation_mode(this: godot.Gradient) -> godot.Gradient.InterpolationMode needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5270, "Gradient", "get_interpolation_mode", 3674172981, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Gradient.InterpolationMode { value: engine_ret[0].to_i64() }
+}
+
+pub fn Gradient.set_interpolation_color_space(this: godot.Gradient, interpolation_color_space: godot.Gradient.ColorSpace) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [interpolation_color_space.value.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5271, "Gradient", "set_interpolation_color_space", 3685995981, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Gradient.get_interpolation_color_space(this: godot.Gradient) -> godot.Gradient.ColorSpace needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(5272, "Gradient", "get_interpolation_color_space", 1538296000, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Gradient.ColorSpace { value: engine_ret[0].to_i64() }
+}

@@ -1,0 +1,121 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct Bone2D { priv pointer: u64 }
+
+impl godot.EngineObject for Bone2D {
+    fn class_slot() -> u32 { 109 }
+    fn class_name() -> str { "Bone2D" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> Bone2D { godot.Bone2D { pointer: address } }
+}
+
+impl godot.Handle for Bone2D {
+    fn object_address(this: Bone2D) -> u64 { this.pointer }
+}
+
+impl IsNode for Bone2D {}
+
+pub fn Bone2D.as_node2d(this: godot.Bone2D) -> godot.Node2D { godot.Node2D.from_address(this.pointer) }
+
+pub fn Bone2D.as_canvas_item(this: godot.Bone2D) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn Bone2D.as_node(this: godot.Bone2D) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn Bone2D.as_object(this: godot.Bone2D) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn Bone2D.is_null(this: godot.Bone2D) -> bool { this.pointer == 0 }
+
+pub fn Bone2D.cast<T: ?Discard + godot.EngineObject>(this: godot.Bone2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Bone2D.new() -> godot.Bone2D needs { godot.Engine } {
+    godot.Bone2D.from_address(godot.Classes.create("Bone2D"))
+}
+
+pub fn Bone2D.free(this: godot.Bone2D) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn Bone2D.set_rest(this: godot.Bone2D, rest: godot.Transform2D) needs { godot.Engine } {
+    let rest_words = rest.raw_words()
+    let engine_args: [u64; 3] = [rest_words[0], rest_words[1], rest_words[2]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1462, "Bone2D", "set_rest", 2761652528, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Bone2D.get_rest(this: godot.Bone2D) -> godot.Transform2D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(1463, "Bone2D", "get_rest", 3814499831, this.pointer, engine_args, engine_offsets, 11, mut engine_ret)
+    godot.Transform2D.from_raw_words(engine_ret)
+}
+
+pub fn Bone2D.apply_rest(this: godot.Bone2D) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1464, "Bone2D", "apply_rest", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Bone2D.get_skeleton_rest(this: godot.Bone2D) -> godot.Transform2D needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 3] = [0, 0, 0]
+    godot.Classes.call(1465, "Bone2D", "get_skeleton_rest", 3814499831, this.pointer, engine_args, engine_offsets, 11, mut engine_ret)
+    godot.Transform2D.from_raw_words(engine_ret)
+}
+
+pub fn Bone2D.get_index_in_skeleton(this: godot.Bone2D) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1466, "Bone2D", "get_index_in_skeleton", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn Bone2D.set_autocalculate_length_and_angle(this: godot.Bone2D, auto_calculate: bool) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if auto_calculate { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1467, "Bone2D", "set_autocalculate_length_and_angle", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Bone2D.get_autocalculate_length_and_angle(this: godot.Bone2D) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1468, "Bone2D", "get_autocalculate_length_and_angle", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Bone2D.set_length(this: godot.Bone2D, length: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [length.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1469, "Bone2D", "set_length", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Bone2D.get_length(this: godot.Bone2D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1470, "Bone2D", "get_length", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Bone2D.set_bone_angle(this: godot.Bone2D, angle: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [angle.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1471, "Bone2D", "set_bone_angle", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Bone2D.get_bone_angle(this: godot.Bone2D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(1472, "Bone2D", "get_bone_angle", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}

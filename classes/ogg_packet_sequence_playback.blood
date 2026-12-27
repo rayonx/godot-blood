@@ -1,0 +1,36 @@
+namespace godot
+
+pub linear struct OggPacketSequencePlayback { priv parent: godot.RefCounted }
+
+impl godot.EngineObject for OggPacketSequencePlayback {
+    fn class_slot() -> u32 { 490 }
+    fn class_name() -> str { "OggPacketSequencePlayback" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> OggPacketSequencePlayback { godot.OggPacketSequencePlayback { parent: godot.RefCounted { pointer: address } } }
+}
+
+impl godot.Handle for OggPacketSequencePlayback {
+    fn object_address(this: OggPacketSequencePlayback) -> u64 { this.parent.pointer }
+}
+
+pub fn OggPacketSequencePlayback.as_ref_counted(this: godot.OggPacketSequencePlayback) -> view godot.RefCounted { this.parent }
+
+pub fn OggPacketSequencePlayback.as_object(this: godot.OggPacketSequencePlayback) -> godot.Object { godot.Object.from_pointer(this.parent.pointer) }
+
+pub fn OggPacketSequencePlayback.is_null(this: godot.OggPacketSequencePlayback) -> bool { this.parent.pointer == 0 }
+
+pub fn OggPacketSequencePlayback.cast<T: ?Discard + godot.EngineObject>(this: godot.OggPacketSequencePlayback) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn OggPacketSequencePlayback.new() -> godot.OggPacketSequencePlayback needs { godot.Engine } {
+    godot.OggPacketSequencePlayback.from_address(godot.Classes.create("OggPacketSequencePlayback"))
+}
+
+pub fn OggPacketSequencePlayback.retain(this: godot.OggPacketSequencePlayback) -> godot.OggPacketSequencePlayback needs { godot.Engine } {
+    godot.Classes.retain(this.parent.pointer)
+    godot.OggPacketSequencePlayback.from_address(this.parent.pointer)
+}
+
+pub fn OggPacketSequencePlayback.release(move this: godot.OggPacketSequencePlayback) needs { godot.Engine } {
+    let OggPacketSequencePlayback { parent } = move this
+    parent.release()
+}

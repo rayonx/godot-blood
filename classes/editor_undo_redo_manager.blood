@@ -1,0 +1,133 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct EditorUndoRedoManager { priv pointer: u64 }
+
+impl godot.EngineObject for EditorUndoRedoManager {
+    fn class_slot() -> u32 { 265 }
+    fn class_name() -> str { "EditorUndoRedoManager" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> EditorUndoRedoManager { godot.EditorUndoRedoManager { pointer: address } }
+}
+
+impl godot.Handle for EditorUndoRedoManager {
+    fn object_address(this: EditorUndoRedoManager) -> u64 { this.pointer }
+}
+
+pub fn EditorUndoRedoManager.as_object(this: godot.EditorUndoRedoManager) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn EditorUndoRedoManager.is_null(this: godot.EditorUndoRedoManager) -> bool { this.pointer == 0 }
+
+pub fn EditorUndoRedoManager.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorUndoRedoManager) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn EditorUndoRedoManager.free(this: godot.EditorUndoRedoManager) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+@derive(Copy, Eq)
+pub struct EditorUndoRedoManager.SpecialHistory { pub value: i64 }
+
+pub const EditorUndoRedoManager.GLOBAL_HISTORY: godot.EditorUndoRedoManager.SpecialHistory = godot.EditorUndoRedoManager.SpecialHistory { value: 0 }
+pub const EditorUndoRedoManager.REMOTE_HISTORY: godot.EditorUndoRedoManager.SpecialHistory = godot.EditorUndoRedoManager.SpecialHistory { value: -9 }
+pub const EditorUndoRedoManager.INVALID_HISTORY: godot.EditorUndoRedoManager.SpecialHistory = godot.EditorUndoRedoManager.SpecialHistory { value: -99 }
+
+pub fn EditorUndoRedoManager.create_action<A: ?Discard + godot.Text>(this: godot.EditorUndoRedoManager, name: A, merge_mode: godot.UndoRedo.MergeMode = godot.UndoRedo.MERGE_DISABLE, custom_context: Option<view godot.Object> = .None, backward_undo_ops: bool = false, mark_unsaved: bool = true) needs { godot.Engine } {
+    let name_held = godot.Passed.text(4, name)
+    defer godot.Passed.drop(move name_held)
+    let custom_context_address: u64 = if custom_context is .Some(given) { given.object_address() } else { 0 }
+    let engine_args: [u64; 5] = [name_held.word(0), merge_mode.value.to_u64(), custom_context_address, if backward_undo_ops { 1 } else { 0 }, if mark_unsaved { 1 } else { 0 }]
+    let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3956, "EditorUndoRedoManager", "create_action", 796197507, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorUndoRedoManager.commit_action(this: godot.EditorUndoRedoManager, execute: bool = true) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [if execute { 1 } else { 0 }]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3957, "EditorUndoRedoManager", "commit_action", 3216645846, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorUndoRedoManager.is_committing_action(this: godot.EditorUndoRedoManager) -> bool needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3958, "EditorUndoRedoManager", "is_committing_action", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn EditorUndoRedoManager.force_fixed_history(this: godot.EditorUndoRedoManager) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3959, "EditorUndoRedoManager", "force_fixed_history", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorUndoRedoManager.add_do_method<A: ?Discard + godot.Handle, B: ?Discard + godot.Argument>(this: godot.EditorUndoRedoManager, object: A, method: B, extra_args: [godot.Arg]) needs { godot.Engine } {
+    let fixed_args: Vec<godot.Arg> = [godot.arg(godot.Object.from_pointer(object.object_address())), godot.arg(method)]
+    godot.call_variadic(3960, "EditorUndoRedoManager", "add_do_method", 1517810467, this.pointer, fixed_args, extra_args).release()
+}
+
+pub fn EditorUndoRedoManager.add_undo_method<A: ?Discard + godot.Handle, B: ?Discard + godot.Argument>(this: godot.EditorUndoRedoManager, object: A, method: B, extra_args: [godot.Arg]) needs { godot.Engine } {
+    let fixed_args: Vec<godot.Arg> = [godot.arg(godot.Object.from_pointer(object.object_address())), godot.arg(method)]
+    godot.call_variadic(3961, "EditorUndoRedoManager", "add_undo_method", 1517810467, this.pointer, fixed_args, extra_args).release()
+}
+
+pub fn EditorUndoRedoManager.add_do_property<A: ?Discard + godot.Handle, B: ?Discard + godot.Text, C: ?Discard + godot.Argument>(this: godot.EditorUndoRedoManager, object: A, property: B, value: C) needs { godot.Engine } {
+    let property_held = godot.Passed.text(21, property)
+    defer godot.Passed.drop(move property_held)
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let engine_args: [u64; 5] = [object.object_address(), property_held.word(0), value_held.word(0), value_held.word(1), value_held.word(2)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3962, "EditorUndoRedoManager", "add_do_property", 1017172818, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorUndoRedoManager.add_undo_property<A: ?Discard + godot.Handle, B: ?Discard + godot.Text, C: ?Discard + godot.Argument>(this: godot.EditorUndoRedoManager, object: A, property: B, value: C) needs { godot.Engine } {
+    let property_held = godot.Passed.text(21, property)
+    defer godot.Passed.drop(move property_held)
+    let value_held = godot.Passed.variant(value)
+    defer godot.Passed.drop(move value_held)
+    let engine_args: [u64; 5] = [object.object_address(), property_held.word(0), value_held.word(0), value_held.word(1), value_held.word(2)]
+    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3963, "EditorUndoRedoManager", "add_undo_property", 1017172818, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorUndoRedoManager.add_do_reference<A: ?Discard + godot.Handle>(this: godot.EditorUndoRedoManager, object: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [object.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3964, "EditorUndoRedoManager", "add_do_reference", 3975164845, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorUndoRedoManager.add_undo_reference<A: ?Discard + godot.Handle>(this: godot.EditorUndoRedoManager, object: A) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [object.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3965, "EditorUndoRedoManager", "add_undo_reference", 3975164845, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn EditorUndoRedoManager.get_object_history_id<A: ?Discard + godot.Handle>(this: godot.EditorUndoRedoManager, object: A) -> i64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [object.object_address()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3966, "EditorUndoRedoManager", "get_object_history_id", 1107568780, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    engine_ret[0].to_i64()
+}
+
+pub fn EditorUndoRedoManager.get_history_undo_redo(this: godot.EditorUndoRedoManager, id: i64) -> godot.UndoRedo needs { godot.Engine } {
+    let engine_args: [u64; 1] = [id.to_u64()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3967, "EditorUndoRedoManager", "get_history_undo_redo", 2417974513, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.UndoRedo.from_address(engine_ret[0])
+}
+
+pub fn EditorUndoRedoManager.clear_history(this: godot.EditorUndoRedoManager, id: i64 = -99, increase_version: bool = true) needs { godot.Engine } {
+    let engine_args: [u64; 2] = [id.to_u64(), if increase_version { 1 } else { 0 }]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(3968, "EditorUndoRedoManager", "clear_history", 2020603371, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}

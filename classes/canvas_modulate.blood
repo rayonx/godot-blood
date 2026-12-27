@@ -1,0 +1,53 @@
+namespace godot
+
+@derive(Copy, Eq)
+pub struct CanvasModulate { priv pointer: u64 }
+
+impl godot.EngineObject for CanvasModulate {
+    fn class_slot() -> u32 { 145 }
+    fn class_name() -> str { "CanvasModulate" }
+    fn is_counted() -> bool { false }
+    fn from_address(address: u64) -> CanvasModulate { godot.CanvasModulate { pointer: address } }
+}
+
+impl godot.Handle for CanvasModulate {
+    fn object_address(this: CanvasModulate) -> u64 { this.pointer }
+}
+
+impl IsNode for CanvasModulate {}
+
+pub fn CanvasModulate.as_node2d(this: godot.CanvasModulate) -> godot.Node2D { godot.Node2D.from_address(this.pointer) }
+
+pub fn CanvasModulate.as_canvas_item(this: godot.CanvasModulate) -> godot.CanvasItem { godot.CanvasItem.from_address(this.pointer) }
+
+pub fn CanvasModulate.as_node(this: godot.CanvasModulate) -> godot.Node { godot.Node.from_address(this.pointer) }
+
+pub fn CanvasModulate.as_object(this: godot.CanvasModulate) -> godot.Object { godot.Object.from_pointer(this.pointer) }
+
+pub fn CanvasModulate.is_null(this: godot.CanvasModulate) -> bool { this.pointer == 0 }
+
+pub fn CanvasModulate.cast<T: ?Discard + godot.EngineObject>(this: godot.CanvasModulate) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn CanvasModulate.new() -> godot.CanvasModulate needs { godot.Engine } {
+    godot.CanvasModulate.from_address(godot.Classes.create("CanvasModulate"))
+}
+
+pub fn CanvasModulate.free(this: godot.CanvasModulate) needs { godot.Engine } {
+    this.as_object().free()
+}
+
+pub fn CanvasModulate.set_color(this: godot.CanvasModulate, color: godot.Color) needs { godot.Engine } {
+    let color_words = color.raw_words()
+    let engine_args: [u64; 2] = [color_words[0], color_words[1]]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(2169, "CanvasModulate", "set_color", 2920490490, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn CanvasModulate.get_color(this: godot.CanvasModulate) -> godot.Color needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(2170, "CanvasModulate", "get_color", 3444240500, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    godot.Color.from_raw_words(engine_ret)
+}

@@ -1,0 +1,114 @@
+namespace godot
+
+pub linear struct WebRTCPeerConnectionExtension { priv parent: godot.WebRTCPeerConnection }
+
+impl godot.EngineObject for WebRTCPeerConnectionExtension {
+    fn class_slot() -> u32 { 1002 }
+    fn class_name() -> str { "WebRTCPeerConnectionExtension" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> WebRTCPeerConnectionExtension { godot.WebRTCPeerConnectionExtension { parent: godot.WebRTCPeerConnection { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for WebRTCPeerConnectionExtension {
+    fn object_address(this: WebRTCPeerConnectionExtension) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsWebRTCPeerConnection for WebRTCPeerConnectionExtension {}
+
+pub fn WebRTCPeerConnectionExtension.as_webrtc_peer_connection(this: godot.WebRTCPeerConnectionExtension) -> view godot.WebRTCPeerConnection { this.parent }
+
+pub fn WebRTCPeerConnectionExtension.as_ref_counted(this: godot.WebRTCPeerConnectionExtension) -> view godot.RefCounted { this.parent.parent }
+
+pub fn WebRTCPeerConnectionExtension.as_object(this: godot.WebRTCPeerConnectionExtension) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn WebRTCPeerConnectionExtension.is_null(this: godot.WebRTCPeerConnectionExtension) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn WebRTCPeerConnectionExtension.cast<T: ?Discard + godot.EngineObject>(this: godot.WebRTCPeerConnectionExtension) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn WebRTCPeerConnectionExtension.new() -> godot.WebRTCPeerConnectionExtension needs { godot.Engine } {
+    godot.WebRTCPeerConnectionExtension.from_address(godot.Classes.create("WebRTCPeerConnectionExtension"))
+}
+
+pub fn WebRTCPeerConnectionExtension.retain(this: godot.WebRTCPeerConnectionExtension) -> godot.WebRTCPeerConnectionExtension needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.WebRTCPeerConnectionExtension.from_address(this.parent.parent.pointer)
+}
+
+pub fn WebRTCPeerConnectionExtension.release(move this: godot.WebRTCPeerConnectionExtension) needs { godot.Engine } {
+    let WebRTCPeerConnectionExtension { parent } = move this
+    parent.release()
+}
+
+pub fn WebRTCPeerConnectionExtension.on_get_connection_state<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.WebRTCPeerConnection.ConnectionState) needs { godot.Engine } {
+    class.bind_virtual("_get_connection_state", 2275710506, 2, 0) { instance, call => call.write(body(mut instance).value) }
+}
+
+pub fn WebRTCPeerConnectionExtension.on_get_gathering_state<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.WebRTCPeerConnection.GatheringState) needs { godot.Engine } {
+    class.bind_virtual("_get_gathering_state", 4262591401, 2, 0) { instance, call => call.write(body(mut instance).value) }
+}
+
+pub fn WebRTCPeerConnectionExtension.on_get_signaling_state<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.WebRTCPeerConnection.SignalingState) needs { godot.Engine } {
+    class.bind_virtual("_get_signaling_state", 3342956226, 2, 0) { instance, call => call.write(body(mut instance).value) }
+}
+
+pub fn WebRTCPeerConnectionExtension.on_initialize<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Dictionary) -> godot.Error) needs { godot.Engine } {
+    class.bind_virtual("_initialize", 1494659981, 2, 0) { instance, call =>
+        let arg0 = call.read<godot.Dictionary>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        call.write(body(mut instance, arg0).value)
+    }
+}
+
+pub fn WebRTCPeerConnectionExtension.on_create_data_channel<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, godot.Dictionary) -> godot.WebRTCDataChannel) needs { godot.Engine } {
+    class.bind_virtual("_create_data_channel", 4111292546, 24, 1) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg1 = call.read<godot.Dictionary>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        let result = body(mut instance, arg0, arg1)
+        call.write_ref(result)
+        result.release()
+    }
+}
+
+pub fn WebRTCPeerConnectionExtension.on_create_offer<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Error) needs { godot.Engine } {
+    class.bind_virtual("_create_offer", 166280745, 2, 0) { instance, call => call.write(body(mut instance).value) }
+}
+
+pub fn WebRTCPeerConnectionExtension.on_set_remote_description<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, godot.GString) -> godot.Error) needs { godot.Engine } {
+    class.bind_virtual("_set_remote_description", 852856452, 2, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg1 = call.read<godot.GString>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        call.write(body(mut instance, arg0, arg1).value)
+    }
+}
+
+pub fn WebRTCPeerConnectionExtension.on_set_local_description<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, godot.GString) -> godot.Error) needs { godot.Engine } {
+    class.bind_virtual("_set_local_description", 852856452, 2, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg1 = call.read<godot.GString>(1)
+        defer godot.VirtualCall.drop(move arg1)
+        call.write(body(mut instance, arg0, arg1).value)
+    }
+}
+
+pub fn WebRTCPeerConnectionExtension.on_add_ice_candidate<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString, i64, godot.GString) -> godot.Error) needs { godot.Engine } {
+    class.bind_virtual("_add_ice_candidate", 3958950400, 2, 0) { instance, call =>
+        let arg0 = call.read<godot.GString>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        let arg2 = call.read<godot.GString>(2)
+        defer godot.VirtualCall.drop(move arg2)
+        call.write(body(mut instance, arg0, call.read<i64>(1), arg2).value)
+    }
+}
+
+pub fn WebRTCPeerConnectionExtension.on_poll<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Error) needs { godot.Engine } {
+    class.bind_virtual("_poll", 166280745, 2, 0) { instance, call => call.write(body(mut instance).value) }
+}
+
+pub fn WebRTCPeerConnectionExtension.on_close<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_close", 3218959716, 40, 0) { instance, _ => body(mut instance) }
+}

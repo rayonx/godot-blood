@@ -1,0 +1,117 @@
+namespace godot
+
+pub linear struct Shape2D { priv parent: godot.Resource }
+
+impl godot.EngineObject for Shape2D {
+    fn class_slot() -> u32 { 738 }
+    fn class_name() -> str { "Shape2D" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> Shape2D { godot.Shape2D { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for Shape2D {
+    fn object_address(this: Shape2D) -> u64 { this.parent.parent.pointer }
+}
+
+pub trait IsShape2D {}
+
+impl IsShape2D for godot.Null {}
+
+impl IsShape2D for Shape2D {}
+impl IsResource for Shape2D {}
+
+pub fn Shape2D.as_resource(this: godot.Shape2D) -> view godot.Resource { this.parent }
+
+pub fn Shape2D.as_ref_counted(this: godot.Shape2D) -> view godot.RefCounted { this.parent.parent }
+
+pub fn Shape2D.as_object(this: godot.Shape2D) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn Shape2D.is_null(this: godot.Shape2D) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn Shape2D.cast<T: ?Discard + godot.EngineObject>(this: godot.Shape2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn Shape2D.retain(this: godot.Shape2D) -> godot.Shape2D needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.Shape2D.from_address(this.parent.parent.pointer)
+}
+
+pub fn Shape2D.release(move this: godot.Shape2D) needs { godot.Engine } {
+    let Shape2D { parent } = move this
+    parent.release()
+}
+
+pub fn Shape2D.set_custom_solver_bias(this: godot.Shape2D, bias: f64) needs { godot.Engine } {
+    let engine_args: [u64; 1] = [bias.to_bits()]
+    let engine_offsets: [u32; 1] = [0]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11684, "Shape2D", "set_custom_solver_bias", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Shape2D.get_custom_solver_bias(this: godot.Shape2D) -> f64 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11685, "Shape2D", "get_custom_solver_bias", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    std.f64.from_bits(engine_ret[0])
+}
+
+pub fn Shape2D.collide<B: ?Discard + godot.Handle + godot.IsShape2D>(this: godot.Shape2D, local_xform: godot.Transform2D, with_shape: B, shape_xform: godot.Transform2D) -> bool needs { godot.Engine } {
+    let local_xform_words = local_xform.raw_words()
+    let shape_xform_words = shape_xform.raw_words()
+    let engine_args: [u64; 7] = [local_xform_words[0], local_xform_words[1], local_xform_words[2], with_shape.object_address(), shape_xform_words[0], shape_xform_words[1], shape_xform_words[2]]
+    let engine_offsets: [u32; 3] = [0, 3, 4]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11686, "Shape2D", "collide", 3709843132, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Shape2D.collide_with_motion<C: ?Discard + godot.Handle + godot.IsShape2D>(this: godot.Shape2D, local_xform: godot.Transform2D, local_motion: godot.Vector2, with_shape: C, shape_xform: godot.Transform2D, shape_motion: godot.Vector2) -> bool needs { godot.Engine } {
+    let local_xform_words = local_xform.raw_words()
+    let local_motion_words = local_motion.raw_words()
+    let shape_xform_words = shape_xform.raw_words()
+    let shape_motion_words = shape_motion.raw_words()
+    let engine_args: [u64; 9] = [local_xform_words[0], local_xform_words[1], local_xform_words[2], local_motion_words[0], with_shape.object_address(), shape_xform_words[0], shape_xform_words[1], shape_xform_words[2], shape_motion_words[0]]
+    let engine_offsets: [u32; 5] = [0, 3, 4, 5, 8]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11687, "Shape2D", "collide_with_motion", 2869556801, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Shape2D.collide_and_get_contacts<B: ?Discard + godot.Handle + godot.IsShape2D>(this: godot.Shape2D, local_xform: godot.Transform2D, with_shape: B, shape_xform: godot.Transform2D) -> godot.PackedVector2Array needs { godot.Engine } {
+    let local_xform_words = local_xform.raw_words()
+    let shape_xform_words = shape_xform.raw_words()
+    let engine_args: [u64; 7] = [local_xform_words[0], local_xform_words[1], local_xform_words[2], with_shape.object_address(), shape_xform_words[0], shape_xform_words[1], shape_xform_words[2]]
+    let engine_offsets: [u32; 3] = [0, 3, 4]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(11688, "Shape2D", "collide_and_get_contacts", 3056932662, this.parent.parent.pointer, engine_args, engine_offsets, 35, mut engine_ret)
+    godot.PackedVector2Array.from_raw_words(engine_ret)
+}
+
+pub fn Shape2D.collide_with_motion_and_get_contacts<C: ?Discard + godot.Handle + godot.IsShape2D>(this: godot.Shape2D, local_xform: godot.Transform2D, local_motion: godot.Vector2, with_shape: C, shape_xform: godot.Transform2D, shape_motion: godot.Vector2) -> godot.PackedVector2Array needs { godot.Engine } {
+    let local_xform_words = local_xform.raw_words()
+    let local_motion_words = local_motion.raw_words()
+    let shape_xform_words = shape_xform.raw_words()
+    let shape_motion_words = shape_motion.raw_words()
+    let engine_args: [u64; 9] = [local_xform_words[0], local_xform_words[1], local_xform_words[2], local_motion_words[0], with_shape.object_address(), shape_xform_words[0], shape_xform_words[1], shape_xform_words[2], shape_motion_words[0]]
+    let engine_offsets: [u32; 5] = [0, 3, 4, 5, 8]
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(11689, "Shape2D", "collide_with_motion_and_get_contacts", 3620351573, this.parent.parent.pointer, engine_args, engine_offsets, 35, mut engine_ret)
+    godot.PackedVector2Array.from_raw_words(engine_ret)
+}
+
+pub fn Shape2D.draw(this: godot.Shape2D, canvas_item: godot.RID, color: godot.Color) needs { godot.Engine } {
+    let canvas_item_words = canvas_item.raw_words()
+    let color_words = color.raw_words()
+    let engine_args: [u64; 3] = [canvas_item_words[0], color_words[0], color_words[1]]
+    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_ret: [u64; 1] = [0]
+    godot.Classes.call(11690, "Shape2D", "draw", 2948539648, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+}
+
+pub fn Shape2D.get_rect(this: godot.Shape2D) -> godot.Rect2 needs { godot.Engine } {
+    let engine_args: [u64; 1] = [0]
+    let engine_offsets: [u32; 0] = []
+    let engine_ret: [u64; 2] = [0, 0]
+    godot.Classes.call(11691, "Shape2D", "get_rect", 1639390495, this.parent.parent.pointer, engine_args, engine_offsets, 7, mut engine_ret)
+    godot.Rect2.from_raw_words(engine_ret)
+}
