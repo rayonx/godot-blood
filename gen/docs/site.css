@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light;
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --background: #ffffff;
   --foreground: #09090b;
   --card: #ffffff;
@@ -76,6 +78,8 @@
 }
 
 :root[data-theme="dark"] {
+  color-scheme: dark;
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23b0b6c0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --background: #26282b;
   --foreground: #f4f4f6;
   --card: #2d3035;
@@ -148,6 +152,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root[data-theme="system"] {
+    color-scheme: dark;
+    --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23b0b6c0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     --background: #26282b;
     --foreground: #f4f4f6;
     --card: #2d3035;
@@ -452,19 +458,47 @@ kbd {
 }
 
 .theme-select {
+  appearance: none;
+  -webkit-appearance: none;
   height: 34px;
-  padding: 0 10px;
+  padding: 0 28px 0 10px;
   border-radius: calc(var(--radius) - 2px);
   border: 1px solid var(--input);
-  background: var(--background);
+  background-color: var(--background);
+  background-image: var(--select-chevron);
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  background-size: 14px 14px;
   color: var(--foreground);
   font-family: var(--font-sans);
   font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
   cursor: pointer;
+  outline: none;
+  transition: border-color 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
 }
 
 .theme-select:hover {
-  background: var(--accent);
+  background-color: var(--accent);
+}
+
+.theme-select:focus {
+  outline: none;
+}
+
+.theme-select option {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+}
+
+.theme-select:focus-visible,
+.cmd-trigger:focus-visible,
+.btn-ghost:focus-visible,
+.menu-btn:focus-visible {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ring) 25%, transparent);
 }
 
 .shell {
