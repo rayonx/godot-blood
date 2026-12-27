@@ -49,7 +49,6 @@ if [ "$status" -ne 0 ]; then
     tail -n 30 "$project"/{run_cases,gdscript,checks}.log >&2
 fi
 
-
 { printf 'id\tstatus\tresult\n'; cat "$work/cases.out"; } >"$actual"
 grep -E '^(reference-counted|singletons|one |CLASS CHECKS|.*: (expected|messages|wrong|not freed|[0-9]+ references)|[0-9]+ bytes)' "$project/checks.log" || true
 grep -qx 'CLASS CHECKS PASS' "$project/checks.log" || status=1
