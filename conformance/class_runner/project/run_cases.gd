@@ -9,6 +9,7 @@ var makes := {}
 
 func _initialize() -> void:
 	OS.add_logger(log)
+	print("Godot process: ", OS.get_process_id())
 	for line in FileAccess.get_file_as_string("res://calls.tsv").trim_suffix("\n").split("\n").slice(1):
 		var row := line.split("\t")
 		(calls if row[0] == "call" else makes)[row[1]] = int(row[2])

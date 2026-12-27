@@ -34,10 +34,12 @@ CALLABLE = "umcopkivd"
 CLASS_CALLABLE = "eqns"
 
 
-def read_table(path, width):
+def read_table(path, width, *, header=True):
     lines = path.read_text(encoding="utf-8").removesuffix("\n").split("\n")
     rows = {}
-    for number, line in enumerate(lines[1:], 2):
+    for number, line in enumerate(lines, 1):
+        if header and number == 1:
+            continue
         cells = line.split("\t")
         if len(cells) != width:
             sys.exit(f"{path}:{number}: expected {width} columns, got {len(cells)}")
