@@ -52,9 +52,12 @@ OPERATOR_SYMBOLS = {
     "in": "in",
 }
 
-CORE_MODULES = [
+GUIDE_MODULES = [
     ("index.html", "Overview"),
     ("concepts.html", "Concepts & Design"),
+]
+
+FRAMEWORK_MODULES = [
     ("init.html", "init"),
     ("register.html", "register"),
     ("instance.html", "instance"),
@@ -63,11 +66,26 @@ CORE_MODULES = [
     ("internals.html", "internals"),
 ]
 
+CORE_MODULES = GUIDE_MODULES + FRAMEWORK_MODULES
+
 API_MODULES = [
     ("classes/index.html", "classes"),
     ("builtin/index.html", "builtin"),
     ("global.html", "global"),
+    ("all.html", "All Items"),
 ]
+
+TOP_NAV = [
+    ("index.html", "Guide", {"index.html", "concepts.html", "init.html", "register.html", "instance.html", "obj.html", "meta.html", "internals.html"}),
+    ("classes/index.html", "Classes", {"classes/index.html"}),
+    ("builtin/index.html", "Builtins", {"builtin/index.html"}),
+    ("global.html", "Global", {"global.html"}),
+    ("all.html", "All", {"all.html"}),
+]
+
+SEARCH_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>'
+MENU_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>'
+GITHUB_URL = "https://github.com/rayonx/godot-blood"
 
 
 def first_signature(text):
@@ -128,19 +146,18 @@ def render_shell(
     extra_sidebar=None,
 ):
     prefix = "../" * depth
-    nav_core = []
-    for path, label in CORE_MODULES:
-        cls = "nav-link active" if active_nav == path else "nav-link"
-        nav_core.append(f'<a class="{cls}" href="{prefix}{path}">{html.escape(label)}</a>')
-    nav_api = []
-    for path, label in API_MODULES:
-        cls = "nav-link active" if active_nav == path else "nav-link"
-        nav_api.append(f'<a class="{cls}" href="{prefix}{path}">{html.escape(label)}</a>')
 
-    toc_html = ""
-    if toc:
-        items = "".join(f'<a class="nav-link" href="#{anc}">{html.escape(label)}</a>' for anc, label in toc)
-        toc_html = f'<div class="sidebar-section"><div class="sidebar-heading">On This Page</div>{items}</div>'
+    def nav_items(items):
+        out = []
+        for path, label in items:
+            cls = "nav-link active" if active_nav == path else "nav-link"
+            out.append(f'<a class="{cls}" href="{prefix}{path}">{html.escape(label)}</a>')
+        return "".join(out)
+
+    top_nav_html = "".join(
+        f'<a class="{"active" if active_nav in group else ""}" href="{prefix}{path}">{html.escape(label)}</a>'
+        for path, label, group in TOP_NAV
+    )
 
     extra_html = ""
     if extra_sidebar:
@@ -149,7 +166,20 @@ def render_shell(
             f'<a class="nav-link" href="{prefix}{href}">{html.escape(label)}</a>'
             for href, label in links
         )
-        extra_html = f'<div class="sidebar-section"><div class="sidebar-heading">{html.escape(heading_text)}</div>{items}</div>'
+        extra_html = f'<div class="sidebar-group"><div class="sidebar-heading">{html.escape(heading_text)}</div>{items}</div>'
+
+    toc_rail_html = ""
+    shell_cls = "shell"
+    if toc:
+        toc_links = "".join(f'<a href="#{anc}">{html.escape(label)}</a>' for anc, label in toc)
+        toc_rail_html = (
+            '<aside class="toc-rail">'
+            '<div class="toc-title">On This Page</div>'
+            f'<nav class="toc-list">{toc_links}</nav>'
+            '</aside>'
+        )
+    else:
+        shell_cls = "shell no-toc"
 
     crumb_html = ""
     if breadcrumbs:
@@ -160,8 +190,8 @@ def render_shell(
             if href is not None:
                 parts.append(f'<a href="{prefix}{href}">{html.escape(label)}</a>')
             else:
-                parts.append(f"<span>{html.escape(label)}</span>")
-        crumb_html = f'<div class="breadcrumbs">{"".join(parts)}</div>'
+                parts.append(f'<span class="crumb-cur">{html.escape(label)}</span>')
+        crumb_html = f'<nav class="breadcrumbs" aria-label="Breadcrumb">{"".join(parts)}</nav>'
 
     badge_html = ""
     if badges:
@@ -176,7 +206,7 @@ def render_shell(
     lead_html = f'<p class="lead">{lead}</p>' if lead else ""
 
     return f"""<!DOCTYPE html>
-<html lang="en" data-theme="system">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -184,79 +214,107 @@ def render_shell(
 <link rel="stylesheet" href="{prefix}site.css">
 </head>
 <body data-root="{prefix}">
-<div class="layout">
-  <aside class="sidebar" id="sidebar">
+<header class="site-header">
+  <div class="header-inner">
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Toggle navigation">{MENU_ICON}</button>
     <a class="brand" href="{prefix}index.html">
-      <div class="brand-mark">GB</div>
-      <div>
-        <div class="brand-title">godot-blood</div>
-        <div class="brand-sub">Godot 4.7.2 &middot; Blood 0.0.23</div>
-      </div>
+      <span class="brand-mark">GB</span>
+      <span>godot-blood</span>
+      <span class="brand-ver">Godot 4.7.2</span>
     </a>
-    <a class="sidebar-all" href="{prefix}all.html">All Items</a>
-    {toc_html}
-    <div class="sidebar-section">
-      <div class="sidebar-heading">Godot API</div>
-      {"".join(nav_api)}
+    <nav class="top-nav" aria-label="Primary">{top_nav_html}</nav>
+    <div class="header-actions">
+      <button class="cmd-trigger" id="cmd-trigger" type="button" aria-label="Search documentation">
+        <span class="cmd-trigger-left">{SEARCH_ICON}<span>Search documentation...</span></span>
+        <kbd>&#8984;K</kbd>
+      </button>
+      <a class="btn-ghost" href="{GITHUB_URL}" target="_blank" rel="noopener">GitHub</a>
+      <select class="theme-select" id="theme-select" aria-label="Color theme">
+        <option value="dark" selected>Dark</option>
+        <option value="light">Light</option>
+        <option value="system">System</option>
+      </select>
+      <button class="btn-ghost" id="help-btn" type="button" title="Keyboard shortcuts">?</button>
     </div>
-    <div class="sidebar-section">
-      <div class="sidebar-heading">Framework &amp; Guide</div>
-      {"".join(nav_core)}
+  </div>
+</header>
+<div class="{shell_cls}">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-group">
+      <div class="sidebar-heading">Getting Started</div>
+      {nav_items(GUIDE_MODULES)}
+    </div>
+    <div class="sidebar-group">
+      <div class="sidebar-heading">Framework</div>
+      {nav_items(FRAMEWORK_MODULES)}
+    </div>
+    <div class="sidebar-group">
+      <div class="sidebar-heading">Godot API</div>
+      {nav_items(API_MODULES)}
     </div>
     {extra_html}
   </aside>
-  <div class="main-wrap">
-    <header class="topbar">
-      <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu">&#9776;</button>
-      <div class="search-box">
-        <input class="search-input" id="search-input" type="search" placeholder="Search classes, builtins, methods, virtuals (press S or /)" autocomplete="off" spellcheck="false">
-        <span class="search-kbd">S</span>
-        <div class="search-results" id="search-results"></div>
-      </div>
-      <div class="topbar-actions">
-        <select class="theme-select" id="theme-select" aria-label="Color theme">
-          <option value="system">System</option>
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-          <option value="ayu">Ayu</option>
-        </select>
-        <button class="icon-btn" id="help-btn" type="button" title="Keyboard shortcuts">?</button>
-      </div>
-    </header>
-    <main class="content">
-      {crumb_html}
-      <div class="page-header">
-        <div class="page-header-row">
-          <div>
-            <h1>{kind_span}{html.escape(heading)}</h1>
-            {badge_html}
-          </div>
-          {ext_html}
+  <main class="main-col">
+    {crumb_html}
+    <div class="page-header">
+      <div class="page-header-row">
+        <div>
+          <h1>{kind_span}{html.escape(heading)}</h1>
+          {badge_html}
         </div>
-        {lead_html}
+        {ext_html}
       </div>
-      {body}
-      <footer class="footer">
-        <span>godot-blood API reference &middot; Godot 4.7.2 &middot; Blood 0.0.23</span>
-        <span>Godot API descriptions &copy; Godot Engine contributors (MIT)</span>
-      </footer>
-    </main>
+      {lead_html}
+    </div>
+    {body}
+    <footer class="footer">
+      <span>godot-blood &middot; Godot 4.7.2 &middot; Blood 0.0.23</span>
+      <span>Godot API docs &copy; Godot Engine contributors (MIT)</span>
+    </footer>
+  </main>
+  {toc_rail_html}
+</div>
+<div class="modal-backdrop" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="cmd-dialog">
+    <div class="cmd-input-row">
+      {SEARCH_ICON}
+      <input class="cmd-input" id="cmd-input" type="search" placeholder="Search classes, builtins, methods, virtuals, GDScript names..." autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="cmd-tabs">
+      <button class="cmd-tab active" data-kind="all" type="button">All</button>
+      <button class="cmd-tab" data-kind="class" type="button">Classes</button>
+      <button class="cmd-tab" data-kind="builtin" type="button">Builtins</button>
+      <button class="cmd-tab" data-kind="method" type="button">Methods</button>
+      <button class="cmd-tab" data-kind="virtual" type="button">Virtuals</button>
+      <button class="cmd-tab" data-kind="prop" type="button">Properties</button>
+      <button class="cmd-tab" data-kind="signal" type="button">Signals</button>
+      <button class="cmd-tab" data-kind="enum" type="button">Enums</button>
+    </div>
+    <div class="cmd-list" id="cmd-list"></div>
+    <div class="cmd-foot">
+      <span id="cmd-count">0 results</span>
+      <span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> navigate &middot; <kbd>Enter</kbd> open &middot; prefix <code>class:</code> <code>virtual:</code> <code>fn:</code></span>
+    </div>
   </div>
 </div>
-<div class="modal-backdrop" id="help-modal">
-  <div class="modal">
+<div class="modal-backdrop" id="help-modal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+  <div class="help-dialog">
     <button class="modal-close" id="help-close" type="button" aria-label="Close">&times;</button>
     <h3>Keyboard Shortcuts</h3>
-    <table>
-      <tbody>
-        <tr><td><kbd>S</kbd> or <kbd>/</kbd></td><td>Focus search bar</td></tr>
-        <tr><td><kbd>&uarr;</kbd> / <kbd>&darr;</kbd></td><td>Move through search results</td></tr>
-        <tr><td><kbd>Enter</kbd></td><td>Open selected search result</td></tr>
-        <tr><td><kbd>Esc</kbd></td><td>Close search results or dialogs</td></tr>
-        <tr><td><kbd>?</kbd></td><td>Show this help dialog</td></tr>
-      </tbody>
-    </table>
-    <p><strong>Search filters:</strong> prefix your query with <code>class:</code>, <code>builtin:</code>, <code>fn:</code>, <code>method:</code>, <code>virtual:</code>, <code>prop:</code>, <code>signal:</code>, <code>enum:</code>, <code>const:</code>, <code>op:</code>, or <code>ctor:</code>. GDScript names such as <code>String</code>, <code>Engine</code>, or <code>_ready</code> also resolve.</p>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><td><kbd>&#8984;K</kbd> / <kbd>Ctrl+K</kbd></td><td>Open command palette</td></tr>
+          <tr><td><kbd>S</kbd> or <kbd>/</kbd></td><td>Open command palette</td></tr>
+          <tr><td><kbd>&uarr;</kbd> / <kbd>&darr;</kbd></td><td>Move through search results</td></tr>
+          <tr><td><kbd>Enter</kbd></td><td>Open selected search result</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>Close dialogs or mobile menu</td></tr>
+          <tr><td><kbd>?</kbd></td><td>Show this dialog</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Query filters:</strong> use the filter tabs or prefix with <code>class:</code>, <code>builtin:</code>, <code>fn:</code>, <code>method:</code>, <code>virtual:</code>, <code>prop:</code>, <code>signal:</code>, <code>enum:</code>, <code>const:</code>, <code>op:</code>, or <code>ctor:</code>. GDScript names like <code>String</code>, <code>Engine</code>, and <code>_ready</code> also resolve.</p>
   </div>
 </div>
 <script src="{prefix}index.js"></script>
@@ -264,7 +322,6 @@ def render_shell(
 </body>
 </html>
 """
-
 
 def write_file(rel_path, content):
     target = OUT / rel_path
@@ -486,7 +543,7 @@ def build_all():
             f'<div class="item" id="{eanc}">'
             f'<div class="item-head"><span class="item-sig">{highlight_blood(f"pub struct {e.name} {{ pub value: i64 }}", type_links=type_links)}</span>'
             f'<span class="item-meta">{kind_badge}<a class="anchor" href="#{eanc}">#</a></span></div>'
-            f'<div class="item-body"><table><thead><tr><th>Constant</th><th>Value</th><th>Description</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></div>'
+            f'<div class="item-body"><div class="table-wrap"><table><thead><tr><th>Constant</th><th>Value</th><th>Description</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></div></div>'
         )
 
     const_rows = []
@@ -502,7 +559,7 @@ def build_all():
         + f'<h2 id="enums">Global Enums &amp; Bitfields ({len(api.global_enums)})<a class="anchor" href="#enums">#</a></h2>'
         + "".join(enum_parts)
         + f'<h2 id="constants">Global Constants ({len(api.global_constants)})<a class="anchor" href="#constants">#</a></h2>'
-        + f'<table><thead><tr><th>Name</th><th>Value</th><th>Description</th></tr></thead><tbody>{"".join(const_rows)}</tbody></table>'
+        + f'<div class="table-wrap"><table><thead><tr><th>Name</th><th>Value</th><th>Description</th></tr></thead><tbody>{"".join(const_rows)}</tbody></table></div>'
     )
     write_file(
         "global.html",
@@ -532,7 +589,7 @@ def build_all():
 <h2 id="overview">Overview<a class="anchor" href="#overview">#</a></h2>
 <p><code>Variant</code> is Godot's dynamically typed tagged value container. In Blood it is a <code>linear struct</code> holding 3 <code>u64</code> words (24 bytes); every <code>Variant</code> must be released with <code>.release()</code> or consumed via <code>Variant.into&lt;T&gt;()</code>.</p>
 {code_block(type_structs.get("Variant", "pub linear struct Variant { priv words: [u64; 3] }"), "blood", type_links=type_links, prefix="../")}
-<div class="callout callout-warn"><div class="callout-title">RefCounted safety</div><p><code>Variant.to&lt;Object&gt;()</code> does not acquire a reference. Always call <code>v.to&lt;godot.Object&gt;().cast&lt;T&gt;()</code> before releasing <code>v</code>.</p></div>
+{guide.callout("warn", "RefCounted safety", "<p><code>Variant.to&lt;Object&gt;()</code> does not acquire a reference. Always call <code>v.to&lt;godot.Object&gt;().cast&lt;T&gt;()</code> before releasing <code>v</code>.</p>")}
 <h2 id="methods">Ownership Methods<a class="anchor" href="#methods">#</a></h2>
 <div class="item"><div class="item-head"><span class="item-sig">{highlight_blood("pub fn Variant.retain(value: Variant) -> Variant needs { Engine }", type_links=type_links, prefix="../")}</span></div><div class="item-body"><p>Creates an independent copy/reference of <code>value</code>.</p></div></div>
 <div class="item"><div class="item-head"><span class="item-sig">{highlight_blood("pub fn Variant.release(move value: Variant) needs { Engine }", type_links=type_links, prefix="../")}</span></div><div class="item-body"><p>Destroys the Variant and releases any owned value inside it.</p></div></div>
@@ -586,23 +643,26 @@ def build_all():
 
         overview_html = render_bbcode(b.description, resolver, b.name, "../")
         if b.name == "Basis":
-            overview_html += (
-                '<div class="callout callout-warn"><div class="callout-title">Rows vs. GDScript columns</div>'
+            overview_html += guide.callout(
+                "warn",
+                "Rows vs. GDScript columns",
                 '<p><code>godot.Basis</code> exposes fields <code>row_x</code>, <code>row_y</code>, <code>row_z</code> matching Godot\'s C++ memory layout. '
-                'In GDScript, <code>basis.x</code> is the first <em>column</em>. Use <code>Basis.x(b)</code> / <code>Basis.set_x(mut b, v)</code> for column access.</p></div>'
+                'In GDScript, <code>basis.x</code> is the first <em>column</em>. Use <code>Basis.x(b)</code> / <code>Basis.set_x(mut b, v)</code> for column access.</p>',
             )
         if b.name == "String":
-            overview_html += (
-                '<div class="callout callout-note"><div class="callout-title">String helpers</div>'
+            overview_html += guide.callout(
+                "note",
+                "String helpers",
                 '<p>Convert between Blood <code>str</code> and <code>GString</code> using <a href="../meta.html#fn-gstring-from-str"><code>GString.from_str</code></a>, '
                 '<a href="../meta.html#fn-gstring-to-str"><code>GString.to_str</code></a>, and <a href="../meta.html#fn-gstring-into-str"><code>GString.into_str</code></a>. '
-                'Functions taking <code>&lt;A: ?Discard + Text&gt;</code> accept Blood <code>str</code> directly.</p></div>'
+                'Functions taking <code>&lt;A: ?Discard + Text&gt;</code> accept Blood <code>str</code> directly.</p>',
             )
         if b.name == "PackedVector2Array":
-            overview_html += (
-                '<div class="callout callout-note"><div class="callout-title">Bulk slice helpers</div>'
+            overview_html += guide.callout(
+                "note",
+                "Bulk slice helpers",
                 '<p>Use <a href="../meta.html#fn-packed-v2-from-slice"><code>PackedVector2Array.from_slice</code></a> and '
-                '<a href="../meta.html#fn-packed-v2-to-vec"><code>PackedVector2Array.to_vec</code></a> for single-copy bulk transfers.</p></div>'
+                '<a href="../meta.html#fn-packed-v2-to-vec"><code>PackedVector2Array.to_vec</code></a> for single-copy bulk transfers.</p>',
             )
         sections.append(f'<h2 id="overview">Overview<a class="anchor" href="#overview">#</a></h2>{overview_html or "<p>Godot builtin type.</p>"}')
 
@@ -629,7 +689,7 @@ def build_all():
                 rows.append(f'<tr id="{anc}"><td><code>{highlight_blood(sig, type_links=type_links, prefix="../")}</code></td><td>{desc}</td></tr>')
             sections.append(
                 f'<h2 id="constants">Constants ({len(b.constants)})<a class="anchor" href="#constants">#</a></h2>'
-                f'<table><thead><tr><th>Definition</th><th>Description</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
+                f'<div class="table-wrap"><table><thead><tr><th>Definition</th><th>Description</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
             )
 
         if b.constructors:
@@ -729,7 +789,7 @@ def build_all():
                 )
             sections.append(
                 f'<h2 id="operators">Operators ({len(b.operators)})<a class="anchor" href="#operators">#</a></h2>'
-                f'<table><thead><tr><th>Godot Operator</th><th>Blood Function</th><th>Description</th></tr></thead><tbody>{"".join(op_rows)}</tbody></table>'
+                f'<div class="table-wrap"><table><thead><tr><th>Godot Operator</th><th>Blood Function</th><th>Description</th></tr></thead><tbody>{"".join(op_rows)}</tbody></table></div>'
             )
 
         if b.enums:
@@ -746,7 +806,7 @@ def build_all():
                 e_items.append(
                     f'<div class="item" id="{eanc}">'
                     f'<div class="item-head"><span class="item-sig">{html.escape(bname)}.{html.escape(e.name)}</span><span class="item-meta"><a class="anchor" href="#{eanc}">#</a></span></div>'
-                    f'<div class="item-body"><table><thead><tr><th>Constant</th><th>Value</th><th>Description</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></div>'
+                    f'<div class="item-body"><div class="table-wrap"><table><thead><tr><th>Constant</th><th>Value</th><th>Description</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></div></div>'
                 )
             sections.append(f'<h2 id="enums">Enums ({len(b.enums)})<a class="anchor" href="#enums">#</a></h2>' + "".join(e_items))
 
@@ -786,15 +846,20 @@ def build_all():
     builtin_index_body = f"""
 <div class="filter-bar">
   <input class="filter-input" id="page-filter" type="search" placeholder="Filter builtins by name...">
-  <button class="filter-pill active" data-tag="all" type="button">All ({len(api.builtins) + 1})</button>
-  <button class="filter-pill" data-tag="copy" type="button">Copy</button>
-  <button class="filter-pill" data-tag="linear" type="button">Linear</button>
+  <div class="tab-group">
+    <button class="filter-pill active" data-tag="all" type="button">All ({len(api.builtins) + 1})</button>
+    <button class="filter-pill" data-tag="copy" type="button">Copy</button>
+    <button class="filter-pill" data-tag="linear" type="button">Linear</button>
+  </div>
   <span class="filter-count" id="filter-count">{len(api.builtins) + 1} of {len(api.builtins) + 1} shown</span>
 </div>
-<table>
-  <thead><tr><th>Type</th><th>Ownership</th><th>Size</th><th>Summary</th></tr></thead>
-  <tbody>{"".join(builtin_index_rows)}</tbody>
-</table>
+<div class="table-wrap">
+  <table class="table-fixed">
+    <colgroup><col style="width:24%"><col style="width:14%"><col style="width:10%"><col style="width:52%"></colgroup>
+    <thead><tr><th>Type</th><th>Ownership</th><th>Size</th><th>Summary</th></tr></thead>
+    <tbody>{"".join(builtin_index_rows)}</tbody>
+  </table>
+</div>
 """
     write_file(
         "builtin/index.html",
@@ -937,7 +1002,7 @@ def build_all():
                 )
             sections.append(
                 f'<h2 id="properties">Properties ({len(c.properties)})<a class="anchor" href="#properties">#</a></h2>'
-                f'<table><thead><tr><th>Property</th><th>Type</th><th>Accessors</th><th>Description</th></tr></thead><tbody>{"".join(p_rows)}</tbody></table>'
+                f'<div class="table-wrap"><table><thead><tr><th>Property</th><th>Type</th><th>Accessors</th><th>Description</th></tr></thead><tbody>{"".join(p_rows)}</tbody></table></div>'
             )
 
         callable_methods = [m for m in c.methods if classes_gen.is_callable(m)]
@@ -1046,7 +1111,7 @@ def build_all():
                     f'<div class="item" id="{eanc}">'
                     f'<div class="item-head"><span class="item-sig">{highlight_blood(f"pub struct {cname}.{e.name} {{ pub value: i64 }}", type_links=type_links, prefix="../")}</span>'
                     f'<span class="item-meta">{kind_badge}<a class="anchor" href="#{eanc}">#</a></span></div>'
-                    f'<div class="item-body"><table><thead><tr><th>Constant</th><th>Value</th><th>Description</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></div>'
+                    f'<div class="item-body"><div class="table-wrap"><table><thead><tr><th>Constant</th><th>Value</th><th>Description</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></div></div>'
                 )
             sections.append(f'<h2 id="enums">Enums &amp; Bitfields ({len(c.enums)})<a class="anchor" href="#enums">#</a></h2>' + "".join(e_items))
 
@@ -1060,7 +1125,7 @@ def build_all():
                 k_rows.append(f'<tr id="{kanc}"><td><code>godot.{html.escape(cname)}.{html.escape(kname)}</code></td><td><code>{val}</code></td><td>{kdesc}</td></tr>')
             sections.append(
                 f'<h2 id="constants">Constants ({len(c.constants)})<a class="anchor" href="#constants">#</a></h2>'
-                f'<table><thead><tr><th>Constant</th><th>Value</th><th>Description</th></tr></thead><tbody>{"".join(k_rows)}</tbody></table>'
+                f'<div class="table-wrap"><table><thead><tr><th>Constant</th><th>Value</th><th>Description</th></tr></thead><tbody>{"".join(k_rows)}</tbody></table></div>'
             )
 
         ancestors = chain[1:]
@@ -1081,7 +1146,7 @@ def build_all():
                 )
             sections.append(
                 f'<h2 id="ancestors">Inherited Ancestors ({len(ancestors)})<a class="anchor" href="#ancestors">#</a></h2>'
-                f'<table><thead><tr><th>Ancestor</th><th>Members</th><th>Access in Blood</th></tr></thead><tbody>{"".join(anc_rows)}</tbody></table>'
+                f'<div class="table-wrap"><table><thead><tr><th>Ancestor</th><th>Members</th><th>Access in Blood</th></tr></thead><tbody>{"".join(anc_rows)}</tbody></table></div>'
             )
 
         lead = render_bbcode(c.brief_description, resolver, c.name, "../")
@@ -1135,18 +1200,23 @@ def build_all():
     classes_index_body = f"""
 <div class="filter-bar">
   <input class="filter-input" id="page-filter" type="search" placeholder="Filter {len(api.classes):,} classes by name...">
-  <button class="filter-pill active" data-tag="all" type="button">All ({len(api.classes):,})</button>
-  <button class="filter-pill" data-tag="singleton" type="button">Singletons ({len(api.singletons)})</button>
-  <button class="filter-pill" data-tag="refcounted" type="button">RefCounted</button>
-  <button class="filter-pill" data-tag="manual" type="button">Manual</button>
-  <button class="filter-pill" data-tag="inherited" type="button">Direct Inherited ({len(inherited_set)})</button>
-  <button class="filter-pill" data-tag="editor" type="button">Editor</button>
+  <div class="tab-group">
+    <button class="filter-pill active" data-tag="all" type="button">All ({len(api.classes):,})</button>
+    <button class="filter-pill" data-tag="singleton" type="button">Singletons ({len(api.singletons)})</button>
+    <button class="filter-pill" data-tag="refcounted" type="button">RefCounted</button>
+    <button class="filter-pill" data-tag="manual" type="button">Manual</button>
+    <button class="filter-pill" data-tag="inherited" type="button">Direct Inherited ({len(inherited_set)})</button>
+    <button class="filter-pill" data-tag="editor" type="button">Editor</button>
+  </div>
   <span class="filter-count" id="filter-count">{len(api.classes):,} of {len(api.classes):,} shown</span>
 </div>
-<table>
-  <thead><tr><th>Class</th><th>Parent</th><th>Memory / Role</th><th>Summary</th></tr></thead>
-  <tbody>{"".join(class_index_rows)}</tbody>
-</table>
+<div class="table-wrap">
+  <table class="table-fixed">
+    <colgroup><col style="width:26%"><col style="width:20%"><col style="width:14%"><col style="width:40%"></colgroup>
+    <thead><tr><th>Class</th><th>Parent</th><th>Memory / Role</th><th>Summary</th></tr></thead>
+    <tbody>{"".join(class_index_rows)}</tbody>
+  </table>
+</div>
 """
     write_file(
         "classes/index.html",
@@ -1178,19 +1248,22 @@ def build_all():
             for name, href in items
         )
 
-    total_all = len(CORE_MODULES) + len(all_builtins) + len(all_classes) + len(all_utils) + len(all_enums)
+    module_items = [(label, path) for path, label in CORE_MODULES + [m for m in API_MODULES if m[0] != "all.html"]]
+    total_all = len(module_items) + len(all_builtins) + len(all_classes) + len(all_utils) + len(all_enums)
     all_body = f"""
 <div class="filter-bar">
   <input class="filter-input" id="page-filter" type="search" placeholder="Filter all {total_all:,} top-level items...">
-  <button class="filter-pill active" data-tag="all" type="button">All ({total_all:,})</button>
-  <button class="filter-pill" data-tag="class" type="button">Classes ({len(all_classes):,})</button>
-  <button class="filter-pill" data-tag="builtin" type="button">Builtins ({len(all_builtins)})</button>
-  <button class="filter-pill" data-tag="utility" type="button">Utilities ({len(all_utils)})</button>
-  <button class="filter-pill" data-tag="enum" type="button">Global Enums ({len(all_enums)})</button>
+  <div class="tab-group">
+    <button class="filter-pill active" data-tag="all" type="button">All ({total_all:,})</button>
+    <button class="filter-pill" data-tag="class" type="button">Classes ({len(all_classes):,})</button>
+    <button class="filter-pill" data-tag="builtin" type="button">Builtins ({len(all_builtins)})</button>
+    <button class="filter-pill" data-tag="utility" type="button">Utilities ({len(all_utils)})</button>
+    <button class="filter-pill" data-tag="enum" type="button">Global Enums ({len(all_enums)})</button>
+  </div>
   <span class="filter-count" id="filter-count">{total_all:,} of {total_all:,} shown</span>
 </div>
 <h2 id="all-modules">Modules &amp; Guides<a class="anchor" href="#all-modules">#</a></h2>
-<div class="alpha-list">{alpha_links([(label, path) for path, label in CORE_MODULES + API_MODULES], "module")}</div>
+<div class="alpha-list">{alpha_links(module_items, "module")}</div>
 <h2 id="all-builtins">Builtins ({len(all_builtins)})<a class="anchor" href="#all-builtins">#</a></h2>
 <div class="alpha-list">{alpha_links(all_builtins, "builtin")}</div>
 <h2 id="all-utilities">Utility Functions ({len(all_utils)})<a class="anchor" href="#all-utilities">#</a></h2>

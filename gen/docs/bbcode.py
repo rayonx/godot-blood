@@ -74,10 +74,11 @@ def highlight_blood(source, type_links=None, prefix=""):
 def code_block(source, lang="blood", type_links=None, prefix=""):
     cleaned = source.strip("\n")
     body = highlight_blood(cleaned, type_links=type_links, prefix=prefix) if lang == "blood" else html.escape(cleaned)
-    label = f'<span class="code-lang">{html.escape(lang)}</span>' if lang else ""
+    label_text = html.escape(lang) if lang else "code"
     return (
-        f'<div class="code-wrap">{label}'
-        f'<button class="copy-btn" type="button">Copy</button>'
+        f'<div class="code-wrap">'
+        f'<div class="code-head"><span class="code-lang">{label_text}</span>'
+        f'<button class="copy-btn" type="button">Copy</button></div>'
         f'<pre><code>{body}</code></pre></div>'
     )
 

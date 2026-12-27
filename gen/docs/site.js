@@ -1,19 +1,23 @@
 (function () {
   var root = document.body.getAttribute("data-root") || "";
   var themeSelect = document.getElementById("theme-select");
-  var searchInput = document.getElementById("search-input");
-  var searchResults = document.getElementById("search-results");
   var menuBtn = document.getElementById("menu-btn");
   var sidebar = document.getElementById("sidebar");
+  var cmdTrigger = document.getElementById("cmd-trigger");
+  var cmdModal = document.getElementById("cmd-modal");
+  var cmdInput = document.getElementById("cmd-input");
+  var cmdList = document.getElementById("cmd-list");
+  var cmdCount = document.getElementById("cmd-count");
+  var cmdTabs = document.querySelectorAll(".cmd-tab");
   var helpBtn = document.getElementById("help-btn");
   var helpModal = document.getElementById("help-modal");
   var helpClose = document.getElementById("help-close");
 
   function getSavedTheme() {
     try {
-      return localStorage.getItem("godot-blood-theme") || "system";
+      return localStorage.getItem("godot-blood-theme-v2") || "dark";
     } catch (e) {
-      return "system";
+      return "dark";
     }
   }
 
@@ -23,7 +27,7 @@
       themeSelect.value = theme;
     }
     try {
-      localStorage.setItem("godot-blood-theme", theme);
+      localStorage.setItem("godot-blood-theme-v2", theme);
     } catch (e) {}
   }
 
@@ -42,28 +46,14 @@
 
   function setHelpOpen(open) {
     if (!helpModal) return;
-    if (open) {
-      helpModal.classList.add("open");
-    } else {
-      helpModal.classList.remove("open");
-    }
+    helpModal.classList.toggle("open", open);
   }
 
-  if (helpBtn) {
-    helpBtn.addEventListener("click", function () {
-      setHelpOpen(true);
-    });
-  }
-  if (helpClose) {
-    helpClose.addEventListener("click", function () {
-      setHelpOpen(false);
-    });
-  }
+  if (helpBtn) helpBtn.addEventListener("click", function () { setHelpOpen(true); });
+  if (helpClose) helpClose.addEventListener("click", function () { setHelpOpen(false); });
   if (helpModal) {
     helpModal.addEventListener("click", function (e) {
-      if (e.target === helpModal) {
-        setHelpOpen(false);
-      }
+      if (e.target === helpModal) setHelpOpen(false);
     });
   }
 
@@ -83,7 +73,7 @@
   });
 
   var KIND_LABELS = {
-    M: "module",
+    M: "guide",
     C: "class",
     B: "builtin",
     U: "fn",
@@ -101,6 +91,7 @@
 
   var KIND_PREFIXES = {
     module: ["M"],
+    guide: ["M"],
     page: ["M"],
     class: ["C"],
     builtin: ["B"],
@@ -120,13 +111,16 @@
   };
 
   var flatItems = null;
+  var activeKindTab = "all";
+  var selectedIdx = -1;
+  var currentResults = [];
 
   function buildFlatIndex() {
     if (flatItems !== null) return flatItems;
     var data = window.GODOT_BLOOD_INDEX;
     if (!data) return [];
     var out = [];
-    var i, p, m, members, owner, path, kind;
+    var i, p, m, g, members, owner, path;
     for (i = 0; i < data.pages.length; i++) {
       p = data.pages[i];
       out.push({
@@ -140,22 +134,20 @@
       });
     }
     for (i = 0; i < data.groups.length; i++) {
-      var g = data.groups[i];
+      g = data.groups[i];
       owner = g[0];
       path = g[1];
       members = g[2];
       var ownerLower = owner.toLowerCase();
       for (m = 0; m < members.length; m++) {
         var entry = members[m];
-        kind = entry[0];
         var name = entry[1];
-        var anchor = entry[2];
         var nameLower = name.toLowerCase();
         out.push({
-          kind: kind,
+          kind: entry[0],
           name: name,
           owner: owner,
-          href: path + "#" + anchor,
+          href: path + "#" + entry[2],
           lower: nameLower,
           fullLower: ownerLower + "." + nameLower,
           alias: false
@@ -182,8 +174,7 @@
 
   function runSearch(raw) {
     var q = raw.trim();
-    if (!q) return [];
-    var allowed = null;
+    var allowed = activeKindTab !== "all" ? KIND_PREFIXES[activeKindTab] : null;
     var colon = q.indexOf(":");
     if (colon > 0) {
       var prefix = q.slice(0, colon).toLowerCase();
@@ -192,17 +183,18 @@
         q = q.slice(colon + 1).trim();
       }
     }
-    if (!q && !allowed) return [];
+    var items = buildFlatIndex();
     var ql = q.toLowerCase();
     var hasDot = ql.indexOf(".") !== -1;
-    var items = buildFlatIndex();
     var scored = [];
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
       if (allowed && allowed.indexOf(it.kind) === -1) continue;
       if (!ql) {
-        if (!it.alias) scored.push([50, it]);
-        if (scored.length >= 60) break;
+        if (!it.alias && (it.kind === "M" || it.kind === "C" || it.kind === "B" || allowed)) {
+          scored.push([it.kind === "M" ? 90 : 70, it]);
+        }
+        if (scored.length >= 40) break;
         continue;
       }
       var score = 0;
@@ -242,46 +234,38 @@
     return unique;
   }
 
-  var selectedIdx = -1;
-  var currentResults = [];
-
   function escapeHtml(s) {
     return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
-  function renderResults(query) {
-    if (!searchResults) return;
-    if (!query.trim()) {
-      searchResults.classList.remove("open");
-      searchResults.innerHTML = "";
-      currentResults = [];
-      selectedIdx = -1;
+  function renderCmdResults() {
+    if (!cmdList || !cmdInput) return;
+    currentResults = runSearch(cmdInput.value);
+    selectedIdx = currentResults.length > 0 ? 0 : -1;
+    if (cmdCount) {
+      cmdCount.textContent = currentResults.length + " result" + (currentResults.length === 1 ? "" : "s");
+    }
+    if (currentResults.length === 0) {
+      cmdList.innerHTML = '<div class="cmd-empty">No matching symbols for "' + escapeHtml(cmdInput.value) + '".</div>';
       return;
     }
-    currentResults = runSearch(query);
-    selectedIdx = currentResults.length > 0 ? 0 : -1;
-    var html = '<div class="search-meta"><span>' + currentResults.length + ' result' + (currentResults.length === 1 ? '' : 's') + '</span><span>Filters: class: builtin: fn: method: virtual: prop: signal: enum:</span></div>';
-    if (currentResults.length === 0) {
-      html += '<div class="search-item"><span class="search-item-owner">No matches for "' + escapeHtml(query) + '"</span></div>';
-    } else {
-      for (var i = 0; i < currentResults.length; i++) {
-        var r = currentResults[i];
-        var cls = i === selectedIdx ? "search-item selected" : "search-item";
-        var label = r.alias
-          ? escapeHtml(r.name) + ' <span class="search-item-owner">&rarr; ' + escapeHtml(r.owner) + '</span>'
-          : (r.owner ? '<span class="search-item-owner">' + escapeHtml(r.owner) + '.</span>' : '') + escapeHtml(r.name);
-        var kindText = KIND_LABELS[r.kind] || r.kind;
-        html += '<a class="' + cls + '" data-idx="' + i + '" href="' + root + r.href + '"><span class="search-item-name">' + label + '</span><span class="search-item-kind">' + kindText + '</span></a>';
-      }
+    var html = "";
+    for (var i = 0; i < currentResults.length; i++) {
+      var r = currentResults[i];
+      var cls = i === selectedIdx ? "search-item selected" : "search-item";
+      var label = r.alias
+        ? escapeHtml(r.name) + ' <span class="search-item-owner">&rarr; ' + escapeHtml(r.owner) + '</span>'
+        : (r.owner ? '<span class="search-item-owner">' + escapeHtml(r.owner) + '.</span>' : '') + escapeHtml(r.name);
+      var kindText = KIND_LABELS[r.kind] || r.kind;
+      html += '<a class="' + cls + '" data-idx="' + i + '" href="' + root + r.href + '"><span class="search-item-name">' + label + '</span><span class="search-item-kind">' + kindText + '</span></a>';
     }
-    searchResults.innerHTML = html;
-    searchResults.classList.add("open");
+    cmdList.innerHTML = html;
   }
 
-  function updateSelection(next) {
-    if (currentResults.length === 0) return;
+  function updateCmdSelection(next) {
+    if (currentResults.length === 0 || !cmdList) return;
     selectedIdx = (next + currentResults.length) % currentResults.length;
-    var nodes = searchResults.querySelectorAll(".search-item[data-idx]");
+    var nodes = cmdList.querySelectorAll(".search-item[data-idx]");
     for (var i = 0; i < nodes.length; i++) {
       if (i === selectedIdx) {
         nodes[i].classList.add("selected");
@@ -292,49 +276,66 @@
     }
   }
 
-  if (searchInput) {
-    searchInput.addEventListener("input", function () {
-      renderResults(searchInput.value);
+  function setCmdOpen(open) {
+    if (!cmdModal) return;
+    cmdModal.classList.toggle("open", open);
+    if (open && cmdInput) {
+      renderCmdResults();
+      cmdInput.focus();
+      cmdInput.select();
+    }
+  }
+
+  if (cmdTrigger) {
+    cmdTrigger.addEventListener("click", function () { setCmdOpen(true); });
+  }
+  if (cmdModal) {
+    cmdModal.addEventListener("click", function (e) {
+      if (e.target === cmdModal) setCmdOpen(false);
     });
-    searchInput.addEventListener("focus", function () {
-      if (searchInput.value.trim()) renderResults(searchInput.value);
-    });
-    searchInput.addEventListener("keydown", function (e) {
+  }
+  if (cmdInput) {
+    cmdInput.addEventListener("input", renderCmdResults);
+    cmdInput.addEventListener("keydown", function (e) {
       if (e.key === "ArrowDown") {
         e.preventDefault();
-        updateSelection(selectedIdx + 1);
+        updateCmdSelection(selectedIdx + 1);
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
-        updateSelection(selectedIdx - 1);
+        updateCmdSelection(selectedIdx - 1);
       } else if (e.key === "Enter" && selectedIdx >= 0 && currentResults[selectedIdx]) {
         e.preventDefault();
         window.location.href = root + currentResults[selectedIdx].href;
       } else if (e.key === "Escape") {
-        searchResults.classList.remove("open");
-        searchInput.blur();
+        setCmdOpen(false);
       }
     });
   }
 
-  document.addEventListener("click", function (e) {
-    if (searchResults && searchInput && !searchResults.contains(e.target) && e.target !== searchInput) {
-      searchResults.classList.remove("open");
-    }
+  cmdTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      cmdTabs.forEach(function (t) { t.classList.remove("active"); });
+      tab.classList.add("active");
+      activeKindTab = tab.getAttribute("data-kind") || "all";
+      renderCmdResults();
+      if (cmdInput) cmdInput.focus();
+    });
   });
 
   document.addEventListener("keydown", function (e) {
     var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
     var typing = tag === "input" || tag === "textarea" || tag === "select";
-    if (!typing && (e.key === "s" || e.key === "S" || e.key === "/")) {
-      if (searchInput) {
-        e.preventDefault();
-        searchInput.focus();
-        searchInput.select();
-      }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      setCmdOpen(!(cmdModal && cmdModal.classList.contains("open")));
+    } else if (!typing && (e.key === "s" || e.key === "S" || e.key === "/")) {
+      e.preventDefault();
+      setCmdOpen(true);
     } else if (!typing && e.key === "?") {
       e.preventDefault();
       setHelpOpen(true);
     } else if (e.key === "Escape") {
+      setCmdOpen(false);
       setHelpOpen(false);
       if (sidebar) sidebar.classList.remove("open");
     }
@@ -368,9 +369,7 @@
     }
   }
 
-  if (filterInput) {
-    filterInput.addEventListener("input", applyPageFilter);
-  }
+  if (filterInput) filterInput.addEventListener("input", applyPageFilter);
   filterPills.forEach(function (pill) {
     pill.addEventListener("click", function () {
       filterPills.forEach(function (p) { p.classList.remove("active"); });
@@ -379,4 +378,25 @@
       applyPageFilter();
     });
   });
+
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc-list a"));
+  if (tocLinks.length > 0) {
+    var targets = tocLinks.map(function (a) {
+      var id = a.getAttribute("href").slice(1);
+      return { link: a, el: document.getElementById(id) };
+    }).filter(function (x) { return x.el; });
+
+    function updateToc() {
+      var y = window.scrollY + 110;
+      var current = targets[0];
+      for (var i = 0; i < targets.length; i++) {
+        if (targets[i].el.offsetTop <= y) current = targets[i];
+      }
+      tocLinks.forEach(function (a) { a.classList.remove("active"); });
+      if (current) current.link.classList.add("active");
+    }
+
+    window.addEventListener("scroll", updateToc, { passive: true });
+    updateToc();
+  }
 })();

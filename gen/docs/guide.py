@@ -6,8 +6,19 @@ def heading(level, anchor, title):
     return f'<h{level} id="{anchor}">{html.escape(title)}<a class="anchor" href="#{anchor}">#</a></h{level}>'
 
 
+CALLOUT_ICONS = {
+    "note": '<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>',
+    "warn": '<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
+    "danger": '<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>',
+}
+
+
 def callout(kind, title, body_html):
-    return f'<div class="callout callout-{kind}"><div class="callout-title">{html.escape(title)}</div>{body_html}</div>'
+    icon = CALLOUT_ICONS.get(kind, CALLOUT_ICONS["note"])
+    return (
+        f'<div class="callout callout-{kind}">{icon}'
+        f'<div class="callout-body"><div class="callout-title">{html.escape(title)}</div>{body_html}</div></div>'
+    )
 
 
 def api_item(anchor, sig, body_html, meta="", type_links=None):
@@ -125,7 +136,7 @@ It exposes every Godot utility function, builtin type, global enum, and engine c
 </div>
 
 {heading(2, "safety", "Safety and checks")}
-<table>
+<div class="table-wrap"><table>
   <thead><tr><th>Property</th><th>Guarantee in godot-blood</th></tr></thead>
   <tbody>
     <tr><td><strong>Reference-counted ownership</strong></td><td><code>RefCounted</code> subclasses and owning builtins (<code>GString</code>, <code>Array</code>, <code>Dictionary</code>, <code>Variant</code>, packed arrays, etc.) are Blood <code>linear</code> structs. Forgetting <code>release()</code> is a compile-time error.</td></tr>
@@ -134,7 +145,7 @@ It exposes every Godot utility function, builtin type, global enum, and engine c
     <tr><td><strong>Re-entrancy</strong></td><td>Calling back into the same Blood instance without <code>godot.lend</code> is rejected cleanly (logs <code>Blood object is not available</code> and returns a default value instead of corrupting state).</td></tr>
     <tr><td><strong>Manually managed handles</strong></td><td><code>Node</code> and other non-refcounted handles are <code>Copy</code> and do <strong>not</strong> check liveness on every call. Never call <code>godot.is_instance_valid(obj)</code> on a freed handle; store <code>get_instance_id()</code> and check <code>godot.is_instance_id_valid(id)</code> instead.</td></tr>
   </tbody>
-</table>
+</table></div>
 
 {heading(2, "conformance", "Conformance & performance")}
 <p>Every generated entry is validated against Godot 4.7.2 itself:</p>
@@ -199,7 +210,7 @@ def build_concepts(type_links):
     body = f"""
 {heading(2, "type-categories", "Type categories")}
 <p>Every Godot value in Blood falls into one of four storage and ownership categories:</p>
-<table>
+<div class="table-wrap"><table>
   <thead><tr><th>Category</th><th>Blood kind</th><th>Examples</th><th>Cleanup</th></tr></thead>
   <tbody>
     <tr><td><strong>Plain math &amp; primitive values</strong></td><td><code>@derive(Copy, Eq)</code> struct or scalar</td><td><code>bool</code>, <code>i64</code>, <code>f64</code>, <a href="builtin/Vector2.html"><code>Vector2</code></a>, <a href="builtin/Vector3.html"><code>Vector3</code></a>, <a href="builtin/Transform3D.html"><code>Transform3D</code></a>, <a href="builtin/Basis.html"><code>Basis</code></a>, <a href="builtin/Color.html"><code>Color</code></a>, <a href="builtin/RID.html"><code>RID</code></a></td><td>None (copied by value)</td></tr>
@@ -207,7 +218,7 @@ def build_concepts(type_links):
     <tr><td><strong>Reference-counted classes</strong></td><td><code>linear struct</code></td><td><a href="classes/RefCounted.html"><code>RefCounted</code></a>, <a href="classes/Resource.html"><code>Resource</code></a>, <a href="classes/Image.html"><code>Image</code></a>, <a href="classes/InputEvent.html"><code>InputEvent</code></a>, <a href="classes/FileAccess.html"><code>FileAccess</code></a></td><td>Must call <code>.release()</code>; clone a reference with <code>.retain()</code></td></tr>
     <tr><td><strong>Manually managed classes &amp; singletons</strong></td><td><code>@derive(Copy, Eq)</code> struct</td><td><a href="classes/Object.html"><code>Object</code></a>, <a href="classes/Node.html"><code>Node</code></a>, <a href="classes/Node2D.html"><code>Node2D</code></a>, <a href="classes/Node3D.html"><code>Node3D</code></a>, <a href="classes/Input.html"><code>Input</code></a>, <a href="classes/EngineSingleton.html"><code>EngineSingleton</code></a></td><td>Engine or scene tree owns them, or call <code>.free()</code> / <code>queue_free()</code></td></tr>
   </tbody>
-</table>
+</table></div>
 
 {heading(2, "ownership", "Ownership & linear types")}
 <p>Blood has no implicit destructors. Instead, every Godot type with a destructor or reference count is declared <code>linear</code>. The compiler rejects any code path that forgets to consume it via <code>.release()</code> (or move it into a return value or <a href="meta.html#fn-variant-from"><code>Variant.from</code></a>).</p>
@@ -251,7 +262,7 @@ def build_concepts(type_links):
 <p>Every class that appears as a parameter type also defines a marker trait <code>Is&lt;Class&gt;</code> implemented by itself, all subclasses, and <code>godot.Null</code>, so methods like <code>node.add_child(child)</code> accept any <code>Node</code> subclass or <code>godot.NULL</code> directly without casting.</p>
 
 {heading(2, "naming", "GDScript to Blood naming")}
-<table>
+<div class="table-wrap"><table>
   <thead><tr><th>Godot / GDScript</th><th>godot-blood</th><th>Reason</th></tr></thead>
   <tbody>
     <tr><td><code>String</code></td><td><a href="builtin/GString.html"><code>godot.GString</code></a></td><td>Avoids collision with Blood's <code>str</code> / string types</td></tr>
@@ -263,11 +274,11 @@ def build_concepts(type_links):
     <tr><td><code>null</code> (object argument)</td><td><a href="obj.html#const-null"><code>godot.NULL</code></a></td><td>Typed null marker implementing every <code>Is&lt;Class&gt;</code></td></tr>
     <tr><td><code>@export_range(...)</code></td><td><a href="register.html#fn-property-hinted"><code>class.property_hinted(...)</code></a></td><td>Explicit registration API (no proc-macros)</td></tr>
   </tbody>
-</table>
+</table></div>
 
 {heading(2, "coming-from-gdext", "Coming from gdext")}
 <p>If you already know Rust's <code>godot</code> (<code>gdext</code>) crate, this table maps every major concept and module directly to <code>godot-blood</code>:</p>
-<table>
+<div class="table-wrap"><table>
   <thead><tr><th>gdext (Rust)</th><th>godot-blood (Blood)</th><th>Notes</th></tr></thead>
   <tbody>
     <tr><td><code>#[gdextension]</code> + <code>ExtensionLibrary</code></td><td><code>@export("godot_blood_init")</code> + <a href="init.html#fn-run"><code>godot.run</code></a></td><td>Explicit class list inside the <code>run</code> closure; no link-time auto-discovery</td></tr>
@@ -287,7 +298,7 @@ def build_concepts(type_links):
     <tr><td><code>task::spawn</code> / async signals</td><td>None</td><td>Use signals or <code>call_deferred</code></td></tr>
     <tr><td><code>godot_print!</code> / <code>godot_warn!</code></td><td><a href="global.html#fn-print"><code>godot.print</code></a>, <a href="global.html#fn-push_warning"><code>push_warning</code></a>, <a href="global.html#fn-push_error"><code>push_error</code></a></td><td>Standard Godot utility functions</td></tr>
   </tbody>
-</table>
+</table></div>
 """
     return {
         "file": "concepts.html",
