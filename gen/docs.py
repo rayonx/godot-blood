@@ -144,6 +144,7 @@ def render_shell(
     ext_url=None,
     ext_label="Godot 4.7 docs",
     extra_sidebar=None,
+    show_godot_badge=False,
 ):
     prefix = "../" * depth
 
@@ -201,6 +202,14 @@ def render_shell(
     ext_html = ""
     if ext_url:
         ext_html = f'<a class="ext-link" href="{html.escape(ext_url, quote=True)}" target="_blank" rel="noopener">{html.escape(ext_label)} &nearr;</a>'
+    elif show_godot_badge:
+        ext_html = (
+            '<a class="godot-badge" href="https://godotengine.org/" target="_blank" rel="noopener" title="Made for Godot Engine">'
+            '<span class="godot-badge-label">Made for</span>'
+            f'<img class="godot-logo godot-logo-dark" src="{prefix}godot-logo-dark.svg" alt="Godot Engine">'
+            f'<img class="godot-logo godot-logo-light" src="{prefix}godot-logo-light.svg" alt="Godot Engine">'
+            '</a>'
+        )
 
     kind_span = f'<span class="kind-prefix">{html.escape(kind_prefix)} </span>' if kind_prefix else ""
     lead_html = f'<p class="lead">{lead}</p>' if lead else ""
@@ -268,8 +277,17 @@ def render_shell(
     </div>
     {body}
     <footer class="footer">
-      <span>godot-blood &middot; Godot 4.7.2 &middot; Blood 0.0.23</span>
-      <span>Godot API docs &copy; Godot Engine contributors (MIT)</span>
+      <div class="footer-row">
+        <span>godot-blood &middot; Made for Godot Engine 4.7.2 &middot; Blood 0.0.23</span>
+        <a class="footer-godot" href="https://godotengine.org/" target="_blank" rel="noopener" title="Godot Engine">
+          <span>Made for</span>
+          <img class="godot-logo godot-logo-dark" src="{prefix}godot-logo-dark.svg" alt="Godot Engine">
+          <img class="godot-logo godot-logo-light" src="{prefix}godot-logo-light.svg" alt="Godot Engine">
+        </a>
+      </div>
+      <div class="footer-legal">
+        godot-blood is not affiliated with or endorsed by the Godot Foundation. godot-blood uses the GODOT&reg; name and logos under a permissive license granted by the <a href="https://godot.foundation/policies-and-procedures/trademark-policy" target="_blank" rel="noopener">Godot Foundation</a>. Godot Engine logo &copy; 2017 Andrea Calabr&oacute; (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). API descriptions &copy; Godot Engine contributors (MIT).
+      </div>
     </footer>
   </main>
   {toc_rail_html}
@@ -465,6 +483,8 @@ def build_all():
     OUT.mkdir(parents=True, exist_ok=True)
     shutil.copy2(ASSETS / "site.css", OUT / "site.css")
     shutil.copy2(ASSETS / "site.js", OUT / "site.js")
+    shutil.copy2(ASSETS / "godot-logo-dark.svg", OUT / "godot-logo-dark.svg")
+    shutil.copy2(ASSETS / "godot-logo-light.svg", OUT / "godot-logo-light.svg")
 
     search_pages = []
     search_groups = []
@@ -498,6 +518,7 @@ def build_all():
             active_nav=gp["file"],
             depth=0,
             breadcrumbs=[("godot-blood", "index.html"), (gp["heading"], None)] if gp["file"] != "index.html" else None,
+            show_godot_badge=(gp["file"] == "index.html"),
         )
         write_file(gp["file"], html_doc)
         search_pages.append(["M", gp["heading"], gp["file"]])

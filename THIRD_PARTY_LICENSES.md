@@ -27,3 +27,23 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Godot Engine Logo
+
+Applies to `gen/docs/godot-logo-dark.svg` and `gen/docs/godot-logo-light.svg`
+(unmodified SVGs from the [Godot Engine Press Kit](https://godotengine.org/press/)).
+
+```text
+Godot Engine Logo
+Copyright (c) 2017 Andrea Calabró
+
+This work is licensed under the Creative Commons Attribution 4.0 International
+license (CC BY 4.0 International): https://creativecommons.org/licenses/by/4.0/
+```
+
+## Godot Trademarks
+
+godot-blood is not affiliated with or endorsed by the Godot Foundation.
+godot-blood uses the GODOT® name and logos under a permissive license granted
+by the Godot Foundation in accordance with the
+[Godot Trademark Policy and License](https://godot.foundation/policies-and-procedures/trademark-policy).
