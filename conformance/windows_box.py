@@ -1,3 +1,4 @@
+import ctypes
 import os
 import shutil
 import subprocess
@@ -23,13 +24,26 @@ def command(editor, work):
     )
 
     name = "GodotBlood." + uuid.uuid4().hex
-    sid = subprocess.check_output([launcher, name], cwd=work, text=True).strip()
-    icacls = Path(os.environ["SystemRoot"]) / "System32" / "icacls.exe"
-    for directory, option, value in (
-        (work, "/grant", f"*{sid}:(OI)(CI)RX"),
-        (data, "/grant", f"*{sid}:(OI)(CI)M"),
-        (data, "/setintegritylevel", "(OI)(CI)L"),
-    ):
-        subprocess.run([icacls, directory, option, value], check=True, stdout=subprocess.DEVNULL)
+    userenv = ctypes.OleDLL("userenv")
+    pointer = ctypes.c_void_p()
+    userenv.CreateAppContainerProfile(name, name, name, None, 0, ctypes.byref(pointer))
+    try:
+        text = ctypes.c_wchar_p()
+        try:
+            if not ctypes.windll.advapi32.ConvertSidToStringSidW(pointer, ctypes.byref(text)):
+                raise ctypes.WinError()
+            sid = text.value
+            ctypes.windll.kernel32.LocalFree(text)
+        finally:
+            ctypes.windll.advapi32.FreeSid(pointer)
+        icacls = Path(os.environ["SystemRoot"]) / "System32" / "icacls.exe"
+        for directory, option, value in (
+            (work, "/grant", f"*{sid}:(OI)(CI)RX"),
+            (data, "/grant", f"*{sid}:(OI)(CI)M"),
+            (data, "/setintegritylevel", "(OI)(CI)L"),
+        ):
+            subprocess.run([icacls, directory, option, value], check=True, stdout=subprocess.DEVNULL)
 
-    yield [str(launcher), name, str(godot)]
+        yield [str(launcher), name, str(godot)]
+    finally:
+        userenv.DeleteAppContainerProfile(name)

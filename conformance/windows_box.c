@@ -1,5 +1,4 @@
 #include <windows.h>
-#include <sddl.h>
 #include <userenv.h>
 #include <stdio.h>
 #include <wchar.h>
@@ -11,21 +10,14 @@
 
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR name, int show) {
     PWSTR command = wcschr(name, L' ');
-    if (command) *command++ = L'\0';
+    CHECK(command);
+    *command++ = L'\0';
 
     SECURITY_CAPABILITIES sandbox = {0};
     HRESULT result = DeriveAppContainerSidFromAppContainerName(name, &sandbox.AppContainerSid);
     if (FAILED(result)) {
         fprintf(stderr, "windows_box: cannot derive AppContainer SID (0x%08lx)\n", (DWORD)result);
         return 1;
-    }
-    if (!command) {
-        LPSTR sid;
-        CHECK(ConvertSidToStringSidA(sandbox.AppContainerSid, &sid));
-        puts(sid);
-        LocalFree(sid);
-        FreeSid(sandbox.AppContainerSid);
-        return 0;
     }
 
     HANDLE job = CreateJobObjectW(NULL, NULL);
@@ -61,7 +53,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR name, int show
                                     handles, sizeof(handles), NULL, NULL));
 
     PROCESS_INFORMATION child;
-    CHECK(CreateProcessW(NULL, command, NULL, NULL, TRUE, EXTENDED_STARTUPINFO_PRESENT,
+    CHECK(CreateProcessW(L"..\\godot.exe", command, NULL, NULL, TRUE, EXTENDED_STARTUPINFO_PRESENT,
                          NULL, NULL, &startup.StartupInfo, &child));
     DeleteProcThreadAttributeList(startup.lpAttributeList);
     LocalFree(startup.lpAttributeList);
