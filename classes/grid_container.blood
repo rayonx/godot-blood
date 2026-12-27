@@ -32,7 +32,7 @@ pub fn GridContainer.is_null(this: godot.GridContainer) -> bool { this.pointer =
 pub fn GridContainer.cast<T: ?Discard + godot.EngineObject>(this: godot.GridContainer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn GridContainer.new() -> godot.GridContainer needs { godot.Engine } {
-    godot.GridContainer.from_address(godot.Classes.create("GridContainer"))
+    godot.GridContainer.from_address(godot.Classes.create_slot(339, "GridContainer"))
 }
 
 pub fn GridContainer.free(this: godot.GridContainer) needs { godot.Engine } {
@@ -40,16 +40,21 @@ pub fn GridContainer.free(this: godot.GridContainer) needs { godot.Engine } {
 }
 
 pub fn GridContainer.set_columns(this: godot.GridContainer, columns: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [columns.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5434, "GridContainer", "set_columns", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = columns.to_u64()
+    if godot.Classes.call_1_void(5434, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5434, "GridContainer", "set_columns", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn GridContainer.get_columns(this: godot.GridContainer) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5435, "GridContainer", "get_columns", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(5435, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(5435, "GridContainer", "get_columns", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }

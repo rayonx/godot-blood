@@ -22,7 +22,7 @@ pub fn EncodedObjectAsID.is_null(this: godot.EncodedObjectAsID) -> bool { this.p
 pub fn EncodedObjectAsID.cast<T: ?Discard + godot.EngineObject>(this: godot.EncodedObjectAsID) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn EncodedObjectAsID.new() -> godot.EncodedObjectAsID needs { godot.Engine } {
-    godot.EncodedObjectAsID.from_address(godot.Classes.create("EncodedObjectAsID"))
+    godot.EncodedObjectAsID.from_address(godot.Classes.create_slot(267, "EncodedObjectAsID"))
 }
 
 pub fn EncodedObjectAsID.retain(this: godot.EncodedObjectAsID) -> godot.EncodedObjectAsID needs { godot.Engine } {
@@ -36,16 +36,21 @@ pub fn EncodedObjectAsID.release(move this: godot.EncodedObjectAsID) needs { god
 }
 
 pub fn EncodedObjectAsID.set_object_id(this: godot.EncodedObjectAsID, id: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [id.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3977, "EncodedObjectAsID", "set_object_id", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id.to_u64()
+    if godot.Classes.call_1_void(3977, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(3977, "EncodedObjectAsID", "set_object_id", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn EncodedObjectAsID.get_object_id(this: godot.EncodedObjectAsID) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3978, "EncodedObjectAsID", "get_object_id", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(3978, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3978, "EncodedObjectAsID", "get_object_id", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }

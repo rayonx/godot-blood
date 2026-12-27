@@ -32,8 +32,11 @@ pub fn RenderSceneBuffers.release(move this: godot.RenderSceneBuffers) needs { g
 }
 
 pub fn RenderSceneBuffers.configure<A: ?Discard + godot.Handle + godot.IsRenderSceneBuffersConfiguration>(this: godot.RenderSceneBuffers, config: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [config.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10388, "RenderSceneBuffers", "configure", 3072623270, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = config.object_address()
+    if godot.Classes.call_1_void(10388, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(10388, "RenderSceneBuffers", "configure", 3072623270, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }

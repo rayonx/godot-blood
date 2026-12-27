@@ -32,7 +32,7 @@ pub fn CenterContainer.is_null(this: godot.CenterContainer) -> bool { this.point
 pub fn CenterContainer.cast<T: ?Discard + godot.EngineObject>(this: godot.CenterContainer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn CenterContainer.new() -> godot.CenterContainer needs { godot.Engine } {
-    godot.CenterContainer.from_address(godot.Classes.create("CenterContainer"))
+    godot.CenterContainer.from_address(godot.Classes.create_slot(150, "CenterContainer"))
 }
 
 pub fn CenterContainer.free(this: godot.CenterContainer) needs { godot.Engine } {
@@ -40,16 +40,21 @@ pub fn CenterContainer.free(this: godot.CenterContainer) needs { godot.Engine } 
 }
 
 pub fn CenterContainer.set_use_top_left(this: godot.CenterContainer, enable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2205, "CenterContainer", "set_use_top_left", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_1_void(2205, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(2205, "CenterContainer", "set_use_top_left", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CenterContainer.is_using_top_left(this: godot.CenterContainer) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2206, "CenterContainer", "is_using_top_left", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(2206, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(2206, "CenterContainer", "is_using_top_left", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }

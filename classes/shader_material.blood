@@ -29,7 +29,7 @@ pub fn ShaderMaterial.is_null(this: godot.ShaderMaterial) -> bool { this.parent.
 pub fn ShaderMaterial.cast<T: ?Discard + godot.EngineObject>(this: godot.ShaderMaterial) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn ShaderMaterial.new() -> godot.ShaderMaterial needs { godot.Engine } {
-    godot.ShaderMaterial.from_address(godot.Classes.create("ShaderMaterial"))
+    godot.ShaderMaterial.from_address(godot.Classes.create_slot(737, "ShaderMaterial"))
 }
 
 pub fn ShaderMaterial.retain(this: godot.ShaderMaterial) -> godot.ShaderMaterial needs { godot.Engine } {
@@ -43,17 +43,22 @@ pub fn ShaderMaterial.release(move this: godot.ShaderMaterial) needs { godot.Eng
 }
 
 pub fn ShaderMaterial.set_shader<A: ?Discard + godot.Handle + godot.IsShader>(this: godot.ShaderMaterial, shader: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [shader.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11680, "ShaderMaterial", "set_shader", 3341921675, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = shader.object_address()
+    if godot.Classes.call_1_void(11680, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(11680, "ShaderMaterial", "set_shader", 3341921675, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ShaderMaterial.get_shader(this: godot.ShaderMaterial) -> godot.Shader needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11681, "ShaderMaterial", "get_shader", 2078273437, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(11681, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(11681, "ShaderMaterial", "get_shader", 2078273437, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Shader.from_address(engine_ret[0])
 }
 
@@ -71,9 +76,12 @@ pub fn ShaderMaterial.set_shader_parameter<A: ?Discard + godot.Text, B: ?Discard
 pub fn ShaderMaterial.get_shader_parameter<A: ?Discard + godot.Text>(this: godot.ShaderMaterial, param: A) -> godot.Variant needs { godot.Engine } {
     let param_held = godot.Passed.text(21, param)
     defer godot.Passed.drop(move param_held)
-    let engine_args: [u64; 1] = [param_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = param_held.word(0)
     let engine_ret: [u64; 3] = [0, 0, 0]
-    godot.Classes.call(11683, "ShaderMaterial", "get_shader_parameter", 2760726917, this.parent.parent.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    if godot.Classes.call_1_ret(11683, this.parent.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(11683, "ShaderMaterial", "get_shader_parameter", 2760726917, this.parent.parent.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    }
     godot.Variant.from_raw_words(engine_ret)
 }

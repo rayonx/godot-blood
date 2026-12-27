@@ -26,7 +26,7 @@ pub fn PackedDataContainer.is_null(this: godot.PackedDataContainer) -> bool { th
 pub fn PackedDataContainer.cast<T: ?Discard + godot.EngineObject>(this: godot.PackedDataContainer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn PackedDataContainer.new() -> godot.PackedDataContainer needs { godot.Engine } {
-    godot.PackedDataContainer.from_address(godot.Classes.create("PackedDataContainer"))
+    godot.PackedDataContainer.from_address(godot.Classes.create_slot(558, "PackedDataContainer"))
 }
 
 pub fn PackedDataContainer.retain(this: godot.PackedDataContainer) -> godot.PackedDataContainer needs { godot.Engine } {
@@ -50,9 +50,11 @@ pub fn PackedDataContainer.pack<A: ?Discard + godot.Argument>(this: godot.Packed
 }
 
 pub fn PackedDataContainer.size(this: godot.PackedDataContainer) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8753, "PackedDataContainer", "size", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8753, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8753, "PackedDataContainer", "size", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }

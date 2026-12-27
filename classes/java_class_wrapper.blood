@@ -27,18 +27,23 @@ pub fn JavaClassWrapper.singleton() -> godot.JavaClassWrapper needs { godot.Engi
 pub fn JavaClassWrapper.wrap<A: ?Discard + godot.Text>(this: godot.JavaClassWrapper, name: A) -> godot.JavaClass needs { godot.Engine } {
     let name_held = godot.Passed.text(4, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6090, "JavaClassWrapper", "wrap", 1124367868, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(6090, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(6090, "JavaClassWrapper", "wrap", 1124367868, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.JavaClass.from_address(engine_ret[0])
 }
 
 pub fn JavaClassWrapper.get_exception(this: godot.JavaClassWrapper) -> godot.JavaObject needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6091, "JavaClassWrapper", "get_exception", 3277089691, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(6091, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6091, "JavaClassWrapper", "get_exception", 3277089691, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.JavaObject.from_address(engine_ret[0])
 }
 

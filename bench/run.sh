@@ -7,8 +7,8 @@ godot="${GODOT:-$HOME/.local/opt/godot/Godot_v4.7.2-stable_linux.x86_64}"
 raw="$bench/build/raw.txt"
 
 mkdir -p "$bench/build"
-(cd "$bench/blood" && blood build -o "$bench/build/bench_blood")
-(cd "$bench/binding" && blood build bench_binding --emit cdylib -o "$bench/build/libbench_binding.so")
+(cd "$bench/blood" && blood build --opt 3 -o "$bench/build/bench_blood")
+(cd "$bench/binding" && blood build bench_binding --emit cdylib --opt 3 -o "$bench/build/libbench_binding.so")
 (cd "$bench/rust" && CARGO_TARGET_DIR="$bench/rust/target" cargo build --release --locked -j 4)
 
 {

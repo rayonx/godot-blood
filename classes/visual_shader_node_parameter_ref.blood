@@ -29,7 +29,7 @@ pub fn VisualShaderNodeParameterRef.is_null(this: godot.VisualShaderNodeParamete
 pub fn VisualShaderNodeParameterRef.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeParameterRef) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn VisualShaderNodeParameterRef.new() -> godot.VisualShaderNodeParameterRef needs { godot.Engine } {
-    godot.VisualShaderNodeParameterRef.from_address(godot.Classes.create("VisualShaderNodeParameterRef"))
+    godot.VisualShaderNodeParameterRef.from_address(godot.Classes.create_slot(928, "VisualShaderNodeParameterRef"))
 }
 
 pub fn VisualShaderNodeParameterRef.retain(this: godot.VisualShaderNodeParameterRef) -> godot.VisualShaderNodeParameterRef needs { godot.Engine } {
@@ -45,16 +45,21 @@ pub fn VisualShaderNodeParameterRef.release(move this: godot.VisualShaderNodePar
 pub fn VisualShaderNodeParameterRef.set_parameter_name<A: ?Discard + godot.Text>(this: godot.VisualShaderNodeParameterRef, name: A) needs { godot.Engine } {
     let name_held = godot.Passed.text(4, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14798, "VisualShaderNodeParameterRef", "set_parameter_name", 83702148, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    if godot.Classes.call_1_void(14798, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14798, "VisualShaderNodeParameterRef", "set_parameter_name", 83702148, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn VisualShaderNodeParameterRef.get_parameter_name(this: godot.VisualShaderNodeParameterRef) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14799, "VisualShaderNodeParameterRef", "get_parameter_name", 201670096, this.parent.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(14799, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14799, "VisualShaderNodeParameterRef", "get_parameter_name", 201670096, this.parent.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }

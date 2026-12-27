@@ -118,21 +118,21 @@ Three workloads, each written in GDScript, Rust (`gdext`), and Blood (`godot-blo
 
 | Workload | GDScript | Rust (`gdext`) | Blood (`godot-blood`) |
 |---|---:|---:|---:|
-| `nearest`: 1,000 agents find their nearest neighbour, 20 ticks | 1,804 | 19.1 | 25.1 |
-| `nodes`: set the position of 10,000 nodes, 200 frames | 533 | 146 | 83.9 |
-| `bulk`: compute 10,000 positions per frame, hand over one array, 200 frames | 298 | 3.5 | 4.7 |
+| `nearest`: 1,000 agents find their nearest neighbour, 20 ticks | 1,796 | 19.0 | 10.3 |
+| `nodes`: set the position of 10,000 nodes, 200 frames | 524 | 152.9 | 71.9 |
+| `bulk`: compute 10,000 positions per frame, hand over one array, 200 frames | 298 | 3.5 | 4.3 |
 
 What the numbers say:
 
-- **Pure computation:** Blood is ~72&times; faster than GDScript (Rust is ~95&times; faster).
-- **Bulk data:** Blood is ~64&times; faster than GDScript (Rust is ~86&times; faster, as `gdext` mutates the array in place while Blood copies its slice into a new `PackedVector2Array` each frame).
-- **Many small engine calls:** Blood is ~6.4&times; faster than GDScript and faster than Rust. Part of that lead comes from skipping per-call liveness checks on manually managed handles (`gdext` checks liveness on every call).
-- **Binding overhead:** Standalone Blood runs `nearest` in 25.6 ms and the compute half of `bulk` in 2.7 ms — the binding adds virtually zero overhead to computation.
+- **Pure computation:** Blood is ~175&times; faster than GDScript and ~1.85&times; faster than default `cargo build --release` Rust (`--opt 3` + `@overflow(wrap)` matches Rust's release wrapping semantics and lets LLVM auto-vectorize to AVX2 on Blood's default x86-64-v3 target; Rust compiled with `-C target-cpu=x86-64-v3` matches Blood at ~10.0 ms).
+- **Many small engine calls:** Blood is ~7.3&times; faster than GDScript and ~2.1&times; faster than default Rust `gdext` (~26 ns per `Node2D.set_position`), using register-only fast-path `ptrcall`s, cached class `StringName` slots, and direct GDExtension function-pointer calls. Even against `gdext` with `safeguards-release-disengaged` (~77 ms), Blood leads.
+- **Bulk data:** Blood is ~70&times; faster than GDScript using single-call `PackedVector2Array.from_slice` (available for all 9 POD `Packed*Array` types). Rust is ~0.7 ms faster here because `gdext` writes into Godot's CoW buffer via `as_mut_slice()`, whereas Blood keeps safe non-aliasing ownership and copies 80 KB per frame (~0.27 ms total across 200 frames).
+- **Binding overhead:** Standalone Blood runs `nearest` in 10.7 ms and the compute half of `bulk` in 2.7 ms — the binding adds virtually zero overhead to computation.
 - **GDScript &rarr; Blood call cost:** 99–126 ns with 1 class and 129–163 ns with 200 classes, vs. 121–131 ns for the same method in GDScript.
 
-Rule of thumb for Blood game code: **compute in Blood and hand over arrays** (`PackedVector2Array.from_slice`). One engine call per object per frame gives up most of the speedup.
+Rule of thumb for Blood game code: **compute in Blood and hand over arrays** (`Packed*Array.from_slice`). One engine call per object per frame still gives up most of the speedup compared to batching.
 
-*(Measured on a 32-core Linux host under load average 5.6–5.8 with the Godot 4.7.2 binary running headless.)*
+*(Measured on an AMD Ryzen 9 3950X Linux host with Godot 4.7.2 running headless via `bench/run.sh`.)*
 
 ---
 

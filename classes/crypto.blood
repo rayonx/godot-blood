@@ -22,7 +22,7 @@ pub fn Crypto.is_null(this: godot.Crypto) -> bool { this.parent.pointer == 0 }
 pub fn Crypto.cast<T: ?Discard + godot.EngineObject>(this: godot.Crypto) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn Crypto.new() -> godot.Crypto needs { godot.Engine } {
-    godot.Crypto.from_address(godot.Classes.create("Crypto"))
+    godot.Crypto.from_address(godot.Classes.create_slot(190, "Crypto"))
 }
 
 pub fn Crypto.retain(this: godot.Crypto) -> godot.Crypto needs { godot.Engine } {
@@ -36,18 +36,24 @@ pub fn Crypto.release(move this: godot.Crypto) needs { godot.Engine } {
 }
 
 pub fn Crypto.generate_random_bytes(this: godot.Crypto, size: i64) -> godot.PackedByteArray needs { godot.Engine } {
-    let engine_args: [u64; 1] = [size.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = size.to_u64()
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(2965, "Crypto", "generate_random_bytes", 47165747, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    if godot.Classes.call_1_ret(2965, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(2965, "Crypto", "generate_random_bytes", 47165747, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    }
     godot.PackedByteArray.from_raw_words(engine_ret)
 }
 
 pub fn Crypto.generate_rsa(this: godot.Crypto, size: i64) -> godot.CryptoKey needs { godot.Engine } {
-    let engine_args: [u64; 1] = [size.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = size.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2966, "Crypto", "generate_rsa", 1237515462, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(2966, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(2966, "Crypto", "generate_rsa", 1237515462, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.CryptoKey.from_address(engine_ret[0])
 }
 

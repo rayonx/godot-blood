@@ -28,7 +28,7 @@ pub fn RDShaderSource.is_null(this: godot.RDShaderSource) -> bool { this.parent.
 pub fn RDShaderSource.cast<T: ?Discard + godot.EngineObject>(this: godot.RDShaderSource) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn RDShaderSource.new() -> godot.RDShaderSource needs { godot.Engine } {
-    godot.RDShaderSource.from_address(godot.Classes.create("RDShaderSource"))
+    godot.RDShaderSource.from_address(godot.Classes.create_slot(653, "RDShaderSource"))
 }
 
 pub fn RDShaderSource.retain(this: godot.RDShaderSource) -> godot.RDShaderSource needs { godot.Engine } {
@@ -44,32 +44,44 @@ pub fn RDShaderSource.release(move this: godot.RDShaderSource) needs { godot.Eng
 pub fn RDShaderSource.set_stage_source<B: ?Discard + godot.Text>(this: godot.RDShaderSource, stage: godot.RenderingDevice.ShaderStage, source: B) needs { godot.Engine } {
     let source_held = godot.Passed.text(4, source)
     defer godot.Passed.drop(move source_held)
-    let engine_args: [u64; 2] = [stage.value.to_u64(), source_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10149, "RDShaderSource", "set_stage_source", 620821314, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = stage.value.to_u64()
+    let engine_a1: u64 = source_held.word(0)
+    if godot.Classes.call_2_void(10149, this.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(10149, "RDShaderSource", "set_stage_source", 620821314, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn RDShaderSource.get_stage_source(this: godot.RDShaderSource, stage: godot.RenderingDevice.ShaderStage) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [stage.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = stage.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10150, "RDShaderSource", "get_stage_source", 3354920045, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_1_ret(10150, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(10150, "RDShaderSource", "get_stage_source", 3354920045, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn RDShaderSource.set_language(this: godot.RDShaderSource, language: godot.RenderingDevice.ShaderLanguage) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [language.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10151, "RDShaderSource", "set_language", 3422186742, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = language.value.to_u64()
+    if godot.Classes.call_1_void(10151, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(10151, "RDShaderSource", "set_language", 3422186742, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn RDShaderSource.get_language(this: godot.RDShaderSource) -> godot.RenderingDevice.ShaderLanguage needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10152, "RDShaderSource", "get_language", 1063538261, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(10152, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(10152, "RDShaderSource", "get_language", 1063538261, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.RenderingDevice.ShaderLanguage { value: engine_ret[0].to_i64() }
 }
 

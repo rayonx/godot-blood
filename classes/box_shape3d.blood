@@ -29,7 +29,7 @@ pub fn BoxShape3D.is_null(this: godot.BoxShape3D) -> bool { this.parent.parent.p
 pub fn BoxShape3D.cast<T: ?Discard + godot.EngineObject>(this: godot.BoxShape3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn BoxShape3D.new() -> godot.BoxShape3D needs { godot.Engine } {
-    godot.BoxShape3D.from_address(godot.Classes.create("BoxShape3D"))
+    godot.BoxShape3D.from_address(godot.Classes.create_slot(117, "BoxShape3D"))
 }
 
 pub fn BoxShape3D.retain(this: godot.BoxShape3D) -> godot.BoxShape3D needs { godot.Engine } {
@@ -44,16 +44,22 @@ pub fn BoxShape3D.release(move this: godot.BoxShape3D) needs { godot.Engine } {
 
 pub fn BoxShape3D.set_size(this: godot.BoxShape3D, size: godot.Vector3) needs { godot.Engine } {
     let size_words = size.raw_words()
-    let engine_args: [u64; 2] = [size_words[0], size_words[1]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1556, "BoxShape3D", "set_size", 3460891852, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = size_words[0]
+    let engine_a1: u64 = size_words[1]
+    if godot.Classes.call_2w_void(1556, this.parent.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1556, "BoxShape3D", "set_size", 3460891852, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn BoxShape3D.get_size(this: godot.BoxShape3D) -> godot.Vector3 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(1557, "BoxShape3D", "get_size", 3360562783, this.parent.parent.parent.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    if godot.Classes.call_0_ret(1557, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1557, "BoxShape3D", "get_size", 3360562783, this.parent.parent.parent.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    }
     godot.Vector3.from_raw_words(engine_ret)
 }

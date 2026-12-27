@@ -29,7 +29,7 @@ pub fn BlitMaterial.is_null(this: godot.BlitMaterial) -> bool { this.parent.pare
 pub fn BlitMaterial.cast<T: ?Discard + godot.EngineObject>(this: godot.BlitMaterial) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn BlitMaterial.new() -> godot.BlitMaterial needs { godot.Engine } {
-    godot.BlitMaterial.from_address(godot.Classes.create("BlitMaterial"))
+    godot.BlitMaterial.from_address(godot.Classes.create_slot(108, "BlitMaterial"))
 }
 
 pub fn BlitMaterial.retain(this: godot.BlitMaterial) -> godot.BlitMaterial needs { godot.Engine } {
@@ -52,16 +52,21 @@ pub const BlitMaterial.BLEND_MODE_MUL: godot.BlitMaterial.BlendMode = godot.Blit
 pub const BlitMaterial.BLEND_MODE_DISABLED: godot.BlitMaterial.BlendMode = godot.BlitMaterial.BlendMode { value: 4 }
 
 pub fn BlitMaterial.set_blend_mode(this: godot.BlitMaterial, blend_mode: godot.BlitMaterial.BlendMode) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [blend_mode.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1460, "BlitMaterial", "set_blend_mode", 80206916, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = blend_mode.value.to_u64()
+    if godot.Classes.call_1_void(1460, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1460, "BlitMaterial", "set_blend_mode", 80206916, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn BlitMaterial.get_blend_mode(this: godot.BlitMaterial) -> godot.BlitMaterial.BlendMode needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1461, "BlitMaterial", "get_blend_mode", 4234246416, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(1461, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1461, "BlitMaterial", "get_blend_mode", 4234246416, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.BlitMaterial.BlendMode { value: engine_ret[0].to_i64() }
 }

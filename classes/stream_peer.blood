@@ -39,10 +39,14 @@ pub fn StreamPeer.release(move this: godot.StreamPeer) needs { godot.Engine } {
 
 pub fn StreamPeer.put_data(this: godot.StreamPeer, data: godot.PackedByteArray) -> godot.Error needs { godot.Engine } {
     let data_words = data.raw_words()
-    let engine_args: [u64; 2] = [data_words[0], data_words[1]]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = data_words[0]
+    let engine_a1: u64 = data_words[1]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12404, "StreamPeer", "put_data", 680677267, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_2w_ret(12404, this.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(12404, "StreamPeer", "put_data", 680677267, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
@@ -72,121 +76,167 @@ pub fn StreamPeer.get_partial_data(this: godot.StreamPeer, bytes: i64) -> godot.
 }
 
 pub fn StreamPeer.get_available_bytes(this: godot.StreamPeer) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12408, "StreamPeer", "get_available_bytes", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(12408, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(12408, "StreamPeer", "get_available_bytes", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn StreamPeer.set_big_endian(this: godot.StreamPeer, enable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12409, "StreamPeer", "set_big_endian", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_1_void(12409, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(12409, "StreamPeer", "set_big_endian", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn StreamPeer.is_big_endian_enabled(this: godot.StreamPeer) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12410, "StreamPeer", "is_big_endian_enabled", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(12410, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(12410, "StreamPeer", "is_big_endian_enabled", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn StreamPeer.put_8(this: godot.StreamPeer, value: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12411, "StreamPeer", "put_8", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = value.to_u64()
+    if godot.Classes.call_1_void(12411, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(12411, "StreamPeer", "put_8", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn StreamPeer.put_u8(this: godot.StreamPeer, value: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12412, "StreamPeer", "put_u8", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = value.to_u64()
+    if godot.Classes.call_1_void(12412, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(12412, "StreamPeer", "put_u8", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn StreamPeer.put_16(this: godot.StreamPeer, value: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12413, "StreamPeer", "put_16", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = value.to_u64()
+    if godot.Classes.call_1_void(12413, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(12413, "StreamPeer", "put_16", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn StreamPeer.put_u16(this: godot.StreamPeer, value: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12414, "StreamPeer", "put_u16", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = value.to_u64()
+    if godot.Classes.call_1_void(12414, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(12414, "StreamPeer", "put_u16", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn StreamPeer.put_32(this: godot.StreamPeer, value: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12415, "StreamPeer", "put_32", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = value.to_u64()
+    if godot.Classes.call_1_void(12415, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(12415, "StreamPeer", "put_32", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn StreamPeer.put_u32(this: godot.StreamPeer, value: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12416, "StreamPeer", "put_u32", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = value.to_u64()
+    if godot.Classes.call_1_void(12416, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(12416, "StreamPeer", "put_u32", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn StreamPeer.put_64(this: godot.StreamPeer, value: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12417, "StreamPeer", "put_64", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = value.to_u64()
+    if godot.Classes.call_1_void(12417, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(12417, "StreamPeer", "put_64", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn StreamPeer.put_u64(this: godot.StreamPeer, value: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12418, "StreamPeer", "put_u64", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = value.to_u64()
+    if godot.Classes.call_1_void(12418, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(12418, "StreamPeer", "put_u64", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn StreamPeer.put_half(this: godot.StreamPeer, value: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [value.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12419, "StreamPeer", "put_half", 373806689, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = value.to_bits()
+    if godot.Classes.call_1_void(12419, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(12419, "StreamPeer", "put_half", 373806689, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn StreamPeer.put_float(this: godot.StreamPeer, value: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [value.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12420, "StreamPeer", "put_float", 373806689, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = value.to_bits()
+    if godot.Classes.call_1_void(12420, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(12420, "StreamPeer", "put_float", 373806689, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn StreamPeer.put_double(this: godot.StreamPeer, value: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [value.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12421, "StreamPeer", "put_double", 373806689, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = value.to_bits()
+    if godot.Classes.call_1_void(12421, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(12421, "StreamPeer", "put_double", 373806689, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn StreamPeer.put_string<A: ?Discard + godot.Text>(this: godot.StreamPeer, value: A) needs { godot.Engine } {
     let value_held = godot.Passed.text(4, value)
     defer godot.Passed.drop(move value_held)
-    let engine_args: [u64; 1] = [value_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12422, "StreamPeer", "put_string", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = value_held.word(0)
+    if godot.Classes.call_1_void(12422, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(12422, "StreamPeer", "put_string", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn StreamPeer.put_utf8_string<A: ?Discard + godot.Text>(this: godot.StreamPeer, value: A) needs { godot.Engine } {
     let value_held = godot.Passed.text(4, value)
     defer godot.Passed.drop(move value_held)
-    let engine_args: [u64; 1] = [value_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12423, "StreamPeer", "put_utf8_string", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = value_held.word(0)
+    if godot.Classes.call_1_void(12423, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(12423, "StreamPeer", "put_utf8_string", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn StreamPeer.put_var<A: ?Discard + godot.Argument>(this: godot.StreamPeer, value: A, full_objects: bool = false) needs { godot.Engine } {
@@ -199,113 +249,144 @@ pub fn StreamPeer.put_var<A: ?Discard + godot.Argument>(this: godot.StreamPeer, 
 }
 
 pub fn StreamPeer.get_8(this: godot.StreamPeer) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12425, "StreamPeer", "get_8", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(12425, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(12425, "StreamPeer", "get_8", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn StreamPeer.get_u8(this: godot.StreamPeer) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12426, "StreamPeer", "get_u8", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(12426, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(12426, "StreamPeer", "get_u8", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn StreamPeer.get_16(this: godot.StreamPeer) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12427, "StreamPeer", "get_16", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(12427, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(12427, "StreamPeer", "get_16", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn StreamPeer.get_u16(this: godot.StreamPeer) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12428, "StreamPeer", "get_u16", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(12428, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(12428, "StreamPeer", "get_u16", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn StreamPeer.get_32(this: godot.StreamPeer) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12429, "StreamPeer", "get_32", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(12429, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(12429, "StreamPeer", "get_32", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn StreamPeer.get_u32(this: godot.StreamPeer) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12430, "StreamPeer", "get_u32", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(12430, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(12430, "StreamPeer", "get_u32", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn StreamPeer.get_64(this: godot.StreamPeer) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12431, "StreamPeer", "get_64", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(12431, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(12431, "StreamPeer", "get_64", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn StreamPeer.get_u64(this: godot.StreamPeer) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12432, "StreamPeer", "get_u64", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(12432, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(12432, "StreamPeer", "get_u64", 2455072627, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn StreamPeer.get_half(this: godot.StreamPeer) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12433, "StreamPeer", "get_half", 191475506, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(12433, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(12433, "StreamPeer", "get_half", 191475506, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn StreamPeer.get_float(this: godot.StreamPeer) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12434, "StreamPeer", "get_float", 191475506, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(12434, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(12434, "StreamPeer", "get_float", 191475506, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn StreamPeer.get_double(this: godot.StreamPeer) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12435, "StreamPeer", "get_double", 191475506, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(12435, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(12435, "StreamPeer", "get_double", 191475506, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn StreamPeer.get_string(this: godot.StreamPeer, bytes: i64 = -1) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [bytes.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = bytes.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12436, "StreamPeer", "get_string", 2309358862, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_1_ret(12436, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(12436, "StreamPeer", "get_string", 2309358862, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn StreamPeer.get_utf8_string(this: godot.StreamPeer, bytes: i64 = -1) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [bytes.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = bytes.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12437, "StreamPeer", "get_utf8_string", 2309358862, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_1_ret(12437, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(12437, "StreamPeer", "get_utf8_string", 2309358862, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn StreamPeer.get_var(this: godot.StreamPeer, allow_objects: bool = false) -> godot.Variant needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if allow_objects { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = if allow_objects { 1 } else { 0 }
     let engine_ret: [u64; 3] = [0, 0, 0]
-    godot.Classes.call(12438, "StreamPeer", "get_var", 3442865206, this.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    if godot.Classes.call_1_ret(12438, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(12438, "StreamPeer", "get_var", 3442865206, this.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    }
     godot.Variant.from_raw_words(engine_ret)
 }

@@ -22,7 +22,7 @@ pub fn JavaObject.is_null(this: godot.JavaObject) -> bool { this.parent.pointer 
 pub fn JavaObject.cast<T: ?Discard + godot.EngineObject>(this: godot.JavaObject) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn JavaObject.new() -> godot.JavaObject needs { godot.Engine } {
-    godot.JavaObject.from_address(godot.Classes.create("JavaObject"))
+    godot.JavaObject.from_address(godot.Classes.create_slot(395, "JavaObject"))
 }
 
 pub fn JavaObject.retain(this: godot.JavaObject) -> godot.JavaObject needs { godot.Engine } {
@@ -36,19 +36,24 @@ pub fn JavaObject.release(move this: godot.JavaObject) needs { godot.Engine } {
 }
 
 pub fn JavaObject.get_java_class(this: godot.JavaObject) -> godot.JavaClass needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6094, "JavaObject", "get_java_class", 541536347, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(6094, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6094, "JavaObject", "get_java_class", 541536347, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.JavaClass.from_address(engine_ret[0])
 }
 
 pub fn JavaObject.has_java_method<A: ?Discard + godot.Text>(this: godot.JavaObject, method: A) -> bool needs { godot.Engine } {
     let method_held = godot.Passed.text(21, method)
     defer godot.Passed.drop(move method_held)
-    let engine_args: [u64; 1] = [method_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = method_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6095, "JavaObject", "has_java_method", 2619796661, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(6095, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(6095, "JavaObject", "has_java_method", 2619796661, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }

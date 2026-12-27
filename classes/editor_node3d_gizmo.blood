@@ -31,7 +31,7 @@ pub fn EditorNode3DGizmo.is_null(this: godot.EditorNode3DGizmo) -> bool { this.p
 pub fn EditorNode3DGizmo.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorNode3DGizmo) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn EditorNode3DGizmo.new() -> godot.EditorNode3DGizmo needs { godot.Engine } {
-    godot.EditorNode3DGizmo.from_address(godot.Classes.create("EditorNode3DGizmo"))
+    godot.EditorNode3DGizmo.from_address(godot.Classes.create_slot(240, "EditorNode3DGizmo"))
 }
 
 pub fn EditorNode3DGizmo.retain(this: godot.EditorNode3DGizmo) -> godot.EditorNode3DGizmo needs { godot.Engine } {
@@ -65,17 +65,24 @@ pub fn EditorNode3DGizmo.add_mesh<A: ?Discard + godot.Handle + godot.IsMesh>(thi
 
 pub fn EditorNode3DGizmo.add_collision_segments(this: godot.EditorNode3DGizmo, segments: godot.PackedVector3Array) needs { godot.Engine } {
     let segments_words = segments.raw_words()
-    let engine_args: [u64; 2] = [segments_words[0], segments_words[1]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3775, "EditorNode3DGizmo", "add_collision_segments", 334873810, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = segments_words[0]
+    let engine_a1: u64 = segments_words[1]
+    if godot.Classes.call_2w_void(3775, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(3775, "EditorNode3DGizmo", "add_collision_segments", 334873810, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn EditorNode3DGizmo.add_collision_triangles<A: ?Discard + godot.Handle + godot.IsTriangleMesh>(this: godot.EditorNode3DGizmo, triangles: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [triangles.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3776, "EditorNode3DGizmo", "add_collision_triangles", 54901064, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = triangles.object_address()
+    if godot.Classes.call_1_void(3776, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(3776, "EditorNode3DGizmo", "add_collision_triangles", 54901064, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn EditorNode3DGizmo.add_unscaled_billboard<A: ?Discard + godot.Handle + godot.IsMaterial>(this: godot.EditorNode3DGizmo, material: A, default_scale: f64 = 1.0, modulate: godot.Color = godot.Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }) needs { godot.Engine } {
@@ -96,55 +103,72 @@ pub fn EditorNode3DGizmo.add_handles<B: ?Discard + godot.Handle + godot.IsMateri
 }
 
 pub fn EditorNode3DGizmo.set_node_3d<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.EditorNode3DGizmo, node: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [node.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3779, "EditorNode3DGizmo", "set_node_3d", 1078189570, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = node.object_address()
+    if godot.Classes.call_1_void(3779, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(3779, "EditorNode3DGizmo", "set_node_3d", 1078189570, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn EditorNode3DGizmo.get_node_3d(this: godot.EditorNode3DGizmo) -> godot.Node3D needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3780, "EditorNode3DGizmo", "get_node_3d", 151077316, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(3780, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3780, "EditorNode3DGizmo", "get_node_3d", 151077316, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Node3D.from_address(engine_ret[0])
 }
 
 pub fn EditorNode3DGizmo.get_plugin(this: godot.EditorNode3DGizmo) -> godot.EditorNode3DGizmoPlugin needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3781, "EditorNode3DGizmo", "get_plugin", 4250544552, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(3781, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3781, "EditorNode3DGizmo", "get_plugin", 4250544552, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.EditorNode3DGizmoPlugin.from_address(engine_ret[0])
 }
 
 pub fn EditorNode3DGizmo.clear(this: godot.EditorNode3DGizmo) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3782, "EditorNode3DGizmo", "clear", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(3782, this.parent.parent.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(3782, "EditorNode3DGizmo", "clear", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn EditorNode3DGizmo.set_hidden(this: godot.EditorNode3DGizmo, hidden: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if hidden { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3783, "EditorNode3DGizmo", "set_hidden", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if hidden { 1 } else { 0 }
+    if godot.Classes.call_1_void(3783, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(3783, "EditorNode3DGizmo", "set_hidden", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn EditorNode3DGizmo.is_subgizmo_selected(this: godot.EditorNode3DGizmo, id: i64) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [id.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = id.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3784, "EditorNode3DGizmo", "is_subgizmo_selected", 1116898809, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(3784, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(3784, "EditorNode3DGizmo", "is_subgizmo_selected", 1116898809, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn EditorNode3DGizmo.get_subgizmo_selection(this: godot.EditorNode3DGizmo) -> godot.PackedInt32Array needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(3785, "EditorNode3DGizmo", "get_subgizmo_selection", 1930428628, this.parent.parent.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    if godot.Classes.call_0_ret(3785, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3785, "EditorNode3DGizmo", "get_subgizmo_selection", 1930428628, this.parent.parent.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    }
     godot.PackedInt32Array.from_raw_words(engine_ret)
 }
 

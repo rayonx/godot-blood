@@ -35,7 +35,7 @@ pub fn CSGPolygon3D.is_null(this: godot.CSGPolygon3D) -> bool { this.pointer == 
 pub fn CSGPolygon3D.cast<T: ?Discard + godot.EngineObject>(this: godot.CSGPolygon3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn CSGPolygon3D.new() -> godot.CSGPolygon3D needs { godot.Engine } {
-    godot.CSGPolygon3D.from_address(godot.Classes.create("CSGPolygon3D"))
+    godot.CSGPolygon3D.from_address(godot.Classes.create_slot(127, "CSGPolygon3D"))
 }
 
 pub fn CSGPolygon3D.free(this: godot.CSGPolygon3D) needs { godot.Engine } {
@@ -64,258 +64,344 @@ pub const CSGPolygon3D.PATH_INTERVAL_SUBDIVIDE: godot.CSGPolygon3D.PathIntervalT
 
 pub fn CSGPolygon3D.set_polygon(this: godot.CSGPolygon3D, polygon: godot.PackedVector2Array) needs { godot.Engine } {
     let polygon_words = polygon.raw_words()
-    let engine_args: [u64; 2] = [polygon_words[0], polygon_words[1]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1775, "CSGPolygon3D", "set_polygon", 1509147220, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = polygon_words[0]
+    let engine_a1: u64 = polygon_words[1]
+    if godot.Classes.call_2w_void(1775, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1775, "CSGPolygon3D", "set_polygon", 1509147220, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CSGPolygon3D.get_polygon(this: godot.CSGPolygon3D) -> godot.PackedVector2Array needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(1776, "CSGPolygon3D", "get_polygon", 2961356807, this.pointer, engine_args, engine_offsets, 35, mut engine_ret)
+    if godot.Classes.call_0_ret(1776, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1776, "CSGPolygon3D", "get_polygon", 2961356807, this.pointer, engine_args, engine_offsets, 35, mut engine_ret)
+    }
     godot.PackedVector2Array.from_raw_words(engine_ret)
 }
 
 pub fn CSGPolygon3D.set_mode(this: godot.CSGPolygon3D, mode: godot.CSGPolygon3D.Mode) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [mode.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1777, "CSGPolygon3D", "set_mode", 3158377035, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = mode.value.to_u64()
+    if godot.Classes.call_1_void(1777, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1777, "CSGPolygon3D", "set_mode", 3158377035, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CSGPolygon3D.get_mode(this: godot.CSGPolygon3D) -> godot.CSGPolygon3D.Mode needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1778, "CSGPolygon3D", "get_mode", 1201612222, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(1778, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1778, "CSGPolygon3D", "get_mode", 1201612222, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.CSGPolygon3D.Mode { value: engine_ret[0].to_i64() }
 }
 
 pub fn CSGPolygon3D.set_depth(this: godot.CSGPolygon3D, depth: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [depth.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1779, "CSGPolygon3D", "set_depth", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = depth.to_bits()
+    if godot.Classes.call_1_void(1779, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1779, "CSGPolygon3D", "set_depth", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CSGPolygon3D.get_depth(this: godot.CSGPolygon3D) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1780, "CSGPolygon3D", "get_depth", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(1780, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1780, "CSGPolygon3D", "get_depth", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn CSGPolygon3D.set_spin_degrees(this: godot.CSGPolygon3D, degrees: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [degrees.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1781, "CSGPolygon3D", "set_spin_degrees", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = degrees.to_bits()
+    if godot.Classes.call_1_void(1781, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1781, "CSGPolygon3D", "set_spin_degrees", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CSGPolygon3D.get_spin_degrees(this: godot.CSGPolygon3D) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1782, "CSGPolygon3D", "get_spin_degrees", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(1782, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1782, "CSGPolygon3D", "get_spin_degrees", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn CSGPolygon3D.set_spin_sides(this: godot.CSGPolygon3D, spin_sides: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [spin_sides.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1783, "CSGPolygon3D", "set_spin_sides", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = spin_sides.to_u64()
+    if godot.Classes.call_1_void(1783, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1783, "CSGPolygon3D", "set_spin_sides", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CSGPolygon3D.get_spin_sides(this: godot.CSGPolygon3D) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1784, "CSGPolygon3D", "get_spin_sides", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(1784, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1784, "CSGPolygon3D", "get_spin_sides", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn CSGPolygon3D.set_path_node<A: ?Discard + godot.Text>(this: godot.CSGPolygon3D, path: A) needs { godot.Engine } {
     let path_held = godot.Passed.text(22, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 1] = [path_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1785, "CSGPolygon3D", "set_path_node", 1348162250, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = path_held.word(0)
+    if godot.Classes.call_1_void(1785, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1785, "CSGPolygon3D", "set_path_node", 1348162250, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CSGPolygon3D.get_path_node(this: godot.CSGPolygon3D) -> godot.NodePath needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1786, "CSGPolygon3D", "get_path_node", 4075236667, this.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    if godot.Classes.call_0_ret(1786, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1786, "CSGPolygon3D", "get_path_node", 4075236667, this.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    }
     godot.NodePath.from_raw_words(engine_ret)
 }
 
 pub fn CSGPolygon3D.set_path_interval_type(this: godot.CSGPolygon3D, interval_type: godot.CSGPolygon3D.PathIntervalType) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [interval_type.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1787, "CSGPolygon3D", "set_path_interval_type", 3744240707, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = interval_type.value.to_u64()
+    if godot.Classes.call_1_void(1787, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1787, "CSGPolygon3D", "set_path_interval_type", 3744240707, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CSGPolygon3D.get_path_interval_type(this: godot.CSGPolygon3D) -> godot.CSGPolygon3D.PathIntervalType needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1788, "CSGPolygon3D", "get_path_interval_type", 3434618397, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(1788, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1788, "CSGPolygon3D", "get_path_interval_type", 3434618397, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.CSGPolygon3D.PathIntervalType { value: engine_ret[0].to_i64() }
 }
 
 pub fn CSGPolygon3D.set_path_interval(this: godot.CSGPolygon3D, interval: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [interval.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1789, "CSGPolygon3D", "set_path_interval", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = interval.to_bits()
+    if godot.Classes.call_1_void(1789, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1789, "CSGPolygon3D", "set_path_interval", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CSGPolygon3D.get_path_interval(this: godot.CSGPolygon3D) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1790, "CSGPolygon3D", "get_path_interval", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(1790, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1790, "CSGPolygon3D", "get_path_interval", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn CSGPolygon3D.set_path_simplify_angle(this: godot.CSGPolygon3D, degrees: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [degrees.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1791, "CSGPolygon3D", "set_path_simplify_angle", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = degrees.to_bits()
+    if godot.Classes.call_1_void(1791, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1791, "CSGPolygon3D", "set_path_simplify_angle", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CSGPolygon3D.get_path_simplify_angle(this: godot.CSGPolygon3D) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1792, "CSGPolygon3D", "get_path_simplify_angle", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(1792, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1792, "CSGPolygon3D", "get_path_simplify_angle", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn CSGPolygon3D.set_path_rotation(this: godot.CSGPolygon3D, path_rotation: godot.CSGPolygon3D.PathRotation) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [path_rotation.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1793, "CSGPolygon3D", "set_path_rotation", 1412947288, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = path_rotation.value.to_u64()
+    if godot.Classes.call_1_void(1793, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1793, "CSGPolygon3D", "set_path_rotation", 1412947288, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CSGPolygon3D.get_path_rotation(this: godot.CSGPolygon3D) -> godot.CSGPolygon3D.PathRotation needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1794, "CSGPolygon3D", "get_path_rotation", 647219346, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(1794, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1794, "CSGPolygon3D", "get_path_rotation", 647219346, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.CSGPolygon3D.PathRotation { value: engine_ret[0].to_i64() }
 }
 
 pub fn CSGPolygon3D.set_path_rotation_accurate(this: godot.CSGPolygon3D, enable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1795, "CSGPolygon3D", "set_path_rotation_accurate", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_1_void(1795, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1795, "CSGPolygon3D", "set_path_rotation_accurate", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CSGPolygon3D.get_path_rotation_accurate(this: godot.CSGPolygon3D) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1796, "CSGPolygon3D", "get_path_rotation_accurate", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(1796, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1796, "CSGPolygon3D", "get_path_rotation_accurate", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn CSGPolygon3D.set_path_local(this: godot.CSGPolygon3D, enable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1797, "CSGPolygon3D", "set_path_local", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_1_void(1797, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1797, "CSGPolygon3D", "set_path_local", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CSGPolygon3D.is_path_local(this: godot.CSGPolygon3D) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1798, "CSGPolygon3D", "is_path_local", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(1798, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1798, "CSGPolygon3D", "is_path_local", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn CSGPolygon3D.set_path_continuous_u(this: godot.CSGPolygon3D, enable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1799, "CSGPolygon3D", "set_path_continuous_u", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_1_void(1799, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1799, "CSGPolygon3D", "set_path_continuous_u", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CSGPolygon3D.is_path_continuous_u(this: godot.CSGPolygon3D) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1800, "CSGPolygon3D", "is_path_continuous_u", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(1800, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1800, "CSGPolygon3D", "is_path_continuous_u", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn CSGPolygon3D.set_path_u_distance(this: godot.CSGPolygon3D, distance: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [distance.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1801, "CSGPolygon3D", "set_path_u_distance", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = distance.to_bits()
+    if godot.Classes.call_1_void(1801, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1801, "CSGPolygon3D", "set_path_u_distance", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CSGPolygon3D.get_path_u_distance(this: godot.CSGPolygon3D) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1802, "CSGPolygon3D", "get_path_u_distance", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(1802, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1802, "CSGPolygon3D", "get_path_u_distance", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn CSGPolygon3D.set_path_joined(this: godot.CSGPolygon3D, enable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1803, "CSGPolygon3D", "set_path_joined", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_1_void(1803, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1803, "CSGPolygon3D", "set_path_joined", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CSGPolygon3D.is_path_joined(this: godot.CSGPolygon3D) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1804, "CSGPolygon3D", "is_path_joined", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(1804, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1804, "CSGPolygon3D", "is_path_joined", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn CSGPolygon3D.set_material<A: ?Discard + godot.Handle + godot.IsMaterial>(this: godot.CSGPolygon3D, material: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [material.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1805, "CSGPolygon3D", "set_material", 2757459619, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = material.object_address()
+    if godot.Classes.call_1_void(1805, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1805, "CSGPolygon3D", "set_material", 2757459619, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CSGPolygon3D.get_material(this: godot.CSGPolygon3D) -> godot.Material needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1806, "CSGPolygon3D", "get_material", 5934680, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(1806, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1806, "CSGPolygon3D", "get_material", 5934680, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Material.from_address(engine_ret[0])
 }
 
 pub fn CSGPolygon3D.set_smooth_faces(this: godot.CSGPolygon3D, smooth_faces: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if smooth_faces { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1807, "CSGPolygon3D", "set_smooth_faces", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if smooth_faces { 1 } else { 0 }
+    if godot.Classes.call_1_void(1807, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1807, "CSGPolygon3D", "set_smooth_faces", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CSGPolygon3D.get_smooth_faces(this: godot.CSGPolygon3D) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1808, "CSGPolygon3D", "get_smooth_faces", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(1808, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1808, "CSGPolygon3D", "get_smooth_faces", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }

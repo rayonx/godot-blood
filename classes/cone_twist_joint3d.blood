@@ -29,7 +29,7 @@ pub fn ConeTwistJoint3D.is_null(this: godot.ConeTwistJoint3D) -> bool { this.poi
 pub fn ConeTwistJoint3D.cast<T: ?Discard + godot.EngineObject>(this: godot.ConeTwistJoint3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn ConeTwistJoint3D.new() -> godot.ConeTwistJoint3D needs { godot.Engine } {
-    godot.ConeTwistJoint3D.from_address(godot.Classes.create("ConeTwistJoint3D"))
+    godot.ConeTwistJoint3D.from_address(godot.Classes.create_slot(181, "ConeTwistJoint3D"))
 }
 
 pub fn ConeTwistJoint3D.free(this: godot.ConeTwistJoint3D) needs { godot.Engine } {
@@ -47,17 +47,24 @@ pub const ConeTwistJoint3D.PARAM_RELAXATION: godot.ConeTwistJoint3D.Param = godo
 pub const ConeTwistJoint3D.PARAM_MAX: godot.ConeTwistJoint3D.Param = godot.ConeTwistJoint3D.Param { value: 5 }
 
 pub fn ConeTwistJoint3D.set_param(this: godot.ConeTwistJoint3D, param: godot.ConeTwistJoint3D.Param, value: f64) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [param.value.to_u64(), value.to_bits()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2705, "ConeTwistJoint3D", "set_param", 1062470226, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = param.value.to_u64()
+    let engine_a1: u64 = value.to_bits()
+    if godot.Classes.call_2_void(2705, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(2705, "ConeTwistJoint3D", "set_param", 1062470226, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ConeTwistJoint3D.get_param(this: godot.ConeTwistJoint3D, param: godot.ConeTwistJoint3D.Param) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [param.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = param.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2706, "ConeTwistJoint3D", "get_param", 2928790850, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_1_ret(2706, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(2706, "ConeTwistJoint3D", "get_param", 2928790850, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 

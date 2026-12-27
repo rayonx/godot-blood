@@ -24,7 +24,7 @@ pub fn SubtweenTweener.is_null(this: godot.SubtweenTweener) -> bool { this.paren
 pub fn SubtweenTweener.cast<T: ?Discard + godot.EngineObject>(this: godot.SubtweenTweener) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn SubtweenTweener.new() -> godot.SubtweenTweener needs { godot.Engine } {
-    godot.SubtweenTweener.from_address(godot.Classes.create("SubtweenTweener"))
+    godot.SubtweenTweener.from_address(godot.Classes.create_slot(801, "SubtweenTweener"))
 }
 
 pub fn SubtweenTweener.retain(this: godot.SubtweenTweener) -> godot.SubtweenTweener needs { godot.Engine } {
@@ -38,9 +38,12 @@ pub fn SubtweenTweener.release(move this: godot.SubtweenTweener) needs { godot.E
 }
 
 pub fn SubtweenTweener.set_delay(this: godot.SubtweenTweener, delay: f64) -> godot.SubtweenTweener needs { godot.Engine } {
-    let engine_args: [u64; 1] = [delay.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = delay.to_bits()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12556, "SubtweenTweener", "set_delay", 449181780, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(12556, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(12556, "SubtweenTweener", "set_delay", 449181780, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.SubtweenTweener.from_address(engine_ret[0])
 }

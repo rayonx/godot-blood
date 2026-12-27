@@ -25,7 +25,7 @@ pub fn Timer.is_null(this: godot.Timer) -> bool { this.pointer == 0 }
 pub fn Timer.cast<T: ?Discard + godot.EngineObject>(this: godot.Timer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn Timer.new() -> godot.Timer needs { godot.Engine } {
-    godot.Timer.from_address(godot.Classes.create("Timer"))
+    godot.Timer.from_address(godot.Classes.create_slot(844, "Timer"))
 }
 
 pub fn Timer.free(this: godot.Timer) needs { godot.Engine } {
@@ -39,122 +39,161 @@ pub const Timer.TIMER_PROCESS_PHYSICS: godot.Timer.TimerProcessCallback = godot.
 pub const Timer.TIMER_PROCESS_IDLE: godot.Timer.TimerProcessCallback = godot.Timer.TimerProcessCallback { value: 1 }
 
 pub fn Timer.set_wait_time(this: godot.Timer, time_sec: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [time_sec.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13913, "Timer", "set_wait_time", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = time_sec.to_bits()
+    if godot.Classes.call_1_void(13913, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13913, "Timer", "set_wait_time", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Timer.get_wait_time(this: godot.Timer) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13914, "Timer", "get_wait_time", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(13914, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(13914, "Timer", "get_wait_time", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn Timer.set_one_shot(this: godot.Timer, enable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13915, "Timer", "set_one_shot", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_1_void(13915, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13915, "Timer", "set_one_shot", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Timer.is_one_shot(this: godot.Timer) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13916, "Timer", "is_one_shot", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(13916, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(13916, "Timer", "is_one_shot", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Timer.set_autostart(this: godot.Timer, enable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13917, "Timer", "set_autostart", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_1_void(13917, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13917, "Timer", "set_autostart", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Timer.has_autostart(this: godot.Timer) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13918, "Timer", "has_autostart", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(13918, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(13918, "Timer", "has_autostart", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Timer.start(this: godot.Timer, time_sec: f64 = -1.0) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [time_sec.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13919, "Timer", "start", 1392008558, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = time_sec.to_bits()
+    if godot.Classes.call_1_void(13919, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13919, "Timer", "start", 1392008558, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Timer.stop(this: godot.Timer) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13920, "Timer", "stop", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(13920, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13920, "Timer", "stop", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Timer.set_paused(this: godot.Timer, paused: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if paused { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13921, "Timer", "set_paused", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if paused { 1 } else { 0 }
+    if godot.Classes.call_1_void(13921, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13921, "Timer", "set_paused", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Timer.is_paused(this: godot.Timer) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13922, "Timer", "is_paused", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(13922, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(13922, "Timer", "is_paused", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Timer.set_ignore_time_scale(this: godot.Timer, ignore: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if ignore { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13923, "Timer", "set_ignore_time_scale", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if ignore { 1 } else { 0 }
+    if godot.Classes.call_1_void(13923, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13923, "Timer", "set_ignore_time_scale", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Timer.is_ignoring_time_scale(this: godot.Timer) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13924, "Timer", "is_ignoring_time_scale", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(13924, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(13924, "Timer", "is_ignoring_time_scale", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Timer.is_stopped(this: godot.Timer) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13925, "Timer", "is_stopped", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(13925, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(13925, "Timer", "is_stopped", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Timer.get_time_left(this: godot.Timer) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13926, "Timer", "get_time_left", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(13926, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(13926, "Timer", "get_time_left", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn Timer.set_timer_process_callback(this: godot.Timer, callback: godot.Timer.TimerProcessCallback) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [callback.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13927, "Timer", "set_timer_process_callback", 3469495063, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = callback.value.to_u64()
+    if godot.Classes.call_1_void(13927, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13927, "Timer", "set_timer_process_callback", 3469495063, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Timer.get_timer_process_callback(this: godot.Timer) -> godot.Timer.TimerProcessCallback needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13928, "Timer", "get_timer_process_callback", 2672570227, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(13928, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(13928, "Timer", "get_timer_process_callback", 2672570227, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Timer.TimerProcessCallback { value: engine_ret[0].to_i64() }
 }
 

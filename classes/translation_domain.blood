@@ -22,7 +22,7 @@ pub fn TranslationDomain.is_null(this: godot.TranslationDomain) -> bool { this.p
 pub fn TranslationDomain.cast<T: ?Discard + godot.EngineObject>(this: godot.TranslationDomain) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn TranslationDomain.new() -> godot.TranslationDomain needs { godot.Engine } {
-    godot.TranslationDomain.from_address(godot.Classes.create("TranslationDomain"))
+    godot.TranslationDomain.from_address(godot.Classes.create_slot(848, "TranslationDomain"))
 }
 
 pub fn TranslationDomain.retain(this: godot.TranslationDomain) -> godot.TranslationDomain needs { godot.Engine } {
@@ -38,32 +38,43 @@ pub fn TranslationDomain.release(move this: godot.TranslationDomain) needs { god
 pub fn TranslationDomain.get_translation_object<A: ?Discard + godot.Text>(this: godot.TranslationDomain, locale: A) -> godot.Translation needs { godot.Engine } {
     let locale_held = godot.Passed.text(4, locale)
     defer godot.Passed.drop(move locale_held)
-    let engine_args: [u64; 1] = [locale_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = locale_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13968, "TranslationDomain", "get_translation_object", 606768082, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(13968, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(13968, "TranslationDomain", "get_translation_object", 606768082, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Translation.from_address(engine_ret[0])
 }
 
 pub fn TranslationDomain.add_translation<A: ?Discard + godot.Handle + godot.IsTranslation>(this: godot.TranslationDomain, translation: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [translation.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13969, "TranslationDomain", "add_translation", 1466479800, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = translation.object_address()
+    if godot.Classes.call_1_void(13969, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13969, "TranslationDomain", "add_translation", 1466479800, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn TranslationDomain.remove_translation<A: ?Discard + godot.Handle + godot.IsTranslation>(this: godot.TranslationDomain, translation: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [translation.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13970, "TranslationDomain", "remove_translation", 1466479800, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = translation.object_address()
+    if godot.Classes.call_1_void(13970, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13970, "TranslationDomain", "remove_translation", 1466479800, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn TranslationDomain.clear(this: godot.TranslationDomain) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13971, "TranslationDomain", "clear", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(13971, this.parent.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13971, "TranslationDomain", "clear", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn TranslationDomain.get_translations(this: godot.TranslationDomain) -> godot.Array needs { godot.Engine } {
@@ -77,18 +88,25 @@ pub fn TranslationDomain.get_translations(this: godot.TranslationDomain) -> godo
 pub fn TranslationDomain.has_translation_for_locale<A: ?Discard + godot.Text>(this: godot.TranslationDomain, locale: A, exact: bool) -> bool needs { godot.Engine } {
     let locale_held = godot.Passed.text(4, locale)
     defer godot.Passed.drop(move locale_held)
-    let engine_args: [u64; 2] = [locale_held.word(0), if exact { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = locale_held.word(0)
+    let engine_a1: u64 = if exact { 1 } else { 0 }
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13973, "TranslationDomain", "has_translation_for_locale", 2034713381, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_2_ret(13973, this.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(13973, "TranslationDomain", "has_translation_for_locale", 2034713381, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn TranslationDomain.has_translation<A: ?Discard + godot.Handle + godot.IsTranslation>(this: godot.TranslationDomain, translation: A) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [translation.object_address()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = translation.object_address()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13974, "TranslationDomain", "has_translation", 2696976312, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(13974, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(13974, "TranslationDomain", "has_translation", 2696976312, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
@@ -107,10 +125,14 @@ pub fn TranslationDomain.translate<A: ?Discard + godot.Text>(this: godot.Transla
     defer godot.Passed.drop(move message_held)
     let context_held = godot.Passed.text(21, context)
     defer godot.Passed.drop(move context_held)
-    let engine_args: [u64; 2] = [message_held.word(0), context_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = message_held.word(0)
+    let engine_a1: u64 = context_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13976, "TranslationDomain", "translate", 1829228469, this.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    if godot.Classes.call_2_ret(13976, this.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(13976, "TranslationDomain", "translate", 1829228469, this.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    }
     godot.StringName.from_raw_words(engine_ret)
 }
 
@@ -129,182 +151,240 @@ pub fn TranslationDomain.translate_plural<A: ?Discard + godot.Text, B: ?Discard 
 }
 
 pub fn TranslationDomain.get_locale_override(this: godot.TranslationDomain) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13978, "TranslationDomain", "get_locale_override", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(13978, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(13978, "TranslationDomain", "get_locale_override", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn TranslationDomain.set_locale_override<A: ?Discard + godot.Text>(this: godot.TranslationDomain, locale: A) needs { godot.Engine } {
     let locale_held = godot.Passed.text(4, locale)
     defer godot.Passed.drop(move locale_held)
-    let engine_args: [u64; 1] = [locale_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13979, "TranslationDomain", "set_locale_override", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = locale_held.word(0)
+    if godot.Classes.call_1_void(13979, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13979, "TranslationDomain", "set_locale_override", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn TranslationDomain.is_enabled(this: godot.TranslationDomain) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13980, "TranslationDomain", "is_enabled", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(13980, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(13980, "TranslationDomain", "is_enabled", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn TranslationDomain.set_enabled(this: godot.TranslationDomain, enabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13981, "TranslationDomain", "set_enabled", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enabled { 1 } else { 0 }
+    if godot.Classes.call_1_void(13981, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13981, "TranslationDomain", "set_enabled", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn TranslationDomain.is_pseudolocalization_enabled(this: godot.TranslationDomain) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13982, "TranslationDomain", "is_pseudolocalization_enabled", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(13982, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(13982, "TranslationDomain", "is_pseudolocalization_enabled", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn TranslationDomain.set_pseudolocalization_enabled(this: godot.TranslationDomain, enabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13983, "TranslationDomain", "set_pseudolocalization_enabled", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enabled { 1 } else { 0 }
+    if godot.Classes.call_1_void(13983, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13983, "TranslationDomain", "set_pseudolocalization_enabled", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn TranslationDomain.is_pseudolocalization_accents_enabled(this: godot.TranslationDomain) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13984, "TranslationDomain", "is_pseudolocalization_accents_enabled", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(13984, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(13984, "TranslationDomain", "is_pseudolocalization_accents_enabled", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn TranslationDomain.set_pseudolocalization_accents_enabled(this: godot.TranslationDomain, enabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13985, "TranslationDomain", "set_pseudolocalization_accents_enabled", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enabled { 1 } else { 0 }
+    if godot.Classes.call_1_void(13985, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13985, "TranslationDomain", "set_pseudolocalization_accents_enabled", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn TranslationDomain.is_pseudolocalization_double_vowels_enabled(this: godot.TranslationDomain) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13986, "TranslationDomain", "is_pseudolocalization_double_vowels_enabled", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(13986, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(13986, "TranslationDomain", "is_pseudolocalization_double_vowels_enabled", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn TranslationDomain.set_pseudolocalization_double_vowels_enabled(this: godot.TranslationDomain, enabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13987, "TranslationDomain", "set_pseudolocalization_double_vowels_enabled", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enabled { 1 } else { 0 }
+    if godot.Classes.call_1_void(13987, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13987, "TranslationDomain", "set_pseudolocalization_double_vowels_enabled", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn TranslationDomain.is_pseudolocalization_fake_bidi_enabled(this: godot.TranslationDomain) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13988, "TranslationDomain", "is_pseudolocalization_fake_bidi_enabled", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(13988, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(13988, "TranslationDomain", "is_pseudolocalization_fake_bidi_enabled", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn TranslationDomain.set_pseudolocalization_fake_bidi_enabled(this: godot.TranslationDomain, enabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13989, "TranslationDomain", "set_pseudolocalization_fake_bidi_enabled", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enabled { 1 } else { 0 }
+    if godot.Classes.call_1_void(13989, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13989, "TranslationDomain", "set_pseudolocalization_fake_bidi_enabled", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn TranslationDomain.is_pseudolocalization_override_enabled(this: godot.TranslationDomain) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13990, "TranslationDomain", "is_pseudolocalization_override_enabled", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(13990, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(13990, "TranslationDomain", "is_pseudolocalization_override_enabled", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn TranslationDomain.set_pseudolocalization_override_enabled(this: godot.TranslationDomain, enabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13991, "TranslationDomain", "set_pseudolocalization_override_enabled", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enabled { 1 } else { 0 }
+    if godot.Classes.call_1_void(13991, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13991, "TranslationDomain", "set_pseudolocalization_override_enabled", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn TranslationDomain.is_pseudolocalization_skip_placeholders_enabled(this: godot.TranslationDomain) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13992, "TranslationDomain", "is_pseudolocalization_skip_placeholders_enabled", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(13992, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(13992, "TranslationDomain", "is_pseudolocalization_skip_placeholders_enabled", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn TranslationDomain.set_pseudolocalization_skip_placeholders_enabled(this: godot.TranslationDomain, enabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13993, "TranslationDomain", "set_pseudolocalization_skip_placeholders_enabled", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enabled { 1 } else { 0 }
+    if godot.Classes.call_1_void(13993, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13993, "TranslationDomain", "set_pseudolocalization_skip_placeholders_enabled", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn TranslationDomain.get_pseudolocalization_expansion_ratio(this: godot.TranslationDomain) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13994, "TranslationDomain", "get_pseudolocalization_expansion_ratio", 1740695150, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(13994, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(13994, "TranslationDomain", "get_pseudolocalization_expansion_ratio", 1740695150, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn TranslationDomain.set_pseudolocalization_expansion_ratio(this: godot.TranslationDomain, ratio: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [ratio.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13995, "TranslationDomain", "set_pseudolocalization_expansion_ratio", 373806689, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = ratio.to_bits()
+    if godot.Classes.call_1_void(13995, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13995, "TranslationDomain", "set_pseudolocalization_expansion_ratio", 373806689, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn TranslationDomain.get_pseudolocalization_prefix(this: godot.TranslationDomain) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13996, "TranslationDomain", "get_pseudolocalization_prefix", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(13996, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(13996, "TranslationDomain", "get_pseudolocalization_prefix", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn TranslationDomain.set_pseudolocalization_prefix<A: ?Discard + godot.Text>(this: godot.TranslationDomain, prefix: A) needs { godot.Engine } {
     let prefix_held = godot.Passed.text(4, prefix)
     defer godot.Passed.drop(move prefix_held)
-    let engine_args: [u64; 1] = [prefix_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13997, "TranslationDomain", "set_pseudolocalization_prefix", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = prefix_held.word(0)
+    if godot.Classes.call_1_void(13997, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13997, "TranslationDomain", "set_pseudolocalization_prefix", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn TranslationDomain.get_pseudolocalization_suffix(this: godot.TranslationDomain) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13998, "TranslationDomain", "get_pseudolocalization_suffix", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(13998, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(13998, "TranslationDomain", "get_pseudolocalization_suffix", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn TranslationDomain.set_pseudolocalization_suffix<A: ?Discard + godot.Text>(this: godot.TranslationDomain, suffix: A) needs { godot.Engine } {
     let suffix_held = godot.Passed.text(4, suffix)
     defer godot.Passed.drop(move suffix_held)
-    let engine_args: [u64; 1] = [suffix_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13999, "TranslationDomain", "set_pseudolocalization_suffix", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = suffix_held.word(0)
+    if godot.Classes.call_1_void(13999, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13999, "TranslationDomain", "set_pseudolocalization_suffix", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn TranslationDomain.pseudolocalize<A: ?Discard + godot.Text>(this: godot.TranslationDomain, message: A) -> godot.StringName needs { godot.Engine } {
     let message_held = godot.Passed.text(21, message)
     defer godot.Passed.drop(move message_held)
-    let engine_args: [u64; 1] = [message_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = message_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14000, "TranslationDomain", "pseudolocalize", 1965194235, this.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    if godot.Classes.call_1_ret(14000, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(14000, "TranslationDomain", "pseudolocalize", 1965194235, this.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    }
     godot.StringName.from_raw_words(engine_ret)
 }

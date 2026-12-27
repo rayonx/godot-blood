@@ -30,7 +30,7 @@ pub fn ItemList.is_null(this: godot.ItemList) -> bool { this.pointer == 0 }
 pub fn ItemList.cast<T: ?Discard + godot.EngineObject>(this: godot.ItemList) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn ItemList.new() -> godot.ItemList needs { godot.Engine } {
-    godot.ItemList.from_address(godot.Classes.create("ItemList"))
+    godot.ItemList.from_address(godot.Classes.create_slot(387, "ItemList"))
 }
 
 pub fn ItemList.free(this: godot.ItemList) needs { godot.Engine } {
@@ -62,174 +62,255 @@ pub fn ItemList.add_item<A: ?Discard + godot.Text>(this: godot.ItemList, text: A
     let text_held = godot.Passed.text(4, text)
     defer godot.Passed.drop(move text_held)
     let icon_address: u64 = if icon is .Some(given) { given.object_address() } else { 0 }
-    let engine_args: [u64; 3] = [text_held.word(0), icon_address, if selectable { 1 } else { 0 }]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_a0: u64 = text_held.word(0)
+    let engine_a1: u64 = icon_address
+    let engine_a2: u64 = if selectable { 1 } else { 0 }
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5961, "ItemList", "add_item", 359861678, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_3_ret(5961, this.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        godot.Classes.call(5961, "ItemList", "add_item", 359861678, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn ItemList.add_icon_item<A: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.ItemList, icon: A, selectable: bool = true) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 2] = [icon.object_address(), if selectable { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = icon.object_address()
+    let engine_a1: u64 = if selectable { 1 } else { 0 }
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5962, "ItemList", "add_icon_item", 4256579627, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_2_ret(5962, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(5962, "ItemList", "add_icon_item", 4256579627, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn ItemList.set_item_text<B: ?Discard + godot.Text>(this: godot.ItemList, idx: i64, text: B) needs { godot.Engine } {
     let text_held = godot.Passed.text(4, text)
     defer godot.Passed.drop(move text_held)
-    let engine_args: [u64; 2] = [idx.to_u64(), text_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5963, "ItemList", "set_item_text", 501894301, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    let engine_a1: u64 = text_held.word(0)
+    if godot.Classes.call_2_void(5963, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5963, "ItemList", "set_item_text", 501894301, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_item_text(this: godot.ItemList, idx: i64) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5964, "ItemList", "get_item_text", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_1_ret(5964, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(5964, "ItemList", "get_item_text", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn ItemList.set_item_icon<B: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.ItemList, idx: i64, icon: B) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [idx.to_u64(), icon.object_address()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5965, "ItemList", "set_item_icon", 666127730, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    let engine_a1: u64 = icon.object_address()
+    if godot.Classes.call_2_void(5965, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5965, "ItemList", "set_item_icon", 666127730, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_item_icon(this: godot.ItemList, idx: i64) -> godot.Texture2D needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5966, "ItemList", "get_item_icon", 3536238170, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(5966, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(5966, "ItemList", "get_item_icon", 3536238170, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Texture2D.from_address(engine_ret[0])
 }
 
 pub fn ItemList.set_item_text_direction(this: godot.ItemList, idx: i64, direction: godot.Control.TextDirection) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [idx.to_u64(), direction.value.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5967, "ItemList", "set_item_text_direction", 1707680378, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    let engine_a1: u64 = direction.value.to_u64()
+    if godot.Classes.call_2_void(5967, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5967, "ItemList", "set_item_text_direction", 1707680378, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_item_text_direction(this: godot.ItemList, idx: i64) -> godot.Control.TextDirection needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5968, "ItemList", "get_item_text_direction", 4235602388, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(5968, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(5968, "ItemList", "get_item_text_direction", 4235602388, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Control.TextDirection { value: engine_ret[0].to_i64() }
 }
 
 pub fn ItemList.set_item_language<B: ?Discard + godot.Text>(this: godot.ItemList, idx: i64, language: B) needs { godot.Engine } {
     let language_held = godot.Passed.text(4, language)
     defer godot.Passed.drop(move language_held)
-    let engine_args: [u64; 2] = [idx.to_u64(), language_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5969, "ItemList", "set_item_language", 501894301, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    let engine_a1: u64 = language_held.word(0)
+    if godot.Classes.call_2_void(5969, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5969, "ItemList", "set_item_language", 501894301, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_item_language(this: godot.ItemList, idx: i64) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5970, "ItemList", "get_item_language", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_1_ret(5970, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(5970, "ItemList", "get_item_language", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn ItemList.set_item_auto_translate_mode(this: godot.ItemList, idx: i64, mode: godot.Node.AutoTranslateMode) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [idx.to_u64(), mode.value.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5971, "ItemList", "set_item_auto_translate_mode", 287402019, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    let engine_a1: u64 = mode.value.to_u64()
+    if godot.Classes.call_2_void(5971, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5971, "ItemList", "set_item_auto_translate_mode", 287402019, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_item_auto_translate_mode(this: godot.ItemList, idx: i64) -> godot.Node.AutoTranslateMode needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5972, "ItemList", "get_item_auto_translate_mode", 906302372, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(5972, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(5972, "ItemList", "get_item_auto_translate_mode", 906302372, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Node.AutoTranslateMode { value: engine_ret[0].to_i64() }
 }
 
 pub fn ItemList.set_item_icon_transposed(this: godot.ItemList, idx: i64, transposed: bool) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [idx.to_u64(), if transposed { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5973, "ItemList", "set_item_icon_transposed", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    let engine_a1: u64 = if transposed { 1 } else { 0 }
+    if godot.Classes.call_2_void(5973, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5973, "ItemList", "set_item_icon_transposed", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.is_item_icon_transposed(this: godot.ItemList, idx: i64) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5974, "ItemList", "is_item_icon_transposed", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(5974, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(5974, "ItemList", "is_item_icon_transposed", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn ItemList.set_item_icon_region(this: godot.ItemList, idx: i64, rect: godot.Rect2) needs { godot.Engine } {
     let rect_words = rect.raw_words()
-    let engine_args: [u64; 3] = [idx.to_u64(), rect_words[0], rect_words[1]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5975, "ItemList", "set_item_icon_region", 1356297692, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    let engine_a1: u64 = rect_words[0]
+    let engine_a2: u64 = rect_words[1]
+    if godot.Classes.call_1_2w_void(5975, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5975, "ItemList", "set_item_icon_region", 1356297692, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_item_icon_region(this: godot.ItemList, idx: i64) -> godot.Rect2 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(5976, "ItemList", "get_item_icon_region", 3327874267, this.pointer, engine_args, engine_offsets, 7, mut engine_ret)
+    if godot.Classes.call_1_ret(5976, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(5976, "ItemList", "get_item_icon_region", 3327874267, this.pointer, engine_args, engine_offsets, 7, mut engine_ret)
+    }
     godot.Rect2.from_raw_words(engine_ret)
 }
 
 pub fn ItemList.set_item_icon_modulate(this: godot.ItemList, idx: i64, modulate: godot.Color) needs { godot.Engine } {
     let modulate_words = modulate.raw_words()
-    let engine_args: [u64; 3] = [idx.to_u64(), modulate_words[0], modulate_words[1]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5977, "ItemList", "set_item_icon_modulate", 2878471219, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    let engine_a1: u64 = modulate_words[0]
+    let engine_a2: u64 = modulate_words[1]
+    if godot.Classes.call_1_2w_void(5977, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5977, "ItemList", "set_item_icon_modulate", 2878471219, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_item_icon_modulate(this: godot.ItemList, idx: i64) -> godot.Color needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(5978, "ItemList", "get_item_icon_modulate", 3457211756, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    if godot.Classes.call_1_ret(5978, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(5978, "ItemList", "get_item_icon_modulate", 3457211756, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    }
     godot.Color.from_raw_words(engine_ret)
 }
 
 pub fn ItemList.set_item_selectable(this: godot.ItemList, idx: i64, selectable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [idx.to_u64(), if selectable { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5979, "ItemList", "set_item_selectable", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    let engine_a1: u64 = if selectable { 1 } else { 0 }
+    if godot.Classes.call_2_void(5979, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5979, "ItemList", "set_item_selectable", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.is_item_selectable(this: godot.ItemList, idx: i64) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5980, "ItemList", "is_item_selectable", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(5980, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(5980, "ItemList", "is_item_selectable", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn ItemList.set_item_disabled(this: godot.ItemList, idx: i64, disabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [idx.to_u64(), if disabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5981, "ItemList", "set_item_disabled", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    let engine_a1: u64 = if disabled { 1 } else { 0 }
+    if godot.Classes.call_2_void(5981, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5981, "ItemList", "set_item_disabled", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.is_item_disabled(this: godot.ItemList, idx: i64) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5982, "ItemList", "is_item_disabled", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(5982, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(5982, "ItemList", "is_item_disabled", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
@@ -243,471 +324,641 @@ pub fn ItemList.set_item_metadata<B: ?Discard + godot.Argument>(this: godot.Item
 }
 
 pub fn ItemList.get_item_metadata(this: godot.ItemList, idx: i64) -> godot.Variant needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 3] = [0, 0, 0]
-    godot.Classes.call(5984, "ItemList", "get_item_metadata", 4227898402, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    if godot.Classes.call_1_ret(5984, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(5984, "ItemList", "get_item_metadata", 4227898402, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    }
     godot.Variant.from_raw_words(engine_ret)
 }
 
 pub fn ItemList.set_item_custom_bg_color(this: godot.ItemList, idx: i64, custom_bg_color: godot.Color) needs { godot.Engine } {
     let custom_bg_color_words = custom_bg_color.raw_words()
-    let engine_args: [u64; 3] = [idx.to_u64(), custom_bg_color_words[0], custom_bg_color_words[1]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5985, "ItemList", "set_item_custom_bg_color", 2878471219, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    let engine_a1: u64 = custom_bg_color_words[0]
+    let engine_a2: u64 = custom_bg_color_words[1]
+    if godot.Classes.call_1_2w_void(5985, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5985, "ItemList", "set_item_custom_bg_color", 2878471219, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_item_custom_bg_color(this: godot.ItemList, idx: i64) -> godot.Color needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(5986, "ItemList", "get_item_custom_bg_color", 3457211756, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    if godot.Classes.call_1_ret(5986, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(5986, "ItemList", "get_item_custom_bg_color", 3457211756, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    }
     godot.Color.from_raw_words(engine_ret)
 }
 
 pub fn ItemList.set_item_custom_fg_color(this: godot.ItemList, idx: i64, custom_fg_color: godot.Color) needs { godot.Engine } {
     let custom_fg_color_words = custom_fg_color.raw_words()
-    let engine_args: [u64; 3] = [idx.to_u64(), custom_fg_color_words[0], custom_fg_color_words[1]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5987, "ItemList", "set_item_custom_fg_color", 2878471219, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    let engine_a1: u64 = custom_fg_color_words[0]
+    let engine_a2: u64 = custom_fg_color_words[1]
+    if godot.Classes.call_1_2w_void(5987, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5987, "ItemList", "set_item_custom_fg_color", 2878471219, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_item_custom_fg_color(this: godot.ItemList, idx: i64) -> godot.Color needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(5988, "ItemList", "get_item_custom_fg_color", 3457211756, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    if godot.Classes.call_1_ret(5988, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(5988, "ItemList", "get_item_custom_fg_color", 3457211756, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    }
     godot.Color.from_raw_words(engine_ret)
 }
 
 pub fn ItemList.get_item_rect(this: godot.ItemList, idx: i64, expand: bool = true) -> godot.Rect2 needs { godot.Engine } {
-    let engine_args: [u64; 2] = [idx.to_u64(), if expand { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = idx.to_u64()
+    let engine_a1: u64 = if expand { 1 } else { 0 }
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(5989, "ItemList", "get_item_rect", 159227807, this.pointer, engine_args, engine_offsets, 7, mut engine_ret)
+    if godot.Classes.call_2_ret(5989, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(5989, "ItemList", "get_item_rect", 159227807, this.pointer, engine_args, engine_offsets, 7, mut engine_ret)
+    }
     godot.Rect2.from_raw_words(engine_ret)
 }
 
 pub fn ItemList.set_item_tooltip_enabled(this: godot.ItemList, idx: i64, enable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [idx.to_u64(), if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5990, "ItemList", "set_item_tooltip_enabled", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    let engine_a1: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_2_void(5990, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5990, "ItemList", "set_item_tooltip_enabled", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.is_item_tooltip_enabled(this: godot.ItemList, idx: i64) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5991, "ItemList", "is_item_tooltip_enabled", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(5991, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(5991, "ItemList", "is_item_tooltip_enabled", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn ItemList.set_item_tooltip<B: ?Discard + godot.Text>(this: godot.ItemList, idx: i64, tooltip: B) needs { godot.Engine } {
     let tooltip_held = godot.Passed.text(4, tooltip)
     defer godot.Passed.drop(move tooltip_held)
-    let engine_args: [u64; 2] = [idx.to_u64(), tooltip_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5992, "ItemList", "set_item_tooltip", 501894301, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    let engine_a1: u64 = tooltip_held.word(0)
+    if godot.Classes.call_2_void(5992, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5992, "ItemList", "set_item_tooltip", 501894301, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_item_tooltip(this: godot.ItemList, idx: i64) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5993, "ItemList", "get_item_tooltip", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_1_ret(5993, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(5993, "ItemList", "get_item_tooltip", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn ItemList.select(this: godot.ItemList, idx: i64, single: bool = true) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [idx.to_u64(), if single { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5994, "ItemList", "select", 972357352, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    let engine_a1: u64 = if single { 1 } else { 0 }
+    if godot.Classes.call_2_void(5994, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5994, "ItemList", "select", 972357352, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.deselect(this: godot.ItemList, idx: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5995, "ItemList", "deselect", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    if godot.Classes.call_1_void(5995, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5995, "ItemList", "deselect", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.deselect_all(this: godot.ItemList) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5996, "ItemList", "deselect_all", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(5996, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5996, "ItemList", "deselect_all", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.is_selected(this: godot.ItemList, idx: i64) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5997, "ItemList", "is_selected", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(5997, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(5997, "ItemList", "is_selected", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn ItemList.get_selected_items(this: godot.ItemList) -> godot.PackedInt32Array needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(5998, "ItemList", "get_selected_items", 969006518, this.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    if godot.Classes.call_0_ret(5998, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(5998, "ItemList", "get_selected_items", 969006518, this.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    }
     godot.PackedInt32Array.from_raw_words(engine_ret)
 }
 
 pub fn ItemList.move_item(this: godot.ItemList, from_idx: i64, to_idx: i64) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [from_idx.to_u64(), to_idx.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5999, "ItemList", "move_item", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = from_idx.to_u64()
+    let engine_a1: u64 = to_idx.to_u64()
+    if godot.Classes.call_2_void(5999, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5999, "ItemList", "move_item", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.set_item_count(this: godot.ItemList, count: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [count.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6000, "ItemList", "set_item_count", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = count.to_u64()
+    if godot.Classes.call_1_void(6000, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6000, "ItemList", "set_item_count", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_item_count(this: godot.ItemList) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6001, "ItemList", "get_item_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(6001, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6001, "ItemList", "get_item_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn ItemList.remove_item(this: godot.ItemList, idx: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6002, "ItemList", "remove_item", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    if godot.Classes.call_1_void(6002, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6002, "ItemList", "remove_item", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.clear(this: godot.ItemList) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6003, "ItemList", "clear", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(6003, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6003, "ItemList", "clear", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.sort_items_by_text(this: godot.ItemList) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6004, "ItemList", "sort_items_by_text", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(6004, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6004, "ItemList", "sort_items_by_text", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.set_fixed_column_width(this: godot.ItemList, width: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [width.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6005, "ItemList", "set_fixed_column_width", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = width.to_u64()
+    if godot.Classes.call_1_void(6005, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6005, "ItemList", "set_fixed_column_width", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_fixed_column_width(this: godot.ItemList) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6006, "ItemList", "get_fixed_column_width", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(6006, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6006, "ItemList", "get_fixed_column_width", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn ItemList.set_same_column_width(this: godot.ItemList, enable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6007, "ItemList", "set_same_column_width", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_1_void(6007, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6007, "ItemList", "set_same_column_width", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.is_same_column_width(this: godot.ItemList) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6008, "ItemList", "is_same_column_width", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(6008, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6008, "ItemList", "is_same_column_width", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn ItemList.set_max_text_lines(this: godot.ItemList, lines: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [lines.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6009, "ItemList", "set_max_text_lines", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = lines.to_u64()
+    if godot.Classes.call_1_void(6009, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6009, "ItemList", "set_max_text_lines", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_max_text_lines(this: godot.ItemList) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6010, "ItemList", "get_max_text_lines", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(6010, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6010, "ItemList", "get_max_text_lines", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn ItemList.set_max_columns(this: godot.ItemList, amount: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [amount.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6011, "ItemList", "set_max_columns", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = amount.to_u64()
+    if godot.Classes.call_1_void(6011, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6011, "ItemList", "set_max_columns", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_max_columns(this: godot.ItemList) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6012, "ItemList", "get_max_columns", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(6012, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6012, "ItemList", "get_max_columns", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn ItemList.set_select_mode(this: godot.ItemList, mode: godot.ItemList.SelectMode) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [mode.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6013, "ItemList", "set_select_mode", 928267388, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = mode.value.to_u64()
+    if godot.Classes.call_1_void(6013, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6013, "ItemList", "set_select_mode", 928267388, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_select_mode(this: godot.ItemList) -> godot.ItemList.SelectMode needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6014, "ItemList", "get_select_mode", 1191945842, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(6014, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6014, "ItemList", "get_select_mode", 1191945842, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.ItemList.SelectMode { value: engine_ret[0].to_i64() }
 }
 
 pub fn ItemList.set_icon_mode(this: godot.ItemList, mode: godot.ItemList.IconMode) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [mode.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6015, "ItemList", "set_icon_mode", 2025053633, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = mode.value.to_u64()
+    if godot.Classes.call_1_void(6015, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6015, "ItemList", "set_icon_mode", 2025053633, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_icon_mode(this: godot.ItemList) -> godot.ItemList.IconMode needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6016, "ItemList", "get_icon_mode", 3353929232, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(6016, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6016, "ItemList", "get_icon_mode", 3353929232, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.ItemList.IconMode { value: engine_ret[0].to_i64() }
 }
 
 pub fn ItemList.set_fixed_icon_size(this: godot.ItemList, size: godot.Vector2i) needs { godot.Engine } {
     let size_words = size.raw_words()
-    let engine_args: [u64; 1] = [size_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6017, "ItemList", "set_fixed_icon_size", 1130785943, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = size_words[0]
+    if godot.Classes.call_1_void(6017, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6017, "ItemList", "set_fixed_icon_size", 1130785943, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_fixed_icon_size(this: godot.ItemList) -> godot.Vector2i needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6018, "ItemList", "get_fixed_icon_size", 3690982128, this.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    if godot.Classes.call_0_ret(6018, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6018, "ItemList", "get_fixed_icon_size", 3690982128, this.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    }
     godot.Vector2i.from_raw_words(engine_ret)
 }
 
 pub fn ItemList.set_icon_scale(this: godot.ItemList, scale: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [scale.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6019, "ItemList", "set_icon_scale", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = scale.to_bits()
+    if godot.Classes.call_1_void(6019, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6019, "ItemList", "set_icon_scale", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_icon_scale(this: godot.ItemList) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6020, "ItemList", "get_icon_scale", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(6020, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6020, "ItemList", "get_icon_scale", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn ItemList.set_allow_rmb_select(this: godot.ItemList, allow: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if allow { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6021, "ItemList", "set_allow_rmb_select", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if allow { 1 } else { 0 }
+    if godot.Classes.call_1_void(6021, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6021, "ItemList", "set_allow_rmb_select", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_allow_rmb_select(this: godot.ItemList) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6022, "ItemList", "get_allow_rmb_select", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(6022, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6022, "ItemList", "get_allow_rmb_select", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn ItemList.set_allow_reselect(this: godot.ItemList, allow: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if allow { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6023, "ItemList", "set_allow_reselect", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if allow { 1 } else { 0 }
+    if godot.Classes.call_1_void(6023, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6023, "ItemList", "set_allow_reselect", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_allow_reselect(this: godot.ItemList) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6024, "ItemList", "get_allow_reselect", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(6024, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6024, "ItemList", "get_allow_reselect", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn ItemList.set_allow_search(this: godot.ItemList, allow: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if allow { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6025, "ItemList", "set_allow_search", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if allow { 1 } else { 0 }
+    if godot.Classes.call_1_void(6025, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6025, "ItemList", "set_allow_search", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_allow_search(this: godot.ItemList) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6026, "ItemList", "get_allow_search", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(6026, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6026, "ItemList", "get_allow_search", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn ItemList.set_auto_width(this: godot.ItemList, enable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6027, "ItemList", "set_auto_width", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_1_void(6027, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6027, "ItemList", "set_auto_width", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.has_auto_width(this: godot.ItemList) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6028, "ItemList", "has_auto_width", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(6028, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6028, "ItemList", "has_auto_width", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn ItemList.set_auto_height(this: godot.ItemList, enable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6029, "ItemList", "set_auto_height", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_1_void(6029, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6029, "ItemList", "set_auto_height", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.has_auto_height(this: godot.ItemList) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6030, "ItemList", "has_auto_height", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(6030, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6030, "ItemList", "has_auto_height", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn ItemList.is_anything_selected(this: godot.ItemList) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6031, "ItemList", "is_anything_selected", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(6031, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6031, "ItemList", "is_anything_selected", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn ItemList.get_item_at_position(this: godot.ItemList, position: godot.Vector2, exact: bool = false) -> i64 needs { godot.Engine } {
     let position_words = position.raw_words()
-    let engine_args: [u64; 2] = [position_words[0], if exact { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = position_words[0]
+    let engine_a1: u64 = if exact { 1 } else { 0 }
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6032, "ItemList", "get_item_at_position", 2300324924, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_2_ret(6032, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(6032, "ItemList", "get_item_at_position", 2300324924, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn ItemList.ensure_current_is_visible(this: godot.ItemList) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6033, "ItemList", "ensure_current_is_visible", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(6033, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6033, "ItemList", "ensure_current_is_visible", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.center_on_current(this: godot.ItemList, center_verically: bool = true, center_horizontally: bool = true) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [if center_verically { 1 } else { 0 }, if center_horizontally { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6034, "ItemList", "center_on_current", 3058350285, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if center_verically { 1 } else { 0 }
+    let engine_a1: u64 = if center_horizontally { 1 } else { 0 }
+    if godot.Classes.call_2_void(6034, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6034, "ItemList", "center_on_current", 3058350285, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_v_scroll_bar(this: godot.ItemList) -> godot.VScrollBar needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6035, "ItemList", "get_v_scroll_bar", 2630340773, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(6035, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6035, "ItemList", "get_v_scroll_bar", 2630340773, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.VScrollBar.from_address(engine_ret[0])
 }
 
 pub fn ItemList.get_h_scroll_bar(this: godot.ItemList) -> godot.HScrollBar needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6036, "ItemList", "get_h_scroll_bar", 4004517983, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(6036, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6036, "ItemList", "get_h_scroll_bar", 4004517983, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.HScrollBar.from_address(engine_ret[0])
 }
 
 pub fn ItemList.set_scroll_hint_mode(this: godot.ItemList, scroll_hint_mode: godot.ItemList.ScrollHintMode) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [scroll_hint_mode.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6037, "ItemList", "set_scroll_hint_mode", 2917787337, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = scroll_hint_mode.value.to_u64()
+    if godot.Classes.call_1_void(6037, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6037, "ItemList", "set_scroll_hint_mode", 2917787337, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_scroll_hint_mode(this: godot.ItemList) -> godot.ItemList.ScrollHintMode needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6038, "ItemList", "get_scroll_hint_mode", 2522227939, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(6038, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6038, "ItemList", "get_scroll_hint_mode", 2522227939, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.ItemList.ScrollHintMode { value: engine_ret[0].to_i64() }
 }
 
 pub fn ItemList.set_tile_scroll_hint(this: godot.ItemList, tile_scroll_hint: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if tile_scroll_hint { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6039, "ItemList", "set_tile_scroll_hint", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if tile_scroll_hint { 1 } else { 0 }
+    if godot.Classes.call_1_void(6039, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6039, "ItemList", "set_tile_scroll_hint", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.is_scroll_hint_tiled(this: godot.ItemList) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6040, "ItemList", "is_scroll_hint_tiled", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(6040, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6040, "ItemList", "is_scroll_hint_tiled", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn ItemList.set_text_overrun_behavior(this: godot.ItemList, overrun_behavior: godot.TextServer.OverrunBehavior) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [overrun_behavior.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6041, "ItemList", "set_text_overrun_behavior", 1008890932, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = overrun_behavior.value.to_u64()
+    if godot.Classes.call_1_void(6041, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6041, "ItemList", "set_text_overrun_behavior", 1008890932, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.get_text_overrun_behavior(this: godot.ItemList) -> godot.TextServer.OverrunBehavior needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6042, "ItemList", "get_text_overrun_behavior", 3779142101, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(6042, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6042, "ItemList", "get_text_overrun_behavior", 3779142101, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.TextServer.OverrunBehavior { value: engine_ret[0].to_i64() }
 }
 
 pub fn ItemList.set_wraparound_items(this: godot.ItemList, enable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6043, "ItemList", "set_wraparound_items", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_1_void(6043, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6043, "ItemList", "set_wraparound_items", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ItemList.has_wraparound_items(this: godot.ItemList) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6044, "ItemList", "has_wraparound_items", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(6044, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6044, "ItemList", "has_wraparound_items", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn ItemList.force_update_list_size(this: godot.ItemList) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6045, "ItemList", "force_update_list_size", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(6045, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(6045, "ItemList", "force_update_list_size", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }

@@ -29,7 +29,7 @@ pub fn FBXState.is_null(this: godot.FBXState) -> bool { this.parent.parent.paren
 pub fn FBXState.cast<T: ?Discard + godot.EngineObject>(this: godot.FBXState) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn FBXState.new() -> godot.FBXState needs { godot.Engine } {
-    godot.FBXState.from_address(godot.Classes.create("FBXState"))
+    godot.FBXState.from_address(godot.Classes.create_slot(276, "FBXState"))
 }
 
 pub fn FBXState.retain(this: godot.FBXState) -> godot.FBXState needs { godot.Engine } {
@@ -43,16 +43,21 @@ pub fn FBXState.release(move this: godot.FBXState) needs { godot.Engine } {
 }
 
 pub fn FBXState.get_allow_geometry_helper_nodes(this: godot.FBXState) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(4238, "FBXState", "get_allow_geometry_helper_nodes", 2240911060, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(4238, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(4238, "FBXState", "get_allow_geometry_helper_nodes", 2240911060, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn FBXState.set_allow_geometry_helper_nodes(this: godot.FBXState, allow: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if allow { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(4239, "FBXState", "set_allow_geometry_helper_nodes", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if allow { 1 } else { 0 }
+    if godot.Classes.call_1_void(4239, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(4239, "FBXState", "set_allow_geometry_helper_nodes", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }

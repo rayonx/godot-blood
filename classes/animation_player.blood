@@ -27,7 +27,7 @@ pub fn AnimationPlayer.is_null(this: godot.AnimationPlayer) -> bool { this.point
 pub fn AnimationPlayer.cast<T: ?Discard + godot.EngineObject>(this: godot.AnimationPlayer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn AnimationPlayer.new() -> godot.AnimationPlayer needs { godot.Engine } {
-    godot.AnimationPlayer.from_address(godot.Classes.create("AnimationPlayer"))
+    godot.AnimationPlayer.from_address(godot.Classes.create_slot(35, "AnimationPlayer"))
 }
 
 pub fn AnimationPlayer.free(this: godot.AnimationPlayer) needs { godot.Engine } {
@@ -52,19 +52,26 @@ pub fn AnimationPlayer.animation_set_next<A: ?Discard + godot.Text, B: ?Discard 
     defer godot.Passed.drop(move animation_from_held)
     let animation_to_held = godot.Passed.text(21, animation_to)
     defer godot.Passed.drop(move animation_to_held)
-    let engine_args: [u64; 2] = [animation_from_held.word(0), animation_to_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(588, "AnimationPlayer", "animation_set_next", 3740211285, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = animation_from_held.word(0)
+    let engine_a1: u64 = animation_to_held.word(0)
+    if godot.Classes.call_2_void(588, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(588, "AnimationPlayer", "animation_set_next", 3740211285, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.animation_get_next<A: ?Discard + godot.Text>(this: godot.AnimationPlayer, animation_from: A) -> godot.StringName needs { godot.Engine } {
     let animation_from_held = godot.Passed.text(21, animation_from)
     defer godot.Passed.drop(move animation_from_held)
-    let engine_args: [u64; 1] = [animation_from_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = animation_from_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(589, "AnimationPlayer", "animation_get_next", 1965194235, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    if godot.Classes.call_1_ret(589, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(589, "AnimationPlayer", "animation_get_next", 1965194235, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    }
     godot.StringName.from_raw_words(engine_ret)
 }
 
@@ -73,10 +80,15 @@ pub fn AnimationPlayer.set_blend_time<A: ?Discard + godot.Text, B: ?Discard + go
     defer godot.Passed.drop(move animation_from_held)
     let animation_to_held = godot.Passed.text(21, animation_to)
     defer godot.Passed.drop(move animation_to_held)
-    let engine_args: [u64; 3] = [animation_from_held.word(0), animation_to_held.word(0), sec.to_bits()]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(590, "AnimationPlayer", "set_blend_time", 3231131886, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = animation_from_held.word(0)
+    let engine_a1: u64 = animation_to_held.word(0)
+    let engine_a2: u64 = sec.to_bits()
+    if godot.Classes.call_3_void(590, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(590, "AnimationPlayer", "set_blend_time", 3231131886, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.get_blend_time<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.AnimationPlayer, animation_from: A, animation_to: B) -> f64 needs { godot.Engine } {
@@ -84,95 +96,130 @@ pub fn AnimationPlayer.get_blend_time<A: ?Discard + godot.Text, B: ?Discard + go
     defer godot.Passed.drop(move animation_from_held)
     let animation_to_held = godot.Passed.text(21, animation_to)
     defer godot.Passed.drop(move animation_to_held)
-    let engine_args: [u64; 2] = [animation_from_held.word(0), animation_to_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = animation_from_held.word(0)
+    let engine_a1: u64 = animation_to_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(591, "AnimationPlayer", "get_blend_time", 1958752504, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_2_ret(591, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(591, "AnimationPlayer", "get_blend_time", 1958752504, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn AnimationPlayer.set_default_blend_time(this: godot.AnimationPlayer, sec: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [sec.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(592, "AnimationPlayer", "set_default_blend_time", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = sec.to_bits()
+    if godot.Classes.call_1_void(592, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(592, "AnimationPlayer", "set_default_blend_time", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.get_default_blend_time(this: godot.AnimationPlayer) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(593, "AnimationPlayer", "get_default_blend_time", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(593, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(593, "AnimationPlayer", "get_default_blend_time", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn AnimationPlayer.set_auto_capture(this: godot.AnimationPlayer, auto_capture: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if auto_capture { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(594, "AnimationPlayer", "set_auto_capture", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if auto_capture { 1 } else { 0 }
+    if godot.Classes.call_1_void(594, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(594, "AnimationPlayer", "set_auto_capture", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.is_auto_capture(this: godot.AnimationPlayer) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(595, "AnimationPlayer", "is_auto_capture", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(595, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(595, "AnimationPlayer", "is_auto_capture", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn AnimationPlayer.set_auto_capture_duration(this: godot.AnimationPlayer, auto_capture_duration: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [auto_capture_duration.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(596, "AnimationPlayer", "set_auto_capture_duration", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = auto_capture_duration.to_bits()
+    if godot.Classes.call_1_void(596, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(596, "AnimationPlayer", "set_auto_capture_duration", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.get_auto_capture_duration(this: godot.AnimationPlayer) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(597, "AnimationPlayer", "get_auto_capture_duration", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(597, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(597, "AnimationPlayer", "get_auto_capture_duration", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn AnimationPlayer.set_auto_capture_transition_type(this: godot.AnimationPlayer, auto_capture_transition_type: godot.Tween.TransitionType) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [auto_capture_transition_type.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(598, "AnimationPlayer", "set_auto_capture_transition_type", 1058637742, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = auto_capture_transition_type.value.to_u64()
+    if godot.Classes.call_1_void(598, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(598, "AnimationPlayer", "set_auto_capture_transition_type", 1058637742, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.get_auto_capture_transition_type(this: godot.AnimationPlayer) -> godot.Tween.TransitionType needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(599, "AnimationPlayer", "get_auto_capture_transition_type", 3842314528, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(599, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(599, "AnimationPlayer", "get_auto_capture_transition_type", 3842314528, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Tween.TransitionType { value: engine_ret[0].to_i64() }
 }
 
 pub fn AnimationPlayer.set_auto_capture_ease_type(this: godot.AnimationPlayer, auto_capture_ease_type: godot.Tween.EaseType) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [auto_capture_ease_type.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(600, "AnimationPlayer", "set_auto_capture_ease_type", 1208105857, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = auto_capture_ease_type.value.to_u64()
+    if godot.Classes.call_1_void(600, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(600, "AnimationPlayer", "set_auto_capture_ease_type", 1208105857, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.get_auto_capture_ease_type(this: godot.AnimationPlayer) -> godot.Tween.EaseType needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(601, "AnimationPlayer", "get_auto_capture_ease_type", 631880200, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(601, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(601, "AnimationPlayer", "get_auto_capture_ease_type", 631880200, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Tween.EaseType { value: engine_ret[0].to_i64() }
 }
 
 pub fn AnimationPlayer.play(this: godot.AnimationPlayer, name: str = "", custom_blend: f64 = -1.0, custom_speed: f64 = 1.0, from_end: bool = false) needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 4] = [name_held.word(0), custom_blend.to_bits(), custom_speed.to_bits(), if from_end { 1 } else { 0 }]
-    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(602, "AnimationPlayer", "play", 3118260607, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = custom_blend.to_bits()
+    let engine_a2: u64 = custom_speed.to_bits()
+    let engine_a3: u64 = if from_end { 1 } else { 0 }
+    if godot.Classes.call_4_void(602, this.pointer, engine_a0, engine_a1, engine_a2, engine_a3) == 0 {
+        let engine_args: [u64; 4] = [engine_a0, engine_a1, engine_a2, engine_a3]
+        let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(602, "AnimationPlayer", "play", 3118260607, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.play_section_with_markers(this: godot.AnimationPlayer, name: str = "", start_marker: str = "", end_marker: str = "", custom_blend: f64 = -1.0, custom_speed: f64 = 1.0, from_end: bool = false) needs { godot.Engine } {
@@ -200,10 +247,14 @@ pub fn AnimationPlayer.play_section(this: godot.AnimationPlayer, name: str = "",
 pub fn AnimationPlayer.play_backwards(this: godot.AnimationPlayer, name: str = "", custom_blend: f64 = -1.0) needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 2] = [name_held.word(0), custom_blend.to_bits()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(605, "AnimationPlayer", "play_backwards", 2787282401, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = custom_blend.to_bits()
+    if godot.Classes.call_2_void(605, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(605, "AnimationPlayer", "play_backwards", 2787282401, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.play_section_with_markers_backwards(this: godot.AnimationPlayer, name: str = "", start_marker: str = "", end_marker: str = "", custom_blend: f64 = -1.0) needs { godot.Engine } {
@@ -213,19 +264,31 @@ pub fn AnimationPlayer.play_section_with_markers_backwards(this: godot.Animation
     defer godot.Passed.drop(move start_marker_held)
     let end_marker_held = godot.Passed.text(21, end_marker)
     defer godot.Passed.drop(move end_marker_held)
-    let engine_args: [u64; 4] = [name_held.word(0), start_marker_held.word(0), end_marker_held.word(0), custom_blend.to_bits()]
-    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(606, "AnimationPlayer", "play_section_with_markers_backwards", 910195100, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = start_marker_held.word(0)
+    let engine_a2: u64 = end_marker_held.word(0)
+    let engine_a3: u64 = custom_blend.to_bits()
+    if godot.Classes.call_4_void(606, this.pointer, engine_a0, engine_a1, engine_a2, engine_a3) == 0 {
+        let engine_args: [u64; 4] = [engine_a0, engine_a1, engine_a2, engine_a3]
+        let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(606, "AnimationPlayer", "play_section_with_markers_backwards", 910195100, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.play_section_backwards(this: godot.AnimationPlayer, name: str = "", start_time: f64 = -1.0, end_time: f64 = -1.0, custom_blend: f64 = -1.0) needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 4] = [name_held.word(0), start_time.to_bits(), end_time.to_bits(), custom_blend.to_bits()]
-    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(607, "AnimationPlayer", "play_section_backwards", 831955981, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = start_time.to_bits()
+    let engine_a2: u64 = end_time.to_bits()
+    let engine_a3: u64 = custom_blend.to_bits()
+    if godot.Classes.call_4_void(607, this.pointer, engine_a0, engine_a1, engine_a2, engine_a3) == 0 {
+        let engine_args: [u64; 4] = [engine_a0, engine_a1, engine_a2, engine_a3]
+        let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(607, "AnimationPlayer", "play_section_backwards", 831955981, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.play_with_capture(this: godot.AnimationPlayer, name: str = "", duration: f64 = -1.0, custom_blend: f64 = -1.0, custom_speed: f64 = 1.0, from_end: bool = false, trans_type: godot.Tween.TransitionType = godot.Tween.TRANS_LINEAR, ease_type: godot.Tween.EaseType = godot.Tween.EASE_IN) needs { godot.Engine } {
@@ -238,76 +301,98 @@ pub fn AnimationPlayer.play_with_capture(this: godot.AnimationPlayer, name: str 
 }
 
 pub fn AnimationPlayer.pause(this: godot.AnimationPlayer) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(609, "AnimationPlayer", "pause", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(609, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(609, "AnimationPlayer", "pause", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.stop(this: godot.AnimationPlayer, keep_state: bool = false) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if keep_state { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(610, "AnimationPlayer", "stop", 107499316, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if keep_state { 1 } else { 0 }
+    if godot.Classes.call_1_void(610, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(610, "AnimationPlayer", "stop", 107499316, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.is_playing(this: godot.AnimationPlayer) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(611, "AnimationPlayer", "is_playing", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(611, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(611, "AnimationPlayer", "is_playing", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn AnimationPlayer.is_animation_active(this: godot.AnimationPlayer) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(612, "AnimationPlayer", "is_animation_active", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(612, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(612, "AnimationPlayer", "is_animation_active", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn AnimationPlayer.set_current_animation<A: ?Discard + godot.Text>(this: godot.AnimationPlayer, animation: A) needs { godot.Engine } {
     let animation_held = godot.Passed.text(21, animation)
     defer godot.Passed.drop(move animation_held)
-    let engine_args: [u64; 1] = [animation_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(613, "AnimationPlayer", "set_current_animation", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = animation_held.word(0)
+    if godot.Classes.call_1_void(613, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(613, "AnimationPlayer", "set_current_animation", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.get_current_animation(this: godot.AnimationPlayer) -> godot.StringName needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(614, "AnimationPlayer", "get_current_animation", 2002593661, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    if godot.Classes.call_0_ret(614, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(614, "AnimationPlayer", "get_current_animation", 2002593661, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    }
     godot.StringName.from_raw_words(engine_ret)
 }
 
 pub fn AnimationPlayer.set_assigned_animation<A: ?Discard + godot.Text>(this: godot.AnimationPlayer, animation: A) needs { godot.Engine } {
     let animation_held = godot.Passed.text(21, animation)
     defer godot.Passed.drop(move animation_held)
-    let engine_args: [u64; 1] = [animation_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(615, "AnimationPlayer", "set_assigned_animation", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = animation_held.word(0)
+    if godot.Classes.call_1_void(615, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(615, "AnimationPlayer", "set_assigned_animation", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.get_assigned_animation(this: godot.AnimationPlayer) -> godot.StringName needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(616, "AnimationPlayer", "get_assigned_animation", 2002593661, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    if godot.Classes.call_0_ret(616, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(616, "AnimationPlayer", "get_assigned_animation", 2002593661, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    }
     godot.StringName.from_raw_words(engine_ret)
 }
 
 pub fn AnimationPlayer.queue<A: ?Discard + godot.Text>(this: godot.AnimationPlayer, name: A) needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(617, "AnimationPlayer", "queue", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    if godot.Classes.call_1_void(617, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(617, "AnimationPlayer", "queue", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.get_queue(this: godot.AnimationPlayer) -> godot.Array needs { godot.Engine } {
@@ -319,80 +404,103 @@ pub fn AnimationPlayer.get_queue(this: godot.AnimationPlayer) -> godot.Array nee
 }
 
 pub fn AnimationPlayer.clear_queue(this: godot.AnimationPlayer) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(619, "AnimationPlayer", "clear_queue", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(619, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(619, "AnimationPlayer", "clear_queue", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.set_speed_scale(this: godot.AnimationPlayer, speed: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [speed.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(620, "AnimationPlayer", "set_speed_scale", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = speed.to_bits()
+    if godot.Classes.call_1_void(620, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(620, "AnimationPlayer", "set_speed_scale", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.get_speed_scale(this: godot.AnimationPlayer) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(621, "AnimationPlayer", "get_speed_scale", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(621, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(621, "AnimationPlayer", "get_speed_scale", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn AnimationPlayer.get_playing_speed(this: godot.AnimationPlayer) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(622, "AnimationPlayer", "get_playing_speed", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(622, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(622, "AnimationPlayer", "get_playing_speed", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn AnimationPlayer.set_autoplay<A: ?Discard + godot.Text>(this: godot.AnimationPlayer, name: A) needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(623, "AnimationPlayer", "set_autoplay", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    if godot.Classes.call_1_void(623, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(623, "AnimationPlayer", "set_autoplay", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.get_autoplay(this: godot.AnimationPlayer) -> godot.StringName needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(624, "AnimationPlayer", "get_autoplay", 2002593661, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    if godot.Classes.call_0_ret(624, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(624, "AnimationPlayer", "get_autoplay", 2002593661, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    }
     godot.StringName.from_raw_words(engine_ret)
 }
 
 pub fn AnimationPlayer.set_movie_quit_on_finish_enabled(this: godot.AnimationPlayer, enabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(625, "AnimationPlayer", "set_movie_quit_on_finish_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enabled { 1 } else { 0 }
+    if godot.Classes.call_1_void(625, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(625, "AnimationPlayer", "set_movie_quit_on_finish_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.is_movie_quit_on_finish_enabled(this: godot.AnimationPlayer) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(626, "AnimationPlayer", "is_movie_quit_on_finish_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(626, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(626, "AnimationPlayer", "is_movie_quit_on_finish_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn AnimationPlayer.get_current_animation_position(this: godot.AnimationPlayer) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(627, "AnimationPlayer", "get_current_animation_position", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(627, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(627, "AnimationPlayer", "get_current_animation_position", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn AnimationPlayer.get_current_animation_length(this: godot.AnimationPlayer) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(628, "AnimationPlayer", "get_current_animation_length", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(628, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(628, "AnimationPlayer", "get_current_animation_length", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
@@ -401,101 +509,137 @@ pub fn AnimationPlayer.set_section_with_markers(this: godot.AnimationPlayer, sta
     defer godot.Passed.drop(move start_marker_held)
     let end_marker_held = godot.Passed.text(21, end_marker)
     defer godot.Passed.drop(move end_marker_held)
-    let engine_args: [u64; 2] = [start_marker_held.word(0), end_marker_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(629, "AnimationPlayer", "set_section_with_markers", 794792241, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = start_marker_held.word(0)
+    let engine_a1: u64 = end_marker_held.word(0)
+    if godot.Classes.call_2_void(629, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(629, "AnimationPlayer", "set_section_with_markers", 794792241, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.set_section(this: godot.AnimationPlayer, start_time: f64 = -1.0, end_time: f64 = -1.0) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [start_time.to_bits(), end_time.to_bits()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(630, "AnimationPlayer", "set_section", 3749779719, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = start_time.to_bits()
+    let engine_a1: u64 = end_time.to_bits()
+    if godot.Classes.call_2_void(630, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(630, "AnimationPlayer", "set_section", 3749779719, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.reset_section(this: godot.AnimationPlayer) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(631, "AnimationPlayer", "reset_section", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(631, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(631, "AnimationPlayer", "reset_section", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.get_section_start_time(this: godot.AnimationPlayer) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(632, "AnimationPlayer", "get_section_start_time", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(632, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(632, "AnimationPlayer", "get_section_start_time", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn AnimationPlayer.get_section_end_time(this: godot.AnimationPlayer) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(633, "AnimationPlayer", "get_section_end_time", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(633, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(633, "AnimationPlayer", "get_section_end_time", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn AnimationPlayer.has_section(this: godot.AnimationPlayer) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(634, "AnimationPlayer", "has_section", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(634, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(634, "AnimationPlayer", "has_section", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn AnimationPlayer.seek(this: godot.AnimationPlayer, seconds: f64, update: bool = false, update_only: bool = false) needs { godot.Engine } {
-    let engine_args: [u64; 3] = [seconds.to_bits(), if update { 1 } else { 0 }, if update_only { 1 } else { 0 }]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(635, "AnimationPlayer", "seek", 1807872683, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = seconds.to_bits()
+    let engine_a1: u64 = if update { 1 } else { 0 }
+    let engine_a2: u64 = if update_only { 1 } else { 0 }
+    if godot.Classes.call_3_void(635, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(635, "AnimationPlayer", "seek", 1807872683, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.set_process_callback(this: godot.AnimationPlayer, mode: godot.AnimationPlayer.AnimationProcessCallback) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [mode.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(636, "AnimationPlayer", "set_process_callback", 1663839457, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = mode.value.to_u64()
+    if godot.Classes.call_1_void(636, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(636, "AnimationPlayer", "set_process_callback", 1663839457, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.get_process_callback(this: godot.AnimationPlayer) -> godot.AnimationPlayer.AnimationProcessCallback needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(637, "AnimationPlayer", "get_process_callback", 4207496604, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(637, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(637, "AnimationPlayer", "get_process_callback", 4207496604, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.AnimationPlayer.AnimationProcessCallback { value: engine_ret[0].to_i64() }
 }
 
 pub fn AnimationPlayer.set_method_call_mode(this: godot.AnimationPlayer, mode: godot.AnimationPlayer.AnimationMethodCallMode) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [mode.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(638, "AnimationPlayer", "set_method_call_mode", 3413514846, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = mode.value.to_u64()
+    if godot.Classes.call_1_void(638, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(638, "AnimationPlayer", "set_method_call_mode", 3413514846, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.get_method_call_mode(this: godot.AnimationPlayer) -> godot.AnimationPlayer.AnimationMethodCallMode needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(639, "AnimationPlayer", "get_method_call_mode", 3583380054, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(639, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(639, "AnimationPlayer", "get_method_call_mode", 3583380054, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.AnimationPlayer.AnimationMethodCallMode { value: engine_ret[0].to_i64() }
 }
 
 pub fn AnimationPlayer.set_root<A: ?Discard + godot.Text>(this: godot.AnimationPlayer, path: A) needs { godot.Engine } {
     let path_held = godot.Passed.text(22, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 1] = [path_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(640, "AnimationPlayer", "set_root", 1348162250, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = path_held.word(0)
+    if godot.Classes.call_1_void(640, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(640, "AnimationPlayer", "set_root", 1348162250, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationPlayer.get_root(this: godot.AnimationPlayer) -> godot.NodePath needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(641, "AnimationPlayer", "get_root", 4075236667, this.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    if godot.Classes.call_0_ret(641, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(641, "AnimationPlayer", "get_root", 4075236667, this.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    }
     godot.NodePath.from_raw_words(engine_ret)
 }
 

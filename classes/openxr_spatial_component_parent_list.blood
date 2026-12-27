@@ -24,7 +24,7 @@ pub fn OpenXRSpatialComponentParentList.is_null(this: godot.OpenXRSpatialCompone
 pub fn OpenXRSpatialComponentParentList.cast<T: ?Discard + godot.EngineObject>(this: godot.OpenXRSpatialComponentParentList) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn OpenXRSpatialComponentParentList.new() -> godot.OpenXRSpatialComponentParentList needs { godot.Engine } {
-    godot.OpenXRSpatialComponentParentList.from_address(godot.Classes.create("OpenXRSpatialComponentParentList"))
+    godot.OpenXRSpatialComponentParentList.from_address(godot.Classes.create_slot(542, "OpenXRSpatialComponentParentList"))
 }
 
 pub fn OpenXRSpatialComponentParentList.retain(this: godot.OpenXRSpatialComponentParentList) -> godot.OpenXRSpatialComponentParentList needs { godot.Engine } {
@@ -38,9 +38,12 @@ pub fn OpenXRSpatialComponentParentList.release(move this: godot.OpenXRSpatialCo
 }
 
 pub fn OpenXRSpatialComponentParentList.get_parent(this: godot.OpenXRSpatialComponentParentList, index: i64) -> godot.RID needs { godot.Engine } {
-    let engine_args: [u64; 1] = [index.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = index.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8643, "OpenXRSpatialComponentParentList", "get_parent", 495598643, this.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    if godot.Classes.call_1_ret(8643, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8643, "OpenXRSpatialComponentParentList", "get_parent", 495598643, this.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    }
     godot.RID.from_raw_words(engine_ret)
 }

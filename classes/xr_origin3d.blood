@@ -27,7 +27,7 @@ pub fn XROrigin3D.is_null(this: godot.XROrigin3D) -> bool { this.pointer == 0 }
 pub fn XROrigin3D.cast<T: ?Discard + godot.EngineObject>(this: godot.XROrigin3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn XROrigin3D.new() -> godot.XROrigin3D needs { godot.Engine } {
-    godot.XROrigin3D.from_address(godot.Classes.create("XROrigin3D"))
+    godot.XROrigin3D.from_address(godot.Classes.create_slot(1028, "XROrigin3D"))
 }
 
 pub fn XROrigin3D.free(this: godot.XROrigin3D) needs { godot.Engine } {
@@ -35,31 +35,41 @@ pub fn XROrigin3D.free(this: godot.XROrigin3D) needs { godot.Engine } {
 }
 
 pub fn XROrigin3D.set_world_scale(this: godot.XROrigin3D, world_scale: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [world_scale.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15309, "XROrigin3D", "set_world_scale", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = world_scale.to_bits()
+    if godot.Classes.call_1_void(15309, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15309, "XROrigin3D", "set_world_scale", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn XROrigin3D.get_world_scale(this: godot.XROrigin3D) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15310, "XROrigin3D", "get_world_scale", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(15310, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15310, "XROrigin3D", "get_world_scale", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn XROrigin3D.set_current(this: godot.XROrigin3D, enabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15311, "XROrigin3D", "set_current", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enabled { 1 } else { 0 }
+    if godot.Classes.call_1_void(15311, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15311, "XROrigin3D", "set_current", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn XROrigin3D.is_current(this: godot.XROrigin3D) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15312, "XROrigin3D", "is_current", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(15312, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15312, "XROrigin3D", "is_current", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }

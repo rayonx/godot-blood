@@ -44,17 +44,22 @@ pub fn CompressedTextureLayered.release(move this: godot.CompressedTextureLayere
 pub fn CompressedTextureLayered.load<A: ?Discard + godot.Text>(this: godot.CompressedTextureLayered, path: A) -> godot.Error needs { godot.Engine } {
     let path_held = godot.Passed.text(4, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 1] = [path_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = path_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2697, "CompressedTextureLayered", "load", 166001499, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(2697, this.parent.parent.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(2697, "CompressedTextureLayered", "load", 166001499, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn CompressedTextureLayered.get_load_path(this: godot.CompressedTextureLayered) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2698, "CompressedTextureLayered", "get_load_path", 201670096, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(2698, this.parent.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(2698, "CompressedTextureLayered", "get_load_path", 201670096, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }

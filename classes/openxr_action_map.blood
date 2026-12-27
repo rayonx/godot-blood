@@ -31,7 +31,7 @@ pub fn OpenXRActionMap.is_null(this: godot.OpenXRActionMap) -> bool { this.paren
 pub fn OpenXRActionMap.cast<T: ?Discard + godot.EngineObject>(this: godot.OpenXRActionMap) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn OpenXRActionMap.new() -> godot.OpenXRActionMap needs { godot.Engine } {
-    godot.OpenXRActionMap.from_address(godot.Classes.create("OpenXRActionMap"))
+    godot.OpenXRActionMap.from_address(godot.Classes.create_slot(495, "OpenXRActionMap"))
 }
 
 pub fn OpenXRActionMap.retain(this: godot.OpenXRActionMap) -> godot.OpenXRActionMap needs { godot.Engine } {
@@ -46,10 +46,13 @@ pub fn OpenXRActionMap.release(move this: godot.OpenXRActionMap) needs { godot.E
 
 pub fn OpenXRActionMap.set_action_sets(this: godot.OpenXRActionMap, action_sets: godot.Array) needs { godot.Engine } {
     let action_sets_words = action_sets.raw_words()
-    let engine_args: [u64; 1] = [action_sets_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8346, "OpenXRActionMap", "set_action_sets", 381264803, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = action_sets_words[0]
+    if godot.Classes.call_1_void(8346, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8346, "OpenXRActionMap", "set_action_sets", 381264803, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OpenXRActionMap.get_action_sets(this: godot.OpenXRActionMap) -> godot.Array needs { godot.Engine } {
@@ -61,51 +64,68 @@ pub fn OpenXRActionMap.get_action_sets(this: godot.OpenXRActionMap) -> godot.Arr
 }
 
 pub fn OpenXRActionMap.get_action_set_count(this: godot.OpenXRActionMap) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8348, "OpenXRActionMap", "get_action_set_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8348, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8348, "OpenXRActionMap", "get_action_set_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn OpenXRActionMap.find_action_set<A: ?Discard + godot.Text>(this: godot.OpenXRActionMap, name: A) -> godot.OpenXRActionSet needs { godot.Engine } {
     let name_held = godot.Passed.text(4, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8349, "OpenXRActionMap", "find_action_set", 1888809267, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(8349, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8349, "OpenXRActionMap", "find_action_set", 1888809267, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.OpenXRActionSet.from_address(engine_ret[0])
 }
 
 pub fn OpenXRActionMap.get_action_set(this: godot.OpenXRActionMap, idx: i64) -> godot.OpenXRActionSet needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8350, "OpenXRActionMap", "get_action_set", 1789580336, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(8350, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8350, "OpenXRActionMap", "get_action_set", 1789580336, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.OpenXRActionSet.from_address(engine_ret[0])
 }
 
 pub fn OpenXRActionMap.add_action_set<A: ?Discard + godot.Handle + godot.IsOpenXRActionSet>(this: godot.OpenXRActionMap, action_set: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [action_set.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8351, "OpenXRActionMap", "add_action_set", 2093310581, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = action_set.object_address()
+    if godot.Classes.call_1_void(8351, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8351, "OpenXRActionMap", "add_action_set", 2093310581, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OpenXRActionMap.remove_action_set<A: ?Discard + godot.Handle + godot.IsOpenXRActionSet>(this: godot.OpenXRActionMap, action_set: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [action_set.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8352, "OpenXRActionMap", "remove_action_set", 2093310581, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = action_set.object_address()
+    if godot.Classes.call_1_void(8352, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8352, "OpenXRActionMap", "remove_action_set", 2093310581, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OpenXRActionMap.set_interaction_profiles(this: godot.OpenXRActionMap, interaction_profiles: godot.Array) needs { godot.Engine } {
     let interaction_profiles_words = interaction_profiles.raw_words()
-    let engine_args: [u64; 1] = [interaction_profiles_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8353, "OpenXRActionMap", "set_interaction_profiles", 381264803, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = interaction_profiles_words[0]
+    if godot.Classes.call_1_void(8353, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8353, "OpenXRActionMap", "set_interaction_profiles", 381264803, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OpenXRActionMap.get_interaction_profiles(this: godot.OpenXRActionMap) -> godot.Array needs { godot.Engine } {
@@ -117,48 +137,64 @@ pub fn OpenXRActionMap.get_interaction_profiles(this: godot.OpenXRActionMap) -> 
 }
 
 pub fn OpenXRActionMap.get_interaction_profile_count(this: godot.OpenXRActionMap) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8355, "OpenXRActionMap", "get_interaction_profile_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8355, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8355, "OpenXRActionMap", "get_interaction_profile_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn OpenXRActionMap.find_interaction_profile<A: ?Discard + godot.Text>(this: godot.OpenXRActionMap, name: A) -> godot.OpenXRInteractionProfile needs { godot.Engine } {
     let name_held = godot.Passed.text(4, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8356, "OpenXRActionMap", "find_interaction_profile", 3095875538, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(8356, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8356, "OpenXRActionMap", "find_interaction_profile", 3095875538, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.OpenXRInteractionProfile.from_address(engine_ret[0])
 }
 
 pub fn OpenXRActionMap.get_interaction_profile(this: godot.OpenXRActionMap, idx: i64) -> godot.OpenXRInteractionProfile needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8357, "OpenXRActionMap", "get_interaction_profile", 2546151210, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(8357, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8357, "OpenXRActionMap", "get_interaction_profile", 2546151210, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.OpenXRInteractionProfile.from_address(engine_ret[0])
 }
 
 pub fn OpenXRActionMap.add_interaction_profile<A: ?Discard + godot.Handle + godot.IsOpenXRInteractionProfile>(this: godot.OpenXRActionMap, interaction_profile: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [interaction_profile.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8358, "OpenXRActionMap", "add_interaction_profile", 2697953512, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = interaction_profile.object_address()
+    if godot.Classes.call_1_void(8358, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8358, "OpenXRActionMap", "add_interaction_profile", 2697953512, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OpenXRActionMap.remove_interaction_profile<A: ?Discard + godot.Handle + godot.IsOpenXRInteractionProfile>(this: godot.OpenXRActionMap, interaction_profile: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [interaction_profile.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8359, "OpenXRActionMap", "remove_interaction_profile", 2697953512, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = interaction_profile.object_address()
+    if godot.Classes.call_1_void(8359, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8359, "OpenXRActionMap", "remove_interaction_profile", 2697953512, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OpenXRActionMap.create_default_action_sets(this: godot.OpenXRActionMap) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8360, "OpenXRActionMap", "create_default_action_sets", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(8360, this.parent.parent.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8360, "OpenXRActionMap", "create_default_action_sets", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }

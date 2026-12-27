@@ -25,7 +25,7 @@ pub fn OpenXRAndroidThreadSettingsExtension.is_null(this: godot.OpenXRAndroidThr
 pub fn OpenXRAndroidThreadSettingsExtension.cast<T: ?Discard + godot.EngineObject>(this: godot.OpenXRAndroidThreadSettingsExtension) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn OpenXRAndroidThreadSettingsExtension.new() -> godot.OpenXRAndroidThreadSettingsExtension needs { godot.Engine } {
-    godot.OpenXRAndroidThreadSettingsExtension.from_address(godot.Classes.create("OpenXRAndroidThreadSettingsExtension"))
+    godot.OpenXRAndroidThreadSettingsExtension.from_address(godot.Classes.create_slot(499, "OpenXRAndroidThreadSettingsExtension"))
 }
 
 pub fn OpenXRAndroidThreadSettingsExtension.free(this: godot.OpenXRAndroidThreadSettingsExtension) needs { godot.Engine } {
@@ -41,9 +41,13 @@ pub const OpenXRAndroidThreadSettingsExtension.THREAD_TYPE_RENDERER_MAIN: godot.
 pub const OpenXRAndroidThreadSettingsExtension.THREAD_TYPE_RENDERER_WORKER: godot.OpenXRAndroidThreadSettingsExtension.ThreadType = godot.OpenXRAndroidThreadSettingsExtension.ThreadType { value: 3 }
 
 pub fn OpenXRAndroidThreadSettingsExtension.set_application_thread_type(this: godot.OpenXRAndroidThreadSettingsExtension, thread_type: godot.OpenXRAndroidThreadSettingsExtension.ThreadType, thread_id: i64 = 0) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 2] = [thread_type.value.to_u64(), thread_id.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = thread_type.value.to_u64()
+    let engine_a1: u64 = thread_id.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8381, "OpenXRAndroidThreadSettingsExtension", "set_application_thread_type", 1558751158, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_2_ret(8381, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(8381, "OpenXRAndroidThreadSettingsExtension", "set_application_thread_type", 1558751158, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }

@@ -26,7 +26,7 @@ pub fn ColorPalette.is_null(this: godot.ColorPalette) -> bool { this.parent.pare
 pub fn ColorPalette.cast<T: ?Discard + godot.EngineObject>(this: godot.ColorPalette) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn ColorPalette.new() -> godot.ColorPalette needs { godot.Engine } {
-    godot.ColorPalette.from_address(godot.Classes.create("ColorPalette"))
+    godot.ColorPalette.from_address(godot.Classes.create_slot(167, "ColorPalette"))
 }
 
 pub fn ColorPalette.retain(this: godot.ColorPalette) -> godot.ColorPalette needs { godot.Engine } {
@@ -41,16 +41,22 @@ pub fn ColorPalette.release(move this: godot.ColorPalette) needs { godot.Engine 
 
 pub fn ColorPalette.set_colors(this: godot.ColorPalette, colors: godot.PackedColorArray) needs { godot.Engine } {
     let colors_words = colors.raw_words()
-    let engine_args: [u64; 2] = [colors_words[0], colors_words[1]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2635, "ColorPalette", "set_colors", 3546319833, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = colors_words[0]
+    let engine_a1: u64 = colors_words[1]
+    if godot.Classes.call_2w_void(2635, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(2635, "ColorPalette", "set_colors", 3546319833, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ColorPalette.get_colors(this: godot.ColorPalette) -> godot.PackedColorArray needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(2636, "ColorPalette", "get_colors", 1392750486, this.parent.parent.pointer, engine_args, engine_offsets, 37, mut engine_ret)
+    if godot.Classes.call_0_ret(2636, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(2636, "ColorPalette", "get_colors", 1392750486, this.parent.parent.pointer, engine_args, engine_offsets, 37, mut engine_ret)
+    }
     godot.PackedColorArray.from_raw_words(engine_ret)
 }

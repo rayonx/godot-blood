@@ -121,6 +121,7 @@ def interface_h(functions):
             '#include "gdextension_interface.h"',
             "",
             "GDExtensionBool gb_interface_load(GDExtensionInterfaceGetProcAddress p_get_proc_address);",
+            *(f"extern {f.typedef} gb_p_{f.name};" for f in functions),
             *(f"{f.signature};" for f in functions),
             "",
         ]
@@ -129,13 +130,13 @@ def interface_h(functions):
 
 def load_line(function):
     lookup = f'({function.typedef})(void *)p_get_proc_address("{function.name}")'
-    return f"\tif (!(p_{function.name} = {lookup})) return 0;"
+    return f"\tif (!(gb_p_{function.name} = {lookup})) return 0;"
 
 
 def forwarder(function):
     keyword = "" if function.returned.strip() == "void" else "return "
     arguments = ", ".join(p.name for p in function.parameters)
-    return f"\n{function.signature} {{\n\t{keyword}p_{function.name}({arguments});\n}}"
+    return f"\n{function.signature} {{\n\t{keyword}gb_p_{function.name}({arguments});\n}}"
 
 
 def interface_c(functions):
@@ -143,7 +144,7 @@ def interface_c(functions):
         [
             '#include "interface.h"',
             "",
-            *(f"static {f.typedef} p_{f.name};" for f in functions),
+            *(f"{f.typedef} gb_p_{f.name};" for f in functions),
             "",
             "GDExtensionBool gb_interface_load(GDExtensionInterfaceGetProcAddress p_get_proc_address) {",
             *map(load_line, functions),

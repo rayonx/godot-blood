@@ -64,18 +64,23 @@ pub const EditorExportPreset.MODE_SCRIPT_BINARY_TOKENS_COMPRESSED: godot.EditorE
 pub fn EditorExportPreset.has<A: ?Discard + godot.Text>(this: godot.EditorExportPreset, property: A) -> bool needs { godot.Engine } {
     let property_held = godot.Passed.text(21, property)
     defer godot.Passed.drop(move property_held)
-    let engine_args: [u64; 1] = [property_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = property_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3627, "EditorExportPreset", "has", 2619796661, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(3627, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(3627, "EditorExportPreset", "has", 2619796661, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn EditorExportPreset.get_files_to_export(this: godot.EditorExportPreset) -> godot.PackedStringArray needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(3628, "EditorExportPreset", "get_files_to_export", 1139954409, this.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    if godot.Classes.call_0_ret(3628, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3628, "EditorExportPreset", "get_files_to_export", 1139954409, this.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
@@ -88,168 +93,212 @@ pub fn EditorExportPreset.get_customized_files(this: godot.EditorExportPreset) -
 }
 
 pub fn EditorExportPreset.get_customized_files_count(this: godot.EditorExportPreset) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3630, "EditorExportPreset", "get_customized_files_count", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(3630, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3630, "EditorExportPreset", "get_customized_files_count", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn EditorExportPreset.has_export_file<A: ?Discard + godot.Text>(this: godot.EditorExportPreset, path: A) -> bool needs { godot.Engine } {
     let path_held = godot.Passed.text(4, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 1] = [path_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = path_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3631, "EditorExportPreset", "has_export_file", 2323990056, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(3631, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(3631, "EditorExportPreset", "has_export_file", 2323990056, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn EditorExportPreset.get_file_export_mode<A: ?Discard + godot.Text>(this: godot.EditorExportPreset, path: A, r#default: godot.EditorExportPreset.FileExportMode = godot.EditorExportPreset.MODE_FILE_NOT_CUSTOMIZED) -> godot.EditorExportPreset.FileExportMode needs { godot.Engine } {
     let path_held = godot.Passed.text(4, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 2] = [path_held.word(0), r#default.value.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = path_held.word(0)
+    let engine_a1: u64 = r#default.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3632, "EditorExportPreset", "get_file_export_mode", 407825436, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_2_ret(3632, this.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(3632, "EditorExportPreset", "get_file_export_mode", 407825436, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.EditorExportPreset.FileExportMode { value: engine_ret[0].to_i64() }
 }
 
 pub fn EditorExportPreset.get_project_setting<A: ?Discard + godot.Text>(this: godot.EditorExportPreset, name: A) -> godot.Variant needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 3] = [0, 0, 0]
-    godot.Classes.call(3633, "EditorExportPreset", "get_project_setting", 2138907829, this.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    if godot.Classes.call_1_ret(3633, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(3633, "EditorExportPreset", "get_project_setting", 2138907829, this.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    }
     godot.Variant.from_raw_words(engine_ret)
 }
 
 pub fn EditorExportPreset.get_preset_name(this: godot.EditorExportPreset) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3634, "EditorExportPreset", "get_preset_name", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(3634, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3634, "EditorExportPreset", "get_preset_name", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn EditorExportPreset.is_runnable(this: godot.EditorExportPreset) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3635, "EditorExportPreset", "is_runnable", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(3635, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3635, "EditorExportPreset", "is_runnable", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn EditorExportPreset.are_advanced_options_enabled(this: godot.EditorExportPreset) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3636, "EditorExportPreset", "are_advanced_options_enabled", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(3636, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3636, "EditorExportPreset", "are_advanced_options_enabled", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn EditorExportPreset.is_dedicated_server(this: godot.EditorExportPreset) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3637, "EditorExportPreset", "is_dedicated_server", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(3637, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3637, "EditorExportPreset", "is_dedicated_server", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn EditorExportPreset.get_export_filter(this: godot.EditorExportPreset) -> godot.EditorExportPreset.ExportFilter needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3638, "EditorExportPreset", "get_export_filter", 4227045696, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(3638, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3638, "EditorExportPreset", "get_export_filter", 4227045696, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.EditorExportPreset.ExportFilter { value: engine_ret[0].to_i64() }
 }
 
 pub fn EditorExportPreset.get_include_filter(this: godot.EditorExportPreset) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3639, "EditorExportPreset", "get_include_filter", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(3639, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3639, "EditorExportPreset", "get_include_filter", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn EditorExportPreset.get_exclude_filter(this: godot.EditorExportPreset) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3640, "EditorExportPreset", "get_exclude_filter", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(3640, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3640, "EditorExportPreset", "get_exclude_filter", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn EditorExportPreset.get_custom_features(this: godot.EditorExportPreset) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3641, "EditorExportPreset", "get_custom_features", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(3641, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3641, "EditorExportPreset", "get_custom_features", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn EditorExportPreset.get_patches(this: godot.EditorExportPreset) -> godot.PackedStringArray needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(3642, "EditorExportPreset", "get_patches", 1139954409, this.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    if godot.Classes.call_0_ret(3642, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3642, "EditorExportPreset", "get_patches", 1139954409, this.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn EditorExportPreset.get_export_path(this: godot.EditorExportPreset) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3643, "EditorExportPreset", "get_export_path", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(3643, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3643, "EditorExportPreset", "get_export_path", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn EditorExportPreset.get_encryption_in_filter(this: godot.EditorExportPreset) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3644, "EditorExportPreset", "get_encryption_in_filter", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(3644, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3644, "EditorExportPreset", "get_encryption_in_filter", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn EditorExportPreset.get_encryption_ex_filter(this: godot.EditorExportPreset) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3645, "EditorExportPreset", "get_encryption_ex_filter", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(3645, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3645, "EditorExportPreset", "get_encryption_ex_filter", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn EditorExportPreset.get_encrypt_pck(this: godot.EditorExportPreset) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3646, "EditorExportPreset", "get_encrypt_pck", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(3646, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3646, "EditorExportPreset", "get_encrypt_pck", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn EditorExportPreset.get_encrypt_directory(this: godot.EditorExportPreset) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3647, "EditorExportPreset", "get_encrypt_directory", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(3647, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3647, "EditorExportPreset", "get_encrypt_directory", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn EditorExportPreset.get_encryption_key(this: godot.EditorExportPreset) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3648, "EditorExportPreset", "get_encryption_key", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(3648, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3648, "EditorExportPreset", "get_encryption_key", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn EditorExportPreset.get_script_export_mode(this: godot.EditorExportPreset) -> godot.EditorExportPreset.ScriptExportMode needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3649, "EditorExportPreset", "get_script_export_mode", 2835358398, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(3649, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3649, "EditorExportPreset", "get_script_export_mode", 2835358398, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.EditorExportPreset.ScriptExportMode { value: engine_ret[0].to_i64() }
 }
 
@@ -258,19 +307,27 @@ pub fn EditorExportPreset.get_or_env<A: ?Discard + godot.Text, B: ?Discard + god
     defer godot.Passed.drop(move name_held)
     let env_var_held = godot.Passed.text(4, env_var)
     defer godot.Passed.drop(move env_var_held)
-    let engine_args: [u64; 2] = [name_held.word(0), env_var_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = env_var_held.word(0)
     let engine_ret: [u64; 3] = [0, 0, 0]
-    godot.Classes.call(3650, "EditorExportPreset", "get_or_env", 389838787, this.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    if godot.Classes.call_2_ret(3650, this.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(3650, "EditorExportPreset", "get_or_env", 389838787, this.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    }
     godot.Variant.from_raw_words(engine_ret)
 }
 
 pub fn EditorExportPreset.get_version<A: ?Discard + godot.Text>(this: godot.EditorExportPreset, name: A, windows_version: bool) -> godot.GString needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 2] = [name_held.word(0), if windows_version { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = if windows_version { 1 } else { 0 }
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3651, "EditorExportPreset", "get_version", 1132184663, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_2_ret(3651, this.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(3651, "EditorExportPreset", "get_version", 1132184663, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }

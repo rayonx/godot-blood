@@ -29,7 +29,7 @@ pub fn VisualShaderNodeRemap.is_null(this: godot.VisualShaderNodeRemap) -> bool 
 pub fn VisualShaderNodeRemap.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeRemap) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn VisualShaderNodeRemap.new() -> godot.VisualShaderNodeRemap needs { godot.Engine } {
-    godot.VisualShaderNodeRemap.from_address(godot.Classes.create("VisualShaderNodeRemap"))
+    godot.VisualShaderNodeRemap.from_address(godot.Classes.create_slot(942, "VisualShaderNodeRemap"))
 }
 
 pub fn VisualShaderNodeRemap.retain(this: godot.VisualShaderNodeRemap) -> godot.VisualShaderNodeRemap needs { godot.Engine } {
@@ -55,16 +55,21 @@ pub const VisualShaderNodeRemap.OP_TYPE_VECTOR_4D_SCALAR: godot.VisualShaderNode
 pub const VisualShaderNodeRemap.OP_TYPE_MAX: godot.VisualShaderNodeRemap.OpType = godot.VisualShaderNodeRemap.OpType { value: 7 }
 
 pub fn VisualShaderNodeRemap.set_op_type(this: godot.VisualShaderNodeRemap, op_type: godot.VisualShaderNodeRemap.OpType) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [op_type.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14816, "VisualShaderNodeRemap", "set_op_type", 1703697889, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = op_type.value.to_u64()
+    if godot.Classes.call_1_void(14816, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14816, "VisualShaderNodeRemap", "set_op_type", 1703697889, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn VisualShaderNodeRemap.get_op_type(this: godot.VisualShaderNodeRemap) -> godot.VisualShaderNodeRemap.OpType needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14817, "VisualShaderNodeRemap", "get_op_type", 1678380563, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(14817, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14817, "VisualShaderNodeRemap", "get_op_type", 1678380563, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.VisualShaderNodeRemap.OpType { value: engine_ret[0].to_i64() }
 }

@@ -22,7 +22,7 @@ pub fn EditorScript.is_null(this: godot.EditorScript) -> bool { this.parent.poin
 pub fn EditorScript.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorScript) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn EditorScript.new() -> godot.EditorScript needs { godot.Engine } {
-    godot.EditorScript.from_address(godot.Classes.create("EditorScript"))
+    godot.EditorScript.from_address(godot.Classes.create_slot(257, "EditorScript"))
 }
 
 pub fn EditorScript.retain(this: godot.EditorScript) -> godot.EditorScript needs { godot.Engine } {
@@ -36,25 +36,32 @@ pub fn EditorScript.release(move this: godot.EditorScript) needs { godot.Engine 
 }
 
 pub fn EditorScript.add_root_node<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.EditorScript, node: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [node.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3906, "EditorScript", "add_root_node", 1078189570, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = node.object_address()
+    if godot.Classes.call_1_void(3906, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(3906, "EditorScript", "add_root_node", 1078189570, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn EditorScript.get_scene(this: godot.EditorScript) -> godot.Node needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3907, "EditorScript", "get_scene", 3160264692, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(3907, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3907, "EditorScript", "get_scene", 3160264692, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Node.from_address(engine_ret[0])
 }
 
 pub fn EditorScript.get_editor_interface(this: godot.EditorScript) -> godot.EditorInterface needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3908, "EditorScript", "get_editor_interface", 1976662476, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(3908, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3908, "EditorScript", "get_editor_interface", 1976662476, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.EditorInterface.from_address(engine_ret[0])
 }
 

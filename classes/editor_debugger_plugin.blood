@@ -28,7 +28,7 @@ pub fn EditorDebuggerPlugin.is_null(this: godot.EditorDebuggerPlugin) -> bool { 
 pub fn EditorDebuggerPlugin.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorDebuggerPlugin) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn EditorDebuggerPlugin.new() -> godot.EditorDebuggerPlugin needs { godot.Engine } {
-    godot.EditorDebuggerPlugin.from_address(godot.Classes.create("EditorDebuggerPlugin"))
+    godot.EditorDebuggerPlugin.from_address(godot.Classes.create_slot(215, "EditorDebuggerPlugin"))
 }
 
 pub fn EditorDebuggerPlugin.retain(this: godot.EditorDebuggerPlugin) -> godot.EditorDebuggerPlugin needs { godot.Engine } {
@@ -42,10 +42,13 @@ pub fn EditorDebuggerPlugin.release(move this: godot.EditorDebuggerPlugin) needs
 }
 
 pub fn EditorDebuggerPlugin.get_session(this: godot.EditorDebuggerPlugin, id: i64) -> godot.EditorDebuggerSession needs { godot.Engine } {
-    let engine_args: [u64; 1] = [id.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = id.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3538, "EditorDebuggerPlugin", "get_session", 3061968499, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(3538, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(3538, "EditorDebuggerPlugin", "get_session", 3061968499, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.EditorDebuggerSession.from_address(engine_ret[0])
 }
 

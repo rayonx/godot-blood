@@ -29,7 +29,7 @@ pub fn WorldBoundaryShape3D.is_null(this: godot.WorldBoundaryShape3D) -> bool { 
 pub fn WorldBoundaryShape3D.cast<T: ?Discard + godot.EngineObject>(this: godot.WorldBoundaryShape3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn WorldBoundaryShape3D.new() -> godot.WorldBoundaryShape3D needs { godot.Engine } {
-    godot.WorldBoundaryShape3D.from_address(godot.Classes.create("WorldBoundaryShape3D"))
+    godot.WorldBoundaryShape3D.from_address(godot.Classes.create_slot(1011, "WorldBoundaryShape3D"))
 }
 
 pub fn WorldBoundaryShape3D.retain(this: godot.WorldBoundaryShape3D) -> godot.WorldBoundaryShape3D needs { godot.Engine } {
@@ -44,16 +44,22 @@ pub fn WorldBoundaryShape3D.release(move this: godot.WorldBoundaryShape3D) needs
 
 pub fn WorldBoundaryShape3D.set_plane(this: godot.WorldBoundaryShape3D, plane: godot.Plane) needs { godot.Engine } {
     let plane_words = plane.raw_words()
-    let engine_args: [u64; 2] = [plane_words[0], plane_words[1]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15190, "WorldBoundaryShape3D", "set_plane", 3505987427, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = plane_words[0]
+    let engine_a1: u64 = plane_words[1]
+    if godot.Classes.call_2w_void(15190, this.parent.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15190, "WorldBoundaryShape3D", "set_plane", 3505987427, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn WorldBoundaryShape3D.get_plane(this: godot.WorldBoundaryShape3D) -> godot.Plane needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(15191, "WorldBoundaryShape3D", "get_plane", 2753500971, this.parent.parent.parent.pointer, engine_args, engine_offsets, 14, mut engine_ret)
+    if godot.Classes.call_0_ret(15191, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15191, "WorldBoundaryShape3D", "get_plane", 2753500971, this.parent.parent.parent.pointer, engine_args, engine_offsets, 14, mut engine_ret)
+    }
     godot.Plane.from_raw_words(engine_ret)
 }

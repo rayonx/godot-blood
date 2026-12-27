@@ -59,20 +59,27 @@ pub fn ResourceLoader.load_threaded_get_status<A: ?Discard + godot.Text>(this: g
     let progress_held = godot.Passed.empty(28)
     defer godot.Passed.drop(move progress_held)
     let progress_words: [u64; 1] = if progress is .Some(given) { given.raw_words() } else { [progress_held.word(0)] }
-    let engine_args: [u64; 2] = [path_held.word(0), progress_words[0]]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = path_held.word(0)
+    let engine_a1: u64 = progress_words[0]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11137, "ResourceLoader", "load_threaded_get_status", 4137685479, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_2_ret(11137, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(11137, "ResourceLoader", "load_threaded_get_status", 4137685479, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.ResourceLoader.ThreadLoadStatus { value: engine_ret[0].to_i64() }
 }
 
 pub fn ResourceLoader.load_threaded_get<A: ?Discard + godot.Text>(this: godot.ResourceLoader, path: A) -> godot.Resource needs { godot.Engine } {
     let path_held = godot.Passed.text(4, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 1] = [path_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = path_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11138, "ResourceLoader", "load_threaded_get", 1748875256, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(11138, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(11138, "ResourceLoader", "load_threaded_get", 1748875256, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Resource.from_address(engine_ret[0])
 }
 
@@ -81,71 +88,98 @@ pub fn ResourceLoader.load<A: ?Discard + godot.Text>(this: godot.ResourceLoader,
     defer godot.Passed.drop(move path_held)
     let type_hint_held = godot.Passed.text(4, type_hint)
     defer godot.Passed.drop(move type_hint_held)
-    let engine_args: [u64; 3] = [path_held.word(0), type_hint_held.word(0), cache_mode.value.to_u64()]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_a0: u64 = path_held.word(0)
+    let engine_a1: u64 = type_hint_held.word(0)
+    let engine_a2: u64 = cache_mode.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11139, "ResourceLoader", "load", 3358495409, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_3_ret(11139, this.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        godot.Classes.call(11139, "ResourceLoader", "load", 3358495409, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Resource.from_address(engine_ret[0])
 }
 
 pub fn ResourceLoader.get_recognized_extensions_for_type<A: ?Discard + godot.Text>(this: godot.ResourceLoader, r#type: A) -> godot.PackedStringArray needs { godot.Engine } {
     let type_held = godot.Passed.text(4, r#type)
     defer godot.Passed.drop(move type_held)
-    let engine_args: [u64; 1] = [type_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = type_held.word(0)
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(11140, "ResourceLoader", "get_recognized_extensions_for_type", 3538744774, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    if godot.Classes.call_1_ret(11140, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(11140, "ResourceLoader", "get_recognized_extensions_for_type", 3538744774, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn ResourceLoader.add_resource_format_loader<A: ?Discard + godot.Handle + godot.IsResourceFormatLoader>(this: godot.ResourceLoader, format_loader: A, at_front: bool = false) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [format_loader.object_address(), if at_front { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11141, "ResourceLoader", "add_resource_format_loader", 2896595483, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = format_loader.object_address()
+    let engine_a1: u64 = if at_front { 1 } else { 0 }
+    if godot.Classes.call_2_void(11141, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(11141, "ResourceLoader", "add_resource_format_loader", 2896595483, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ResourceLoader.remove_resource_format_loader<A: ?Discard + godot.Handle + godot.IsResourceFormatLoader>(this: godot.ResourceLoader, format_loader: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [format_loader.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11142, "ResourceLoader", "remove_resource_format_loader", 405397102, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = format_loader.object_address()
+    if godot.Classes.call_1_void(11142, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(11142, "ResourceLoader", "remove_resource_format_loader", 405397102, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ResourceLoader.set_abort_on_missing_resources(this: godot.ResourceLoader, abort: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if abort { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11143, "ResourceLoader", "set_abort_on_missing_resources", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if abort { 1 } else { 0 }
+    if godot.Classes.call_1_void(11143, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(11143, "ResourceLoader", "set_abort_on_missing_resources", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ResourceLoader.get_dependencies<A: ?Discard + godot.Text>(this: godot.ResourceLoader, path: A) -> godot.PackedStringArray needs { godot.Engine } {
     let path_held = godot.Passed.text(4, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 1] = [path_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = path_held.word(0)
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(11144, "ResourceLoader", "get_dependencies", 3538744774, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    if godot.Classes.call_1_ret(11144, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(11144, "ResourceLoader", "get_dependencies", 3538744774, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn ResourceLoader.has_cached<A: ?Discard + godot.Text>(this: godot.ResourceLoader, path: A) -> bool needs { godot.Engine } {
     let path_held = godot.Passed.text(4, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 1] = [path_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = path_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11145, "ResourceLoader", "has_cached", 2323990056, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(11145, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(11145, "ResourceLoader", "has_cached", 2323990056, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn ResourceLoader.get_cached_ref<A: ?Discard + godot.Text>(this: godot.ResourceLoader, path: A) -> godot.Resource needs { godot.Engine } {
     let path_held = godot.Passed.text(4, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 1] = [path_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = path_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11146, "ResourceLoader", "get_cached_ref", 1748875256, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(11146, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(11146, "ResourceLoader", "get_cached_ref", 1748875256, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Resource.from_address(engine_ret[0])
 }
 
@@ -154,29 +188,39 @@ pub fn ResourceLoader.exists<A: ?Discard + godot.Text>(this: godot.ResourceLoade
     defer godot.Passed.drop(move path_held)
     let type_hint_held = godot.Passed.text(4, type_hint)
     defer godot.Passed.drop(move type_hint_held)
-    let engine_args: [u64; 2] = [path_held.word(0), type_hint_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = path_held.word(0)
+    let engine_a1: u64 = type_hint_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11147, "ResourceLoader", "exists", 4185558881, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_2_ret(11147, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(11147, "ResourceLoader", "exists", 4185558881, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn ResourceLoader.get_resource_uid<A: ?Discard + godot.Text>(this: godot.ResourceLoader, path: A) -> i64 needs { godot.Engine } {
     let path_held = godot.Passed.text(4, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 1] = [path_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = path_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11148, "ResourceLoader", "get_resource_uid", 1597066294, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(11148, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(11148, "ResourceLoader", "get_resource_uid", 1597066294, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn ResourceLoader.list_directory<A: ?Discard + godot.Text>(this: godot.ResourceLoader, directory_path: A) -> godot.PackedStringArray needs { godot.Engine } {
     let directory_path_held = godot.Passed.text(4, directory_path)
     defer godot.Passed.drop(move directory_path_held)
-    let engine_args: [u64; 1] = [directory_path_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = directory_path_held.word(0)
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(11149, "ResourceLoader", "list_directory", 3538744774, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    if godot.Classes.call_1_ret(11149, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(11149, "ResourceLoader", "list_directory", 3538744774, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }

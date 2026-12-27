@@ -31,7 +31,7 @@ pub fn Animation.is_null(this: godot.Animation) -> bool { this.parent.parent.poi
 pub fn Animation.cast<T: ?Discard + godot.EngineObject>(this: godot.Animation) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn Animation.new() -> godot.Animation needs { godot.Engine } {
-    godot.Animation.from_address(godot.Classes.create("Animation"))
+    godot.Animation.from_address(godot.Classes.create_slot(12, "Animation"))
 }
 
 pub fn Animation.retain(this: godot.Animation) -> godot.Animation needs { godot.Engine } {
@@ -95,118 +95,169 @@ pub const Animation.FIND_MODE_APPROX: godot.Animation.FindMode = godot.Animation
 pub const Animation.FIND_MODE_EXACT: godot.Animation.FindMode = godot.Animation.FindMode { value: 2 }
 
 pub fn Animation.add_track(this: godot.Animation, r#type: godot.Animation.TrackType, at_position: i64 = -1) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 2] = [r#type.value.to_u64(), at_position.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = r#type.value.to_u64()
+    let engine_a1: u64 = at_position.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(252, "Animation", "add_track", 3843682357, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_2_ret(252, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(252, "Animation", "add_track", 3843682357, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn Animation.remove_track(this: godot.Animation, track_idx: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [track_idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(253, "Animation", "remove_track", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    if godot.Classes.call_1_void(253, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(253, "Animation", "remove_track", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.get_track_count(this: godot.Animation) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(254, "Animation", "get_track_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(254, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(254, "Animation", "get_track_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn Animation.track_get_type(this: godot.Animation, track_idx: i64) -> godot.Animation.TrackType needs { godot.Engine } {
-    let engine_args: [u64; 1] = [track_idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = track_idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(255, "Animation", "track_get_type", 3445944217, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(255, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(255, "Animation", "track_get_type", 3445944217, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Animation.TrackType { value: engine_ret[0].to_i64() }
 }
 
 pub fn Animation.track_get_path(this: godot.Animation, track_idx: i64) -> godot.NodePath needs { godot.Engine } {
-    let engine_args: [u64; 1] = [track_idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = track_idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(256, "Animation", "track_get_path", 408788394, this.parent.parent.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    if godot.Classes.call_1_ret(256, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(256, "Animation", "track_get_path", 408788394, this.parent.parent.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    }
     godot.NodePath.from_raw_words(engine_ret)
 }
 
 pub fn Animation.track_set_path<B: ?Discard + godot.Text>(this: godot.Animation, track_idx: i64, path: B) needs { godot.Engine } {
     let path_held = godot.Passed.text(22, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 2] = [track_idx.to_u64(), path_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(257, "Animation", "track_set_path", 2761262315, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = path_held.word(0)
+    if godot.Classes.call_2_void(257, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(257, "Animation", "track_set_path", 2761262315, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.find_track<A: ?Discard + godot.Text>(this: godot.Animation, path: A, r#type: godot.Animation.TrackType) -> i64 needs { godot.Engine } {
     let path_held = godot.Passed.text(22, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 2] = [path_held.word(0), r#type.value.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = path_held.word(0)
+    let engine_a1: u64 = r#type.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(258, "Animation", "find_track", 245376003, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_2_ret(258, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(258, "Animation", "find_track", 245376003, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn Animation.track_move_up(this: godot.Animation, track_idx: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [track_idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(259, "Animation", "track_move_up", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    if godot.Classes.call_1_void(259, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(259, "Animation", "track_move_up", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.track_move_down(this: godot.Animation, track_idx: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [track_idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(260, "Animation", "track_move_down", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    if godot.Classes.call_1_void(260, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(260, "Animation", "track_move_down", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.track_move_to(this: godot.Animation, track_idx: i64, to_idx: i64) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [track_idx.to_u64(), to_idx.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(261, "Animation", "track_move_to", 3937882851, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = to_idx.to_u64()
+    if godot.Classes.call_2_void(261, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(261, "Animation", "track_move_to", 3937882851, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.track_swap(this: godot.Animation, track_idx: i64, with_idx: i64) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [track_idx.to_u64(), with_idx.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(262, "Animation", "track_swap", 3937882851, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = with_idx.to_u64()
+    if godot.Classes.call_2_void(262, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(262, "Animation", "track_swap", 3937882851, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.track_set_imported(this: godot.Animation, track_idx: i64, imported: bool) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [track_idx.to_u64(), if imported { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(263, "Animation", "track_set_imported", 300928843, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = if imported { 1 } else { 0 }
+    if godot.Classes.call_2_void(263, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(263, "Animation", "track_set_imported", 300928843, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.track_is_imported(this: godot.Animation, track_idx: i64) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [track_idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = track_idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(264, "Animation", "track_is_imported", 1116898809, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(264, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(264, "Animation", "track_is_imported", 1116898809, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Animation.track_set_enabled(this: godot.Animation, track_idx: i64, enabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [track_idx.to_u64(), if enabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(265, "Animation", "track_set_enabled", 300928843, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = if enabled { 1 } else { 0 }
+    if godot.Classes.call_2_void(265, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(265, "Animation", "track_set_enabled", 300928843, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.track_is_enabled(this: godot.Animation, track_idx: i64) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [track_idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = track_idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(266, "Animation", "track_is_enabled", 1116898809, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(266, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(266, "Animation", "track_is_enabled", 1116898809, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
@@ -238,42 +289,67 @@ pub fn Animation.scale_track_insert_key(this: godot.Animation, track_idx: i64, t
 }
 
 pub fn Animation.blend_shape_track_insert_key(this: godot.Animation, track_idx: i64, time: f64, amount: f64) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 3] = [track_idx.to_u64(), time.to_bits(), amount.to_bits()]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = time.to_bits()
+    let engine_a2: u64 = amount.to_bits()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(270, "Animation", "blend_shape_track_insert_key", 1534913637, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_3_ret(270, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        godot.Classes.call(270, "Animation", "blend_shape_track_insert_key", 1534913637, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn Animation.position_track_interpolate(this: godot.Animation, track_idx: i64, time_sec: f64, backward: bool = false) -> godot.Vector3 needs { godot.Engine } {
-    let engine_args: [u64; 3] = [track_idx.to_u64(), time_sec.to_bits(), if backward { 1 } else { 0 }]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = time_sec.to_bits()
+    let engine_a2: u64 = if backward { 1 } else { 0 }
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(271, "Animation", "position_track_interpolate", 3530011197, this.parent.parent.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    if godot.Classes.call_3_ret(271, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        godot.Classes.call(271, "Animation", "position_track_interpolate", 3530011197, this.parent.parent.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    }
     godot.Vector3.from_raw_words(engine_ret)
 }
 
 pub fn Animation.rotation_track_interpolate(this: godot.Animation, track_idx: i64, time_sec: f64, backward: bool = false) -> godot.Quaternion needs { godot.Engine } {
-    let engine_args: [u64; 3] = [track_idx.to_u64(), time_sec.to_bits(), if backward { 1 } else { 0 }]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = time_sec.to_bits()
+    let engine_a2: u64 = if backward { 1 } else { 0 }
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(272, "Animation", "rotation_track_interpolate", 2915876792, this.parent.parent.pointer, engine_args, engine_offsets, 15, mut engine_ret)
+    if godot.Classes.call_3_ret(272, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        godot.Classes.call(272, "Animation", "rotation_track_interpolate", 2915876792, this.parent.parent.pointer, engine_args, engine_offsets, 15, mut engine_ret)
+    }
     godot.Quaternion.from_raw_words(engine_ret)
 }
 
 pub fn Animation.scale_track_interpolate(this: godot.Animation, track_idx: i64, time_sec: f64, backward: bool = false) -> godot.Vector3 needs { godot.Engine } {
-    let engine_args: [u64; 3] = [track_idx.to_u64(), time_sec.to_bits(), if backward { 1 } else { 0 }]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = time_sec.to_bits()
+    let engine_a2: u64 = if backward { 1 } else { 0 }
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(273, "Animation", "scale_track_interpolate", 3530011197, this.parent.parent.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    if godot.Classes.call_3_ret(273, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        godot.Classes.call(273, "Animation", "scale_track_interpolate", 3530011197, this.parent.parent.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    }
     godot.Vector3.from_raw_words(engine_ret)
 }
 
 pub fn Animation.blend_shape_track_interpolate(this: godot.Animation, track_idx: i64, time_sec: f64, backward: bool = false) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 3] = [track_idx.to_u64(), time_sec.to_bits(), if backward { 1 } else { 0 }]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = time_sec.to_bits()
+    let engine_a2: u64 = if backward { 1 } else { 0 }
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(274, "Animation", "blend_shape_track_interpolate", 2482365182, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_3_ret(274, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        godot.Classes.call(274, "Animation", "blend_shape_track_interpolate", 2482365182, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
@@ -288,17 +364,25 @@ pub fn Animation.track_insert_key<C: ?Discard + godot.Argument>(this: godot.Anim
 }
 
 pub fn Animation.track_remove_key(this: godot.Animation, track_idx: i64, key_idx: i64) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [track_idx.to_u64(), key_idx.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(276, "Animation", "track_remove_key", 3937882851, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = key_idx.to_u64()
+    if godot.Classes.call_2_void(276, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(276, "Animation", "track_remove_key", 3937882851, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.track_remove_key_at_time(this: godot.Animation, track_idx: i64, time: f64) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [track_idx.to_u64(), time.to_bits()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(277, "Animation", "track_remove_key_at_time", 1602489585, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = time.to_bits()
+    if godot.Classes.call_2_void(277, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(277, "Animation", "track_remove_key_at_time", 1602489585, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.track_set_key_value<C: ?Discard + godot.Argument>(this: godot.Animation, track_idx: i64, key: i64, value: C) needs { godot.Engine } {
@@ -311,48 +395,73 @@ pub fn Animation.track_set_key_value<C: ?Discard + godot.Argument>(this: godot.A
 }
 
 pub fn Animation.track_set_key_transition(this: godot.Animation, track_idx: i64, key_idx: i64, transition: f64) needs { godot.Engine } {
-    let engine_args: [u64; 3] = [track_idx.to_u64(), key_idx.to_u64(), transition.to_bits()]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(279, "Animation", "track_set_key_transition", 3506521499, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = key_idx.to_u64()
+    let engine_a2: u64 = transition.to_bits()
+    if godot.Classes.call_3_void(279, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(279, "Animation", "track_set_key_transition", 3506521499, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.track_set_key_time(this: godot.Animation, track_idx: i64, key_idx: i64, time: f64) needs { godot.Engine } {
-    let engine_args: [u64; 3] = [track_idx.to_u64(), key_idx.to_u64(), time.to_bits()]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(280, "Animation", "track_set_key_time", 3506521499, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = key_idx.to_u64()
+    let engine_a2: u64 = time.to_bits()
+    if godot.Classes.call_3_void(280, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(280, "Animation", "track_set_key_time", 3506521499, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.track_get_key_transition(this: godot.Animation, track_idx: i64, key_idx: i64) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 2] = [track_idx.to_u64(), key_idx.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = key_idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(281, "Animation", "track_get_key_transition", 3085491603, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_2_ret(281, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(281, "Animation", "track_get_key_transition", 3085491603, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn Animation.track_get_key_count(this: godot.Animation, track_idx: i64) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [track_idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = track_idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(282, "Animation", "track_get_key_count", 923996154, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(282, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(282, "Animation", "track_get_key_count", 923996154, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn Animation.track_get_key_value(this: godot.Animation, track_idx: i64, key_idx: i64) -> godot.Variant needs { godot.Engine } {
-    let engine_args: [u64; 2] = [track_idx.to_u64(), key_idx.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = key_idx.to_u64()
     let engine_ret: [u64; 3] = [0, 0, 0]
-    godot.Classes.call(283, "Animation", "track_get_key_value", 678354945, this.parent.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    if godot.Classes.call_2_ret(283, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(283, "Animation", "track_get_key_value", 678354945, this.parent.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    }
     godot.Variant.from_raw_words(engine_ret)
 }
 
 pub fn Animation.track_get_key_time(this: godot.Animation, track_idx: i64, key_idx: i64) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 2] = [track_idx.to_u64(), key_idx.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = key_idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(284, "Animation", "track_get_key_time", 3085491603, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_2_ret(284, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(284, "Animation", "track_get_key_time", 3085491603, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
@@ -365,71 +474,104 @@ pub fn Animation.track_find_key(this: godot.Animation, track_idx: i64, time: f64
 }
 
 pub fn Animation.track_set_interpolation_type(this: godot.Animation, track_idx: i64, interpolation: godot.Animation.InterpolationType) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [track_idx.to_u64(), interpolation.value.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(286, "Animation", "track_set_interpolation_type", 4112932513, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = interpolation.value.to_u64()
+    if godot.Classes.call_2_void(286, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(286, "Animation", "track_set_interpolation_type", 4112932513, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.track_get_interpolation_type(this: godot.Animation, track_idx: i64) -> godot.Animation.InterpolationType needs { godot.Engine } {
-    let engine_args: [u64; 1] = [track_idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = track_idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(287, "Animation", "track_get_interpolation_type", 1530756894, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(287, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(287, "Animation", "track_get_interpolation_type", 1530756894, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Animation.InterpolationType { value: engine_ret[0].to_i64() }
 }
 
 pub fn Animation.track_set_interpolation_loop_wrap(this: godot.Animation, track_idx: i64, interpolation: bool) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [track_idx.to_u64(), if interpolation { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(288, "Animation", "track_set_interpolation_loop_wrap", 300928843, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = if interpolation { 1 } else { 0 }
+    if godot.Classes.call_2_void(288, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(288, "Animation", "track_set_interpolation_loop_wrap", 300928843, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.track_get_interpolation_loop_wrap(this: godot.Animation, track_idx: i64) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [track_idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = track_idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(289, "Animation", "track_get_interpolation_loop_wrap", 1116898809, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(289, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(289, "Animation", "track_get_interpolation_loop_wrap", 1116898809, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Animation.track_is_compressed(this: godot.Animation, track_idx: i64) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [track_idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = track_idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(290, "Animation", "track_is_compressed", 1116898809, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(290, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(290, "Animation", "track_is_compressed", 1116898809, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Animation.value_track_set_update_mode(this: godot.Animation, track_idx: i64, mode: godot.Animation.UpdateMode) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [track_idx.to_u64(), mode.value.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(291, "Animation", "value_track_set_update_mode", 2854058312, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = mode.value.to_u64()
+    if godot.Classes.call_2_void(291, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(291, "Animation", "value_track_set_update_mode", 2854058312, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.value_track_get_update_mode(this: godot.Animation, track_idx: i64) -> godot.Animation.UpdateMode needs { godot.Engine } {
-    let engine_args: [u64; 1] = [track_idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = track_idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(292, "Animation", "value_track_get_update_mode", 1440326473, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(292, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(292, "Animation", "value_track_get_update_mode", 1440326473, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Animation.UpdateMode { value: engine_ret[0].to_i64() }
 }
 
 pub fn Animation.value_track_interpolate(this: godot.Animation, track_idx: i64, time_sec: f64, backward: bool = false) -> godot.Variant needs { godot.Engine } {
-    let engine_args: [u64; 3] = [track_idx.to_u64(), time_sec.to_bits(), if backward { 1 } else { 0 }]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = time_sec.to_bits()
+    let engine_a2: u64 = if backward { 1 } else { 0 }
     let engine_ret: [u64; 3] = [0, 0, 0]
-    godot.Classes.call(293, "Animation", "value_track_interpolate", 747269075, this.parent.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    if godot.Classes.call_3_ret(293, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        godot.Classes.call(293, "Animation", "value_track_interpolate", 747269075, this.parent.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    }
     godot.Variant.from_raw_words(engine_ret)
 }
 
 pub fn Animation.method_track_get_name(this: godot.Animation, track_idx: i64, key_idx: i64) -> godot.StringName needs { godot.Engine } {
-    let engine_args: [u64; 2] = [track_idx.to_u64(), key_idx.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = key_idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(294, "Animation", "method_track_get_name", 351665558, this.parent.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    if godot.Classes.call_2_ret(294, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(294, "Animation", "method_track_get_name", 351665558, this.parent.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    }
     godot.StringName.from_raw_words(engine_ret)
 }
 
@@ -452,57 +594,90 @@ pub fn Animation.bezier_track_insert_key(this: godot.Animation, track_idx: i64, 
 }
 
 pub fn Animation.bezier_track_set_key_value(this: godot.Animation, track_idx: i64, key_idx: i64, value: f64) needs { godot.Engine } {
-    let engine_args: [u64; 3] = [track_idx.to_u64(), key_idx.to_u64(), value.to_bits()]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(297, "Animation", "bezier_track_set_key_value", 3506521499, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = key_idx.to_u64()
+    let engine_a2: u64 = value.to_bits()
+    if godot.Classes.call_3_void(297, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(297, "Animation", "bezier_track_set_key_value", 3506521499, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.bezier_track_set_key_in_handle(this: godot.Animation, track_idx: i64, key_idx: i64, in_handle: godot.Vector2, balanced_value_time_ratio: f64 = 1.0) needs { godot.Engine } {
     let in_handle_words = in_handle.raw_words()
-    let engine_args: [u64; 4] = [track_idx.to_u64(), key_idx.to_u64(), in_handle_words[0], balanced_value_time_ratio.to_bits()]
-    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(298, "Animation", "bezier_track_set_key_in_handle", 1719223284, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = key_idx.to_u64()
+    let engine_a2: u64 = in_handle_words[0]
+    let engine_a3: u64 = balanced_value_time_ratio.to_bits()
+    if godot.Classes.call_4_void(298, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, engine_a3) == 0 {
+        let engine_args: [u64; 4] = [engine_a0, engine_a1, engine_a2, engine_a3]
+        let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(298, "Animation", "bezier_track_set_key_in_handle", 1719223284, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.bezier_track_set_key_out_handle(this: godot.Animation, track_idx: i64, key_idx: i64, out_handle: godot.Vector2, balanced_value_time_ratio: f64 = 1.0) needs { godot.Engine } {
     let out_handle_words = out_handle.raw_words()
-    let engine_args: [u64; 4] = [track_idx.to_u64(), key_idx.to_u64(), out_handle_words[0], balanced_value_time_ratio.to_bits()]
-    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(299, "Animation", "bezier_track_set_key_out_handle", 1719223284, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = key_idx.to_u64()
+    let engine_a2: u64 = out_handle_words[0]
+    let engine_a3: u64 = balanced_value_time_ratio.to_bits()
+    if godot.Classes.call_4_void(299, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, engine_a3) == 0 {
+        let engine_args: [u64; 4] = [engine_a0, engine_a1, engine_a2, engine_a3]
+        let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(299, "Animation", "bezier_track_set_key_out_handle", 1719223284, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.bezier_track_get_key_value(this: godot.Animation, track_idx: i64, key_idx: i64) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 2] = [track_idx.to_u64(), key_idx.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = key_idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(300, "Animation", "bezier_track_get_key_value", 3085491603, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_2_ret(300, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(300, "Animation", "bezier_track_get_key_value", 3085491603, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn Animation.bezier_track_get_key_in_handle(this: godot.Animation, track_idx: i64, key_idx: i64) -> godot.Vector2 needs { godot.Engine } {
-    let engine_args: [u64; 2] = [track_idx.to_u64(), key_idx.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = key_idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(301, "Animation", "bezier_track_get_key_in_handle", 3016396712, this.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    if godot.Classes.call_2_ret(301, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(301, "Animation", "bezier_track_get_key_in_handle", 3016396712, this.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    }
     godot.Vector2.from_raw_words(engine_ret)
 }
 
 pub fn Animation.bezier_track_get_key_out_handle(this: godot.Animation, track_idx: i64, key_idx: i64) -> godot.Vector2 needs { godot.Engine } {
-    let engine_args: [u64; 2] = [track_idx.to_u64(), key_idx.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = key_idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(302, "Animation", "bezier_track_get_key_out_handle", 3016396712, this.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    if godot.Classes.call_2_ret(302, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(302, "Animation", "bezier_track_get_key_out_handle", 3016396712, this.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    }
     godot.Vector2.from_raw_words(engine_ret)
 }
 
 pub fn Animation.bezier_track_interpolate(this: godot.Animation, track_idx: i64, time: f64) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 2] = [track_idx.to_u64(), time.to_bits()]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = time.to_bits()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(303, "Animation", "bezier_track_interpolate", 1900462983, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_2_ret(303, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(303, "Animation", "bezier_track_interpolate", 1900462983, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
@@ -515,169 +690,244 @@ pub fn Animation.audio_track_insert_key<C: ?Discard + godot.Handle + godot.IsRes
 }
 
 pub fn Animation.audio_track_set_key_stream<C: ?Discard + godot.Handle + godot.IsResource>(this: godot.Animation, track_idx: i64, key_idx: i64, stream: C) needs { godot.Engine } {
-    let engine_args: [u64; 3] = [track_idx.to_u64(), key_idx.to_u64(), stream.object_address()]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(305, "Animation", "audio_track_set_key_stream", 3886397084, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = key_idx.to_u64()
+    let engine_a2: u64 = stream.object_address()
+    if godot.Classes.call_3_void(305, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(305, "Animation", "audio_track_set_key_stream", 3886397084, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.audio_track_set_key_start_offset(this: godot.Animation, track_idx: i64, key_idx: i64, offset: f64) needs { godot.Engine } {
-    let engine_args: [u64; 3] = [track_idx.to_u64(), key_idx.to_u64(), offset.to_bits()]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(306, "Animation", "audio_track_set_key_start_offset", 3506521499, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = key_idx.to_u64()
+    let engine_a2: u64 = offset.to_bits()
+    if godot.Classes.call_3_void(306, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(306, "Animation", "audio_track_set_key_start_offset", 3506521499, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.audio_track_set_key_end_offset(this: godot.Animation, track_idx: i64, key_idx: i64, offset: f64) needs { godot.Engine } {
-    let engine_args: [u64; 3] = [track_idx.to_u64(), key_idx.to_u64(), offset.to_bits()]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(307, "Animation", "audio_track_set_key_end_offset", 3506521499, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = key_idx.to_u64()
+    let engine_a2: u64 = offset.to_bits()
+    if godot.Classes.call_3_void(307, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(307, "Animation", "audio_track_set_key_end_offset", 3506521499, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.audio_track_get_key_stream(this: godot.Animation, track_idx: i64, key_idx: i64) -> godot.Resource needs { godot.Engine } {
-    let engine_args: [u64; 2] = [track_idx.to_u64(), key_idx.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = key_idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(308, "Animation", "audio_track_get_key_stream", 635277205, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_2_ret(308, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(308, "Animation", "audio_track_get_key_stream", 635277205, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Resource.from_address(engine_ret[0])
 }
 
 pub fn Animation.audio_track_get_key_start_offset(this: godot.Animation, track_idx: i64, key_idx: i64) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 2] = [track_idx.to_u64(), key_idx.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = key_idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(309, "Animation", "audio_track_get_key_start_offset", 3085491603, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_2_ret(309, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(309, "Animation", "audio_track_get_key_start_offset", 3085491603, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn Animation.audio_track_get_key_end_offset(this: godot.Animation, track_idx: i64, key_idx: i64) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 2] = [track_idx.to_u64(), key_idx.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = key_idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(310, "Animation", "audio_track_get_key_end_offset", 3085491603, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_2_ret(310, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(310, "Animation", "audio_track_get_key_end_offset", 3085491603, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn Animation.audio_track_set_use_blend(this: godot.Animation, track_idx: i64, enable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [track_idx.to_u64(), if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(311, "Animation", "audio_track_set_use_blend", 300928843, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_2_void(311, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(311, "Animation", "audio_track_set_use_blend", 300928843, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.audio_track_is_use_blend(this: godot.Animation, track_idx: i64) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [track_idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = track_idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(312, "Animation", "audio_track_is_use_blend", 1116898809, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(312, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(312, "Animation", "audio_track_is_use_blend", 1116898809, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Animation.animation_track_insert_key<C: ?Discard + godot.Text>(this: godot.Animation, track_idx: i64, time: f64, animation: C) -> i64 needs { godot.Engine } {
     let animation_held = godot.Passed.text(21, animation)
     defer godot.Passed.drop(move animation_held)
-    let engine_args: [u64; 3] = [track_idx.to_u64(), time.to_bits(), animation_held.word(0)]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = time.to_bits()
+    let engine_a2: u64 = animation_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(313, "Animation", "animation_track_insert_key", 158676774, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_3_ret(313, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        godot.Classes.call(313, "Animation", "animation_track_insert_key", 158676774, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn Animation.animation_track_set_key_animation<C: ?Discard + godot.Text>(this: godot.Animation, track_idx: i64, key_idx: i64, animation: C) needs { godot.Engine } {
     let animation_held = godot.Passed.text(21, animation)
     defer godot.Passed.drop(move animation_held)
-    let engine_args: [u64; 3] = [track_idx.to_u64(), key_idx.to_u64(), animation_held.word(0)]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(314, "Animation", "animation_track_set_key_animation", 117615382, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = key_idx.to_u64()
+    let engine_a2: u64 = animation_held.word(0)
+    if godot.Classes.call_3_void(314, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(314, "Animation", "animation_track_set_key_animation", 117615382, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.animation_track_get_key_animation(this: godot.Animation, track_idx: i64, key_idx: i64) -> godot.StringName needs { godot.Engine } {
-    let engine_args: [u64; 2] = [track_idx.to_u64(), key_idx.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = key_idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(315, "Animation", "animation_track_get_key_animation", 351665558, this.parent.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    if godot.Classes.call_2_ret(315, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(315, "Animation", "animation_track_get_key_animation", 351665558, this.parent.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    }
     godot.StringName.from_raw_words(engine_ret)
 }
 
 pub fn Animation.add_marker<A: ?Discard + godot.Text>(this: godot.Animation, name: A, time: f64) needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 2] = [name_held.word(0), time.to_bits()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(316, "Animation", "add_marker", 4135858297, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = time.to_bits()
+    if godot.Classes.call_2_void(316, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(316, "Animation", "add_marker", 4135858297, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.remove_marker<A: ?Discard + godot.Text>(this: godot.Animation, name: A) needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(317, "Animation", "remove_marker", 3304788590, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    if godot.Classes.call_1_void(317, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(317, "Animation", "remove_marker", 3304788590, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.has_marker<A: ?Discard + godot.Text>(this: godot.Animation, name: A) -> bool needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(318, "Animation", "has_marker", 2619796661, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(318, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(318, "Animation", "has_marker", 2619796661, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Animation.get_marker_at_time(this: godot.Animation, time: f64) -> godot.StringName needs { godot.Engine } {
-    let engine_args: [u64; 1] = [time.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = time.to_bits()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(319, "Animation", "get_marker_at_time", 4079494655, this.parent.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    if godot.Classes.call_1_ret(319, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(319, "Animation", "get_marker_at_time", 4079494655, this.parent.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    }
     godot.StringName.from_raw_words(engine_ret)
 }
 
 pub fn Animation.get_next_marker(this: godot.Animation, time: f64) -> godot.StringName needs { godot.Engine } {
-    let engine_args: [u64; 1] = [time.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = time.to_bits()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(320, "Animation", "get_next_marker", 4079494655, this.parent.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    if godot.Classes.call_1_ret(320, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(320, "Animation", "get_next_marker", 4079494655, this.parent.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    }
     godot.StringName.from_raw_words(engine_ret)
 }
 
 pub fn Animation.get_prev_marker(this: godot.Animation, time: f64) -> godot.StringName needs { godot.Engine } {
-    let engine_args: [u64; 1] = [time.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = time.to_bits()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(321, "Animation", "get_prev_marker", 4079494655, this.parent.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    if godot.Classes.call_1_ret(321, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(321, "Animation", "get_prev_marker", 4079494655, this.parent.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    }
     godot.StringName.from_raw_words(engine_ret)
 }
 
 pub fn Animation.get_marker_time<A: ?Discard + godot.Text>(this: godot.Animation, name: A) -> f64 needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(322, "Animation", "get_marker_time", 2349060816, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_1_ret(322, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(322, "Animation", "get_marker_time", 2349060816, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn Animation.get_marker_names(this: godot.Animation) -> godot.PackedStringArray needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(323, "Animation", "get_marker_names", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    if godot.Classes.call_0_ret(323, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(323, "Animation", "get_marker_names", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn Animation.get_marker_color<A: ?Discard + godot.Text>(this: godot.Animation, name: A) -> godot.Color needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(324, "Animation", "get_marker_color", 3742943038, this.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    if godot.Classes.call_1_ret(324, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(324, "Animation", "get_marker_color", 3742943038, this.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    }
     godot.Color.from_raw_words(engine_ret)
 }
 
@@ -685,89 +935,127 @@ pub fn Animation.set_marker_color<A: ?Discard + godot.Text>(this: godot.Animatio
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
     let color_words = color.raw_words()
-    let engine_args: [u64; 3] = [name_held.word(0), color_words[0], color_words[1]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(325, "Animation", "set_marker_color", 4260178595, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = color_words[0]
+    let engine_a2: u64 = color_words[1]
+    if godot.Classes.call_1_2w_void(325, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(325, "Animation", "set_marker_color", 4260178595, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.set_length(this: godot.Animation, time_sec: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [time_sec.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(326, "Animation", "set_length", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = time_sec.to_bits()
+    if godot.Classes.call_1_void(326, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(326, "Animation", "set_length", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.get_length(this: godot.Animation) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(327, "Animation", "get_length", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(327, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(327, "Animation", "get_length", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn Animation.set_loop_mode(this: godot.Animation, loop_mode: godot.Animation.LoopMode) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [loop_mode.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(328, "Animation", "set_loop_mode", 3155355575, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = loop_mode.value.to_u64()
+    if godot.Classes.call_1_void(328, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(328, "Animation", "set_loop_mode", 3155355575, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.get_loop_mode(this: godot.Animation) -> godot.Animation.LoopMode needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(329, "Animation", "get_loop_mode", 1988889481, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(329, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(329, "Animation", "get_loop_mode", 1988889481, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Animation.LoopMode { value: engine_ret[0].to_i64() }
 }
 
 pub fn Animation.set_step(this: godot.Animation, size_sec: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [size_sec.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(330, "Animation", "set_step", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = size_sec.to_bits()
+    if godot.Classes.call_1_void(330, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(330, "Animation", "set_step", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.get_step(this: godot.Animation) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(331, "Animation", "get_step", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(331, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(331, "Animation", "get_step", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn Animation.clear(this: godot.Animation) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(332, "Animation", "clear", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(332, this.parent.parent.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(332, "Animation", "clear", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.copy_track<B: ?Discard + godot.Handle + godot.IsAnimation>(this: godot.Animation, track_idx: i64, to_animation: B) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [track_idx.to_u64(), to_animation.object_address()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(333, "Animation", "copy_track", 148001024, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = track_idx.to_u64()
+    let engine_a1: u64 = to_animation.object_address()
+    if godot.Classes.call_2_void(333, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(333, "Animation", "copy_track", 148001024, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.optimize(this: godot.Animation, allowed_velocity_err: f64 = 0.01, allowed_angular_err: f64 = 0.01, precision: i64 = 3) needs { godot.Engine } {
-    let engine_args: [u64; 3] = [allowed_velocity_err.to_bits(), allowed_angular_err.to_bits(), precision.to_u64()]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(334, "Animation", "optimize", 3303583852, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = allowed_velocity_err.to_bits()
+    let engine_a1: u64 = allowed_angular_err.to_bits()
+    let engine_a2: u64 = precision.to_u64()
+    if godot.Classes.call_3_void(334, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(334, "Animation", "optimize", 3303583852, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.compress(this: godot.Animation, page_size: i64 = 8192, fps: i64 = 120, split_tolerance: f64 = 4.0) needs { godot.Engine } {
-    let engine_args: [u64; 3] = [page_size.to_u64(), fps.to_u64(), split_tolerance.to_bits()]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(335, "Animation", "compress", 3608408117, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = page_size.to_u64()
+    let engine_a1: u64 = fps.to_u64()
+    let engine_a2: u64 = split_tolerance.to_bits()
+    if godot.Classes.call_3_void(335, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(335, "Animation", "compress", 3608408117, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Animation.is_capture_included(this: godot.Animation) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(336, "Animation", "is_capture_included", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(336, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(336, "Animation", "is_capture_included", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }

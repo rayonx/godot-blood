@@ -28,7 +28,7 @@ pub fn EditorScenePostImportPlugin.is_null(this: godot.EditorScenePostImportPlug
 pub fn EditorScenePostImportPlugin.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorScenePostImportPlugin) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn EditorScenePostImportPlugin.new() -> godot.EditorScenePostImportPlugin needs { godot.Engine } {
-    godot.EditorScenePostImportPlugin.from_address(godot.Classes.create("EditorScenePostImportPlugin"))
+    godot.EditorScenePostImportPlugin.from_address(godot.Classes.create_slot(256, "EditorScenePostImportPlugin"))
 }
 
 pub fn EditorScenePostImportPlugin.retain(this: godot.EditorScenePostImportPlugin) -> godot.EditorScenePostImportPlugin needs { godot.Engine } {
@@ -56,10 +56,13 @@ pub const EditorScenePostImportPlugin.INTERNAL_IMPORT_CATEGORY_MAX: godot.Editor
 pub fn EditorScenePostImportPlugin.get_option_value<A: ?Discard + godot.Text>(this: godot.EditorScenePostImportPlugin, name: A) -> godot.Variant needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 3] = [0, 0, 0]
-    godot.Classes.call(3903, "EditorScenePostImportPlugin", "get_option_value", 2760726917, this.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    if godot.Classes.call_1_ret(3903, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(3903, "EditorScenePostImportPlugin", "get_option_value", 2760726917, this.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    }
     godot.Variant.from_raw_words(engine_ret)
 }
 

@@ -32,7 +32,7 @@ pub fn BoxContainer.is_null(this: godot.BoxContainer) -> bool { this.pointer == 
 pub fn BoxContainer.cast<T: ?Discard + godot.EngineObject>(this: godot.BoxContainer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn BoxContainer.new() -> godot.BoxContainer needs { godot.Engine } {
-    godot.BoxContainer.from_address(godot.Classes.create("BoxContainer"))
+    godot.BoxContainer.from_address(godot.Classes.create_slot(114, "BoxContainer"))
 }
 
 pub fn BoxContainer.free(this: godot.BoxContainer) needs { godot.Engine } {
@@ -47,39 +47,52 @@ pub const BoxContainer.ALIGNMENT_CENTER: godot.BoxContainer.AlignmentMode = godo
 pub const BoxContainer.ALIGNMENT_END: godot.BoxContainer.AlignmentMode = godot.BoxContainer.AlignmentMode { value: 2 }
 
 pub fn BoxContainer.add_spacer(this: godot.BoxContainer, begin: bool) -> godot.Control needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if begin { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = if begin { 1 } else { 0 }
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1541, "BoxContainer", "add_spacer", 1326660695, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(1541, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(1541, "BoxContainer", "add_spacer", 1326660695, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Control.from_address(engine_ret[0])
 }
 
 pub fn BoxContainer.set_alignment(this: godot.BoxContainer, alignment: godot.BoxContainer.AlignmentMode) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [alignment.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1542, "BoxContainer", "set_alignment", 2456745134, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = alignment.value.to_u64()
+    if godot.Classes.call_1_void(1542, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1542, "BoxContainer", "set_alignment", 2456745134, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn BoxContainer.get_alignment(this: godot.BoxContainer) -> godot.BoxContainer.AlignmentMode needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1543, "BoxContainer", "get_alignment", 1915476527, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(1543, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1543, "BoxContainer", "get_alignment", 1915476527, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.BoxContainer.AlignmentMode { value: engine_ret[0].to_i64() }
 }
 
 pub fn BoxContainer.set_vertical(this: godot.BoxContainer, vertical: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if vertical { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1544, "BoxContainer", "set_vertical", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if vertical { 1 } else { 0 }
+    if godot.Classes.call_1_void(1544, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1544, "BoxContainer", "set_vertical", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn BoxContainer.is_vertical(this: godot.BoxContainer) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1545, "BoxContainer", "is_vertical", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(1545, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1545, "BoxContainer", "is_vertical", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }

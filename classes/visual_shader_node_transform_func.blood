@@ -29,7 +29,7 @@ pub fn VisualShaderNodeTransformFunc.is_null(this: godot.VisualShaderNodeTransfo
 pub fn VisualShaderNodeTransformFunc.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeTransformFunc) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn VisualShaderNodeTransformFunc.new() -> godot.VisualShaderNodeTransformFunc needs { godot.Engine } {
-    godot.VisualShaderNodeTransformFunc.from_address(godot.Classes.create("VisualShaderNodeTransformFunc"))
+    godot.VisualShaderNodeTransformFunc.from_address(godot.Classes.create_slot(967, "VisualShaderNodeTransformFunc"))
 }
 
 pub fn VisualShaderNodeTransformFunc.retain(this: godot.VisualShaderNodeTransformFunc) -> godot.VisualShaderNodeTransformFunc needs { godot.Engine } {
@@ -50,16 +50,21 @@ pub const VisualShaderNodeTransformFunc.FUNC_TRANSPOSE: godot.VisualShaderNodeTr
 pub const VisualShaderNodeTransformFunc.FUNC_MAX: godot.VisualShaderNodeTransformFunc.Function = godot.VisualShaderNodeTransformFunc.Function { value: 2 }
 
 pub fn VisualShaderNodeTransformFunc.set_function(this: godot.VisualShaderNodeTransformFunc, func: godot.VisualShaderNodeTransformFunc.Function) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [func.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14851, "VisualShaderNodeTransformFunc", "set_function", 2900990409, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = func.value.to_u64()
+    if godot.Classes.call_1_void(14851, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14851, "VisualShaderNodeTransformFunc", "set_function", 2900990409, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn VisualShaderNodeTransformFunc.get_function(this: godot.VisualShaderNodeTransformFunc) -> godot.VisualShaderNodeTransformFunc.Function needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14852, "VisualShaderNodeTransformFunc", "get_function", 2839926569, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(14852, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14852, "VisualShaderNodeTransformFunc", "get_function", 2839926569, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.VisualShaderNodeTransformFunc.Function { value: engine_ret[0].to_i64() }
 }

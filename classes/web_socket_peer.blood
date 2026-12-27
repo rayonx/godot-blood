@@ -24,7 +24,7 @@ pub fn WebSocketPeer.is_null(this: godot.WebSocketPeer) -> bool { this.parent.pa
 pub fn WebSocketPeer.cast<T: ?Discard + godot.EngineObject>(this: godot.WebSocketPeer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn WebSocketPeer.new() -> godot.WebSocketPeer needs { godot.Engine } {
-    godot.WebSocketPeer.from_address(godot.Classes.create("WebSocketPeer"))
+    godot.WebSocketPeer.from_address(godot.Classes.create_slot(1004, "WebSocketPeer"))
 }
 
 pub fn WebSocketPeer.retain(this: godot.WebSocketPeer) -> godot.WebSocketPeer needs { godot.Engine } {
@@ -55,18 +55,25 @@ pub fn WebSocketPeer.connect_to_url<A: ?Discard + godot.Text>(this: godot.WebSoc
     let url_held = godot.Passed.text(4, url)
     defer godot.Passed.drop(move url_held)
     let tls_client_options_address: u64 = if tls_client_options is .Some(given) { given.object_address() } else { 0 }
-    let engine_args: [u64; 2] = [url_held.word(0), tls_client_options_address]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = url_held.word(0)
+    let engine_a1: u64 = tls_client_options_address
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14984, "WebSocketPeer", "connect_to_url", 1966198364, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_2_ret(14984, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(14984, "WebSocketPeer", "connect_to_url", 1966198364, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn WebSocketPeer.accept_stream<A: ?Discard + godot.Handle + godot.IsStreamPeer>(this: godot.WebSocketPeer, stream: A) -> godot.Error needs { godot.Engine } {
-    let engine_args: [u64; 1] = [stream.object_address()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = stream.object_address()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14985, "WebSocketPeer", "accept_stream", 255125695, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(14985, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(14985, "WebSocketPeer", "accept_stream", 255125695, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
@@ -82,196 +89,258 @@ pub fn WebSocketPeer.send(this: godot.WebSocketPeer, message: godot.PackedByteAr
 pub fn WebSocketPeer.send_text<A: ?Discard + godot.Text>(this: godot.WebSocketPeer, message: A) -> godot.Error needs { godot.Engine } {
     let message_held = godot.Passed.text(4, message)
     defer godot.Passed.drop(move message_held)
-    let engine_args: [u64; 1] = [message_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = message_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14987, "WebSocketPeer", "send_text", 166001499, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(14987, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(14987, "WebSocketPeer", "send_text", 166001499, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn WebSocketPeer.was_string_packet(this: godot.WebSocketPeer) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14988, "WebSocketPeer", "was_string_packet", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(14988, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14988, "WebSocketPeer", "was_string_packet", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn WebSocketPeer.poll(this: godot.WebSocketPeer) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14989, "WebSocketPeer", "poll", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(14989, this.parent.parent.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14989, "WebSocketPeer", "poll", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn WebSocketPeer.close(this: godot.WebSocketPeer, code: i64 = 1000, reason: str = "") needs { godot.Engine } {
     let reason_held = godot.Passed.text(4, reason)
     defer godot.Passed.drop(move reason_held)
-    let engine_args: [u64; 2] = [code.to_u64(), reason_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14990, "WebSocketPeer", "close", 1047156615, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = code.to_u64()
+    let engine_a1: u64 = reason_held.word(0)
+    if godot.Classes.call_2_void(14990, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14990, "WebSocketPeer", "close", 1047156615, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn WebSocketPeer.get_connected_host(this: godot.WebSocketPeer) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14991, "WebSocketPeer", "get_connected_host", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(14991, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14991, "WebSocketPeer", "get_connected_host", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn WebSocketPeer.get_connected_port(this: godot.WebSocketPeer) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14992, "WebSocketPeer", "get_connected_port", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(14992, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14992, "WebSocketPeer", "get_connected_port", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn WebSocketPeer.get_selected_protocol(this: godot.WebSocketPeer) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14993, "WebSocketPeer", "get_selected_protocol", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(14993, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14993, "WebSocketPeer", "get_selected_protocol", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn WebSocketPeer.get_requested_url(this: godot.WebSocketPeer) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14994, "WebSocketPeer", "get_requested_url", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(14994, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14994, "WebSocketPeer", "get_requested_url", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn WebSocketPeer.set_no_delay(this: godot.WebSocketPeer, enabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14995, "WebSocketPeer", "set_no_delay", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enabled { 1 } else { 0 }
+    if godot.Classes.call_1_void(14995, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14995, "WebSocketPeer", "set_no_delay", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn WebSocketPeer.get_current_outbound_buffered_amount(this: godot.WebSocketPeer) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14996, "WebSocketPeer", "get_current_outbound_buffered_amount", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(14996, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14996, "WebSocketPeer", "get_current_outbound_buffered_amount", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn WebSocketPeer.get_ready_state(this: godot.WebSocketPeer) -> godot.WebSocketPeer.State needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14997, "WebSocketPeer", "get_ready_state", 346482985, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(14997, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14997, "WebSocketPeer", "get_ready_state", 346482985, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.WebSocketPeer.State { value: engine_ret[0].to_i64() }
 }
 
 pub fn WebSocketPeer.get_close_code(this: godot.WebSocketPeer) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14998, "WebSocketPeer", "get_close_code", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(14998, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14998, "WebSocketPeer", "get_close_code", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn WebSocketPeer.get_close_reason(this: godot.WebSocketPeer) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14999, "WebSocketPeer", "get_close_reason", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(14999, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14999, "WebSocketPeer", "get_close_reason", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn WebSocketPeer.get_supported_protocols(this: godot.WebSocketPeer) -> godot.PackedStringArray needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(15000, "WebSocketPeer", "get_supported_protocols", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    if godot.Classes.call_0_ret(15000, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15000, "WebSocketPeer", "get_supported_protocols", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn WebSocketPeer.set_supported_protocols(this: godot.WebSocketPeer, protocols: godot.PackedStringArray) needs { godot.Engine } {
     let protocols_words = protocols.raw_words()
-    let engine_args: [u64; 2] = [protocols_words[0], protocols_words[1]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15001, "WebSocketPeer", "set_supported_protocols", 4015028928, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = protocols_words[0]
+    let engine_a1: u64 = protocols_words[1]
+    if godot.Classes.call_2w_void(15001, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15001, "WebSocketPeer", "set_supported_protocols", 4015028928, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn WebSocketPeer.get_handshake_headers(this: godot.WebSocketPeer) -> godot.PackedStringArray needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(15002, "WebSocketPeer", "get_handshake_headers", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    if godot.Classes.call_0_ret(15002, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15002, "WebSocketPeer", "get_handshake_headers", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn WebSocketPeer.set_handshake_headers(this: godot.WebSocketPeer, protocols: godot.PackedStringArray) needs { godot.Engine } {
     let protocols_words = protocols.raw_words()
-    let engine_args: [u64; 2] = [protocols_words[0], protocols_words[1]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15003, "WebSocketPeer", "set_handshake_headers", 4015028928, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = protocols_words[0]
+    let engine_a1: u64 = protocols_words[1]
+    if godot.Classes.call_2w_void(15003, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15003, "WebSocketPeer", "set_handshake_headers", 4015028928, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn WebSocketPeer.get_inbound_buffer_size(this: godot.WebSocketPeer) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15004, "WebSocketPeer", "get_inbound_buffer_size", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(15004, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15004, "WebSocketPeer", "get_inbound_buffer_size", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn WebSocketPeer.set_inbound_buffer_size(this: godot.WebSocketPeer, buffer_size: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [buffer_size.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15005, "WebSocketPeer", "set_inbound_buffer_size", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = buffer_size.to_u64()
+    if godot.Classes.call_1_void(15005, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15005, "WebSocketPeer", "set_inbound_buffer_size", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn WebSocketPeer.get_outbound_buffer_size(this: godot.WebSocketPeer) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15006, "WebSocketPeer", "get_outbound_buffer_size", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(15006, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15006, "WebSocketPeer", "get_outbound_buffer_size", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn WebSocketPeer.set_outbound_buffer_size(this: godot.WebSocketPeer, buffer_size: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [buffer_size.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15007, "WebSocketPeer", "set_outbound_buffer_size", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = buffer_size.to_u64()
+    if godot.Classes.call_1_void(15007, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15007, "WebSocketPeer", "set_outbound_buffer_size", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn WebSocketPeer.set_max_queued_packets(this: godot.WebSocketPeer, buffer_size: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [buffer_size.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15008, "WebSocketPeer", "set_max_queued_packets", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = buffer_size.to_u64()
+    if godot.Classes.call_1_void(15008, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15008, "WebSocketPeer", "set_max_queued_packets", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn WebSocketPeer.get_max_queued_packets(this: godot.WebSocketPeer) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15009, "WebSocketPeer", "get_max_queued_packets", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(15009, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15009, "WebSocketPeer", "get_max_queued_packets", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn WebSocketPeer.set_heartbeat_interval(this: godot.WebSocketPeer, interval: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [interval.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15010, "WebSocketPeer", "set_heartbeat_interval", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = interval.to_bits()
+    if godot.Classes.call_1_void(15010, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15010, "WebSocketPeer", "set_heartbeat_interval", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn WebSocketPeer.get_heartbeat_interval(this: godot.WebSocketPeer) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15011, "WebSocketPeer", "get_heartbeat_interval", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(15011, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15011, "WebSocketPeer", "get_heartbeat_interval", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }

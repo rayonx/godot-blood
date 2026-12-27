@@ -31,7 +31,7 @@ pub fn VisualShaderNodeIntConstant.is_null(this: godot.VisualShaderNodeIntConsta
 pub fn VisualShaderNodeIntConstant.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeIntConstant) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn VisualShaderNodeIntConstant.new() -> godot.VisualShaderNodeIntConstant needs { godot.Engine } {
-    godot.VisualShaderNodeIntConstant.from_address(godot.Classes.create("VisualShaderNodeIntConstant"))
+    godot.VisualShaderNodeIntConstant.from_address(godot.Classes.create_slot(917, "VisualShaderNodeIntConstant"))
 }
 
 pub fn VisualShaderNodeIntConstant.retain(this: godot.VisualShaderNodeIntConstant) -> godot.VisualShaderNodeIntConstant needs { godot.Engine } {
@@ -45,16 +45,21 @@ pub fn VisualShaderNodeIntConstant.release(move this: godot.VisualShaderNodeIntC
 }
 
 pub fn VisualShaderNodeIntConstant.set_constant(this: godot.VisualShaderNodeIntConstant, constant: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [constant.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14766, "VisualShaderNodeIntConstant", "set_constant", 1286410249, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = constant.to_u64()
+    if godot.Classes.call_1_void(14766, this.parent.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14766, "VisualShaderNodeIntConstant", "set_constant", 1286410249, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn VisualShaderNodeIntConstant.get_constant(this: godot.VisualShaderNodeIntConstant) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14767, "VisualShaderNodeIntConstant", "get_constant", 3905245786, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(14767, this.parent.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14767, "VisualShaderNodeIntConstant", "get_constant", 3905245786, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }

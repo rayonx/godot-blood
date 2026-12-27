@@ -31,7 +31,7 @@ pub fn VisualShaderNodeVectorFunc.is_null(this: godot.VisualShaderNodeVectorFunc
 pub fn VisualShaderNodeVectorFunc.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeVectorFunc) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn VisualShaderNodeVectorFunc.new() -> godot.VisualShaderNodeVectorFunc needs { godot.Engine } {
-    godot.VisualShaderNodeVectorFunc.from_address(godot.Classes.create("VisualShaderNodeVectorFunc"))
+    godot.VisualShaderNodeVectorFunc.from_address(godot.Classes.create_slot(990, "VisualShaderNodeVectorFunc"))
 }
 
 pub fn VisualShaderNodeVectorFunc.retain(this: godot.VisualShaderNodeVectorFunc) -> godot.VisualShaderNodeVectorFunc needs { godot.Engine } {
@@ -83,16 +83,21 @@ pub const VisualShaderNodeVectorFunc.FUNC_ONEMINUS: godot.VisualShaderNodeVector
 pub const VisualShaderNodeVectorFunc.FUNC_MAX: godot.VisualShaderNodeVectorFunc.Function = godot.VisualShaderNodeVectorFunc.Function { value: 33 }
 
 pub fn VisualShaderNodeVectorFunc.set_function(this: godot.VisualShaderNodeVectorFunc, func: godot.VisualShaderNodeVectorFunc.Function) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [func.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14897, "VisualShaderNodeVectorFunc", "set_function", 629964457, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = func.value.to_u64()
+    if godot.Classes.call_1_void(14897, this.parent.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14897, "VisualShaderNodeVectorFunc", "set_function", 629964457, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn VisualShaderNodeVectorFunc.get_function(this: godot.VisualShaderNodeVectorFunc) -> godot.VisualShaderNodeVectorFunc.Function needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14898, "VisualShaderNodeVectorFunc", "get_function", 4047776843, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(14898, this.parent.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14898, "VisualShaderNodeVectorFunc", "get_function", 4047776843, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.VisualShaderNodeVectorFunc.Function { value: engine_ret[0].to_i64() }
 }

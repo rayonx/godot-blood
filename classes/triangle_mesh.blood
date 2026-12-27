@@ -28,7 +28,7 @@ pub fn TriangleMesh.is_null(this: godot.TriangleMesh) -> bool { this.parent.poin
 pub fn TriangleMesh.cast<T: ?Discard + godot.EngineObject>(this: godot.TriangleMesh) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn TriangleMesh.new() -> godot.TriangleMesh needs { godot.Engine } {
-    godot.TriangleMesh.from_address(godot.Classes.create("TriangleMesh"))
+    godot.TriangleMesh.from_address(godot.Classes.create_slot(852, "TriangleMesh"))
 }
 
 pub fn TriangleMesh.retain(this: godot.TriangleMesh) -> godot.TriangleMesh needs { godot.Engine } {
@@ -43,18 +43,24 @@ pub fn TriangleMesh.release(move this: godot.TriangleMesh) needs { godot.Engine 
 
 pub fn TriangleMesh.create_from_faces(this: godot.TriangleMesh, faces: godot.PackedVector3Array) -> bool needs { godot.Engine } {
     let faces_words = faces.raw_words()
-    let engine_args: [u64; 2] = [faces_words[0], faces_words[1]]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = faces_words[0]
+    let engine_a1: u64 = faces_words[1]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14232, "TriangleMesh", "create_from_faces", 2637816732, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_2w_ret(14232, this.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(14232, "TriangleMesh", "create_from_faces", 2637816732, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn TriangleMesh.get_faces(this: godot.TriangleMesh) -> godot.PackedVector3Array needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(14233, "TriangleMesh", "get_faces", 497664490, this.parent.pointer, engine_args, engine_offsets, 36, mut engine_ret)
+    if godot.Classes.call_0_ret(14233, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14233, "TriangleMesh", "get_faces", 497664490, this.parent.pointer, engine_args, engine_offsets, 36, mut engine_ret)
+    }
     godot.PackedVector3Array.from_raw_words(engine_ret)
 }
 

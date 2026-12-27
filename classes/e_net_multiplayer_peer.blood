@@ -28,7 +28,7 @@ pub fn ENetMultiplayerPeer.is_null(this: godot.ENetMultiplayerPeer) -> bool { th
 pub fn ENetMultiplayerPeer.cast<T: ?Discard + godot.EngineObject>(this: godot.ENetMultiplayerPeer) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn ENetMultiplayerPeer.new() -> godot.ENetMultiplayerPeer needs { godot.Engine } {
-    godot.ENetMultiplayerPeer.from_address(godot.Classes.create("ENetMultiplayerPeer"))
+    godot.ENetMultiplayerPeer.from_address(godot.Classes.create_slot(211, "ENetMultiplayerPeer"))
 }
 
 pub fn ENetMultiplayerPeer.retain(this: godot.ENetMultiplayerPeer) -> godot.ENetMultiplayerPeer needs { godot.Engine } {
@@ -60,42 +60,57 @@ pub fn ENetMultiplayerPeer.create_client<A: ?Discard + godot.Text>(this: godot.E
 }
 
 pub fn ENetMultiplayerPeer.create_mesh(this: godot.ENetMultiplayerPeer, unique_id: i64) -> godot.Error needs { godot.Engine } {
-    let engine_args: [u64; 1] = [unique_id.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = unique_id.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3511, "ENetMultiplayerPeer", "create_mesh", 844576869, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(3511, this.parent.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(3511, "ENetMultiplayerPeer", "create_mesh", 844576869, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn ENetMultiplayerPeer.add_mesh_peer<B: ?Discard + godot.Handle + godot.IsENetConnection>(this: godot.ENetMultiplayerPeer, peer_id: i64, host: B) -> godot.Error needs { godot.Engine } {
-    let engine_args: [u64; 2] = [peer_id.to_u64(), host.object_address()]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = peer_id.to_u64()
+    let engine_a1: u64 = host.object_address()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3512, "ENetMultiplayerPeer", "add_mesh_peer", 1293458335, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_2_ret(3512, this.parent.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(3512, "ENetMultiplayerPeer", "add_mesh_peer", 1293458335, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn ENetMultiplayerPeer.set_bind_ip<A: ?Discard + godot.Text>(this: godot.ENetMultiplayerPeer, ip: A) needs { godot.Engine } {
     let ip_held = godot.Passed.text(4, ip)
     defer godot.Passed.drop(move ip_held)
-    let engine_args: [u64; 1] = [ip_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3513, "ENetMultiplayerPeer", "set_bind_ip", 83702148, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = ip_held.word(0)
+    if godot.Classes.call_1_void(3513, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(3513, "ENetMultiplayerPeer", "set_bind_ip", 83702148, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ENetMultiplayerPeer.get_host(this: godot.ENetMultiplayerPeer) -> godot.ENetConnection needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3514, "ENetMultiplayerPeer", "get_host", 4103238886, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(3514, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3514, "ENetMultiplayerPeer", "get_host", 4103238886, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.ENetConnection.from_address(engine_ret[0])
 }
 
 pub fn ENetMultiplayerPeer.get_peer(this: godot.ENetMultiplayerPeer, id: i64) -> godot.ENetPacketPeer needs { godot.Engine } {
-    let engine_args: [u64; 1] = [id.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = id.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3515, "ENetMultiplayerPeer", "get_peer", 3793311544, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(3515, this.parent.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(3515, "ENetMultiplayerPeer", "get_peer", 3793311544, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.ENetPacketPeer.from_address(engine_ret[0])
 }

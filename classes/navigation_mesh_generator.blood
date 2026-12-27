@@ -25,17 +25,24 @@ pub fn NavigationMeshGenerator.singleton() -> godot.NavigationMeshGenerator need
 }
 
 pub fn NavigationMeshGenerator.bake<A: ?Discard + godot.Handle + godot.IsNavigationMesh, B: ?Discard + godot.Handle + godot.IsNode>(this: godot.NavigationMeshGenerator, navigation_mesh: A, root_node: B) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [navigation_mesh.object_address(), root_node.object_address()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(7314, "NavigationMeshGenerator", "bake", 1401173477, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = navigation_mesh.object_address()
+    let engine_a1: u64 = root_node.object_address()
+    if godot.Classes.call_2_void(7314, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(7314, "NavigationMeshGenerator", "bake", 1401173477, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn NavigationMeshGenerator.clear<A: ?Discard + godot.Handle + godot.IsNavigationMesh>(this: godot.NavigationMeshGenerator, navigation_mesh: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [navigation_mesh.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(7315, "NavigationMeshGenerator", "clear", 2923361153, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = navigation_mesh.object_address()
+    if godot.Classes.call_1_void(7315, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(7315, "NavigationMeshGenerator", "clear", 2923361153, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn NavigationMeshGenerator.parse_source_geometry_data<A: ?Discard + godot.Handle + godot.IsNavigationMesh, B: ?Discard + godot.Handle + godot.IsNavigationMeshSourceGeometryData3D, C: ?Discard + godot.Handle + godot.IsNode>(this: godot.NavigationMeshGenerator, navigation_mesh: A, source_geometry_data: B, root_node: C, callback: Option<view godot.Callable> = .None) needs { godot.Engine } {

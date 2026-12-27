@@ -24,7 +24,7 @@ pub fn AwaitTweener.is_null(this: godot.AwaitTweener) -> bool { this.parent.pare
 pub fn AwaitTweener.cast<T: ?Discard + godot.EngineObject>(this: godot.AwaitTweener) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn AwaitTweener.new() -> godot.AwaitTweener needs { godot.Engine } {
-    godot.AwaitTweener.from_address(godot.Classes.create("AwaitTweener"))
+    godot.AwaitTweener.from_address(godot.Classes.create_slot(103, "AwaitTweener"))
 }
 
 pub fn AwaitTweener.retain(this: godot.AwaitTweener) -> godot.AwaitTweener needs { godot.Engine } {
@@ -38,9 +38,12 @@ pub fn AwaitTweener.release(move this: godot.AwaitTweener) needs { godot.Engine 
 }
 
 pub fn AwaitTweener.set_timeout(this: godot.AwaitTweener, timeout: f64) -> godot.AwaitTweener needs { godot.Engine } {
-    let engine_args: [u64; 1] = [timeout.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = timeout.to_bits()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1265, "AwaitTweener", "set_timeout", 3123469156, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(1265, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(1265, "AwaitTweener", "set_timeout", 3123469156, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.AwaitTweener.from_address(engine_ret[0])
 }

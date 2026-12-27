@@ -32,7 +32,7 @@ pub fn PlaceholderTexture3D.is_null(this: godot.PlaceholderTexture3D) -> bool { 
 pub fn PlaceholderTexture3D.cast<T: ?Discard + godot.EngineObject>(this: godot.PlaceholderTexture3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn PlaceholderTexture3D.new() -> godot.PlaceholderTexture3D needs { godot.Engine } {
-    godot.PlaceholderTexture3D.from_address(godot.Classes.create("PlaceholderTexture3D"))
+    godot.PlaceholderTexture3D.from_address(godot.Classes.create_slot(618, "PlaceholderTexture3D"))
 }
 
 pub fn PlaceholderTexture3D.retain(this: godot.PlaceholderTexture3D) -> godot.PlaceholderTexture3D needs { godot.Engine } {
@@ -47,16 +47,22 @@ pub fn PlaceholderTexture3D.release(move this: godot.PlaceholderTexture3D) needs
 
 pub fn PlaceholderTexture3D.set_size(this: godot.PlaceholderTexture3D, size: godot.Vector3i) needs { godot.Engine } {
     let size_words = size.raw_words()
-    let engine_args: [u64; 2] = [size_words[0], size_words[1]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(9675, "PlaceholderTexture3D", "set_size", 560364750, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = size_words[0]
+    let engine_a1: u64 = size_words[1]
+    if godot.Classes.call_2w_void(9675, this.parent.parent.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(9675, "PlaceholderTexture3D", "set_size", 560364750, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn PlaceholderTexture3D.get_size(this: godot.PlaceholderTexture3D) -> godot.Vector3i needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(9676, "PlaceholderTexture3D", "get_size", 2785653706, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 10, mut engine_ret)
+    if godot.Classes.call_0_ret(9676, this.parent.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(9676, "PlaceholderTexture3D", "get_size", 2785653706, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 10, mut engine_ret)
+    }
     godot.Vector3i.from_raw_words(engine_ret)
 }

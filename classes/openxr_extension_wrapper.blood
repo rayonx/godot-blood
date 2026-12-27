@@ -27,7 +27,7 @@ pub fn OpenXRExtensionWrapper.is_null(this: godot.OpenXRExtensionWrapper) -> boo
 pub fn OpenXRExtensionWrapper.cast<T: ?Discard + godot.EngineObject>(this: godot.OpenXRExtensionWrapper) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn OpenXRExtensionWrapper.new() -> godot.OpenXRExtensionWrapper needs { godot.Engine } {
-    godot.OpenXRExtensionWrapper.from_address(godot.Classes.create("OpenXRExtensionWrapper"))
+    godot.OpenXRExtensionWrapper.from_address(godot.Classes.create_slot(507, "OpenXRExtensionWrapper"))
 }
 
 pub fn OpenXRExtensionWrapper.free(this: godot.OpenXRExtensionWrapper) needs { godot.Engine } {
@@ -35,18 +35,22 @@ pub fn OpenXRExtensionWrapper.free(this: godot.OpenXRExtensionWrapper) needs { g
 }
 
 pub fn OpenXRExtensionWrapper.get_openxr_api(this: godot.OpenXRExtensionWrapper) -> godot.OpenXRAPIExtension needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8463, "OpenXRExtensionWrapper", "get_openxr_api", 1637791613, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(8463, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8463, "OpenXRExtensionWrapper", "get_openxr_api", 1637791613, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.OpenXRAPIExtension.from_address(engine_ret[0])
 }
 
 pub fn OpenXRExtensionWrapper.register_extension_wrapper(this: godot.OpenXRExtensionWrapper) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8464, "OpenXRExtensionWrapper", "register_extension_wrapper", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(8464, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8464, "OpenXRExtensionWrapper", "register_extension_wrapper", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OpenXRExtensionWrapper.on_get_requested_extensions<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, i64) -> godot.Dictionary) needs { godot.Engine } {

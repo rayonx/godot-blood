@@ -59,18 +59,22 @@ pub const EditorExportPlatform.DEBUG_FLAG_VIEW_COLLISIONS: godot.EditorExportPla
 pub const EditorExportPlatform.DEBUG_FLAG_VIEW_NAVIGATION: godot.EditorExportPlatform.DebugFlags = godot.EditorExportPlatform.DebugFlags { value: 16 }
 
 pub fn EditorExportPlatform.get_os_name(this: godot.EditorExportPlatform) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3575, "EditorExportPlatform", "get_os_name", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(3575, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3575, "EditorExportPlatform", "get_os_name", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn EditorExportPlatform.create_preset(this: godot.EditorExportPlatform) -> godot.EditorExportPreset needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3576, "EditorExportPlatform", "create_preset", 2572397818, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(3576, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3576, "EditorExportPlatform", "create_preset", 2572397818, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.EditorExportPreset.from_address(engine_ret[0])
 }
 
@@ -133,10 +137,13 @@ pub fn EditorExportPlatform.save_zip_patch<A: ?Discard + godot.Handle + godot.Is
 }
 
 pub fn EditorExportPlatform.gen_export_flags(this: godot.EditorExportPlatform, flags: godot.EditorExportPlatform.DebugFlags) -> godot.PackedStringArray needs { godot.Engine } {
-    let engine_args: [u64; 1] = [flags.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = flags.value.to_u64()
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(3583, "EditorExportPlatform", "gen_export_flags", 2976483270, this.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    if godot.Classes.call_1_ret(3583, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(3583, "EditorExportPlatform", "gen_export_flags", 2976483270, this.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
@@ -203,10 +210,12 @@ pub fn EditorExportPlatform.export_zip_patch<A: ?Discard + godot.Handle + godot.
 }
 
 pub fn EditorExportPlatform.clear_messages(this: godot.EditorExportPlatform) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3590, "EditorExportPlatform", "clear_messages", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(3590, this.parent.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(3590, "EditorExportPlatform", "clear_messages", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn EditorExportPlatform.add_message<B: ?Discard + godot.Text, C: ?Discard + godot.Text>(this: godot.EditorExportPlatform, r#type: godot.EditorExportPlatform.ExportMessageType, category: B, message: C) needs { godot.Engine } {
@@ -214,49 +223,67 @@ pub fn EditorExportPlatform.add_message<B: ?Discard + godot.Text, C: ?Discard + 
     defer godot.Passed.drop(move category_held)
     let message_held = godot.Passed.text(4, message)
     defer godot.Passed.drop(move message_held)
-    let engine_args: [u64; 3] = [r#type.value.to_u64(), category_held.word(0), message_held.word(0)]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3591, "EditorExportPlatform", "add_message", 782767225, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = r#type.value.to_u64()
+    let engine_a1: u64 = category_held.word(0)
+    let engine_a2: u64 = message_held.word(0)
+    if godot.Classes.call_3_void(3591, this.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(3591, "EditorExportPlatform", "add_message", 782767225, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn EditorExportPlatform.get_message_count(this: godot.EditorExportPlatform) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3592, "EditorExportPlatform", "get_message_count", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(3592, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3592, "EditorExportPlatform", "get_message_count", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn EditorExportPlatform.get_message_type(this: godot.EditorExportPlatform, index: i64) -> godot.EditorExportPlatform.ExportMessageType needs { godot.Engine } {
-    let engine_args: [u64; 1] = [index.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = index.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3593, "EditorExportPlatform", "get_message_type", 2667287293, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(3593, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(3593, "EditorExportPlatform", "get_message_type", 2667287293, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.EditorExportPlatform.ExportMessageType { value: engine_ret[0].to_i64() }
 }
 
 pub fn EditorExportPlatform.get_message_category(this: godot.EditorExportPlatform, index: i64) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [index.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = index.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3594, "EditorExportPlatform", "get_message_category", 844755477, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_1_ret(3594, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(3594, "EditorExportPlatform", "get_message_category", 844755477, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn EditorExportPlatform.get_message_text(this: godot.EditorExportPlatform, index: i64) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [index.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = index.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3595, "EditorExportPlatform", "get_message_text", 844755477, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_1_ret(3595, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(3595, "EditorExportPlatform", "get_message_text", 844755477, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn EditorExportPlatform.get_worst_message_type(this: godot.EditorExportPlatform) -> godot.EditorExportPlatform.ExportMessageType needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3596, "EditorExportPlatform", "get_worst_message_type", 2580557466, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(3596, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3596, "EditorExportPlatform", "get_worst_message_type", 2580557466, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.EditorExportPlatform.ExportMessageType { value: engine_ret[0].to_i64() }
 }
 

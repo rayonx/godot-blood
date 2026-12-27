@@ -31,7 +31,7 @@ pub fn VisualShaderNodeCurveTexture.is_null(this: godot.VisualShaderNodeCurveTex
 pub fn VisualShaderNodeCurveTexture.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeCurveTexture) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn VisualShaderNodeCurveTexture.new() -> godot.VisualShaderNodeCurveTexture needs { godot.Engine } {
-    godot.VisualShaderNodeCurveTexture.from_address(godot.Classes.create("VisualShaderNodeCurveTexture"))
+    godot.VisualShaderNodeCurveTexture.from_address(godot.Classes.create_slot(898, "VisualShaderNodeCurveTexture"))
 }
 
 pub fn VisualShaderNodeCurveTexture.retain(this: godot.VisualShaderNodeCurveTexture) -> godot.VisualShaderNodeCurveTexture needs { godot.Engine } {
@@ -45,16 +45,21 @@ pub fn VisualShaderNodeCurveTexture.release(move this: godot.VisualShaderNodeCur
 }
 
 pub fn VisualShaderNodeCurveTexture.set_texture<A: ?Discard + godot.Handle + godot.IsCurveTexture>(this: godot.VisualShaderNodeCurveTexture, texture: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [texture.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14699, "VisualShaderNodeCurveTexture", "set_texture", 181872837, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = texture.object_address()
+    if godot.Classes.call_1_void(14699, this.parent.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14699, "VisualShaderNodeCurveTexture", "set_texture", 181872837, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn VisualShaderNodeCurveTexture.get_texture(this: godot.VisualShaderNodeCurveTexture) -> godot.CurveTexture needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14700, "VisualShaderNodeCurveTexture", "get_texture", 2800800579, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(14700, this.parent.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14700, "VisualShaderNodeCurveTexture", "get_texture", 2800800579, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.CurveTexture.from_address(engine_ret[0])
 }

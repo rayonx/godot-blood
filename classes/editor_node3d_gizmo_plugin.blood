@@ -31,7 +31,7 @@ pub fn EditorNode3DGizmoPlugin.is_null(this: godot.EditorNode3DGizmoPlugin) -> b
 pub fn EditorNode3DGizmoPlugin.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorNode3DGizmoPlugin) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn EditorNode3DGizmoPlugin.new() -> godot.EditorNode3DGizmoPlugin needs { godot.Engine } {
-    godot.EditorNode3DGizmoPlugin.from_address(godot.Classes.create("EditorNode3DGizmoPlugin"))
+    godot.EditorNode3DGizmoPlugin.from_address(godot.Classes.create_slot(241, "EditorNode3DGizmoPlugin"))
 }
 
 pub fn EditorNode3DGizmoPlugin.retain(this: godot.EditorNode3DGizmoPlugin) -> godot.EditorNode3DGizmoPlugin needs { godot.Engine } {
@@ -68,29 +68,42 @@ pub fn EditorNode3DGizmoPlugin.create_handle_material<A: ?Discard + godot.Text>(
     let name_held = godot.Passed.text(4, name)
     defer godot.Passed.drop(move name_held)
     let texture_address: u64 = if texture is .Some(given) { given.object_address() } else { 0 }
-    let engine_args: [u64; 3] = [name_held.word(0), if billboard { 1 } else { 0 }, texture_address]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3788, "EditorNode3DGizmoPlugin", "create_handle_material", 2486475223, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = if billboard { 1 } else { 0 }
+    let engine_a2: u64 = texture_address
+    if godot.Classes.call_3_void(3788, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(3788, "EditorNode3DGizmoPlugin", "create_handle_material", 2486475223, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn EditorNode3DGizmoPlugin.add_material<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsStandardMaterial3D>(this: godot.EditorNode3DGizmoPlugin, name: A, material: B) needs { godot.Engine } {
     let name_held = godot.Passed.text(4, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 2] = [name_held.word(0), material.object_address()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3789, "EditorNode3DGizmoPlugin", "add_material", 1374068695, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = material.object_address()
+    if godot.Classes.call_2_void(3789, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(3789, "EditorNode3DGizmoPlugin", "add_material", 1374068695, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn EditorNode3DGizmoPlugin.get_material<A: ?Discard + godot.Text>(this: godot.EditorNode3DGizmoPlugin, name: A, gizmo: Option<view godot.EditorNode3DGizmo> = .None) -> godot.StandardMaterial3D needs { godot.Engine } {
     let name_held = godot.Passed.text(4, name)
     defer godot.Passed.drop(move name_held)
     let gizmo_address: u64 = if gizmo is .Some(given) { given.object_address() } else { 0 }
-    let engine_args: [u64; 2] = [name_held.word(0), gizmo_address]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = gizmo_address
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3790, "EditorNode3DGizmoPlugin", "get_material", 974464017, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_2_ret(3790, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(3790, "EditorNode3DGizmoPlugin", "get_material", 974464017, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.StandardMaterial3D.from_address(engine_ret[0])
 }
 

@@ -29,7 +29,7 @@ pub fn VisualShaderNodeClamp.is_null(this: godot.VisualShaderNodeClamp) -> bool 
 pub fn VisualShaderNodeClamp.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeClamp) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn VisualShaderNodeClamp.new() -> godot.VisualShaderNodeClamp needs { godot.Engine } {
-    godot.VisualShaderNodeClamp.from_address(godot.Classes.create("VisualShaderNodeClamp"))
+    godot.VisualShaderNodeClamp.from_address(godot.Classes.create_slot(888, "VisualShaderNodeClamp"))
 }
 
 pub fn VisualShaderNodeClamp.retain(this: godot.VisualShaderNodeClamp) -> godot.VisualShaderNodeClamp needs { godot.Engine } {
@@ -54,16 +54,21 @@ pub const VisualShaderNodeClamp.OP_TYPE_VECTOR_4D: godot.VisualShaderNodeClamp.O
 pub const VisualShaderNodeClamp.OP_TYPE_MAX: godot.VisualShaderNodeClamp.OpType = godot.VisualShaderNodeClamp.OpType { value: 6 }
 
 pub fn VisualShaderNodeClamp.set_op_type(this: godot.VisualShaderNodeClamp, op_type: godot.VisualShaderNodeClamp.OpType) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [op_type.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14673, "VisualShaderNodeClamp", "set_op_type", 405010749, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = op_type.value.to_u64()
+    if godot.Classes.call_1_void(14673, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14673, "VisualShaderNodeClamp", "set_op_type", 405010749, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn VisualShaderNodeClamp.get_op_type(this: godot.VisualShaderNodeClamp) -> godot.VisualShaderNodeClamp.OpType needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14674, "VisualShaderNodeClamp", "get_op_type", 233276050, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(14674, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14674, "VisualShaderNodeClamp", "get_op_type", 233276050, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.VisualShaderNodeClamp.OpType { value: engine_ret[0].to_i64() }
 }

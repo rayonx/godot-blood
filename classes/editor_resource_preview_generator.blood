@@ -28,7 +28,7 @@ pub fn EditorResourcePreviewGenerator.is_null(this: godot.EditorResourcePreviewG
 pub fn EditorResourcePreviewGenerator.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorResourcePreviewGenerator) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn EditorResourcePreviewGenerator.new() -> godot.EditorResourcePreviewGenerator needs { godot.Engine } {
-    godot.EditorResourcePreviewGenerator.from_address(godot.Classes.create("EditorResourcePreviewGenerator"))
+    godot.EditorResourcePreviewGenerator.from_address(godot.Classes.create_slot(248, "EditorResourcePreviewGenerator"))
 }
 
 pub fn EditorResourcePreviewGenerator.retain(this: godot.EditorResourcePreviewGenerator) -> godot.EditorResourcePreviewGenerator needs { godot.Engine } {
@@ -43,10 +43,13 @@ pub fn EditorResourcePreviewGenerator.release(move this: godot.EditorResourcePre
 
 pub fn EditorResourcePreviewGenerator.request_draw_and_wait(this: godot.EditorResourcePreviewGenerator, viewport: godot.RID) needs { godot.Engine } {
     let viewport_words = viewport.raw_words()
-    let engine_args: [u64; 1] = [viewport_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3898, "EditorResourcePreviewGenerator", "request_draw_and_wait", 145472570, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = viewport_words[0]
+    if godot.Classes.call_1_void(3898, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(3898, "EditorResourcePreviewGenerator", "request_draw_and_wait", 145472570, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn EditorResourcePreviewGenerator.on_handles<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> bool) needs { godot.Engine } {

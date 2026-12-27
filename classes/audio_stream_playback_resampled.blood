@@ -24,7 +24,7 @@ pub fn AudioStreamPlaybackResampled.is_null(this: godot.AudioStreamPlaybackResam
 pub fn AudioStreamPlaybackResampled.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioStreamPlaybackResampled) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn AudioStreamPlaybackResampled.new() -> godot.AudioStreamPlaybackResampled needs { godot.Engine } {
-    godot.AudioStreamPlaybackResampled.from_address(godot.Classes.create("AudioStreamPlaybackResampled"))
+    godot.AudioStreamPlaybackResampled.from_address(godot.Classes.create_slot(93, "AudioStreamPlaybackResampled"))
 }
 
 pub fn AudioStreamPlaybackResampled.retain(this: godot.AudioStreamPlaybackResampled) -> godot.AudioStreamPlaybackResampled needs { godot.Engine } {
@@ -38,10 +38,12 @@ pub fn AudioStreamPlaybackResampled.release(move this: godot.AudioStreamPlayback
 }
 
 pub fn AudioStreamPlaybackResampled.begin_resample(this: godot.AudioStreamPlaybackResampled) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1097, "AudioStreamPlaybackResampled", "begin_resample", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(1097, this.parent.parent.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1097, "AudioStreamPlaybackResampled", "begin_resample", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AudioStreamPlaybackResampled.on_get_stream_sampling_rate<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> f64) needs { godot.Engine } {

@@ -35,7 +35,7 @@ pub fn InputEventPanGesture.is_null(this: godot.InputEventPanGesture) -> bool { 
 pub fn InputEventPanGesture.cast<T: ?Discard + godot.EngineObject>(this: godot.InputEventPanGesture) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn InputEventPanGesture.new() -> godot.InputEventPanGesture needs { godot.Engine } {
-    godot.InputEventPanGesture.from_address(godot.Classes.create("InputEventPanGesture"))
+    godot.InputEventPanGesture.from_address(godot.Classes.create_slot(379, "InputEventPanGesture"))
 }
 
 pub fn InputEventPanGesture.retain(this: godot.InputEventPanGesture) -> godot.InputEventPanGesture needs { godot.Engine } {
@@ -50,16 +50,21 @@ pub fn InputEventPanGesture.release(move this: godot.InputEventPanGesture) needs
 
 pub fn InputEventPanGesture.set_delta(this: godot.InputEventPanGesture, delta: godot.Vector2) needs { godot.Engine } {
     let delta_words = delta.raw_words()
-    let engine_args: [u64; 1] = [delta_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5902, "InputEventPanGesture", "set_delta", 743155724, this.parent.parent.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = delta_words[0]
+    if godot.Classes.call_1_void(5902, this.parent.parent.parent.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5902, "InputEventPanGesture", "set_delta", 743155724, this.parent.parent.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn InputEventPanGesture.get_delta(this: godot.InputEventPanGesture) -> godot.Vector2 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5903, "InputEventPanGesture", "get_delta", 3341600327, this.parent.parent.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    if godot.Classes.call_0_ret(5903, this.parent.parent.parent.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(5903, "InputEventPanGesture", "get_delta", 3341600327, this.parent.parent.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    }
     godot.Vector2.from_raw_words(engine_ret)
 }

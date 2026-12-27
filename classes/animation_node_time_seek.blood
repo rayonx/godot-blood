@@ -29,7 +29,7 @@ pub fn AnimationNodeTimeSeek.is_null(this: godot.AnimationNodeTimeSeek) -> bool 
 pub fn AnimationNodeTimeSeek.cast<T: ?Discard + godot.EngineObject>(this: godot.AnimationNodeTimeSeek) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn AnimationNodeTimeSeek.new() -> godot.AnimationNodeTimeSeek needs { godot.Engine } {
-    godot.AnimationNodeTimeSeek.from_address(godot.Classes.create("AnimationNodeTimeSeek"))
+    godot.AnimationNodeTimeSeek.from_address(godot.Classes.create_slot(33, "AnimationNodeTimeSeek"))
 }
 
 pub fn AnimationNodeTimeSeek.retain(this: godot.AnimationNodeTimeSeek) -> godot.AnimationNodeTimeSeek needs { godot.Engine } {
@@ -43,16 +43,21 @@ pub fn AnimationNodeTimeSeek.release(move this: godot.AnimationNodeTimeSeek) nee
 }
 
 pub fn AnimationNodeTimeSeek.set_explicit_elapse(this: godot.AnimationNodeTimeSeek, enable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(573, "AnimationNodeTimeSeek", "set_explicit_elapse", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_1_void(573, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(573, "AnimationNodeTimeSeek", "set_explicit_elapse", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationNodeTimeSeek.is_explicit_elapse(this: godot.AnimationNodeTimeSeek) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(574, "AnimationNodeTimeSeek", "is_explicit_elapse", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(574, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(574, "AnimationNodeTimeSeek", "is_explicit_elapse", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }

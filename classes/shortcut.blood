@@ -31,7 +31,7 @@ pub fn Shortcut.is_null(this: godot.Shortcut) -> bool { this.parent.parent.point
 pub fn Shortcut.cast<T: ?Discard + godot.EngineObject>(this: godot.Shortcut) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn Shortcut.new() -> godot.Shortcut needs { godot.Engine } {
-    godot.Shortcut.from_address(godot.Classes.create("Shortcut"))
+    godot.Shortcut.from_address(godot.Classes.create_slot(742, "Shortcut"))
 }
 
 pub fn Shortcut.retain(this: godot.Shortcut) -> godot.Shortcut needs { godot.Engine } {
@@ -46,10 +46,13 @@ pub fn Shortcut.release(move this: godot.Shortcut) needs { godot.Engine } {
 
 pub fn Shortcut.set_events(this: godot.Shortcut, events: godot.Array) needs { godot.Engine } {
     let events_words = events.raw_words()
-    let engine_args: [u64; 1] = [events_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11772, "Shortcut", "set_events", 381264803, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = events_words[0]
+    if godot.Classes.call_1_void(11772, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(11772, "Shortcut", "set_events", 381264803, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Shortcut.get_events(this: godot.Shortcut) -> godot.Array needs { godot.Engine } {
@@ -61,25 +64,32 @@ pub fn Shortcut.get_events(this: godot.Shortcut) -> godot.Array needs { godot.En
 }
 
 pub fn Shortcut.has_valid_event(this: godot.Shortcut) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11774, "Shortcut", "has_valid_event", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(11774, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(11774, "Shortcut", "has_valid_event", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Shortcut.matches_event<A: ?Discard + godot.Handle + godot.IsInputEvent>(this: godot.Shortcut, event: A) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [event.object_address()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = event.object_address()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11775, "Shortcut", "matches_event", 3738334489, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(11775, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(11775, "Shortcut", "matches_event", 3738334489, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Shortcut.get_as_text(this: godot.Shortcut) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11776, "Shortcut", "get_as_text", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(11776, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(11776, "Shortcut", "get_as_text", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }

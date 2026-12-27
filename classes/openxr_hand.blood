@@ -27,7 +27,7 @@ pub fn OpenXRHand.is_null(this: godot.OpenXRHand) -> bool { this.pointer == 0 }
 pub fn OpenXRHand.cast<T: ?Discard + godot.EngineObject>(this: godot.OpenXRHand) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn OpenXRHand.new() -> godot.OpenXRHand needs { godot.Engine } {
-    godot.OpenXRHand.from_address(godot.Classes.create("OpenXRHand"))
+    godot.OpenXRHand.from_address(godot.Classes.create_slot(512, "OpenXRHand"))
 }
 
 pub fn OpenXRHand.free(this: godot.OpenXRHand) needs { godot.Engine } {
@@ -63,78 +63,103 @@ pub const OpenXRHand.BONE_UPDATE_ROTATION_ONLY: godot.OpenXRHand.BoneUpdate = go
 pub const OpenXRHand.BONE_UPDATE_MAX: godot.OpenXRHand.BoneUpdate = godot.OpenXRHand.BoneUpdate { value: 2 }
 
 pub fn OpenXRHand.set_hand(this: godot.OpenXRHand, hand: godot.OpenXRHand.Hands) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [hand.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8479, "OpenXRHand", "set_hand", 1849328560, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = hand.value.to_u64()
+    if godot.Classes.call_1_void(8479, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8479, "OpenXRHand", "set_hand", 1849328560, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OpenXRHand.get_hand(this: godot.OpenXRHand) -> godot.OpenXRHand.Hands needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8480, "OpenXRHand", "get_hand", 2850644561, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8480, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8480, "OpenXRHand", "get_hand", 2850644561, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.OpenXRHand.Hands { value: engine_ret[0].to_i64() }
 }
 
 pub fn OpenXRHand.set_hand_skeleton<A: ?Discard + godot.Text>(this: godot.OpenXRHand, hand_skeleton: A) needs { godot.Engine } {
     let hand_skeleton_held = godot.Passed.text(22, hand_skeleton)
     defer godot.Passed.drop(move hand_skeleton_held)
-    let engine_args: [u64; 1] = [hand_skeleton_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8481, "OpenXRHand", "set_hand_skeleton", 1348162250, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = hand_skeleton_held.word(0)
+    if godot.Classes.call_1_void(8481, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8481, "OpenXRHand", "set_hand_skeleton", 1348162250, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OpenXRHand.get_hand_skeleton(this: godot.OpenXRHand) -> godot.NodePath needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8482, "OpenXRHand", "get_hand_skeleton", 4075236667, this.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    if godot.Classes.call_0_ret(8482, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8482, "OpenXRHand", "get_hand_skeleton", 4075236667, this.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    }
     godot.NodePath.from_raw_words(engine_ret)
 }
 
 pub fn OpenXRHand.set_motion_range(this: godot.OpenXRHand, motion_range: godot.OpenXRHand.MotionRange) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [motion_range.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8483, "OpenXRHand", "set_motion_range", 3326516003, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = motion_range.value.to_u64()
+    if godot.Classes.call_1_void(8483, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8483, "OpenXRHand", "set_motion_range", 3326516003, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OpenXRHand.get_motion_range(this: godot.OpenXRHand) -> godot.OpenXRHand.MotionRange needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8484, "OpenXRHand", "get_motion_range", 2191822314, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8484, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8484, "OpenXRHand", "get_motion_range", 2191822314, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.OpenXRHand.MotionRange { value: engine_ret[0].to_i64() }
 }
 
 pub fn OpenXRHand.set_skeleton_rig(this: godot.OpenXRHand, skeleton_rig: godot.OpenXRHand.SkeletonRig) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [skeleton_rig.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8485, "OpenXRHand", "set_skeleton_rig", 1528072213, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = skeleton_rig.value.to_u64()
+    if godot.Classes.call_1_void(8485, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8485, "OpenXRHand", "set_skeleton_rig", 1528072213, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OpenXRHand.get_skeleton_rig(this: godot.OpenXRHand) -> godot.OpenXRHand.SkeletonRig needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8486, "OpenXRHand", "get_skeleton_rig", 968409338, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8486, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8486, "OpenXRHand", "get_skeleton_rig", 968409338, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.OpenXRHand.SkeletonRig { value: engine_ret[0].to_i64() }
 }
 
 pub fn OpenXRHand.set_bone_update(this: godot.OpenXRHand, bone_update: godot.OpenXRHand.BoneUpdate) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [bone_update.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8487, "OpenXRHand", "set_bone_update", 3144625444, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = bone_update.value.to_u64()
+    if godot.Classes.call_1_void(8487, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8487, "OpenXRHand", "set_bone_update", 3144625444, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OpenXRHand.get_bone_update(this: godot.OpenXRHand) -> godot.OpenXRHand.BoneUpdate needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8488, "OpenXRHand", "get_bone_update", 1310695248, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8488, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8488, "OpenXRHand", "get_bone_update", 1310695248, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.OpenXRHand.BoneUpdate { value: engine_ret[0].to_i64() }
 }

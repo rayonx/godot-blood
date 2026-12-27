@@ -31,7 +31,7 @@ pub fn AnimationNode.is_null(this: godot.AnimationNode) -> bool { this.parent.pa
 pub fn AnimationNode.cast<T: ?Discard + godot.EngineObject>(this: godot.AnimationNode) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn AnimationNode.new() -> godot.AnimationNode needs { godot.Engine } {
-    godot.AnimationNode.from_address(godot.Classes.create("AnimationNode"))
+    godot.AnimationNode.from_address(godot.Classes.create_slot(15, "AnimationNode"))
 }
 
 pub fn AnimationNode.retain(this: godot.AnimationNode) -> godot.AnimationNode needs { godot.Engine } {
@@ -55,103 +55,137 @@ pub const AnimationNode.FILTER_BLEND: godot.AnimationNode.FilterAction = godot.A
 pub fn AnimationNode.add_input<A: ?Discard + godot.Text>(this: godot.AnimationNode, name: A) -> bool needs { godot.Engine } {
     let name_held = godot.Passed.text(4, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(384, "AnimationNode", "add_input", 2323990056, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(384, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(384, "AnimationNode", "add_input", 2323990056, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn AnimationNode.remove_input(this: godot.AnimationNode, index: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [index.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(385, "AnimationNode", "remove_input", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = index.to_u64()
+    if godot.Classes.call_1_void(385, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(385, "AnimationNode", "remove_input", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationNode.set_input_name<B: ?Discard + godot.Text>(this: godot.AnimationNode, input: i64, name: B) -> bool needs { godot.Engine } {
     let name_held = godot.Passed.text(4, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 2] = [input.to_u64(), name_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = input.to_u64()
+    let engine_a1: u64 = name_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(386, "AnimationNode", "set_input_name", 215573526, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_2_ret(386, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(386, "AnimationNode", "set_input_name", 215573526, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn AnimationNode.get_input_name(this: godot.AnimationNode, input: i64) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [input.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = input.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(387, "AnimationNode", "get_input_name", 844755477, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_1_ret(387, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(387, "AnimationNode", "get_input_name", 844755477, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn AnimationNode.get_input_count(this: godot.AnimationNode) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(388, "AnimationNode", "get_input_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(388, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(388, "AnimationNode", "get_input_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn AnimationNode.find_input<A: ?Discard + godot.Text>(this: godot.AnimationNode, name: A) -> i64 needs { godot.Engine } {
     let name_held = godot.Passed.text(4, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(389, "AnimationNode", "find_input", 1321353865, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(389, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(389, "AnimationNode", "find_input", 1321353865, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn AnimationNode.set_filter_path<A: ?Discard + godot.Text>(this: godot.AnimationNode, path: A, enable: bool) needs { godot.Engine } {
     let path_held = godot.Passed.text(22, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 2] = [path_held.word(0), if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(390, "AnimationNode", "set_filter_path", 3868023870, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = path_held.word(0)
+    let engine_a1: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_2_void(390, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(390, "AnimationNode", "set_filter_path", 3868023870, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationNode.is_path_filtered<A: ?Discard + godot.Text>(this: godot.AnimationNode, path: A) -> bool needs { godot.Engine } {
     let path_held = godot.Passed.text(22, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 1] = [path_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = path_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(391, "AnimationNode", "is_path_filtered", 861721659, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(391, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(391, "AnimationNode", "is_path_filtered", 861721659, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn AnimationNode.set_filter_enabled(this: godot.AnimationNode, enable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(392, "AnimationNode", "set_filter_enabled", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_1_void(392, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(392, "AnimationNode", "set_filter_enabled", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationNode.is_filter_enabled(this: godot.AnimationNode) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(393, "AnimationNode", "is_filter_enabled", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(393, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(393, "AnimationNode", "is_filter_enabled", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn AnimationNode.get_processing_animation_tree_instance_id(this: godot.AnimationNode) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(394, "AnimationNode", "get_processing_animation_tree_instance_id", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(394, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(394, "AnimationNode", "get_processing_animation_tree_instance_id", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn AnimationNode.is_process_testing(this: godot.AnimationNode) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(395, "AnimationNode", "is_process_testing", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(395, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(395, "AnimationNode", "is_process_testing", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
@@ -196,10 +230,13 @@ pub fn AnimationNode.set_parameter<A: ?Discard + godot.Text, B: ?Discard + godot
 pub fn AnimationNode.get_parameter<A: ?Discard + godot.Text>(this: godot.AnimationNode, name: A) -> godot.Variant needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 3] = [0, 0, 0]
-    godot.Classes.call(400, "AnimationNode", "get_parameter", 2760726917, this.parent.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    if godot.Classes.call_1_ret(400, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(400, "AnimationNode", "get_parameter", 2760726917, this.parent.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    }
     godot.Variant.from_raw_words(engine_ret)
 }
 

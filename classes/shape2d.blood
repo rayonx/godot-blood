@@ -41,17 +41,22 @@ pub fn Shape2D.release(move this: godot.Shape2D) needs { godot.Engine } {
 }
 
 pub fn Shape2D.set_custom_solver_bias(this: godot.Shape2D, bias: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [bias.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11684, "Shape2D", "set_custom_solver_bias", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = bias.to_bits()
+    if godot.Classes.call_1_void(11684, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(11684, "Shape2D", "set_custom_solver_bias", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Shape2D.get_custom_solver_bias(this: godot.Shape2D) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11685, "Shape2D", "get_custom_solver_bias", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(11685, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(11685, "Shape2D", "get_custom_solver_bias", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
@@ -102,16 +107,23 @@ pub fn Shape2D.collide_with_motion_and_get_contacts<C: ?Discard + godot.Handle +
 pub fn Shape2D.draw(this: godot.Shape2D, canvas_item: godot.RID, color: godot.Color) needs { godot.Engine } {
     let canvas_item_words = canvas_item.raw_words()
     let color_words = color.raw_words()
-    let engine_args: [u64; 3] = [canvas_item_words[0], color_words[0], color_words[1]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11690, "Shape2D", "draw", 2948539648, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = canvas_item_words[0]
+    let engine_a1: u64 = color_words[0]
+    let engine_a2: u64 = color_words[1]
+    if godot.Classes.call_1_2w_void(11690, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(11690, "Shape2D", "draw", 2948539648, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Shape2D.get_rect(this: godot.Shape2D) -> godot.Rect2 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(11691, "Shape2D", "get_rect", 1639390495, this.parent.parent.pointer, engine_args, engine_offsets, 7, mut engine_ret)
+    if godot.Classes.call_0_ret(11691, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(11691, "Shape2D", "get_rect", 1639390495, this.parent.parent.pointer, engine_args, engine_offsets, 7, mut engine_ret)
+    }
     godot.Rect2.from_raw_words(engine_ret)
 }

@@ -37,16 +37,21 @@ pub fn CSGPrimitive3D.free(this: godot.CSGPrimitive3D) needs { godot.Engine } {
 }
 
 pub fn CSGPrimitive3D.set_flip_faces(this: godot.CSGPrimitive3D, flip_faces: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if flip_faces { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1809, "CSGPrimitive3D", "set_flip_faces", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if flip_faces { 1 } else { 0 }
+    if godot.Classes.call_1_void(1809, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1809, "CSGPrimitive3D", "set_flip_faces", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CSGPrimitive3D.get_flip_faces(this: godot.CSGPrimitive3D) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1810, "CSGPrimitive3D", "get_flip_faces", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(1810, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1810, "CSGPrimitive3D", "get_flip_faces", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }

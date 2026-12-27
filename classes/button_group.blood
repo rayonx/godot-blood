@@ -31,7 +31,7 @@ pub fn ButtonGroup.is_null(this: godot.ButtonGroup) -> bool { this.parent.parent
 pub fn ButtonGroup.cast<T: ?Discard + godot.EngineObject>(this: godot.ButtonGroup) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn ButtonGroup.new() -> godot.ButtonGroup needs { godot.Engine } {
-    godot.ButtonGroup.from_address(godot.Classes.create("ButtonGroup"))
+    godot.ButtonGroup.from_address(godot.Classes.create_slot(119, "ButtonGroup"))
 }
 
 pub fn ButtonGroup.retain(this: godot.ButtonGroup) -> godot.ButtonGroup needs { godot.Engine } {
@@ -45,10 +45,12 @@ pub fn ButtonGroup.release(move this: godot.ButtonGroup) needs { godot.Engine } 
 }
 
 pub fn ButtonGroup.get_pressed_button(this: godot.ButtonGroup) -> godot.BaseButton needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1584, "ButtonGroup", "get_pressed_button", 3886434893, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(1584, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1584, "ButtonGroup", "get_pressed_button", 3886434893, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.BaseButton.from_address(engine_ret[0])
 }
 
@@ -61,16 +63,21 @@ pub fn ButtonGroup.get_buttons(this: godot.ButtonGroup) -> godot.Array needs { g
 }
 
 pub fn ButtonGroup.set_allow_unpress(this: godot.ButtonGroup, enabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1586, "ButtonGroup", "set_allow_unpress", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enabled { 1 } else { 0 }
+    if godot.Classes.call_1_void(1586, this.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1586, "ButtonGroup", "set_allow_unpress", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ButtonGroup.is_allow_unpress(this: godot.ButtonGroup) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1587, "ButtonGroup", "is_allow_unpress", 2240911060, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(1587, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1587, "ButtonGroup", "is_allow_unpress", 2240911060, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }

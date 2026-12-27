@@ -43,16 +43,23 @@ pub fn ImageTextureLayered.release(move this: godot.ImageTextureLayered) needs {
 
 pub fn ImageTextureLayered.create_from_images(this: godot.ImageTextureLayered, images: godot.Array) -> godot.Error needs { godot.Engine } {
     let images_words = images.raw_words()
-    let engine_args: [u64; 1] = [images_words[0]]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = images_words[0]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5668, "ImageTextureLayered", "create_from_images", 2785773503, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(5668, this.parent.parent.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(5668, "ImageTextureLayered", "create_from_images", 2785773503, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn ImageTextureLayered.update_layer<A: ?Discard + godot.Handle + godot.IsImage>(this: godot.ImageTextureLayered, image: A, r#layer: i64) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [image.object_address(), r#layer.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5669, "ImageTextureLayered", "update_layer", 3331733361, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = image.object_address()
+    let engine_a1: u64 = r#layer.to_u64()
+    if godot.Classes.call_2_void(5669, this.parent.parent.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5669, "ImageTextureLayered", "update_layer", 3331733361, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }

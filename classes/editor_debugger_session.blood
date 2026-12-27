@@ -37,10 +37,14 @@ pub fn EditorDebuggerSession.send_message<A: ?Discard + godot.Text>(this: godot.
     let data_held = godot.Passed.empty(28)
     defer godot.Passed.drop(move data_held)
     let data_words: [u64; 1] = if data is .Some(given) { given.raw_words() } else { [data_held.word(0)] }
-    let engine_args: [u64; 2] = [message_held.word(0), data_words[0]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3540, "EditorDebuggerSession", "send_message", 85656714, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = message_held.word(0)
+    let engine_a1: u64 = data_words[0]
+    if godot.Classes.call_2_void(3540, this.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(3540, "EditorDebuggerSession", "send_message", 85656714, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn EditorDebuggerSession.toggle_profiler<A: ?Discard + godot.Text>(this: godot.EditorDebuggerSession, profiler: A, enable: bool, data: Option<view godot.Array> = .None) needs { godot.Engine } {
@@ -49,55 +53,77 @@ pub fn EditorDebuggerSession.toggle_profiler<A: ?Discard + godot.Text>(this: god
     let data_held = godot.Passed.empty(28)
     defer godot.Passed.drop(move data_held)
     let data_words: [u64; 1] = if data is .Some(given) { given.raw_words() } else { [data_held.word(0)] }
-    let engine_args: [u64; 3] = [profiler_held.word(0), if enable { 1 } else { 0 }, data_words[0]]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3541, "EditorDebuggerSession", "toggle_profiler", 1198443697, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = profiler_held.word(0)
+    let engine_a1: u64 = if enable { 1 } else { 0 }
+    let engine_a2: u64 = data_words[0]
+    if godot.Classes.call_3_void(3541, this.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(3541, "EditorDebuggerSession", "toggle_profiler", 1198443697, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn EditorDebuggerSession.is_breaked(this: godot.EditorDebuggerSession) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3542, "EditorDebuggerSession", "is_breaked", 2240911060, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(3542, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3542, "EditorDebuggerSession", "is_breaked", 2240911060, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn EditorDebuggerSession.is_debuggable(this: godot.EditorDebuggerSession) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3543, "EditorDebuggerSession", "is_debuggable", 2240911060, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(3543, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3543, "EditorDebuggerSession", "is_debuggable", 2240911060, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn EditorDebuggerSession.is_active(this: godot.EditorDebuggerSession) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3544, "EditorDebuggerSession", "is_active", 2240911060, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(3544, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(3544, "EditorDebuggerSession", "is_active", 2240911060, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn EditorDebuggerSession.add_session_tab<A: ?Discard + godot.Handle + godot.IsControl>(this: godot.EditorDebuggerSession, control: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [control.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3545, "EditorDebuggerSession", "add_session_tab", 1496901182, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = control.object_address()
+    if godot.Classes.call_1_void(3545, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(3545, "EditorDebuggerSession", "add_session_tab", 1496901182, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn EditorDebuggerSession.remove_session_tab<A: ?Discard + godot.Handle + godot.IsControl>(this: godot.EditorDebuggerSession, control: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [control.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3546, "EditorDebuggerSession", "remove_session_tab", 1496901182, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = control.object_address()
+    if godot.Classes.call_1_void(3546, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(3546, "EditorDebuggerSession", "remove_session_tab", 1496901182, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn EditorDebuggerSession.set_breakpoint<A: ?Discard + godot.Text>(this: godot.EditorDebuggerSession, path: A, line: i64, enabled: bool) needs { godot.Engine } {
     let path_held = godot.Passed.text(4, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 3] = [path_held.word(0), line.to_u64(), if enabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3547, "EditorDebuggerSession", "set_breakpoint", 4108344793, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = path_held.word(0)
+    let engine_a1: u64 = line.to_u64()
+    let engine_a2: u64 = if enabled { 1 } else { 0 }
+    if godot.Classes.call_3_void(3547, this.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(3547, "EditorDebuggerSession", "set_breakpoint", 4108344793, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }

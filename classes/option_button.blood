@@ -35,7 +35,7 @@ pub fn OptionButton.is_null(this: godot.OptionButton) -> bool { this.pointer == 
 pub fn OptionButton.cast<T: ?Discard + godot.EngineObject>(this: godot.OptionButton) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn OptionButton.new() -> godot.OptionButton needs { godot.Engine } {
-    godot.OptionButton.from_address(godot.Classes.create("OptionButton"))
+    godot.OptionButton.from_address(godot.Classes.create_slot(556, "OptionButton"))
 }
 
 pub fn OptionButton.free(this: godot.OptionButton) needs { godot.Engine } {
@@ -45,49 +45,74 @@ pub fn OptionButton.free(this: godot.OptionButton) needs { godot.Engine } {
 pub fn OptionButton.add_item<A: ?Discard + godot.Text>(this: godot.OptionButton, label: A, id: i64 = -1) needs { godot.Engine } {
     let label_held = godot.Passed.text(4, label)
     defer godot.Passed.drop(move label_held)
-    let engine_args: [u64; 2] = [label_held.word(0), id.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8703, "OptionButton", "add_item", 2697778442, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = label_held.word(0)
+    let engine_a1: u64 = id.to_u64()
+    if godot.Classes.call_2_void(8703, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8703, "OptionButton", "add_item", 2697778442, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OptionButton.add_icon_item<A: ?Discard + godot.Handle + godot.IsTexture2D, B: ?Discard + godot.Text>(this: godot.OptionButton, texture: A, label: B, id: i64 = -1) needs { godot.Engine } {
     let label_held = godot.Passed.text(4, label)
     defer godot.Passed.drop(move label_held)
-    let engine_args: [u64; 3] = [texture.object_address(), label_held.word(0), id.to_u64()]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8704, "OptionButton", "add_icon_item", 3781678508, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = texture.object_address()
+    let engine_a1: u64 = label_held.word(0)
+    let engine_a2: u64 = id.to_u64()
+    if godot.Classes.call_3_void(8704, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8704, "OptionButton", "add_icon_item", 3781678508, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OptionButton.set_item_text<B: ?Discard + godot.Text>(this: godot.OptionButton, idx: i64, text: B) needs { godot.Engine } {
     let text_held = godot.Passed.text(4, text)
     defer godot.Passed.drop(move text_held)
-    let engine_args: [u64; 2] = [idx.to_u64(), text_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8705, "OptionButton", "set_item_text", 501894301, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    let engine_a1: u64 = text_held.word(0)
+    if godot.Classes.call_2_void(8705, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8705, "OptionButton", "set_item_text", 501894301, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OptionButton.set_item_icon<B: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.OptionButton, idx: i64, texture: B) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [idx.to_u64(), texture.object_address()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8706, "OptionButton", "set_item_icon", 666127730, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    let engine_a1: u64 = texture.object_address()
+    if godot.Classes.call_2_void(8706, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8706, "OptionButton", "set_item_icon", 666127730, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OptionButton.set_item_disabled(this: godot.OptionButton, idx: i64, disabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [idx.to_u64(), if disabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8707, "OptionButton", "set_item_disabled", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    let engine_a1: u64 = if disabled { 1 } else { 0 }
+    if godot.Classes.call_2_void(8707, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8707, "OptionButton", "set_item_disabled", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OptionButton.set_item_id(this: godot.OptionButton, idx: i64, id: i64) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [idx.to_u64(), id.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8708, "OptionButton", "set_item_id", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    let engine_a1: u64 = id.to_u64()
+    if godot.Classes.call_2_void(8708, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8708, "OptionButton", "set_item_id", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OptionButton.set_item_metadata<B: ?Discard + godot.Argument>(this: godot.OptionButton, idx: i64, metadata: B) needs { godot.Engine } {
@@ -102,284 +127,383 @@ pub fn OptionButton.set_item_metadata<B: ?Discard + godot.Argument>(this: godot.
 pub fn OptionButton.set_item_tooltip<B: ?Discard + godot.Text>(this: godot.OptionButton, idx: i64, tooltip: B) needs { godot.Engine } {
     let tooltip_held = godot.Passed.text(4, tooltip)
     defer godot.Passed.drop(move tooltip_held)
-    let engine_args: [u64; 2] = [idx.to_u64(), tooltip_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8710, "OptionButton", "set_item_tooltip", 501894301, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    let engine_a1: u64 = tooltip_held.word(0)
+    if godot.Classes.call_2_void(8710, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8710, "OptionButton", "set_item_tooltip", 501894301, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OptionButton.set_item_auto_translate_mode(this: godot.OptionButton, idx: i64, mode: godot.Node.AutoTranslateMode) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [idx.to_u64(), mode.value.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8711, "OptionButton", "set_item_auto_translate_mode", 287402019, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    let engine_a1: u64 = mode.value.to_u64()
+    if godot.Classes.call_2_void(8711, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8711, "OptionButton", "set_item_auto_translate_mode", 287402019, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OptionButton.set_search_bar_enabled(this: godot.OptionButton, enabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8712, "OptionButton", "set_search_bar_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enabled { 1 } else { 0 }
+    if godot.Classes.call_1_void(8712, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8712, "OptionButton", "set_search_bar_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OptionButton.set_search_bar_min_item_count(this: godot.OptionButton, count: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [count.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8713, "OptionButton", "set_search_bar_min_item_count", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = count.to_u64()
+    if godot.Classes.call_1_void(8713, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8713, "OptionButton", "set_search_bar_min_item_count", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OptionButton.get_search_bar_min_item_count(this: godot.OptionButton) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8714, "OptionButton", "get_search_bar_min_item_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8714, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8714, "OptionButton", "get_search_bar_min_item_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn OptionButton.set_search_bar_fuzzy_search_enabled(this: godot.OptionButton, enabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8715, "OptionButton", "set_search_bar_fuzzy_search_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enabled { 1 } else { 0 }
+    if godot.Classes.call_1_void(8715, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8715, "OptionButton", "set_search_bar_fuzzy_search_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OptionButton.is_search_bar_fuzzy_search_enabled(this: godot.OptionButton) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8716, "OptionButton", "is_search_bar_fuzzy_search_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(8716, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8716, "OptionButton", "is_search_bar_fuzzy_search_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OptionButton.set_search_bar_fuzzy_search_max_misses(this: godot.OptionButton, max_misses: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [max_misses.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8717, "OptionButton", "set_search_bar_fuzzy_search_max_misses", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = max_misses.to_u64()
+    if godot.Classes.call_1_void(8717, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8717, "OptionButton", "set_search_bar_fuzzy_search_max_misses", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OptionButton.get_search_bar_fuzzy_search_max_misses(this: godot.OptionButton) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8718, "OptionButton", "get_search_bar_fuzzy_search_max_misses", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8718, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8718, "OptionButton", "get_search_bar_fuzzy_search_max_misses", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn OptionButton.get_item_text(this: godot.OptionButton, idx: i64) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8719, "OptionButton", "get_item_text", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_1_ret(8719, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8719, "OptionButton", "get_item_text", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn OptionButton.get_item_icon(this: godot.OptionButton, idx: i64) -> godot.Texture2D needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8720, "OptionButton", "get_item_icon", 3536238170, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(8720, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8720, "OptionButton", "get_item_icon", 3536238170, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Texture2D.from_address(engine_ret[0])
 }
 
 pub fn OptionButton.get_item_id(this: godot.OptionButton, idx: i64) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8721, "OptionButton", "get_item_id", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(8721, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8721, "OptionButton", "get_item_id", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn OptionButton.get_item_index(this: godot.OptionButton, id: i64) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [id.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = id.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8722, "OptionButton", "get_item_index", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(8722, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8722, "OptionButton", "get_item_index", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn OptionButton.get_item_metadata(this: godot.OptionButton, idx: i64) -> godot.Variant needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 3] = [0, 0, 0]
-    godot.Classes.call(8723, "OptionButton", "get_item_metadata", 4227898402, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    if godot.Classes.call_1_ret(8723, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8723, "OptionButton", "get_item_metadata", 4227898402, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    }
     godot.Variant.from_raw_words(engine_ret)
 }
 
 pub fn OptionButton.get_item_tooltip(this: godot.OptionButton, idx: i64) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8724, "OptionButton", "get_item_tooltip", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_1_ret(8724, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8724, "OptionButton", "get_item_tooltip", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn OptionButton.get_item_auto_translate_mode(this: godot.OptionButton, idx: i64) -> godot.Node.AutoTranslateMode needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8725, "OptionButton", "get_item_auto_translate_mode", 906302372, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(8725, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8725, "OptionButton", "get_item_auto_translate_mode", 906302372, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Node.AutoTranslateMode { value: engine_ret[0].to_i64() }
 }
 
 pub fn OptionButton.is_item_disabled(this: godot.OptionButton, idx: i64) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8726, "OptionButton", "is_item_disabled", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(8726, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8726, "OptionButton", "is_item_disabled", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OptionButton.is_item_separator(this: godot.OptionButton, idx: i64) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = idx.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8727, "OptionButton", "is_item_separator", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(8727, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8727, "OptionButton", "is_item_separator", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OptionButton.is_search_bar_enabled(this: godot.OptionButton) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8728, "OptionButton", "is_search_bar_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(8728, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8728, "OptionButton", "is_search_bar_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OptionButton.add_separator(this: godot.OptionButton, text: str = "") needs { godot.Engine } {
     let text_held = godot.Passed.text(4, text)
     defer godot.Passed.drop(move text_held)
-    let engine_args: [u64; 1] = [text_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8729, "OptionButton", "add_separator", 3005725572, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = text_held.word(0)
+    if godot.Classes.call_1_void(8729, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8729, "OptionButton", "add_separator", 3005725572, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OptionButton.clear(this: godot.OptionButton) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8730, "OptionButton", "clear", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(8730, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8730, "OptionButton", "clear", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OptionButton.select(this: godot.OptionButton, idx: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8731, "OptionButton", "select", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    if godot.Classes.call_1_void(8731, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8731, "OptionButton", "select", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OptionButton.get_selected(this: godot.OptionButton) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8732, "OptionButton", "get_selected", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8732, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8732, "OptionButton", "get_selected", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn OptionButton.get_selected_id(this: godot.OptionButton) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8733, "OptionButton", "get_selected_id", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8733, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8733, "OptionButton", "get_selected_id", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn OptionButton.get_selected_metadata(this: godot.OptionButton) -> godot.Variant needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 3] = [0, 0, 0]
-    godot.Classes.call(8734, "OptionButton", "get_selected_metadata", 1214101251, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    if godot.Classes.call_0_ret(8734, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8734, "OptionButton", "get_selected_metadata", 1214101251, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    }
     godot.Variant.from_raw_words(engine_ret)
 }
 
 pub fn OptionButton.remove_item(this: godot.OptionButton, idx: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [idx.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8735, "OptionButton", "remove_item", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = idx.to_u64()
+    if godot.Classes.call_1_void(8735, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8735, "OptionButton", "remove_item", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OptionButton.get_popup(this: godot.OptionButton) -> godot.PopupMenu needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8736, "OptionButton", "get_popup", 229722558, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(8736, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8736, "OptionButton", "get_popup", 229722558, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.PopupMenu.from_address(engine_ret[0])
 }
 
 pub fn OptionButton.show_popup(this: godot.OptionButton) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8737, "OptionButton", "show_popup", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(8737, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8737, "OptionButton", "show_popup", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OptionButton.set_item_count(this: godot.OptionButton, count: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [count.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8738, "OptionButton", "set_item_count", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = count.to_u64()
+    if godot.Classes.call_1_void(8738, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8738, "OptionButton", "set_item_count", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OptionButton.get_item_count(this: godot.OptionButton) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8739, "OptionButton", "get_item_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8739, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8739, "OptionButton", "get_item_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn OptionButton.has_selectable_items(this: godot.OptionButton) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8740, "OptionButton", "has_selectable_items", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(8740, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8740, "OptionButton", "has_selectable_items", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OptionButton.get_selectable_item(this: godot.OptionButton, from_last: bool = false) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if from_last { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = if from_last { 1 } else { 0 }
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8741, "OptionButton", "get_selectable_item", 894402480, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(8741, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8741, "OptionButton", "get_selectable_item", 894402480, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn OptionButton.set_fit_to_longest_item(this: godot.OptionButton, fit: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if fit { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8742, "OptionButton", "set_fit_to_longest_item", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if fit { 1 } else { 0 }
+    if godot.Classes.call_1_void(8742, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8742, "OptionButton", "set_fit_to_longest_item", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OptionButton.is_fit_to_longest_item(this: godot.OptionButton) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8743, "OptionButton", "is_fit_to_longest_item", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(8743, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8743, "OptionButton", "is_fit_to_longest_item", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OptionButton.set_allow_reselect(this: godot.OptionButton, allow: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if allow { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8744, "OptionButton", "set_allow_reselect", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if allow { 1 } else { 0 }
+    if godot.Classes.call_1_void(8744, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8744, "OptionButton", "set_allow_reselect", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OptionButton.get_allow_reselect(this: godot.OptionButton) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8745, "OptionButton", "get_allow_reselect", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(8745, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8745, "OptionButton", "get_allow_reselect", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OptionButton.set_disable_shortcuts(this: godot.OptionButton, disabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if disabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8746, "OptionButton", "set_disable_shortcuts", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if disabled { 1 } else { 0 }
+    if godot.Classes.call_1_void(8746, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8746, "OptionButton", "set_disable_shortcuts", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }

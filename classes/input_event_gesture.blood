@@ -44,16 +44,21 @@ pub fn InputEventGesture.release(move this: godot.InputEventGesture) needs { god
 
 pub fn InputEventGesture.set_position(this: godot.InputEventGesture, position: godot.Vector2) needs { godot.Engine } {
     let position_words = position.raw_words()
-    let engine_args: [u64; 1] = [position_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5826, "InputEventGesture", "set_position", 743155724, this.parent.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = position_words[0]
+    if godot.Classes.call_1_void(5826, this.parent.parent.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5826, "InputEventGesture", "set_position", 743155724, this.parent.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn InputEventGesture.get_position(this: godot.InputEventGesture) -> godot.Vector2 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5827, "InputEventGesture", "get_position", 3341600327, this.parent.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    if godot.Classes.call_0_ret(5827, this.parent.parent.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(5827, "InputEventGesture", "get_position", 3341600327, this.parent.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    }
     godot.Vector2.from_raw_words(engine_ret)
 }

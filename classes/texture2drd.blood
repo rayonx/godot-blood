@@ -32,7 +32,7 @@ pub fn Texture2DRD.is_null(this: godot.Texture2DRD) -> bool { this.parent.parent
 pub fn Texture2DRD.cast<T: ?Discard + godot.EngineObject>(this: godot.Texture2DRD) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn Texture2DRD.new() -> godot.Texture2DRD needs { godot.Engine } {
-    godot.Texture2DRD.from_address(godot.Classes.create("Texture2DRD"))
+    godot.Texture2DRD.from_address(godot.Classes.create_slot(822, "Texture2DRD"))
 }
 
 pub fn Texture2DRD.retain(this: godot.Texture2DRD) -> godot.Texture2DRD needs { godot.Engine } {
@@ -47,16 +47,21 @@ pub fn Texture2DRD.release(move this: godot.Texture2DRD) needs { godot.Engine } 
 
 pub fn Texture2DRD.set_texture_rd_rid(this: godot.Texture2DRD, texture_rd_rid: godot.RID) needs { godot.Engine } {
     let texture_rd_rid_words = texture_rd_rid.raw_words()
-    let engine_args: [u64; 1] = [texture_rd_rid_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13400, "Texture2DRD", "set_texture_rd_rid", 2722037293, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = texture_rd_rid_words[0]
+    if godot.Classes.call_1_void(13400, this.parent.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13400, "Texture2DRD", "set_texture_rd_rid", 2722037293, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Texture2DRD.get_texture_rd_rid(this: godot.Texture2DRD) -> godot.RID needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13401, "Texture2DRD", "get_texture_rd_rid", 2944877500, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    if godot.Classes.call_0_ret(13401, this.parent.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(13401, "Texture2DRD", "get_texture_rd_rid", 2944877500, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    }
     godot.RID.from_raw_words(engine_ret)
 }

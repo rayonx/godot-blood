@@ -51,20 +51,27 @@ pub const AnimationMixer.ANIMATION_CALLBACK_MODE_DISCRETE_FORCE_CONTINUOUS: godo
 pub fn AnimationMixer.add_animation_library<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsAnimationLibrary>(this: godot.AnimationMixer, name: A, library: B) -> godot.Error needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 2] = [name_held.word(0), library.object_address()]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = library.object_address()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(344, "AnimationMixer", "add_animation_library", 618909818, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_2_ret(344, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(344, "AnimationMixer", "add_animation_library", 618909818, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn AnimationMixer.remove_animation_library<A: ?Discard + godot.Text>(this: godot.AnimationMixer, name: A) needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(345, "AnimationMixer", "remove_animation_library", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    if godot.Classes.call_1_void(345, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(345, "AnimationMixer", "remove_animation_library", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationMixer.rename_animation_library<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.AnimationMixer, name: A, newname: B) needs { godot.Engine } {
@@ -72,29 +79,39 @@ pub fn AnimationMixer.rename_animation_library<A: ?Discard + godot.Text, B: ?Dis
     defer godot.Passed.drop(move name_held)
     let newname_held = godot.Passed.text(21, newname)
     defer godot.Passed.drop(move newname_held)
-    let engine_args: [u64; 2] = [name_held.word(0), newname_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(346, "AnimationMixer", "rename_animation_library", 3740211285, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = newname_held.word(0)
+    if godot.Classes.call_2_void(346, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(346, "AnimationMixer", "rename_animation_library", 3740211285, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationMixer.has_animation_library<A: ?Discard + godot.Text>(this: godot.AnimationMixer, name: A) -> bool needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(347, "AnimationMixer", "has_animation_library", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(347, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(347, "AnimationMixer", "has_animation_library", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn AnimationMixer.get_animation_library<A: ?Discard + godot.Text>(this: godot.AnimationMixer, name: A) -> godot.AnimationLibrary needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(348, "AnimationMixer", "get_animation_library", 147342321, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(348, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(348, "AnimationMixer", "get_animation_library", 147342321, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.AnimationLibrary.from_address(engine_ret[0])
 }
 
@@ -109,269 +126,356 @@ pub fn AnimationMixer.get_animation_library_list(this: godot.AnimationMixer) -> 
 pub fn AnimationMixer.has_animation<A: ?Discard + godot.Text>(this: godot.AnimationMixer, name: A) -> bool needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(350, "AnimationMixer", "has_animation", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(350, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(350, "AnimationMixer", "has_animation", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn AnimationMixer.get_animation<A: ?Discard + godot.Text>(this: godot.AnimationMixer, name: A) -> godot.Animation needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(351, "AnimationMixer", "get_animation", 2933122410, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(351, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(351, "AnimationMixer", "get_animation", 2933122410, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Animation.from_address(engine_ret[0])
 }
 
 pub fn AnimationMixer.get_animation_list(this: godot.AnimationMixer) -> godot.PackedStringArray needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(352, "AnimationMixer", "get_animation_list", 1139954409, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    if godot.Classes.call_0_ret(352, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(352, "AnimationMixer", "get_animation_list", 1139954409, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn AnimationMixer.set_active(this: godot.AnimationMixer, active: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if active { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(353, "AnimationMixer", "set_active", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if active { 1 } else { 0 }
+    if godot.Classes.call_1_void(353, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(353, "AnimationMixer", "set_active", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationMixer.is_active(this: godot.AnimationMixer) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(354, "AnimationMixer", "is_active", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(354, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(354, "AnimationMixer", "is_active", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn AnimationMixer.set_deterministic(this: godot.AnimationMixer, deterministic: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if deterministic { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(355, "AnimationMixer", "set_deterministic", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if deterministic { 1 } else { 0 }
+    if godot.Classes.call_1_void(355, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(355, "AnimationMixer", "set_deterministic", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationMixer.is_deterministic(this: godot.AnimationMixer) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(356, "AnimationMixer", "is_deterministic", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(356, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(356, "AnimationMixer", "is_deterministic", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn AnimationMixer.set_root_node<A: ?Discard + godot.Text>(this: godot.AnimationMixer, path: A) needs { godot.Engine } {
     let path_held = godot.Passed.text(22, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 1] = [path_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(357, "AnimationMixer", "set_root_node", 1348162250, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = path_held.word(0)
+    if godot.Classes.call_1_void(357, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(357, "AnimationMixer", "set_root_node", 1348162250, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationMixer.get_root_node(this: godot.AnimationMixer) -> godot.NodePath needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(358, "AnimationMixer", "get_root_node", 4075236667, this.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    if godot.Classes.call_0_ret(358, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(358, "AnimationMixer", "get_root_node", 4075236667, this.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    }
     godot.NodePath.from_raw_words(engine_ret)
 }
 
 pub fn AnimationMixer.set_callback_mode_process(this: godot.AnimationMixer, mode: godot.AnimationMixer.AnimationCallbackModeProcess) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [mode.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(359, "AnimationMixer", "set_callback_mode_process", 2153733086, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = mode.value.to_u64()
+    if godot.Classes.call_1_void(359, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(359, "AnimationMixer", "set_callback_mode_process", 2153733086, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationMixer.get_callback_mode_process(this: godot.AnimationMixer) -> godot.AnimationMixer.AnimationCallbackModeProcess needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(360, "AnimationMixer", "get_callback_mode_process", 1394468472, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(360, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(360, "AnimationMixer", "get_callback_mode_process", 1394468472, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.AnimationMixer.AnimationCallbackModeProcess { value: engine_ret[0].to_i64() }
 }
 
 pub fn AnimationMixer.set_callback_mode_method(this: godot.AnimationMixer, mode: godot.AnimationMixer.AnimationCallbackModeMethod) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [mode.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(361, "AnimationMixer", "set_callback_mode_method", 742218271, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = mode.value.to_u64()
+    if godot.Classes.call_1_void(361, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(361, "AnimationMixer", "set_callback_mode_method", 742218271, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationMixer.get_callback_mode_method(this: godot.AnimationMixer) -> godot.AnimationMixer.AnimationCallbackModeMethod needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(362, "AnimationMixer", "get_callback_mode_method", 489449656, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(362, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(362, "AnimationMixer", "get_callback_mode_method", 489449656, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.AnimationMixer.AnimationCallbackModeMethod { value: engine_ret[0].to_i64() }
 }
 
 pub fn AnimationMixer.set_callback_mode_discrete(this: godot.AnimationMixer, mode: godot.AnimationMixer.AnimationCallbackModeDiscrete) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [mode.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(363, "AnimationMixer", "set_callback_mode_discrete", 1998944670, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = mode.value.to_u64()
+    if godot.Classes.call_1_void(363, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(363, "AnimationMixer", "set_callback_mode_discrete", 1998944670, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationMixer.get_callback_mode_discrete(this: godot.AnimationMixer) -> godot.AnimationMixer.AnimationCallbackModeDiscrete needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(364, "AnimationMixer", "get_callback_mode_discrete", 3493168860, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(364, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(364, "AnimationMixer", "get_callback_mode_discrete", 3493168860, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.AnimationMixer.AnimationCallbackModeDiscrete { value: engine_ret[0].to_i64() }
 }
 
 pub fn AnimationMixer.set_audio_max_polyphony(this: godot.AnimationMixer, max_polyphony: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [max_polyphony.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(365, "AnimationMixer", "set_audio_max_polyphony", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = max_polyphony.to_u64()
+    if godot.Classes.call_1_void(365, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(365, "AnimationMixer", "set_audio_max_polyphony", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationMixer.get_audio_max_polyphony(this: godot.AnimationMixer) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(366, "AnimationMixer", "get_audio_max_polyphony", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(366, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(366, "AnimationMixer", "get_audio_max_polyphony", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn AnimationMixer.set_root_motion_track<A: ?Discard + godot.Text>(this: godot.AnimationMixer, path: A) needs { godot.Engine } {
     let path_held = godot.Passed.text(22, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 1] = [path_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(367, "AnimationMixer", "set_root_motion_track", 1348162250, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = path_held.word(0)
+    if godot.Classes.call_1_void(367, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(367, "AnimationMixer", "set_root_motion_track", 1348162250, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationMixer.get_root_motion_track(this: godot.AnimationMixer) -> godot.NodePath needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(368, "AnimationMixer", "get_root_motion_track", 4075236667, this.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    if godot.Classes.call_0_ret(368, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(368, "AnimationMixer", "get_root_motion_track", 4075236667, this.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    }
     godot.NodePath.from_raw_words(engine_ret)
 }
 
 pub fn AnimationMixer.set_root_motion_local(this: godot.AnimationMixer, enabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(369, "AnimationMixer", "set_root_motion_local", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enabled { 1 } else { 0 }
+    if godot.Classes.call_1_void(369, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(369, "AnimationMixer", "set_root_motion_local", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationMixer.is_root_motion_local(this: godot.AnimationMixer) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(370, "AnimationMixer", "is_root_motion_local", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(370, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(370, "AnimationMixer", "is_root_motion_local", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn AnimationMixer.get_root_motion_position(this: godot.AnimationMixer) -> godot.Vector3 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(371, "AnimationMixer", "get_root_motion_position", 3360562783, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    if godot.Classes.call_0_ret(371, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(371, "AnimationMixer", "get_root_motion_position", 3360562783, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    }
     godot.Vector3.from_raw_words(engine_ret)
 }
 
 pub fn AnimationMixer.get_root_motion_rotation(this: godot.AnimationMixer) -> godot.Quaternion needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(372, "AnimationMixer", "get_root_motion_rotation", 1222331677, this.pointer, engine_args, engine_offsets, 15, mut engine_ret)
+    if godot.Classes.call_0_ret(372, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(372, "AnimationMixer", "get_root_motion_rotation", 1222331677, this.pointer, engine_args, engine_offsets, 15, mut engine_ret)
+    }
     godot.Quaternion.from_raw_words(engine_ret)
 }
 
 pub fn AnimationMixer.get_root_motion_scale(this: godot.AnimationMixer) -> godot.Vector3 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(373, "AnimationMixer", "get_root_motion_scale", 3360562783, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    if godot.Classes.call_0_ret(373, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(373, "AnimationMixer", "get_root_motion_scale", 3360562783, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    }
     godot.Vector3.from_raw_words(engine_ret)
 }
 
 pub fn AnimationMixer.get_root_motion_position_accumulator(this: godot.AnimationMixer) -> godot.Vector3 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(374, "AnimationMixer", "get_root_motion_position_accumulator", 3360562783, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    if godot.Classes.call_0_ret(374, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(374, "AnimationMixer", "get_root_motion_position_accumulator", 3360562783, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    }
     godot.Vector3.from_raw_words(engine_ret)
 }
 
 pub fn AnimationMixer.get_root_motion_rotation_accumulator(this: godot.AnimationMixer) -> godot.Quaternion needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(375, "AnimationMixer", "get_root_motion_rotation_accumulator", 1222331677, this.pointer, engine_args, engine_offsets, 15, mut engine_ret)
+    if godot.Classes.call_0_ret(375, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(375, "AnimationMixer", "get_root_motion_rotation_accumulator", 1222331677, this.pointer, engine_args, engine_offsets, 15, mut engine_ret)
+    }
     godot.Quaternion.from_raw_words(engine_ret)
 }
 
 pub fn AnimationMixer.get_root_motion_scale_accumulator(this: godot.AnimationMixer) -> godot.Vector3 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(376, "AnimationMixer", "get_root_motion_scale_accumulator", 3360562783, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    if godot.Classes.call_0_ret(376, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(376, "AnimationMixer", "get_root_motion_scale_accumulator", 3360562783, this.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+    }
     godot.Vector3.from_raw_words(engine_ret)
 }
 
 pub fn AnimationMixer.clear_caches(this: godot.AnimationMixer) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(377, "AnimationMixer", "clear_caches", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(377, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(377, "AnimationMixer", "clear_caches", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationMixer.advance(this: godot.AnimationMixer, delta: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [delta.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(378, "AnimationMixer", "advance", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = delta.to_bits()
+    if godot.Classes.call_1_void(378, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(378, "AnimationMixer", "advance", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationMixer.capture<A: ?Discard + godot.Text>(this: godot.AnimationMixer, name: A, duration: f64, trans_type: godot.Tween.TransitionType = godot.Tween.TRANS_LINEAR, ease_type: godot.Tween.EaseType = godot.Tween.EASE_IN) needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 4] = [name_held.word(0), duration.to_bits(), trans_type.value.to_u64(), ease_type.value.to_u64()]
-    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(379, "AnimationMixer", "capture", 1333632127, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = duration.to_bits()
+    let engine_a2: u64 = trans_type.value.to_u64()
+    let engine_a3: u64 = ease_type.value.to_u64()
+    if godot.Classes.call_4_void(379, this.pointer, engine_a0, engine_a1, engine_a2, engine_a3) == 0 {
+        let engine_args: [u64; 4] = [engine_a0, engine_a1, engine_a2, engine_a3]
+        let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(379, "AnimationMixer", "capture", 1333632127, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationMixer.set_reset_on_save_enabled(this: godot.AnimationMixer, enabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(380, "AnimationMixer", "set_reset_on_save_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enabled { 1 } else { 0 }
+    if godot.Classes.call_1_void(380, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(380, "AnimationMixer", "set_reset_on_save_enabled", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationMixer.is_reset_on_save_enabled(this: godot.AnimationMixer) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(381, "AnimationMixer", "is_reset_on_save_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(381, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(381, "AnimationMixer", "is_reset_on_save_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn AnimationMixer.find_animation<A: ?Discard + godot.Handle + godot.IsAnimation>(this: godot.AnimationMixer, animation: A) -> godot.StringName needs { godot.Engine } {
-    let engine_args: [u64; 1] = [animation.object_address()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = animation.object_address()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(382, "AnimationMixer", "find_animation", 1559484580, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    if godot.Classes.call_1_ret(382, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(382, "AnimationMixer", "find_animation", 1559484580, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    }
     godot.StringName.from_raw_words(engine_ret)
 }
 
 pub fn AnimationMixer.find_animation_library<A: ?Discard + godot.Handle + godot.IsAnimation>(this: godot.AnimationMixer, animation: A) -> godot.StringName needs { godot.Engine } {
-    let engine_args: [u64; 1] = [animation.object_address()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = animation.object_address()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(383, "AnimationMixer", "find_animation_library", 1559484580, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    if godot.Classes.call_1_ret(383, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(383, "AnimationMixer", "find_animation_library", 1559484580, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    }
     godot.StringName.from_raw_words(engine_ret)
 }
 

@@ -4,6 +4,7 @@ pub struct BenchBlood {}
 
 const BENCH: std.hot.BoxKey<BenchBlood> = godot.key<BenchBlood>()
 
+@overflow(wrap)
 priv fn position(i: i64, frame: i64) -> godot.Vector2 {
     godot.Vector2 {
         x: ((i * 31 + frame * 17) % 1920).to_f32()
@@ -11,10 +12,12 @@ priv fn position(i: i64, frame: i64) -> godot.Vector2 {
     }
 }
 
+@overflow(wrap)
 priv fn fold(acc: i64, p: godot.Vector2) -> i64 {
     (acc * 31 + p.x.to_i64() * 1080 + p.y.to_i64()) % 2147483647
 }
 
+@overflow(wrap)
 fn BenchBlood.nearest(mut bench: BenchBlood, ticks: i64) -> i64 {
     let n: u64 = 1000
     let x = Vec.filled<i64>(n, 0)
@@ -52,6 +55,7 @@ fn BenchBlood.nearest(mut bench: BenchBlood, ticks: i64) -> i64 {
     acc
 }
 
+@overflow(wrap)
 fn BenchBlood.nodes(mut bench: BenchBlood, parent: godot.Object, count: i64, frames: i64) -> i64 needs { godot.Engine } {
     let .Some(root) = parent.cast<godot.Node>() else { return 0 }
     let children = Vec.with_capacity<godot.Node2D>(count.to_u64())
@@ -72,6 +76,7 @@ fn BenchBlood.nodes(mut bench: BenchBlood, parent: godot.Object, count: i64, fra
     acc
 }
 
+@overflow(wrap)
 fn BenchBlood.bulk(mut bench: BenchBlood, count: i64, frames: i64) -> i64 needs { godot.Engine } {
     let polygon = godot.Polygon2D.new()
     let points = Vec.filled<godot.Vector2>(count.to_u64(), godot.Vector2 { x: 0.0, y: 0.0 })

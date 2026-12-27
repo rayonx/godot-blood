@@ -34,7 +34,7 @@ pub fn ScriptCreateDialog.is_null(this: godot.ScriptCreateDialog) -> bool { this
 pub fn ScriptCreateDialog.cast<T: ?Discard + godot.EngineObject>(this: godot.ScriptCreateDialog) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn ScriptCreateDialog.new() -> godot.ScriptCreateDialog needs { godot.Engine } {
-    godot.ScriptCreateDialog.from_address(godot.Classes.create("ScriptCreateDialog"))
+    godot.ScriptCreateDialog.from_address(godot.Classes.create_slot(720, "ScriptCreateDialog"))
 }
 
 pub fn ScriptCreateDialog.free(this: godot.ScriptCreateDialog) needs { godot.Engine } {
@@ -46,8 +46,14 @@ pub fn ScriptCreateDialog.config<A: ?Discard + godot.Text, B: ?Discard + godot.T
     defer godot.Passed.drop(move inherits_held)
     let path_held = godot.Passed.text(4, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 4] = [inherits_held.word(0), path_held.word(0), if built_in_enabled { 1 } else { 0 }, if load_enabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 4] = [0, 1, 2, 3]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11605, "ScriptCreateDialog", "config", 869314288, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = inherits_held.word(0)
+    let engine_a1: u64 = path_held.word(0)
+    let engine_a2: u64 = if built_in_enabled { 1 } else { 0 }
+    let engine_a3: u64 = if load_enabled { 1 } else { 0 }
+    if godot.Classes.call_4_void(11605, this.pointer, engine_a0, engine_a1, engine_a2, engine_a3) == 0 {
+        let engine_args: [u64; 4] = [engine_a0, engine_a1, engine_a2, engine_a3]
+        let engine_offsets: [u32; 4] = [0, 1, 2, 3]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(11605, "ScriptCreateDialog", "config", 869314288, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }

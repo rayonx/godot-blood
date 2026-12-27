@@ -32,16 +32,21 @@ pub fn SceneTreeTimer.release(move this: godot.SceneTreeTimer) needs { godot.Eng
 }
 
 pub fn SceneTreeTimer.set_time_left(this: godot.SceneTreeTimer, time: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [time.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11568, "SceneTreeTimer", "set_time_left", 373806689, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = time.to_bits()
+    if godot.Classes.call_1_void(11568, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(11568, "SceneTreeTimer", "set_time_left", 373806689, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn SceneTreeTimer.get_time_left(this: godot.SceneTreeTimer) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11569, "SceneTreeTimer", "get_time_left", 1740695150, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(11569, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(11569, "SceneTreeTimer", "get_time_left", 1740695150, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }

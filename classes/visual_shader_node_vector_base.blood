@@ -47,16 +47,21 @@ pub const VisualShaderNodeVectorBase.OP_TYPE_VECTOR_4D: godot.VisualShaderNodeVe
 pub const VisualShaderNodeVectorBase.OP_TYPE_MAX: godot.VisualShaderNodeVectorBase.OpType = godot.VisualShaderNodeVectorBase.OpType { value: 3 }
 
 pub fn VisualShaderNodeVectorBase.set_op_type(this: godot.VisualShaderNodeVectorBase, r#type: godot.VisualShaderNodeVectorBase.OpType) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [r#type.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14895, "VisualShaderNodeVectorBase", "set_op_type", 1692596998, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = r#type.value.to_u64()
+    if godot.Classes.call_1_void(14895, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14895, "VisualShaderNodeVectorBase", "set_op_type", 1692596998, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn VisualShaderNodeVectorBase.get_op_type(this: godot.VisualShaderNodeVectorBase) -> godot.VisualShaderNodeVectorBase.OpType needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14896, "VisualShaderNodeVectorBase", "get_op_type", 2568738462, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(14896, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14896, "VisualShaderNodeVectorBase", "get_op_type", 2568738462, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.VisualShaderNodeVectorBase.OpType { value: engine_ret[0].to_i64() }
 }

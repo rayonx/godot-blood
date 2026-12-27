@@ -22,7 +22,7 @@ pub fn WeakRef.is_null(this: godot.WeakRef) -> bool { this.parent.pointer == 0 }
 pub fn WeakRef.cast<T: ?Discard + godot.EngineObject>(this: godot.WeakRef) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn WeakRef.new() -> godot.WeakRef needs { godot.Engine } {
-    godot.WeakRef.from_address(godot.Classes.create("WeakRef"))
+    godot.WeakRef.from_address(godot.Classes.create_slot(997, "WeakRef"))
 }
 
 pub fn WeakRef.retain(this: godot.WeakRef) -> godot.WeakRef needs { godot.Engine } {
@@ -36,9 +36,11 @@ pub fn WeakRef.release(move this: godot.WeakRef) needs { godot.Engine } {
 }
 
 pub fn WeakRef.get_ref(this: godot.WeakRef) -> godot.Variant needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 3] = [0, 0, 0]
-    godot.Classes.call(14932, "WeakRef", "get_ref", 1214101251, this.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    if godot.Classes.call_0_ret(14932, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14932, "WeakRef", "get_ref", 1214101251, this.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    }
     godot.Variant.from_raw_words(engine_ret)
 }

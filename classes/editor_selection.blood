@@ -21,7 +21,7 @@ pub fn EditorSelection.is_null(this: godot.EditorSelection) -> bool { this.point
 pub fn EditorSelection.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorSelection) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn EditorSelection.new() -> godot.EditorSelection needs { godot.Engine } {
-    godot.EditorSelection.from_address(godot.Classes.create("EditorSelection"))
+    godot.EditorSelection.from_address(godot.Classes.create_slot(259, "EditorSelection"))
 }
 
 pub fn EditorSelection.free(this: godot.EditorSelection) needs { godot.Engine } {
@@ -29,24 +29,32 @@ pub fn EditorSelection.free(this: godot.EditorSelection) needs { godot.Engine } 
 }
 
 pub fn EditorSelection.clear(this: godot.EditorSelection) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3911, "EditorSelection", "clear", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(3911, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(3911, "EditorSelection", "clear", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn EditorSelection.add_node<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.EditorSelection, node: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [node.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3912, "EditorSelection", "add_node", 1078189570, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = node.object_address()
+    if godot.Classes.call_1_void(3912, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(3912, "EditorSelection", "add_node", 1078189570, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn EditorSelection.remove_node<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.EditorSelection, node: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [node.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3913, "EditorSelection", "remove_node", 1078189570, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = node.object_address()
+    if godot.Classes.call_1_void(3913, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(3913, "EditorSelection", "remove_node", 1078189570, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn EditorSelection.get_selected_nodes(this: godot.EditorSelection) -> godot.Array needs { godot.Engine } {

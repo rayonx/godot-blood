@@ -34,7 +34,7 @@ pub fn AnimatableBody3D.is_null(this: godot.AnimatableBody3D) -> bool { this.poi
 pub fn AnimatableBody3D.cast<T: ?Discard + godot.EngineObject>(this: godot.AnimatableBody3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn AnimatableBody3D.new() -> godot.AnimatableBody3D needs { godot.Engine } {
-    godot.AnimatableBody3D.from_address(godot.Classes.create("AnimatableBody3D"))
+    godot.AnimatableBody3D.from_address(godot.Classes.create_slot(8, "AnimatableBody3D"))
 }
 
 pub fn AnimatableBody3D.free(this: godot.AnimatableBody3D) needs { godot.Engine } {
@@ -42,16 +42,21 @@ pub fn AnimatableBody3D.free(this: godot.AnimatableBody3D) needs { godot.Engine 
 }
 
 pub fn AnimatableBody3D.set_sync_to_physics(this: godot.AnimatableBody3D, enable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(190, "AnimatableBody3D", "set_sync_to_physics", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_1_void(190, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(190, "AnimatableBody3D", "set_sync_to_physics", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimatableBody3D.is_sync_to_physics_enabled(this: godot.AnimatableBody3D) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(191, "AnimatableBody3D", "is_sync_to_physics_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(191, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(191, "AnimatableBody3D", "is_sync_to_physics_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }

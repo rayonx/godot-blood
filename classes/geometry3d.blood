@@ -26,10 +26,13 @@ pub fn Geometry3D.singleton() -> godot.Geometry3D needs { godot.Engine } {
 
 pub fn Geometry3D.compute_convex_mesh_points(this: godot.Geometry3D, planes: godot.Array) -> godot.PackedVector3Array needs { godot.Engine } {
     let planes_words = planes.raw_words()
-    let engine_args: [u64; 1] = [planes_words[0]]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = planes_words[0]
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(5200, "Geometry3D", "compute_convex_mesh_points", 1936902142, this.pointer, engine_args, engine_offsets, 36, mut engine_ret)
+    if godot.Classes.call_1_ret(5200, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(5200, "Geometry3D", "compute_convex_mesh_points", 1936902142, this.pointer, engine_args, engine_offsets, 36, mut engine_ret)
+    }
     godot.PackedVector3Array.from_raw_words(engine_ret)
 }
 
@@ -174,9 +177,13 @@ pub fn Geometry3D.clip_polygon(this: godot.Geometry3D, points: godot.PackedVecto
 
 pub fn Geometry3D.tetrahedralize_delaunay(this: godot.Geometry3D, points: godot.PackedVector3Array) -> godot.PackedInt32Array needs { godot.Engine } {
     let points_words = points.raw_words()
-    let engine_args: [u64; 2] = [points_words[0], points_words[1]]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = points_words[0]
+    let engine_a1: u64 = points_words[1]
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(5214, "Geometry3D", "tetrahedralize_delaunay", 1230191221, this.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    if godot.Classes.call_2w_ret(5214, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(5214, "Geometry3D", "tetrahedralize_delaunay", 1230191221, this.pointer, engine_args, engine_offsets, 30, mut engine_ret)
+    }
     godot.PackedInt32Array.from_raw_words(engine_ret)
 }

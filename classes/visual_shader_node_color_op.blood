@@ -29,7 +29,7 @@ pub fn VisualShaderNodeColorOp.is_null(this: godot.VisualShaderNodeColorOp) -> b
 pub fn VisualShaderNodeColorOp.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeColorOp) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn VisualShaderNodeColorOp.new() -> godot.VisualShaderNodeColorOp needs { godot.Engine } {
-    godot.VisualShaderNodeColorOp.from_address(godot.Classes.create("VisualShaderNodeColorOp"))
+    godot.VisualShaderNodeColorOp.from_address(godot.Classes.create_slot(891, "VisualShaderNodeColorOp"))
 }
 
 pub fn VisualShaderNodeColorOp.retain(this: godot.VisualShaderNodeColorOp) -> godot.VisualShaderNodeColorOp needs { godot.Engine } {
@@ -57,16 +57,21 @@ pub const VisualShaderNodeColorOp.OP_HARD_LIGHT: godot.VisualShaderNodeColorOp.O
 pub const VisualShaderNodeColorOp.OP_MAX: godot.VisualShaderNodeColorOp.Operator = godot.VisualShaderNodeColorOp.Operator { value: 9 }
 
 pub fn VisualShaderNodeColorOp.set_operator(this: godot.VisualShaderNodeColorOp, op: godot.VisualShaderNodeColorOp.Operator) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [op.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14679, "VisualShaderNodeColorOp", "set_operator", 4260370673, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = op.value.to_u64()
+    if godot.Classes.call_1_void(14679, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14679, "VisualShaderNodeColorOp", "set_operator", 4260370673, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn VisualShaderNodeColorOp.get_operator(this: godot.VisualShaderNodeColorOp) -> godot.VisualShaderNodeColorOp.Operator needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14680, "VisualShaderNodeColorOp", "get_operator", 1950956529, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(14680, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14680, "VisualShaderNodeColorOp", "get_operator", 1950956529, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.VisualShaderNodeColorOp.Operator { value: engine_ret[0].to_i64() }
 }

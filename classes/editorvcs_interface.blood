@@ -21,7 +21,7 @@ pub fn EditorVCSInterface.is_null(this: godot.EditorVCSInterface) -> bool { this
 pub fn EditorVCSInterface.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorVCSInterface) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn EditorVCSInterface.new() -> godot.EditorVCSInterface needs { godot.Engine } {
-    godot.EditorVCSInterface.from_address(godot.Classes.create("EditorVCSInterface"))
+    godot.EditorVCSInterface.from_address(godot.Classes.create_slot(266, "EditorVCSInterface"))
 }
 
 pub fn EditorVCSInterface.free(this: godot.EditorVCSInterface) needs { godot.Engine } {
@@ -124,10 +124,13 @@ pub fn EditorVCSInterface.add_line_diffs_into_diff_hunk(this: godot.EditorVCSInt
 pub fn EditorVCSInterface.popup_error<A: ?Discard + godot.Text>(this: godot.EditorVCSInterface, msg: A) needs { godot.Engine } {
     let msg_held = godot.Passed.text(4, msg)
     defer godot.Passed.drop(move msg_held)
-    let engine_args: [u64; 1] = [msg_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3976, "EditorVCSInterface", "popup_error", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = msg_held.word(0)
+    if godot.Classes.call_1_void(3976, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(3976, "EditorVCSInterface", "popup_error", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn EditorVCSInterface.on_initialize<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.GString) -> bool) needs { godot.Engine } {

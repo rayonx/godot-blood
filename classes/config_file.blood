@@ -22,7 +22,7 @@ pub fn ConfigFile.is_null(this: godot.ConfigFile) -> bool { this.parent.pointer 
 pub fn ConfigFile.cast<T: ?Discard + godot.EngineObject>(this: godot.ConfigFile) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn ConfigFile.new() -> godot.ConfigFile needs { godot.Engine } {
-    godot.ConfigFile.from_address(godot.Classes.create("ConfigFile"))
+    godot.ConfigFile.from_address(godot.Classes.create_slot(182, "ConfigFile"))
 }
 
 pub fn ConfigFile.retain(this: godot.ConfigFile) -> godot.ConfigFile needs { godot.Engine } {
@@ -64,10 +64,13 @@ pub fn ConfigFile.get_value<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(
 pub fn ConfigFile.has_section<A: ?Discard + godot.Text>(this: godot.ConfigFile, section: A) -> bool needs { godot.Engine } {
     let section_held = godot.Passed.text(4, section)
     defer godot.Passed.drop(move section_held)
-    let engine_args: [u64; 1] = [section_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = section_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2709, "ConfigFile", "has_section", 3927539163, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(2709, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(2709, "ConfigFile", "has_section", 3927539163, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
@@ -76,38 +79,50 @@ pub fn ConfigFile.has_section_key<A: ?Discard + godot.Text, B: ?Discard + godot.
     defer godot.Passed.drop(move section_held)
     let key_held = godot.Passed.text(4, key)
     defer godot.Passed.drop(move key_held)
-    let engine_args: [u64; 2] = [section_held.word(0), key_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = section_held.word(0)
+    let engine_a1: u64 = key_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2710, "ConfigFile", "has_section_key", 820780508, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_2_ret(2710, this.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(2710, "ConfigFile", "has_section_key", 820780508, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn ConfigFile.get_sections(this: godot.ConfigFile) -> godot.PackedStringArray needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(2711, "ConfigFile", "get_sections", 1139954409, this.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    if godot.Classes.call_0_ret(2711, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(2711, "ConfigFile", "get_sections", 1139954409, this.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn ConfigFile.get_section_keys<A: ?Discard + godot.Text>(this: godot.ConfigFile, section: A) -> godot.PackedStringArray needs { godot.Engine } {
     let section_held = godot.Passed.text(4, section)
     defer godot.Passed.drop(move section_held)
-    let engine_args: [u64; 1] = [section_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = section_held.word(0)
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(2712, "ConfigFile", "get_section_keys", 4291131558, this.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    if godot.Classes.call_1_ret(2712, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(2712, "ConfigFile", "get_section_keys", 4291131558, this.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn ConfigFile.erase_section<A: ?Discard + godot.Text>(this: godot.ConfigFile, section: A) needs { godot.Engine } {
     let section_held = godot.Passed.text(4, section)
     defer godot.Passed.drop(move section_held)
-    let engine_args: [u64; 1] = [section_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2713, "ConfigFile", "erase_section", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = section_held.word(0)
+    if godot.Classes.call_1_void(2713, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(2713, "ConfigFile", "erase_section", 83702148, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ConfigFile.erase_section_key<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.ConfigFile, section: A, key: B) needs { godot.Engine } {
@@ -115,47 +130,62 @@ pub fn ConfigFile.erase_section_key<A: ?Discard + godot.Text, B: ?Discard + godo
     defer godot.Passed.drop(move section_held)
     let key_held = godot.Passed.text(4, key)
     defer godot.Passed.drop(move key_held)
-    let engine_args: [u64; 2] = [section_held.word(0), key_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2714, "ConfigFile", "erase_section_key", 3186203200, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = section_held.word(0)
+    let engine_a1: u64 = key_held.word(0)
+    if godot.Classes.call_2_void(2714, this.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(2714, "ConfigFile", "erase_section_key", 3186203200, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ConfigFile.load<A: ?Discard + godot.Text>(this: godot.ConfigFile, path: A) -> godot.Error needs { godot.Engine } {
     let path_held = godot.Passed.text(4, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 1] = [path_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = path_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2715, "ConfigFile", "load", 166001499, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(2715, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(2715, "ConfigFile", "load", 166001499, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn ConfigFile.parse<A: ?Discard + godot.Text>(this: godot.ConfigFile, data: A) -> godot.Error needs { godot.Engine } {
     let data_held = godot.Passed.text(4, data)
     defer godot.Passed.drop(move data_held)
-    let engine_args: [u64; 1] = [data_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = data_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2716, "ConfigFile", "parse", 166001499, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(2716, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(2716, "ConfigFile", "parse", 166001499, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn ConfigFile.save<A: ?Discard + godot.Text>(this: godot.ConfigFile, path: A) -> godot.Error needs { godot.Engine } {
     let path_held = godot.Passed.text(4, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 1] = [path_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = path_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2717, "ConfigFile", "save", 166001499, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(2717, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(2717, "ConfigFile", "save", 166001499, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn ConfigFile.encode_to_text(this: godot.ConfigFile) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2718, "ConfigFile", "encode_to_text", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(2718, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(2718, "ConfigFile", "encode_to_text", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
@@ -175,10 +205,14 @@ pub fn ConfigFile.load_encrypted_pass<A: ?Discard + godot.Text, B: ?Discard + go
     defer godot.Passed.drop(move path_held)
     let password_held = godot.Passed.text(4, password)
     defer godot.Passed.drop(move password_held)
-    let engine_args: [u64; 2] = [path_held.word(0), password_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = path_held.word(0)
+    let engine_a1: u64 = password_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2720, "ConfigFile", "load_encrypted_pass", 852856452, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_2_ret(2720, this.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(2720, "ConfigFile", "load_encrypted_pass", 852856452, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
@@ -198,16 +232,22 @@ pub fn ConfigFile.save_encrypted_pass<A: ?Discard + godot.Text, B: ?Discard + go
     defer godot.Passed.drop(move path_held)
     let password_held = godot.Passed.text(4, password)
     defer godot.Passed.drop(move password_held)
-    let engine_args: [u64; 2] = [path_held.word(0), password_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = path_held.word(0)
+    let engine_a1: u64 = password_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2722, "ConfigFile", "save_encrypted_pass", 852856452, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_2_ret(2722, this.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(2722, "ConfigFile", "save_encrypted_pass", 852856452, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn ConfigFile.clear(this: godot.ConfigFile) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2723, "ConfigFile", "clear", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(2723, this.parent.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(2723, "ConfigFile", "clear", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }

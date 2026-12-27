@@ -22,7 +22,7 @@ pub fn HTTPClient.is_null(this: godot.HTTPClient) -> bool { this.parent.pointer 
 pub fn HTTPClient.cast<T: ?Discard + godot.EngineObject>(this: godot.HTTPClient) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn HTTPClient.new() -> godot.HTTPClient needs { godot.Engine } {
-    godot.HTTPClient.from_address(godot.Classes.create("HTTPClient"))
+    godot.HTTPClient.from_address(godot.Classes.create_slot(350, "HTTPClient"))
 }
 
 pub fn HTTPClient.retain(this: godot.HTTPClient) -> godot.HTTPClient needs { godot.Engine } {
@@ -132,25 +132,35 @@ pub fn HTTPClient.connect_to_host<A: ?Discard + godot.Text>(this: godot.HTTPClie
     let host_held = godot.Passed.text(4, host)
     defer godot.Passed.drop(move host_held)
     let tls_options_address: u64 = if tls_options is .Some(given) { given.object_address() } else { 0 }
-    let engine_args: [u64; 3] = [host_held.word(0), port.to_u64(), tls_options_address]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_a0: u64 = host_held.word(0)
+    let engine_a1: u64 = port.to_u64()
+    let engine_a2: u64 = tls_options_address
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5507, "HTTPClient", "connect_to_host", 504540374, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_3_ret(5507, this.parent.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        godot.Classes.call(5507, "HTTPClient", "connect_to_host", 504540374, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn HTTPClient.set_connection<A: ?Discard + godot.Handle + godot.IsStreamPeer>(this: godot.HTTPClient, connection: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [connection.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5508, "HTTPClient", "set_connection", 3281897016, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = connection.object_address()
+    if godot.Classes.call_1_void(5508, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5508, "HTTPClient", "set_connection", 3281897016, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn HTTPClient.get_connection(this: godot.HTTPClient) -> godot.StreamPeer needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5509, "HTTPClient", "get_connection", 2741655269, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(5509, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(5509, "HTTPClient", "get_connection", 2741655269, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.StreamPeer.from_address(engine_ret[0])
 }
 
@@ -180,41 +190,51 @@ pub fn HTTPClient.request<B: ?Discard + godot.Text>(this: godot.HTTPClient, meth
 }
 
 pub fn HTTPClient.close(this: godot.HTTPClient) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5512, "HTTPClient", "close", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(5512, this.parent.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5512, "HTTPClient", "close", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn HTTPClient.has_response(this: godot.HTTPClient) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5513, "HTTPClient", "has_response", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(5513, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(5513, "HTTPClient", "has_response", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn HTTPClient.is_response_chunked(this: godot.HTTPClient) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5514, "HTTPClient", "is_response_chunked", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(5514, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(5514, "HTTPClient", "is_response_chunked", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn HTTPClient.get_response_code(this: godot.HTTPClient) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5515, "HTTPClient", "get_response_code", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(5515, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(5515, "HTTPClient", "get_response_code", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn HTTPClient.get_response_headers(this: godot.HTTPClient) -> godot.PackedStringArray needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(5516, "HTTPClient", "get_response_headers", 2981934095, this.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    if godot.Classes.call_0_ret(5516, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(5516, "HTTPClient", "get_response_headers", 2981934095, this.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
@@ -227,90 +247,119 @@ pub fn HTTPClient.get_response_headers_as_dictionary(this: godot.HTTPClient) -> 
 }
 
 pub fn HTTPClient.get_response_body_length(this: godot.HTTPClient) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5518, "HTTPClient", "get_response_body_length", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(5518, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(5518, "HTTPClient", "get_response_body_length", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn HTTPClient.read_response_body_chunk(this: godot.HTTPClient) -> godot.PackedByteArray needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(5519, "HTTPClient", "read_response_body_chunk", 2115431945, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    if godot.Classes.call_0_ret(5519, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(5519, "HTTPClient", "read_response_body_chunk", 2115431945, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    }
     godot.PackedByteArray.from_raw_words(engine_ret)
 }
 
 pub fn HTTPClient.set_read_chunk_size(this: godot.HTTPClient, bytes: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [bytes.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5520, "HTTPClient", "set_read_chunk_size", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = bytes.to_u64()
+    if godot.Classes.call_1_void(5520, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5520, "HTTPClient", "set_read_chunk_size", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn HTTPClient.get_read_chunk_size(this: godot.HTTPClient) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5521, "HTTPClient", "get_read_chunk_size", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(5521, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(5521, "HTTPClient", "get_read_chunk_size", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn HTTPClient.set_blocking_mode(this: godot.HTTPClient, enabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5522, "HTTPClient", "set_blocking_mode", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enabled { 1 } else { 0 }
+    if godot.Classes.call_1_void(5522, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5522, "HTTPClient", "set_blocking_mode", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn HTTPClient.is_blocking_mode_enabled(this: godot.HTTPClient) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5523, "HTTPClient", "is_blocking_mode_enabled", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(5523, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(5523, "HTTPClient", "is_blocking_mode_enabled", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn HTTPClient.get_status(this: godot.HTTPClient) -> godot.HTTPClient.Status needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5524, "HTTPClient", "get_status", 1426656811, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(5524, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(5524, "HTTPClient", "get_status", 1426656811, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.HTTPClient.Status { value: engine_ret[0].to_i64() }
 }
 
 pub fn HTTPClient.poll(this: godot.HTTPClient) -> godot.Error needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5525, "HTTPClient", "poll", 166280745, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(5525, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(5525, "HTTPClient", "poll", 166280745, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn HTTPClient.set_http_proxy<A: ?Discard + godot.Text>(this: godot.HTTPClient, host: A, port: i64) needs { godot.Engine } {
     let host_held = godot.Passed.text(4, host)
     defer godot.Passed.drop(move host_held)
-    let engine_args: [u64; 2] = [host_held.word(0), port.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5526, "HTTPClient", "set_http_proxy", 2956805083, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = host_held.word(0)
+    let engine_a1: u64 = port.to_u64()
+    if godot.Classes.call_2_void(5526, this.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5526, "HTTPClient", "set_http_proxy", 2956805083, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn HTTPClient.set_https_proxy<A: ?Discard + godot.Text>(this: godot.HTTPClient, host: A, port: i64) needs { godot.Engine } {
     let host_held = godot.Passed.text(4, host)
     defer godot.Passed.drop(move host_held)
-    let engine_args: [u64; 2] = [host_held.word(0), port.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5527, "HTTPClient", "set_https_proxy", 2956805083, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = host_held.word(0)
+    let engine_a1: u64 = port.to_u64()
+    if godot.Classes.call_2_void(5527, this.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5527, "HTTPClient", "set_https_proxy", 2956805083, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn HTTPClient.query_string_from_dict(this: godot.HTTPClient, fields: godot.Dictionary) -> godot.GString needs { godot.Engine } {
     let fields_words = fields.raw_words()
-    let engine_args: [u64; 1] = [fields_words[0]]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = fields_words[0]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5528, "HTTPClient", "query_string_from_dict", 2538086567, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_1_ret(5528, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(5528, "HTTPClient", "query_string_from_dict", 2538086567, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }

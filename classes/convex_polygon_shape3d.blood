@@ -29,7 +29,7 @@ pub fn ConvexPolygonShape3D.is_null(this: godot.ConvexPolygonShape3D) -> bool { 
 pub fn ConvexPolygonShape3D.cast<T: ?Discard + godot.EngineObject>(this: godot.ConvexPolygonShape3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn ConvexPolygonShape3D.new() -> godot.ConvexPolygonShape3D needs { godot.Engine } {
-    godot.ConvexPolygonShape3D.from_address(godot.Classes.create("ConvexPolygonShape3D"))
+    godot.ConvexPolygonShape3D.from_address(godot.Classes.create_slot(188, "ConvexPolygonShape3D"))
 }
 
 pub fn ConvexPolygonShape3D.retain(this: godot.ConvexPolygonShape3D) -> godot.ConvexPolygonShape3D needs { godot.Engine } {
@@ -44,16 +44,22 @@ pub fn ConvexPolygonShape3D.release(move this: godot.ConvexPolygonShape3D) needs
 
 pub fn ConvexPolygonShape3D.set_points(this: godot.ConvexPolygonShape3D, points: godot.PackedVector3Array) needs { godot.Engine } {
     let points_words = points.raw_words()
-    let engine_args: [u64; 2] = [points_words[0], points_words[1]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2935, "ConvexPolygonShape3D", "set_points", 334873810, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = points_words[0]
+    let engine_a1: u64 = points_words[1]
+    if godot.Classes.call_2w_void(2935, this.parent.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(2935, "ConvexPolygonShape3D", "set_points", 334873810, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn ConvexPolygonShape3D.get_points(this: godot.ConvexPolygonShape3D) -> godot.PackedVector3Array needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(2936, "ConvexPolygonShape3D", "get_points", 497664490, this.parent.parent.parent.pointer, engine_args, engine_offsets, 36, mut engine_ret)
+    if godot.Classes.call_0_ret(2936, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(2936, "ConvexPolygonShape3D", "get_points", 497664490, this.parent.parent.parent.pointer, engine_args, engine_offsets, 36, mut engine_ret)
+    }
     godot.PackedVector3Array.from_raw_words(engine_ret)
 }

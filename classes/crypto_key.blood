@@ -31,7 +31,7 @@ pub fn CryptoKey.is_null(this: godot.CryptoKey) -> bool { this.parent.parent.poi
 pub fn CryptoKey.cast<T: ?Discard + godot.EngineObject>(this: godot.CryptoKey) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn CryptoKey.new() -> godot.CryptoKey needs { godot.Engine } {
-    godot.CryptoKey.from_address(godot.Classes.create("CryptoKey"))
+    godot.CryptoKey.from_address(godot.Classes.create_slot(191, "CryptoKey"))
 }
 
 pub fn CryptoKey.retain(this: godot.CryptoKey) -> godot.CryptoKey needs { godot.Engine } {
@@ -47,45 +47,62 @@ pub fn CryptoKey.release(move this: godot.CryptoKey) needs { godot.Engine } {
 pub fn CryptoKey.save<A: ?Discard + godot.Text>(this: godot.CryptoKey, path: A, public_only: bool = false) -> godot.Error needs { godot.Engine } {
     let path_held = godot.Passed.text(4, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 2] = [path_held.word(0), if public_only { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = path_held.word(0)
+    let engine_a1: u64 = if public_only { 1 } else { 0 }
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2974, "CryptoKey", "save", 885841341, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_2_ret(2974, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(2974, "CryptoKey", "save", 885841341, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn CryptoKey.load<A: ?Discard + godot.Text>(this: godot.CryptoKey, path: A, public_only: bool = false) -> godot.Error needs { godot.Engine } {
     let path_held = godot.Passed.text(4, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 2] = [path_held.word(0), if public_only { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = path_held.word(0)
+    let engine_a1: u64 = if public_only { 1 } else { 0 }
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2975, "CryptoKey", "load", 885841341, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_2_ret(2975, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(2975, "CryptoKey", "load", 885841341, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn CryptoKey.is_public_only(this: godot.CryptoKey) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2976, "CryptoKey", "is_public_only", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(2976, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(2976, "CryptoKey", "is_public_only", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn CryptoKey.save_to_string(this: godot.CryptoKey, public_only: bool = false) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if public_only { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = if public_only { 1 } else { 0 }
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2977, "CryptoKey", "save_to_string", 32795936, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_1_ret(2977, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(2977, "CryptoKey", "save_to_string", 32795936, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn CryptoKey.load_from_string<A: ?Discard + godot.Text>(this: godot.CryptoKey, string_key: A, public_only: bool = false) -> godot.Error needs { godot.Engine } {
     let string_key_held = godot.Passed.text(4, string_key)
     defer godot.Passed.drop(move string_key_held)
-    let engine_args: [u64; 2] = [string_key_held.word(0), if public_only { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = string_key_held.word(0)
+    let engine_a1: u64 = if public_only { 1 } else { 0 }
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2978, "CryptoKey", "load_from_string", 885841341, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_2_ret(2978, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(2978, "CryptoKey", "load_from_string", 885841341, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }

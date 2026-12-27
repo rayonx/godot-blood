@@ -36,10 +36,13 @@ pub const GDExtensionManager.LOAD_STATUS_NEEDS_RESTART: godot.GDExtensionManager
 pub fn GDExtensionManager.load_extension<A: ?Discard + godot.Text>(this: godot.GDExtensionManager, path: A) -> godot.GDExtensionManager.LoadStatus needs { godot.Engine } {
     let path_held = godot.Passed.text(4, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 1] = [path_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = path_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(4618, "GDExtensionManager", "load_extension", 4024158731, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(4618, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(4618, "GDExtensionManager", "load_extension", 4024158731, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.GDExtensionManager.LoadStatus { value: engine_ret[0].to_i64() }
 }
 
@@ -51,47 +54,61 @@ pub fn GDExtensionManager.load_extension_from_function<A: ?Discard + godot.Argum
 pub fn GDExtensionManager.reload_extension<A: ?Discard + godot.Text>(this: godot.GDExtensionManager, path: A) -> godot.GDExtensionManager.LoadStatus needs { godot.Engine } {
     let path_held = godot.Passed.text(4, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 1] = [path_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = path_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(4620, "GDExtensionManager", "reload_extension", 4024158731, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(4620, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(4620, "GDExtensionManager", "reload_extension", 4024158731, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.GDExtensionManager.LoadStatus { value: engine_ret[0].to_i64() }
 }
 
 pub fn GDExtensionManager.unload_extension<A: ?Discard + godot.Text>(this: godot.GDExtensionManager, path: A) -> godot.GDExtensionManager.LoadStatus needs { godot.Engine } {
     let path_held = godot.Passed.text(4, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 1] = [path_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = path_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(4621, "GDExtensionManager", "unload_extension", 4024158731, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(4621, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(4621, "GDExtensionManager", "unload_extension", 4024158731, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.GDExtensionManager.LoadStatus { value: engine_ret[0].to_i64() }
 }
 
 pub fn GDExtensionManager.is_extension_loaded<A: ?Discard + godot.Text>(this: godot.GDExtensionManager, path: A) -> bool needs { godot.Engine } {
     let path_held = godot.Passed.text(4, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 1] = [path_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = path_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(4622, "GDExtensionManager", "is_extension_loaded", 3927539163, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(4622, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(4622, "GDExtensionManager", "is_extension_loaded", 3927539163, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn GDExtensionManager.get_loaded_extensions(this: godot.GDExtensionManager) -> godot.PackedStringArray needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(4623, "GDExtensionManager", "get_loaded_extensions", 1139954409, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    if godot.Classes.call_0_ret(4623, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(4623, "GDExtensionManager", "get_loaded_extensions", 1139954409, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn GDExtensionManager.get_extension<A: ?Discard + godot.Text>(this: godot.GDExtensionManager, path: A) -> godot.GDExtension needs { godot.Engine } {
     let path_held = godot.Passed.text(4, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 1] = [path_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = path_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(4624, "GDExtensionManager", "get_extension", 49743343, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(4624, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(4624, "GDExtensionManager", "get_extension", 49743343, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.GDExtension.from_address(engine_ret[0])
 }

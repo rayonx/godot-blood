@@ -25,7 +25,9 @@ TEXT = {"String", "StringName", "NodePath"}
 CONTAINERS = {"Array", "Dictionary"}
 OWN_NAMES = {"free", "retain", "release", "cast", "singleton", "is_null", "object_address", "from_address", "class_slot", "class_name", "is_counted"}
 OBJECT_NAMES = OWN_NAMES | {"pointer", "from_pointer", "from_instance_id"}
-LOCALS = {"this", "given", "extra_args", "fixed_args", "engine_args", "engine_offsets", "engine_ret"}
+LOCALS = {"this", "given", "extra_args", "fixed_args", "engine_args", "engine_offsets", "engine_ret", "engine_a0", "engine_a1", "engine_a2", "engine_a3"}
+FAST_VOID = {(): "call_0_void", (1,): "call_1_void", (1, 1): "call_2_void", (2,): "call_2w_void", (1, 1, 1): "call_3_void", (1, 2): "call_1_2w_void", (1, 1, 1, 1): "call_4_void"}
+FAST_RET = {(): "call_0_ret", (1,): "call_1_ret", (1, 1): "call_2_ret", (2,): "call_2w_ret", (1, 1, 1): "call_3_ret"}
 NULL_DEFAULT = "[0, 0, 0]"
 VARIANT_DEFAULTS = {"null": NULL_DEFAULT, "0": "[2, 0, 0]"}
 SLOT_NAMES = {
@@ -284,7 +286,8 @@ class Generator:
 
     def method(self, c, m):
         owner, name = self.name_of(c.name), self.method_name(c.name, m.name)
-        lookup = f'{self.method_slots[c.name, m.name]}, "{c.name}", "{m.name}", {m.hash}'
+        slot = self.method_slots[c.name, m.name]
+        lookup = f'{slot}, "{c.name}", "{m.name}", {m.hash}'
         if self.is_by_variant(m):
             return self.by_variant(c, m, owner, name, lookup)
         parameters = self.parameters(m.arguments)
@@ -294,16 +297,44 @@ class Generator:
         for p in parameters:
             offsets.append(str(place))
             place += len(p.words)
+        count = self.word_count(self.plain_type(m.return_type)) if m.return_type else 1
+        returned = self.result_type(m.return_type) if m.return_type else None
+        shape = tuple(len(p.words) for p in parameters)
+        plain_ret = self.plain_type(m.return_type) if m.return_type else None
+        fast = None
+        if not m.is_static:
+            if m.return_type is None:
+                fast = FAST_VOID.get(shape)
+            elif plain_ret not in CONTAINERS:
+                fast = FAST_RET.get(shape)
+        if fast:
+            addr = self.address(c.name)
+            bound = []
+            for i, w in enumerate(words):
+                var = f"engine_a{i}"
+                lines.append(f"let {var}: u64 = {w}")
+                bound.append(var)
+            if m.return_type:
+                lines.append(f"let engine_ret: [u64; {count}] = [{', '.join(['0'] * count)}]")
+            fast_args = ", ".join([str(slot), addr, *bound] + (["mut engine_ret"] if m.return_type else []))
+            lines.append(f"if godot.Classes.{fast}({fast_args}) == 0 {{")
+            lines.append(f"    let engine_args: [u64; {max(place, 1)}] = [{', '.join(bound) or '0'}]")
+            lines.append(f"    let engine_offsets: [u32; {len(offsets)}] = [{', '.join(offsets)}]")
+            if not m.return_type:
+                lines.append("    let engine_ret: [u64; 1] = [0]")
+            lines.append(f"    godot.Classes.call({lookup}, {addr}, engine_args, engine_offsets, {self.return_code(m.return_type)}, mut engine_ret)")
+            lines.append("}")
+            if m.return_type:
+                lines.append(self.result(m.return_type, "engine_ret"))
+            return self.function(self.signature(owner, name, parameters, returned, m.is_static), lines)
         lines.append(f"let engine_args: [u64; {max(place, 1)}] = [{', '.join(words) or '0'}]")
         lines.append(f"let engine_offsets: [u32; {len(offsets)}] = [{', '.join(offsets)}]")
-        count = self.word_count(self.plain_type(m.return_type)) if m.return_type else 1
         lines.append(f"let engine_ret: [u64; {count}] = [{', '.join(['0'] * count)}]")
         target = "" if m.is_static else f"{self.address(c.name)}, "
         call = "call_static" if m.is_static else "call"
         lines.append(f"godot.Classes.{call}({lookup}, {target}engine_args, engine_offsets, {self.return_code(m.return_type)}, mut engine_ret)")
         if m.return_type:
             lines.append(self.result(m.return_type, "engine_ret"))
-        returned = self.result_type(m.return_type) if m.return_type else None
         return self.function(self.signature(owner, name, parameters, returned, m.is_static), lines)
 
     def is_by_variant(self, m):
@@ -453,7 +484,7 @@ class Generator:
         elif c.is_instantiable:
             parts.append(self.function(
                 f"pub fn {name}.new() -> godot.{name} needs {{ godot.Engine }}",
-                [f'godot.{name}.from_address(godot.Classes.create("{c.name}"))'],
+                [f'godot.{name}.from_address(godot.Classes.create_slot({self.class_slots[c.name]}, "{c.name}"))'],
             ))
         if counted:
             parts.append(self.function(

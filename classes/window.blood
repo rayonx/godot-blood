@@ -32,7 +32,7 @@ pub fn Window.is_null(this: godot.Window) -> bool { this.pointer == 0 }
 pub fn Window.cast<T: ?Discard + godot.EngineObject>(this: godot.Window) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn Window.new() -> godot.Window needs { godot.Engine } {
-    godot.Window.from_address(godot.Classes.create("Window"))
+    godot.Window.from_address(godot.Classes.create_slot(1006, "Window"))
 }
 
 pub fn Window.free(this: godot.Window) needs { godot.Engine } {
@@ -115,695 +115,928 @@ pub const Window.NOTIFICATION_THEME_CHANGED: i64 = 32
 pub fn Window.set_title<A: ?Discard + godot.Text>(this: godot.Window, title: A) needs { godot.Engine } {
     let title_held = godot.Passed.text(4, title)
     defer godot.Passed.drop(move title_held)
-    let engine_args: [u64; 1] = [title_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15030, "Window", "set_title", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = title_held.word(0)
+    if godot.Classes.call_1_void(15030, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15030, "Window", "set_title", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_title(this: godot.Window) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15031, "Window", "get_title", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(15031, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15031, "Window", "get_title", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn Window.set_initial_position(this: godot.Window, initial_position: godot.Window.WindowInitialPosition) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [initial_position.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15032, "Window", "set_initial_position", 4084468099, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = initial_position.value.to_u64()
+    if godot.Classes.call_1_void(15032, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15032, "Window", "set_initial_position", 4084468099, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_initial_position(this: godot.Window) -> godot.Window.WindowInitialPosition needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15033, "Window", "get_initial_position", 4294066647, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(15033, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15033, "Window", "get_initial_position", 4294066647, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Window.WindowInitialPosition { value: engine_ret[0].to_i64() }
 }
 
 pub fn Window.set_current_screen(this: godot.Window, index: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [index.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15034, "Window", "set_current_screen", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = index.to_u64()
+    if godot.Classes.call_1_void(15034, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15034, "Window", "set_current_screen", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_current_screen(this: godot.Window) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15035, "Window", "get_current_screen", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(15035, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15035, "Window", "get_current_screen", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn Window.set_position(this: godot.Window, position: godot.Vector2i) needs { godot.Engine } {
     let position_words = position.raw_words()
-    let engine_args: [u64; 1] = [position_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15036, "Window", "set_position", 1130785943, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = position_words[0]
+    if godot.Classes.call_1_void(15036, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15036, "Window", "set_position", 1130785943, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_position(this: godot.Window) -> godot.Vector2i needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15037, "Window", "get_position", 3690982128, this.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    if godot.Classes.call_0_ret(15037, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15037, "Window", "get_position", 3690982128, this.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    }
     godot.Vector2i.from_raw_words(engine_ret)
 }
 
 pub fn Window.move_to_center(this: godot.Window) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15038, "Window", "move_to_center", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(15038, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15038, "Window", "move_to_center", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.set_size(this: godot.Window, size: godot.Vector2i) needs { godot.Engine } {
     let size_words = size.raw_words()
-    let engine_args: [u64; 1] = [size_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15039, "Window", "set_size", 1130785943, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = size_words[0]
+    if godot.Classes.call_1_void(15039, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15039, "Window", "set_size", 1130785943, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_size(this: godot.Window) -> godot.Vector2i needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15040, "Window", "get_size", 3690982128, this.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    if godot.Classes.call_0_ret(15040, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15040, "Window", "get_size", 3690982128, this.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    }
     godot.Vector2i.from_raw_words(engine_ret)
 }
 
 pub fn Window.reset_size(this: godot.Window) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15041, "Window", "reset_size", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(15041, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15041, "Window", "reset_size", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_position_with_decorations(this: godot.Window) -> godot.Vector2i needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15042, "Window", "get_position_with_decorations", 3690982128, this.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    if godot.Classes.call_0_ret(15042, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15042, "Window", "get_position_with_decorations", 3690982128, this.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    }
     godot.Vector2i.from_raw_words(engine_ret)
 }
 
 pub fn Window.get_size_with_decorations(this: godot.Window) -> godot.Vector2i needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15043, "Window", "get_size_with_decorations", 3690982128, this.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    if godot.Classes.call_0_ret(15043, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15043, "Window", "get_size_with_decorations", 3690982128, this.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    }
     godot.Vector2i.from_raw_words(engine_ret)
 }
 
 pub fn Window.set_max_size(this: godot.Window, max_size: godot.Vector2i) needs { godot.Engine } {
     let max_size_words = max_size.raw_words()
-    let engine_args: [u64; 1] = [max_size_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15044, "Window", "set_max_size", 1130785943, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = max_size_words[0]
+    if godot.Classes.call_1_void(15044, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15044, "Window", "set_max_size", 1130785943, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_max_size(this: godot.Window) -> godot.Vector2i needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15045, "Window", "get_max_size", 3690982128, this.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    if godot.Classes.call_0_ret(15045, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15045, "Window", "get_max_size", 3690982128, this.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    }
     godot.Vector2i.from_raw_words(engine_ret)
 }
 
 pub fn Window.set_min_size(this: godot.Window, min_size: godot.Vector2i) needs { godot.Engine } {
     let min_size_words = min_size.raw_words()
-    let engine_args: [u64; 1] = [min_size_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15046, "Window", "set_min_size", 1130785943, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = min_size_words[0]
+    if godot.Classes.call_1_void(15046, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15046, "Window", "set_min_size", 1130785943, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_min_size(this: godot.Window) -> godot.Vector2i needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15047, "Window", "get_min_size", 3690982128, this.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    if godot.Classes.call_0_ret(15047, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15047, "Window", "get_min_size", 3690982128, this.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    }
     godot.Vector2i.from_raw_words(engine_ret)
 }
 
 pub fn Window.set_mode(this: godot.Window, mode: godot.Window.Mode) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [mode.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15048, "Window", "set_mode", 3095236531, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = mode.value.to_u64()
+    if godot.Classes.call_1_void(15048, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15048, "Window", "set_mode", 3095236531, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_mode(this: godot.Window) -> godot.Window.Mode needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15049, "Window", "get_mode", 2566346114, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(15049, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15049, "Window", "get_mode", 2566346114, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Window.Mode { value: engine_ret[0].to_i64() }
 }
 
 pub fn Window.set_flag(this: godot.Window, flag: godot.Window.Flags, enabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [flag.value.to_u64(), if enabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15050, "Window", "set_flag", 3426449779, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = flag.value.to_u64()
+    let engine_a1: u64 = if enabled { 1 } else { 0 }
+    if godot.Classes.call_2_void(15050, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15050, "Window", "set_flag", 3426449779, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_flag(this: godot.Window, flag: godot.Window.Flags) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [flag.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = flag.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15051, "Window", "get_flag", 3062752289, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(15051, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(15051, "Window", "get_flag", 3062752289, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Window.set_hdr_output_requested(this: godot.Window, requested: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if requested { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15052, "Window", "set_hdr_output_requested", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if requested { 1 } else { 0 }
+    if godot.Classes.call_1_void(15052, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15052, "Window", "set_hdr_output_requested", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.is_hdr_output_requested(this: godot.Window) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15053, "Window", "is_hdr_output_requested", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(15053, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15053, "Window", "is_hdr_output_requested", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Window.get_output_max_linear_value(this: godot.Window) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15054, "Window", "get_output_max_linear_value", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(15054, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15054, "Window", "get_output_max_linear_value", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn Window.is_maximize_allowed(this: godot.Window) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15055, "Window", "is_maximize_allowed", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(15055, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15055, "Window", "is_maximize_allowed", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Window.request_attention(this: godot.Window) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15056, "Window", "request_attention", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(15056, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15056, "Window", "request_attention", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.set_taskbar_progress_value(this: godot.Window, value: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [value.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15057, "Window", "set_taskbar_progress_value", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = value.to_bits()
+    if godot.Classes.call_1_void(15057, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15057, "Window", "set_taskbar_progress_value", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.set_taskbar_progress_state(this: godot.Window, state: godot.DisplayServer.ProgressState) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [state.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15058, "Window", "set_taskbar_progress_state", 824071031, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = state.value.to_u64()
+    if godot.Classes.call_1_void(15058, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15058, "Window", "set_taskbar_progress_state", 824071031, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.move_to_foreground(this: godot.Window) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15059, "Window", "move_to_foreground", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(15059, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15059, "Window", "move_to_foreground", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.set_visible(this: godot.Window, visible: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if visible { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15060, "Window", "set_visible", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if visible { 1 } else { 0 }
+    if godot.Classes.call_1_void(15060, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15060, "Window", "set_visible", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.is_visible(this: godot.Window) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15061, "Window", "is_visible", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(15061, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15061, "Window", "is_visible", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Window.hide(this: godot.Window) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15062, "Window", "hide", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(15062, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15062, "Window", "hide", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.show(this: godot.Window) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15063, "Window", "show", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(15063, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15063, "Window", "show", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.set_transient(this: godot.Window, transient: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if transient { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15064, "Window", "set_transient", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if transient { 1 } else { 0 }
+    if godot.Classes.call_1_void(15064, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15064, "Window", "set_transient", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.is_transient(this: godot.Window) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15065, "Window", "is_transient", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(15065, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15065, "Window", "is_transient", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Window.set_transient_to_focused(this: godot.Window, enable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15066, "Window", "set_transient_to_focused", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_1_void(15066, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15066, "Window", "set_transient_to_focused", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.is_transient_to_focused(this: godot.Window) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15067, "Window", "is_transient_to_focused", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(15067, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15067, "Window", "is_transient_to_focused", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Window.set_exclusive(this: godot.Window, exclusive: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if exclusive { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15068, "Window", "set_exclusive", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if exclusive { 1 } else { 0 }
+    if godot.Classes.call_1_void(15068, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15068, "Window", "set_exclusive", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.is_exclusive(this: godot.Window) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15069, "Window", "is_exclusive", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(15069, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15069, "Window", "is_exclusive", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Window.set_unparent_when_invisible(this: godot.Window, unparent: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if unparent { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15070, "Window", "set_unparent_when_invisible", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if unparent { 1 } else { 0 }
+    if godot.Classes.call_1_void(15070, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15070, "Window", "set_unparent_when_invisible", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.can_draw(this: godot.Window) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15071, "Window", "can_draw", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(15071, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15071, "Window", "can_draw", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Window.has_focus(this: godot.Window) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15072, "Window", "has_focus", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(15072, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15072, "Window", "has_focus", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Window.grab_focus(this: godot.Window) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15073, "Window", "grab_focus", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(15073, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15073, "Window", "grab_focus", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.start_drag(this: godot.Window) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15074, "Window", "start_drag", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(15074, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15074, "Window", "start_drag", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.start_resize(this: godot.Window, edge: godot.DisplayServer.WindowResizeEdge) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [edge.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15075, "Window", "start_resize", 122288853, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = edge.value.to_u64()
+    if godot.Classes.call_1_void(15075, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15075, "Window", "start_resize", 122288853, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.set_ime_active(this: godot.Window, active: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if active { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15076, "Window", "set_ime_active", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if active { 1 } else { 0 }
+    if godot.Classes.call_1_void(15076, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15076, "Window", "set_ime_active", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.set_ime_position(this: godot.Window, position: godot.Vector2i) needs { godot.Engine } {
     let position_words = position.raw_words()
-    let engine_args: [u64; 1] = [position_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15077, "Window", "set_ime_position", 1130785943, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = position_words[0]
+    if godot.Classes.call_1_void(15077, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15077, "Window", "set_ime_position", 1130785943, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.is_embedded(this: godot.Window) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15078, "Window", "is_embedded", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(15078, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15078, "Window", "is_embedded", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Window.get_contents_minimum_size(this: godot.Window) -> godot.Vector2 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15079, "Window", "get_contents_minimum_size", 3341600327, this.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    if godot.Classes.call_0_ret(15079, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15079, "Window", "get_contents_minimum_size", 3341600327, this.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    }
     godot.Vector2.from_raw_words(engine_ret)
 }
 
 pub fn Window.set_force_native(this: godot.Window, force_native: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if force_native { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15080, "Window", "set_force_native", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if force_native { 1 } else { 0 }
+    if godot.Classes.call_1_void(15080, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15080, "Window", "set_force_native", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_force_native(this: godot.Window) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15081, "Window", "get_force_native", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(15081, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15081, "Window", "get_force_native", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Window.set_content_scale_size(this: godot.Window, size: godot.Vector2i) needs { godot.Engine } {
     let size_words = size.raw_words()
-    let engine_args: [u64; 1] = [size_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15082, "Window", "set_content_scale_size", 1130785943, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = size_words[0]
+    if godot.Classes.call_1_void(15082, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15082, "Window", "set_content_scale_size", 1130785943, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_content_scale_size(this: godot.Window) -> godot.Vector2i needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15083, "Window", "get_content_scale_size", 3690982128, this.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    if godot.Classes.call_0_ret(15083, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15083, "Window", "get_content_scale_size", 3690982128, this.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+    }
     godot.Vector2i.from_raw_words(engine_ret)
 }
 
 pub fn Window.set_content_scale_mode(this: godot.Window, mode: godot.Window.ContentScaleMode) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [mode.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15084, "Window", "set_content_scale_mode", 2937716473, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = mode.value.to_u64()
+    if godot.Classes.call_1_void(15084, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15084, "Window", "set_content_scale_mode", 2937716473, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_content_scale_mode(this: godot.Window) -> godot.Window.ContentScaleMode needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15085, "Window", "get_content_scale_mode", 161585230, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(15085, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15085, "Window", "get_content_scale_mode", 161585230, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Window.ContentScaleMode { value: engine_ret[0].to_i64() }
 }
 
 pub fn Window.set_content_scale_aspect(this: godot.Window, aspect: godot.Window.ContentScaleAspect) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [aspect.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15086, "Window", "set_content_scale_aspect", 2370399418, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = aspect.value.to_u64()
+    if godot.Classes.call_1_void(15086, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15086, "Window", "set_content_scale_aspect", 2370399418, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_content_scale_aspect(this: godot.Window) -> godot.Window.ContentScaleAspect needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15087, "Window", "get_content_scale_aspect", 4158790715, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(15087, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15087, "Window", "get_content_scale_aspect", 4158790715, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Window.ContentScaleAspect { value: engine_ret[0].to_i64() }
 }
 
 pub fn Window.set_content_scale_stretch(this: godot.Window, stretch: godot.Window.ContentScaleStretch) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [stretch.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15088, "Window", "set_content_scale_stretch", 349355940, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = stretch.value.to_u64()
+    if godot.Classes.call_1_void(15088, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15088, "Window", "set_content_scale_stretch", 349355940, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_content_scale_stretch(this: godot.Window) -> godot.Window.ContentScaleStretch needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15089, "Window", "get_content_scale_stretch", 536857316, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(15089, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15089, "Window", "get_content_scale_stretch", 536857316, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Window.ContentScaleStretch { value: engine_ret[0].to_i64() }
 }
 
 pub fn Window.set_nonclient_area(this: godot.Window, area: godot.Rect2i) needs { godot.Engine } {
     let area_words = area.raw_words()
-    let engine_args: [u64; 2] = [area_words[0], area_words[1]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15090, "Window", "set_nonclient_area", 1763793166, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = area_words[0]
+    let engine_a1: u64 = area_words[1]
+    if godot.Classes.call_2w_void(15090, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15090, "Window", "set_nonclient_area", 1763793166, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_nonclient_area(this: godot.Window) -> godot.Rect2i needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(15091, "Window", "get_nonclient_area", 410525958, this.pointer, engine_args, engine_offsets, 8, mut engine_ret)
+    if godot.Classes.call_0_ret(15091, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15091, "Window", "get_nonclient_area", 410525958, this.pointer, engine_args, engine_offsets, 8, mut engine_ret)
+    }
     godot.Rect2i.from_raw_words(engine_ret)
 }
 
 pub fn Window.set_keep_title_visible(this: godot.Window, title_visible: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if title_visible { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15092, "Window", "set_keep_title_visible", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if title_visible { 1 } else { 0 }
+    if godot.Classes.call_1_void(15092, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15092, "Window", "set_keep_title_visible", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_keep_title_visible(this: godot.Window) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15093, "Window", "get_keep_title_visible", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(15093, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15093, "Window", "get_keep_title_visible", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Window.set_content_scale_factor(this: godot.Window, factor: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [factor.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15094, "Window", "set_content_scale_factor", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = factor.to_bits()
+    if godot.Classes.call_1_void(15094, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15094, "Window", "set_content_scale_factor", 373806689, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_content_scale_factor(this: godot.Window) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15095, "Window", "get_content_scale_factor", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(15095, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15095, "Window", "get_content_scale_factor", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn Window.set_mouse_passthrough_polygon(this: godot.Window, polygon: godot.PackedVector2Array) needs { godot.Engine } {
     let polygon_words = polygon.raw_words()
-    let engine_args: [u64; 2] = [polygon_words[0], polygon_words[1]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15096, "Window", "set_mouse_passthrough_polygon", 1509147220, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = polygon_words[0]
+    let engine_a1: u64 = polygon_words[1]
+    if godot.Classes.call_2w_void(15096, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15096, "Window", "set_mouse_passthrough_polygon", 1509147220, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_mouse_passthrough_polygon(this: godot.Window) -> godot.PackedVector2Array needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(15097, "Window", "get_mouse_passthrough_polygon", 2961356807, this.pointer, engine_args, engine_offsets, 35, mut engine_ret)
+    if godot.Classes.call_0_ret(15097, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15097, "Window", "get_mouse_passthrough_polygon", 2961356807, this.pointer, engine_args, engine_offsets, 35, mut engine_ret)
+    }
     godot.PackedVector2Array.from_raw_words(engine_ret)
 }
 
 pub fn Window.set_wrap_controls(this: godot.Window, enable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15098, "Window", "set_wrap_controls", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_1_void(15098, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15098, "Window", "set_wrap_controls", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.is_wrapping_controls(this: godot.Window) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15099, "Window", "is_wrapping_controls", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(15099, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15099, "Window", "is_wrapping_controls", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Window.child_controls_changed(this: godot.Window) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15100, "Window", "child_controls_changed", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(15100, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15100, "Window", "child_controls_changed", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.set_theme<A: ?Discard + godot.Handle + godot.IsTheme>(this: godot.Window, theme: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [theme.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15101, "Window", "set_theme", 2326690814, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = theme.object_address()
+    if godot.Classes.call_1_void(15101, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15101, "Window", "set_theme", 2326690814, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_theme(this: godot.Window) -> godot.Theme needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15102, "Window", "get_theme", 3846893731, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(15102, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15102, "Window", "get_theme", 3846893731, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Theme.from_address(engine_ret[0])
 }
 
 pub fn Window.set_theme_type_variation<A: ?Discard + godot.Text>(this: godot.Window, theme_type: A) needs { godot.Engine } {
     let theme_type_held = godot.Passed.text(21, theme_type)
     defer godot.Passed.drop(move theme_type_held)
-    let engine_args: [u64; 1] = [theme_type_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15103, "Window", "set_theme_type_variation", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = theme_type_held.word(0)
+    if godot.Classes.call_1_void(15103, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15103, "Window", "set_theme_type_variation", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_theme_type_variation(this: godot.Window) -> godot.StringName needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15104, "Window", "get_theme_type_variation", 2002593661, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    if godot.Classes.call_0_ret(15104, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15104, "Window", "get_theme_type_variation", 2002593661, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    }
     godot.StringName.from_raw_words(engine_ret)
 }
 
 pub fn Window.begin_bulk_theme_override(this: godot.Window) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15105, "Window", "begin_bulk_theme_override", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(15105, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15105, "Window", "begin_bulk_theme_override", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.end_bulk_theme_override(this: godot.Window) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15106, "Window", "end_bulk_theme_override", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(15106, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15106, "Window", "end_bulk_theme_override", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.add_theme_icon_override<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.Window, name: A, texture: B) needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 2] = [name_held.word(0), texture.object_address()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15107, "Window", "add_theme_icon_override", 1373065600, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = texture.object_address()
+    if godot.Classes.call_2_void(15107, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15107, "Window", "add_theme_icon_override", 1373065600, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.add_theme_stylebox_override<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsStyleBox>(this: godot.Window, name: A, stylebox: B) needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 2] = [name_held.word(0), stylebox.object_address()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15108, "Window", "add_theme_stylebox_override", 4188838905, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = stylebox.object_address()
+    if godot.Classes.call_2_void(15108, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15108, "Window", "add_theme_stylebox_override", 4188838905, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.add_theme_font_override<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsFont>(this: godot.Window, name: A, font: B) needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 2] = [name_held.word(0), font.object_address()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15109, "Window", "add_theme_font_override", 3518018674, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = font.object_address()
+    if godot.Classes.call_2_void(15109, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15109, "Window", "add_theme_font_override", 3518018674, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.add_theme_font_size_override<A: ?Discard + godot.Text>(this: godot.Window, name: A, font_size: i64) needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 2] = [name_held.word(0), font_size.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15110, "Window", "add_theme_font_size_override", 2415702435, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = font_size.to_u64()
+    if godot.Classes.call_2_void(15110, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15110, "Window", "add_theme_font_size_override", 2415702435, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.add_theme_color_override<A: ?Discard + godot.Text>(this: godot.Window, name: A, color: godot.Color) needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
     let color_words = color.raw_words()
-    let engine_args: [u64; 3] = [name_held.word(0), color_words[0], color_words[1]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15111, "Window", "add_theme_color_override", 4260178595, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = color_words[0]
+    let engine_a2: u64 = color_words[1]
+    if godot.Classes.call_1_2w_void(15111, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15111, "Window", "add_theme_color_override", 4260178595, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.add_theme_constant_override<A: ?Discard + godot.Text>(this: godot.Window, name: A, constant: i64) needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 2] = [name_held.word(0), constant.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15112, "Window", "add_theme_constant_override", 2415702435, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = constant.to_u64()
+    if godot.Classes.call_2_void(15112, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15112, "Window", "add_theme_constant_override", 2415702435, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.remove_theme_icon_override<A: ?Discard + godot.Text>(this: godot.Window, name: A) needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15113, "Window", "remove_theme_icon_override", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    if godot.Classes.call_1_void(15113, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15113, "Window", "remove_theme_icon_override", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.remove_theme_stylebox_override<A: ?Discard + godot.Text>(this: godot.Window, name: A) needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15114, "Window", "remove_theme_stylebox_override", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    if godot.Classes.call_1_void(15114, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15114, "Window", "remove_theme_stylebox_override", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.remove_theme_font_override<A: ?Discard + godot.Text>(this: godot.Window, name: A) needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15115, "Window", "remove_theme_font_override", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    if godot.Classes.call_1_void(15115, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15115, "Window", "remove_theme_font_override", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.remove_theme_font_size_override<A: ?Discard + godot.Text>(this: godot.Window, name: A) needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15116, "Window", "remove_theme_font_size_override", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    if godot.Classes.call_1_void(15116, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15116, "Window", "remove_theme_font_size_override", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.remove_theme_color_override<A: ?Discard + godot.Text>(this: godot.Window, name: A) needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15117, "Window", "remove_theme_color_override", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    if godot.Classes.call_1_void(15117, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15117, "Window", "remove_theme_color_override", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.remove_theme_constant_override<A: ?Discard + godot.Text>(this: godot.Window, name: A) needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15118, "Window", "remove_theme_constant_override", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    if godot.Classes.call_1_void(15118, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15118, "Window", "remove_theme_constant_override", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_theme_icon<A: ?Discard + godot.Text>(this: godot.Window, name: A, theme_type: str = "") -> godot.Texture2D needs { godot.Engine } {
@@ -811,10 +1044,14 @@ pub fn Window.get_theme_icon<A: ?Discard + godot.Text>(this: godot.Window, name:
     defer godot.Passed.drop(move name_held)
     let theme_type_held = godot.Passed.text(21, theme_type)
     defer godot.Passed.drop(move theme_type_held)
-    let engine_args: [u64; 2] = [name_held.word(0), theme_type_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15119, "Window", "get_theme_icon", 3163973443, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_2_ret(15119, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(15119, "Window", "get_theme_icon", 3163973443, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Texture2D.from_address(engine_ret[0])
 }
 
@@ -823,10 +1060,14 @@ pub fn Window.get_theme_stylebox<A: ?Discard + godot.Text>(this: godot.Window, n
     defer godot.Passed.drop(move name_held)
     let theme_type_held = godot.Passed.text(21, theme_type)
     defer godot.Passed.drop(move theme_type_held)
-    let engine_args: [u64; 2] = [name_held.word(0), theme_type_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15120, "Window", "get_theme_stylebox", 604739069, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_2_ret(15120, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(15120, "Window", "get_theme_stylebox", 604739069, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.StyleBox.from_address(engine_ret[0])
 }
 
@@ -835,10 +1076,14 @@ pub fn Window.get_theme_font<A: ?Discard + godot.Text>(this: godot.Window, name:
     defer godot.Passed.drop(move name_held)
     let theme_type_held = godot.Passed.text(21, theme_type)
     defer godot.Passed.drop(move theme_type_held)
-    let engine_args: [u64; 2] = [name_held.word(0), theme_type_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15121, "Window", "get_theme_font", 2826986490, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_2_ret(15121, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(15121, "Window", "get_theme_font", 2826986490, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Font.from_address(engine_ret[0])
 }
 
@@ -847,10 +1092,14 @@ pub fn Window.get_theme_font_size<A: ?Discard + godot.Text>(this: godot.Window, 
     defer godot.Passed.drop(move name_held)
     let theme_type_held = godot.Passed.text(21, theme_type)
     defer godot.Passed.drop(move theme_type_held)
-    let engine_args: [u64; 2] = [name_held.word(0), theme_type_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15122, "Window", "get_theme_font_size", 1327056374, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_2_ret(15122, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(15122, "Window", "get_theme_font_size", 1327056374, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
@@ -859,10 +1108,14 @@ pub fn Window.get_theme_color<A: ?Discard + godot.Text>(this: godot.Window, name
     defer godot.Passed.drop(move name_held)
     let theme_type_held = godot.Passed.text(21, theme_type)
     defer godot.Passed.drop(move theme_type_held)
-    let engine_args: [u64; 2] = [name_held.word(0), theme_type_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(15123, "Window", "get_theme_color", 2798751242, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    if godot.Classes.call_2_ret(15123, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(15123, "Window", "get_theme_color", 2798751242, this.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    }
     godot.Color.from_raw_words(engine_ret)
 }
 
@@ -871,70 +1124,92 @@ pub fn Window.get_theme_constant<A: ?Discard + godot.Text>(this: godot.Window, n
     defer godot.Passed.drop(move name_held)
     let theme_type_held = godot.Passed.text(21, theme_type)
     defer godot.Passed.drop(move theme_type_held)
-    let engine_args: [u64; 2] = [name_held.word(0), theme_type_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15124, "Window", "get_theme_constant", 1327056374, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_2_ret(15124, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(15124, "Window", "get_theme_constant", 1327056374, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn Window.has_theme_icon_override<A: ?Discard + godot.Text>(this: godot.Window, name: A) -> bool needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15125, "Window", "has_theme_icon_override", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(15125, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(15125, "Window", "has_theme_icon_override", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Window.has_theme_stylebox_override<A: ?Discard + godot.Text>(this: godot.Window, name: A) -> bool needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15126, "Window", "has_theme_stylebox_override", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(15126, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(15126, "Window", "has_theme_stylebox_override", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Window.has_theme_font_override<A: ?Discard + godot.Text>(this: godot.Window, name: A) -> bool needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15127, "Window", "has_theme_font_override", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(15127, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(15127, "Window", "has_theme_font_override", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Window.has_theme_font_size_override<A: ?Discard + godot.Text>(this: godot.Window, name: A) -> bool needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15128, "Window", "has_theme_font_size_override", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(15128, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(15128, "Window", "has_theme_font_size_override", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Window.has_theme_color_override<A: ?Discard + godot.Text>(this: godot.Window, name: A) -> bool needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15129, "Window", "has_theme_color_override", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(15129, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(15129, "Window", "has_theme_color_override", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Window.has_theme_constant_override<A: ?Discard + godot.Text>(this: godot.Window, name: A) -> bool needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15130, "Window", "has_theme_constant_override", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(15130, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(15130, "Window", "has_theme_constant_override", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
@@ -943,10 +1218,14 @@ pub fn Window.has_theme_icon<A: ?Discard + godot.Text>(this: godot.Window, name:
     defer godot.Passed.drop(move name_held)
     let theme_type_held = godot.Passed.text(21, theme_type)
     defer godot.Passed.drop(move theme_type_held)
-    let engine_args: [u64; 2] = [name_held.word(0), theme_type_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15131, "Window", "has_theme_icon", 866386512, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_2_ret(15131, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(15131, "Window", "has_theme_icon", 866386512, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
@@ -955,10 +1234,14 @@ pub fn Window.has_theme_stylebox<A: ?Discard + godot.Text>(this: godot.Window, n
     defer godot.Passed.drop(move name_held)
     let theme_type_held = godot.Passed.text(21, theme_type)
     defer godot.Passed.drop(move theme_type_held)
-    let engine_args: [u64; 2] = [name_held.word(0), theme_type_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15132, "Window", "has_theme_stylebox", 866386512, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_2_ret(15132, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(15132, "Window", "has_theme_stylebox", 866386512, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
@@ -967,10 +1250,14 @@ pub fn Window.has_theme_font<A: ?Discard + godot.Text>(this: godot.Window, name:
     defer godot.Passed.drop(move name_held)
     let theme_type_held = godot.Passed.text(21, theme_type)
     defer godot.Passed.drop(move theme_type_held)
-    let engine_args: [u64; 2] = [name_held.word(0), theme_type_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15133, "Window", "has_theme_font", 866386512, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_2_ret(15133, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(15133, "Window", "has_theme_font", 866386512, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
@@ -979,10 +1266,14 @@ pub fn Window.has_theme_font_size<A: ?Discard + godot.Text>(this: godot.Window, 
     defer godot.Passed.drop(move name_held)
     let theme_type_held = godot.Passed.text(21, theme_type)
     defer godot.Passed.drop(move theme_type_held)
-    let engine_args: [u64; 2] = [name_held.word(0), theme_type_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15134, "Window", "has_theme_font_size", 866386512, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_2_ret(15134, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(15134, "Window", "has_theme_font_size", 866386512, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
@@ -991,10 +1282,14 @@ pub fn Window.has_theme_color<A: ?Discard + godot.Text>(this: godot.Window, name
     defer godot.Passed.drop(move name_held)
     let theme_type_held = godot.Passed.text(21, theme_type)
     defer godot.Passed.drop(move theme_type_held)
-    let engine_args: [u64; 2] = [name_held.word(0), theme_type_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15135, "Window", "has_theme_color", 866386512, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_2_ret(15135, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(15135, "Window", "has_theme_color", 866386512, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
@@ -1003,76 +1298,98 @@ pub fn Window.has_theme_constant<A: ?Discard + godot.Text>(this: godot.Window, n
     defer godot.Passed.drop(move name_held)
     let theme_type_held = godot.Passed.text(21, theme_type)
     defer godot.Passed.drop(move theme_type_held)
-    let engine_args: [u64; 2] = [name_held.word(0), theme_type_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15136, "Window", "has_theme_constant", 866386512, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_2_ret(15136, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(15136, "Window", "has_theme_constant", 866386512, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Window.get_theme_default_base_scale(this: godot.Window) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15137, "Window", "get_theme_default_base_scale", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(15137, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15137, "Window", "get_theme_default_base_scale", 1740695150, this.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn Window.get_theme_default_font(this: godot.Window) -> godot.Font needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15138, "Window", "get_theme_default_font", 3229501585, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(15138, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15138, "Window", "get_theme_default_font", 3229501585, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Font.from_address(engine_ret[0])
 }
 
 pub fn Window.get_theme_default_font_size(this: godot.Window) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15139, "Window", "get_theme_default_font_size", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(15139, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15139, "Window", "get_theme_default_font_size", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn Window.get_window_id(this: godot.Window) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15140, "Window", "get_window_id", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(15140, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15140, "Window", "get_window_id", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn Window.set_accessibility_name<A: ?Discard + godot.Text>(this: godot.Window, name: A) needs { godot.Engine } {
     let name_held = godot.Passed.text(4, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15141, "Window", "set_accessibility_name", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    if godot.Classes.call_1_void(15141, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15141, "Window", "set_accessibility_name", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_accessibility_name(this: godot.Window) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15142, "Window", "get_accessibility_name", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(15142, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15142, "Window", "get_accessibility_name", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn Window.set_accessibility_description<A: ?Discard + godot.Text>(this: godot.Window, description: A) needs { godot.Engine } {
     let description_held = godot.Passed.text(4, description)
     defer godot.Passed.drop(move description_held)
-    let engine_args: [u64; 1] = [description_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15143, "Window", "set_accessibility_description", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = description_held.word(0)
+    if godot.Classes.call_1_void(15143, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15143, "Window", "set_accessibility_description", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_accessibility_description(this: godot.Window) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15144, "Window", "get_accessibility_description", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(15144, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15144, "Window", "get_accessibility_description", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
@@ -1085,134 +1402,192 @@ pub fn Window.get_focused_window() -> godot.Window needs { godot.Engine } {
 }
 
 pub fn Window.set_layout_direction(this: godot.Window, direction: godot.Window.LayoutDirection) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [direction.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15146, "Window", "set_layout_direction", 3094704184, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = direction.value.to_u64()
+    if godot.Classes.call_1_void(15146, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15146, "Window", "set_layout_direction", 3094704184, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_layout_direction(this: godot.Window) -> godot.Window.LayoutDirection needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15147, "Window", "get_layout_direction", 3909617982, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(15147, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15147, "Window", "get_layout_direction", 3909617982, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Window.LayoutDirection { value: engine_ret[0].to_i64() }
 }
 
 pub fn Window.is_layout_rtl(this: godot.Window) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15148, "Window", "is_layout_rtl", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(15148, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15148, "Window", "is_layout_rtl", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Window.set_auto_translate(this: godot.Window, enable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15149, "Window", "set_auto_translate", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_1_void(15149, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15149, "Window", "set_auto_translate", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.is_auto_translating(this: godot.Window) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15150, "Window", "is_auto_translating", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(15150, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15150, "Window", "is_auto_translating", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Window.set_use_font_oversampling(this: godot.Window, enable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15151, "Window", "set_use_font_oversampling", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_1_void(15151, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15151, "Window", "set_use_font_oversampling", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.is_using_font_oversampling(this: godot.Window) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15152, "Window", "is_using_font_oversampling", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(15152, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15152, "Window", "is_using_font_oversampling", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Window.popup(this: godot.Window, rect: godot.Rect2i = godot.Rect2i { position: godot.Vector2i { x: 0, y: 0 }, size: godot.Vector2i { x: 0, y: 0 } }) needs { godot.Engine } {
     let rect_words = rect.raw_words()
-    let engine_args: [u64; 2] = [rect_words[0], rect_words[1]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15153, "Window", "popup", 1680304321, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = rect_words[0]
+    let engine_a1: u64 = rect_words[1]
+    if godot.Classes.call_2w_void(15153, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15153, "Window", "popup", 1680304321, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.popup_on_parent(this: godot.Window, parent_rect: godot.Rect2i) needs { godot.Engine } {
     let parent_rect_words = parent_rect.raw_words()
-    let engine_args: [u64; 2] = [parent_rect_words[0], parent_rect_words[1]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15154, "Window", "popup_on_parent", 1763793166, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = parent_rect_words[0]
+    let engine_a1: u64 = parent_rect_words[1]
+    if godot.Classes.call_2w_void(15154, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15154, "Window", "popup_on_parent", 1763793166, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.popup_centered(this: godot.Window, minsize: godot.Vector2i = godot.Vector2i { x: 0, y: 0 }) needs { godot.Engine } {
     let minsize_words = minsize.raw_words()
-    let engine_args: [u64; 1] = [minsize_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15155, "Window", "popup_centered", 3447975422, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = minsize_words[0]
+    if godot.Classes.call_1_void(15155, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15155, "Window", "popup_centered", 3447975422, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.popup_centered_ratio(this: godot.Window, ratio: f64 = 0.8) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [ratio.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15156, "Window", "popup_centered_ratio", 1014814997, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = ratio.to_bits()
+    if godot.Classes.call_1_void(15156, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15156, "Window", "popup_centered_ratio", 1014814997, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.popup_centered_clamped(this: godot.Window, minsize: godot.Vector2i = godot.Vector2i { x: 0, y: 0 }, fallback_ratio: f64 = 0.75) needs { godot.Engine } {
     let minsize_words = minsize.raw_words()
-    let engine_args: [u64; 2] = [minsize_words[0], fallback_ratio.to_bits()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15157, "Window", "popup_centered_clamped", 2613752477, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = minsize_words[0]
+    let engine_a1: u64 = fallback_ratio.to_bits()
+    if godot.Classes.call_2_void(15157, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15157, "Window", "popup_centered_clamped", 2613752477, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.popup_exclusive<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Window, from_node: A, rect: godot.Rect2i = godot.Rect2i { position: godot.Vector2i { x: 0, y: 0 }, size: godot.Vector2i { x: 0, y: 0 } }) needs { godot.Engine } {
     let rect_words = rect.raw_words()
-    let engine_args: [u64; 3] = [from_node.object_address(), rect_words[0], rect_words[1]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15158, "Window", "popup_exclusive", 2134721627, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = from_node.object_address()
+    let engine_a1: u64 = rect_words[0]
+    let engine_a2: u64 = rect_words[1]
+    if godot.Classes.call_1_2w_void(15158, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15158, "Window", "popup_exclusive", 2134721627, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.popup_exclusive_on_parent<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Window, from_node: A, parent_rect: godot.Rect2i) needs { godot.Engine } {
     let parent_rect_words = parent_rect.raw_words()
-    let engine_args: [u64; 3] = [from_node.object_address(), parent_rect_words[0], parent_rect_words[1]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15159, "Window", "popup_exclusive_on_parent", 2344671043, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = from_node.object_address()
+    let engine_a1: u64 = parent_rect_words[0]
+    let engine_a2: u64 = parent_rect_words[1]
+    if godot.Classes.call_1_2w_void(15159, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15159, "Window", "popup_exclusive_on_parent", 2344671043, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.popup_exclusive_centered<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Window, from_node: A, minsize: godot.Vector2i = godot.Vector2i { x: 0, y: 0 }) needs { godot.Engine } {
     let minsize_words = minsize.raw_words()
-    let engine_args: [u64; 2] = [from_node.object_address(), minsize_words[0]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15160, "Window", "popup_exclusive_centered", 3357594017, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = from_node.object_address()
+    let engine_a1: u64 = minsize_words[0]
+    if godot.Classes.call_2_void(15160, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15160, "Window", "popup_exclusive_centered", 3357594017, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.popup_exclusive_centered_ratio<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Window, from_node: A, ratio: f64 = 0.8) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [from_node.object_address(), ratio.to_bits()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15161, "Window", "popup_exclusive_centered_ratio", 2284776287, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = from_node.object_address()
+    let engine_a1: u64 = ratio.to_bits()
+    if godot.Classes.call_2_void(15161, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15161, "Window", "popup_exclusive_centered_ratio", 2284776287, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.popup_exclusive_centered_clamped<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Window, from_node: A, minsize: godot.Vector2i = godot.Vector2i { x: 0, y: 0 }, fallback_ratio: f64 = 0.75) needs { godot.Engine } {
     let minsize_words = minsize.raw_words()
-    let engine_args: [u64; 3] = [from_node.object_address(), minsize_words[0], fallback_ratio.to_bits()]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(15162, "Window", "popup_exclusive_centered_clamped", 2612708785, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = from_node.object_address()
+    let engine_a1: u64 = minsize_words[0]
+    let engine_a2: u64 = fallback_ratio.to_bits()
+    if godot.Classes.call_3_void(15162, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15162, "Window", "popup_exclusive_centered_clamped", 2612708785, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Window.get_unresizable(this: godot.Window) -> bool needs { godot.Engine } {

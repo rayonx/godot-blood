@@ -31,7 +31,7 @@ pub fn VisualShaderNodeTexture3D.is_null(this: godot.VisualShaderNodeTexture3D) 
 pub fn VisualShaderNodeTexture3D.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeTexture3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn VisualShaderNodeTexture3D.new() -> godot.VisualShaderNodeTexture3D needs { godot.Engine } {
-    godot.VisualShaderNodeTexture3D.from_address(godot.Classes.create("VisualShaderNodeTexture3D"))
+    godot.VisualShaderNodeTexture3D.from_address(godot.Classes.create_slot(958, "VisualShaderNodeTexture3D"))
 }
 
 pub fn VisualShaderNodeTexture3D.retain(this: godot.VisualShaderNodeTexture3D) -> godot.VisualShaderNodeTexture3D needs { godot.Engine } {
@@ -45,16 +45,21 @@ pub fn VisualShaderNodeTexture3D.release(move this: godot.VisualShaderNodeTextur
 }
 
 pub fn VisualShaderNodeTexture3D.set_texture<A: ?Discard + godot.Handle + godot.IsTexture3D>(this: godot.VisualShaderNodeTexture3D, value: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [value.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14837, "VisualShaderNodeTexture3D", "set_texture", 1188404210, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = value.object_address()
+    if godot.Classes.call_1_void(14837, this.parent.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14837, "VisualShaderNodeTexture3D", "set_texture", 1188404210, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn VisualShaderNodeTexture3D.get_texture(this: godot.VisualShaderNodeTexture3D) -> godot.Texture3D needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14838, "VisualShaderNodeTexture3D", "get_texture", 373985333, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(14838, this.parent.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14838, "VisualShaderNodeTexture3D", "get_texture", 373985333, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Texture3D.from_address(engine_ret[0])
 }

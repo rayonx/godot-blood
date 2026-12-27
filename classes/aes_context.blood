@@ -22,7 +22,7 @@ pub fn AESContext.is_null(this: godot.AESContext) -> bool { this.parent.pointer 
 pub fn AESContext.cast<T: ?Discard + godot.EngineObject>(this: godot.AESContext) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn AESContext.new() -> godot.AESContext needs { godot.Engine } {
-    godot.AESContext.from_address(godot.Classes.create("AESContext"))
+    godot.AESContext.from_address(godot.Classes.create_slot(0, "AESContext"))
 }
 
 pub fn AESContext.retain(this: godot.AESContext) -> godot.AESContext needs { godot.Engine } {
@@ -56,24 +56,32 @@ pub fn AESContext.start(this: godot.AESContext, mode: godot.AESContext.Mode, key
 
 pub fn AESContext.update(this: godot.AESContext, src: godot.PackedByteArray) -> godot.PackedByteArray needs { godot.Engine } {
     let src_words = src.raw_words()
-    let engine_args: [u64; 2] = [src_words[0], src_words[1]]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = src_words[0]
+    let engine_a1: u64 = src_words[1]
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(1, "AESContext", "update", 527836100, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    if godot.Classes.call_2w_ret(1, this.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(1, "AESContext", "update", 527836100, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    }
     godot.PackedByteArray.from_raw_words(engine_ret)
 }
 
 pub fn AESContext.get_iv_state(this: godot.AESContext) -> godot.PackedByteArray needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(2, "AESContext", "get_iv_state", 2115431945, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    if godot.Classes.call_0_ret(2, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(2, "AESContext", "get_iv_state", 2115431945, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    }
     godot.PackedByteArray.from_raw_words(engine_ret)
 }
 
 pub fn AESContext.finish(this: godot.AESContext) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3, "AESContext", "finish", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(3, this.parent.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(3, "AESContext", "finish", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }

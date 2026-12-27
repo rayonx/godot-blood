@@ -29,7 +29,7 @@ pub fn SkeletonModification2DStackHolder.is_null(this: godot.SkeletonModificatio
 pub fn SkeletonModification2DStackHolder.cast<T: ?Discard + godot.EngineObject>(this: godot.SkeletonModification2DStackHolder) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn SkeletonModification2DStackHolder.new() -> godot.SkeletonModification2DStackHolder needs { godot.Engine } {
-    godot.SkeletonModification2DStackHolder.from_address(godot.Classes.create("SkeletonModification2DStackHolder"))
+    godot.SkeletonModification2DStackHolder.from_address(godot.Classes.create_slot(752, "SkeletonModification2DStackHolder"))
 }
 
 pub fn SkeletonModification2DStackHolder.retain(this: godot.SkeletonModification2DStackHolder) -> godot.SkeletonModification2DStackHolder needs { godot.Engine } {
@@ -43,16 +43,21 @@ pub fn SkeletonModification2DStackHolder.release(move this: godot.SkeletonModifi
 }
 
 pub fn SkeletonModification2DStackHolder.set_held_modification_stack<A: ?Discard + godot.Handle + godot.IsSkeletonModificationStack2D>(this: godot.SkeletonModification2DStackHolder, held_modification_stack: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [held_modification_stack.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11965, "SkeletonModification2DStackHolder", "set_held_modification_stack", 3907307132, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = held_modification_stack.object_address()
+    if godot.Classes.call_1_void(11965, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(11965, "SkeletonModification2DStackHolder", "set_held_modification_stack", 3907307132, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn SkeletonModification2DStackHolder.get_held_modification_stack(this: godot.SkeletonModification2DStackHolder) -> godot.SkeletonModificationStack2D needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11966, "SkeletonModification2DStackHolder", "get_held_modification_stack", 2107508396, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(11966, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(11966, "SkeletonModification2DStackHolder", "get_held_modification_stack", 2107508396, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.SkeletonModificationStack2D.from_address(engine_ret[0])
 }

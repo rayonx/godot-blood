@@ -28,7 +28,7 @@ pub fn Tween.is_null(this: godot.Tween) -> bool { this.parent.pointer == 0 }
 pub fn Tween.cast<T: ?Discard + godot.EngineObject>(this: godot.Tween) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn Tween.new() -> godot.Tween needs { godot.Engine } {
-    godot.Tween.from_address(godot.Classes.create("Tween"))
+    godot.Tween.from_address(godot.Classes.create_slot(854, "Tween"))
 }
 
 pub fn Tween.retain(this: godot.Tween) -> godot.Tween needs { godot.Engine } {
@@ -91,19 +91,26 @@ pub fn Tween.tween_property<A: ?Discard + godot.Handle, B: ?Discard + godot.Text
 }
 
 pub fn Tween.tween_interval(this: godot.Tween, time: f64) -> godot.IntervalTweener needs { godot.Engine } {
-    let engine_args: [u64; 1] = [time.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = time.to_bits()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14253, "Tween", "tween_interval", 413360199, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(14253, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(14253, "Tween", "tween_interval", 413360199, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.IntervalTweener.from_address(engine_ret[0])
 }
 
 pub fn Tween.tween_callback(this: godot.Tween, callback: godot.Callable) -> godot.CallbackTweener needs { godot.Engine } {
     let callback_words = callback.raw_words()
-    let engine_args: [u64; 2] = [callback_words[0], callback_words[1]]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = callback_words[0]
+    let engine_a1: u64 = callback_words[1]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14254, "Tween", "tween_callback", 1540176488, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_2w_ret(14254, this.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(14254, "Tween", "tween_callback", 1540176488, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.CallbackTweener.from_address(engine_ret[0])
 }
 
@@ -121,183 +128,242 @@ pub fn Tween.tween_method<B: ?Discard + godot.Argument, C: ?Discard + godot.Argu
 }
 
 pub fn Tween.tween_subtween<A: ?Discard + godot.Handle + godot.IsTween>(this: godot.Tween, subtween: A) -> godot.SubtweenTweener needs { godot.Engine } {
-    let engine_args: [u64; 1] = [subtween.object_address()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = subtween.object_address()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14256, "Tween", "tween_subtween", 1567358477, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(14256, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(14256, "Tween", "tween_subtween", 1567358477, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.SubtweenTweener.from_address(engine_ret[0])
 }
 
 pub fn Tween.tween_await(this: godot.Tween, signal: godot.Signal) -> godot.AwaitTweener needs { godot.Engine } {
     let signal_words = signal.raw_words()
-    let engine_args: [u64; 2] = [signal_words[0], signal_words[1]]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = signal_words[0]
+    let engine_a1: u64 = signal_words[1]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14257, "Tween", "tween_await", 2242837462, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_2w_ret(14257, this.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(14257, "Tween", "tween_await", 2242837462, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.AwaitTweener.from_address(engine_ret[0])
 }
 
 pub fn Tween.custom_step(this: godot.Tween, delta: f64) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [delta.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = delta.to_bits()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14258, "Tween", "custom_step", 330693286, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(14258, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(14258, "Tween", "custom_step", 330693286, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Tween.stop(this: godot.Tween) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14259, "Tween", "stop", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(14259, this.parent.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14259, "Tween", "stop", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Tween.pause(this: godot.Tween) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14260, "Tween", "pause", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(14260, this.parent.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14260, "Tween", "pause", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Tween.play(this: godot.Tween) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14261, "Tween", "play", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(14261, this.parent.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14261, "Tween", "play", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Tween.kill(this: godot.Tween) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14262, "Tween", "kill", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(14262, this.parent.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14262, "Tween", "kill", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Tween.get_total_elapsed_time(this: godot.Tween) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14263, "Tween", "get_total_elapsed_time", 1740695150, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(14263, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14263, "Tween", "get_total_elapsed_time", 1740695150, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn Tween.has_tweeners(this: godot.Tween) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14264, "Tween", "has_tweeners", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(14264, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14264, "Tween", "has_tweeners", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Tween.is_running(this: godot.Tween) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14265, "Tween", "is_running", 2240911060, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(14265, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14265, "Tween", "is_running", 2240911060, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Tween.is_valid(this: godot.Tween) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14266, "Tween", "is_valid", 2240911060, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(14266, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14266, "Tween", "is_valid", 2240911060, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Tween.bind_node<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.Tween, node: A) -> godot.Tween needs { godot.Engine } {
-    let engine_args: [u64; 1] = [node.object_address()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = node.object_address()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14267, "Tween", "bind_node", 2946786331, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(14267, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(14267, "Tween", "bind_node", 2946786331, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Tween.from_address(engine_ret[0])
 }
 
 pub fn Tween.set_process_mode(this: godot.Tween, mode: godot.Tween.TweenProcessMode) -> godot.Tween needs { godot.Engine } {
-    let engine_args: [u64; 1] = [mode.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = mode.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14268, "Tween", "set_process_mode", 855258840, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(14268, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(14268, "Tween", "set_process_mode", 855258840, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Tween.from_address(engine_ret[0])
 }
 
 pub fn Tween.set_pause_mode(this: godot.Tween, mode: godot.Tween.TweenPauseMode) -> godot.Tween needs { godot.Engine } {
-    let engine_args: [u64; 1] = [mode.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = mode.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14269, "Tween", "set_pause_mode", 3363368837, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(14269, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(14269, "Tween", "set_pause_mode", 3363368837, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Tween.from_address(engine_ret[0])
 }
 
 pub fn Tween.set_ignore_time_scale(this: godot.Tween, ignore: bool = true) -> godot.Tween needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if ignore { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = if ignore { 1 } else { 0 }
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14270, "Tween", "set_ignore_time_scale", 1942052223, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(14270, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(14270, "Tween", "set_ignore_time_scale", 1942052223, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Tween.from_address(engine_ret[0])
 }
 
 pub fn Tween.set_parallel(this: godot.Tween, parallel: bool = true) -> godot.Tween needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if parallel { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = if parallel { 1 } else { 0 }
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14271, "Tween", "set_parallel", 1942052223, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(14271, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(14271, "Tween", "set_parallel", 1942052223, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Tween.from_address(engine_ret[0])
 }
 
 pub fn Tween.set_loops(this: godot.Tween, loops: i64 = 0) -> godot.Tween needs { godot.Engine } {
-    let engine_args: [u64; 1] = [loops.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = loops.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14272, "Tween", "set_loops", 2670836414, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(14272, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(14272, "Tween", "set_loops", 2670836414, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Tween.from_address(engine_ret[0])
 }
 
 pub fn Tween.get_loops_left(this: godot.Tween) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14273, "Tween", "get_loops_left", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(14273, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14273, "Tween", "get_loops_left", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn Tween.set_speed_scale(this: godot.Tween, speed: f64) -> godot.Tween needs { godot.Engine } {
-    let engine_args: [u64; 1] = [speed.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = speed.to_bits()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14274, "Tween", "set_speed_scale", 3961971106, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(14274, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(14274, "Tween", "set_speed_scale", 3961971106, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Tween.from_address(engine_ret[0])
 }
 
 pub fn Tween.set_trans(this: godot.Tween, trans: godot.Tween.TransitionType) -> godot.Tween needs { godot.Engine } {
-    let engine_args: [u64; 1] = [trans.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = trans.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14275, "Tween", "set_trans", 3965963875, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(14275, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(14275, "Tween", "set_trans", 3965963875, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Tween.from_address(engine_ret[0])
 }
 
 pub fn Tween.set_ease(this: godot.Tween, ease: godot.Tween.EaseType) -> godot.Tween needs { godot.Engine } {
-    let engine_args: [u64; 1] = [ease.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = ease.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14276, "Tween", "set_ease", 1208117252, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(14276, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(14276, "Tween", "set_ease", 1208117252, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Tween.from_address(engine_ret[0])
 }
 
 pub fn Tween.parallel(this: godot.Tween) -> godot.Tween needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14277, "Tween", "parallel", 3426978995, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(14277, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14277, "Tween", "parallel", 3426978995, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Tween.from_address(engine_ret[0])
 }
 
 pub fn Tween.chain(this: godot.Tween) -> godot.Tween needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14278, "Tween", "chain", 3426978995, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(14278, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14278, "Tween", "chain", 3426978995, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Tween.from_address(engine_ret[0])
 }
 

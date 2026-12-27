@@ -32,9 +32,11 @@ pub fn PackedDataContainerRef.release(move this: godot.PackedDataContainerRef) n
 }
 
 pub fn PackedDataContainerRef.size(this: godot.PackedDataContainerRef) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8754, "PackedDataContainerRef", "size", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8754, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8754, "PackedDataContainerRef", "size", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }

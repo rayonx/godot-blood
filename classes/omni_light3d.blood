@@ -32,7 +32,7 @@ pub fn OmniLight3D.is_null(this: godot.OmniLight3D) -> bool { this.pointer == 0 
 pub fn OmniLight3D.cast<T: ?Discard + godot.EngineObject>(this: godot.OmniLight3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn OmniLight3D.new() -> godot.OmniLight3D needs { godot.Engine } {
-    godot.OmniLight3D.from_address(godot.Classes.create("OmniLight3D"))
+    godot.OmniLight3D.from_address(godot.Classes.create_slot(491, "OmniLight3D"))
 }
 
 pub fn OmniLight3D.free(this: godot.OmniLight3D) needs { godot.Engine } {
@@ -46,17 +46,22 @@ pub const OmniLight3D.SHADOW_DUAL_PARABOLOID: godot.OmniLight3D.ShadowMode = god
 pub const OmniLight3D.SHADOW_CUBE: godot.OmniLight3D.ShadowMode = godot.OmniLight3D.ShadowMode { value: 1 }
 
 pub fn OmniLight3D.set_shadow_mode(this: godot.OmniLight3D, mode: godot.OmniLight3D.ShadowMode) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [mode.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8287, "OmniLight3D", "set_shadow_mode", 121862228, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = mode.value.to_u64()
+    if godot.Classes.call_1_void(8287, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8287, "OmniLight3D", "set_shadow_mode", 121862228, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OmniLight3D.get_shadow_mode(this: godot.OmniLight3D) -> godot.OmniLight3D.ShadowMode needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8288, "OmniLight3D", "get_shadow_mode", 4181586331, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8288, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8288, "OmniLight3D", "get_shadow_mode", 4181586331, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.OmniLight3D.ShadowMode { value: engine_ret[0].to_i64() }
 }
 

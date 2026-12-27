@@ -21,7 +21,7 @@ pub fn JNISingleton.is_null(this: godot.JNISingleton) -> bool { this.pointer == 
 pub fn JNISingleton.cast<T: ?Discard + godot.EngineObject>(this: godot.JNISingleton) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn JNISingleton.new() -> godot.JNISingleton needs { godot.Engine } {
-    godot.JNISingleton.from_address(godot.Classes.create("JNISingleton"))
+    godot.JNISingleton.from_address(godot.Classes.create_slot(389, "JNISingleton"))
 }
 
 pub fn JNISingleton.free(this: godot.JNISingleton) needs { godot.Engine } {
@@ -31,9 +31,12 @@ pub fn JNISingleton.free(this: godot.JNISingleton) needs { godot.Engine } {
 pub fn JNISingleton.has_java_method<A: ?Discard + godot.Text>(this: godot.JNISingleton, method: A) -> bool needs { godot.Engine } {
     let method_held = godot.Passed.text(21, method)
     defer godot.Passed.drop(move method_held)
-    let engine_args: [u64; 1] = [method_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = method_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6068, "JNISingleton", "has_java_method", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(6068, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(6068, "JNISingleton", "has_java_method", 2619796661, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }

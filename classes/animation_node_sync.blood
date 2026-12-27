@@ -29,7 +29,7 @@ pub fn AnimationNodeSync.is_null(this: godot.AnimationNodeSync) -> bool { this.p
 pub fn AnimationNodeSync.cast<T: ?Discard + godot.EngineObject>(this: godot.AnimationNodeSync) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn AnimationNodeSync.new() -> godot.AnimationNodeSync needs { godot.Engine } {
-    godot.AnimationNodeSync.from_address(godot.Classes.create("AnimationNodeSync"))
+    godot.AnimationNodeSync.from_address(godot.Classes.create_slot(31, "AnimationNodeSync"))
 }
 
 pub fn AnimationNodeSync.retain(this: godot.AnimationNodeSync) -> godot.AnimationNodeSync needs { godot.Engine } {
@@ -43,16 +43,21 @@ pub fn AnimationNodeSync.release(move this: godot.AnimationNodeSync) needs { god
 }
 
 pub fn AnimationNodeSync.set_use_sync(this: godot.AnimationNodeSync, enable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(571, "AnimationNodeSync", "set_use_sync", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_1_void(571, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(571, "AnimationNodeSync", "set_use_sync", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AnimationNodeSync.is_using_sync(this: godot.AnimationNodeSync) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(572, "AnimationNodeSync", "is_using_sync", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(572, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(572, "AnimationNodeSync", "is_using_sync", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }

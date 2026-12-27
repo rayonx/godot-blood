@@ -29,7 +29,7 @@ pub fn Path2D.is_null(this: godot.Path2D) -> bool { this.pointer == 0 }
 pub fn Path2D.cast<T: ?Discard + godot.EngineObject>(this: godot.Path2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn Path2D.new() -> godot.Path2D needs { godot.Engine } {
-    godot.Path2D.from_address(godot.Classes.create("Path2D"))
+    godot.Path2D.from_address(godot.Classes.create_slot(573, "Path2D"))
 }
 
 pub fn Path2D.free(this: godot.Path2D) needs { godot.Engine } {
@@ -37,16 +37,21 @@ pub fn Path2D.free(this: godot.Path2D) needs { godot.Engine } {
 }
 
 pub fn Path2D.set_curve<A: ?Discard + godot.Handle + godot.IsCurve2D>(this: godot.Path2D, curve: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [curve.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8950, "Path2D", "set_curve", 659985499, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = curve.object_address()
+    if godot.Classes.call_1_void(8950, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8950, "Path2D", "set_curve", 659985499, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Path2D.get_curve(this: godot.Path2D) -> godot.Curve2D needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8951, "Path2D", "get_curve", 660369445, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(8951, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8951, "Path2D", "get_curve", 660369445, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Curve2D.from_address(engine_ret[0])
 }

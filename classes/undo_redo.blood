@@ -21,7 +21,7 @@ pub fn UndoRedo.is_null(this: godot.UndoRedo) -> bool { this.pointer == 0 }
 pub fn UndoRedo.cast<T: ?Discard + godot.EngineObject>(this: godot.UndoRedo) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn UndoRedo.new() -> godot.UndoRedo needs { godot.Engine } {
-    godot.UndoRedo.from_address(godot.Classes.create("UndoRedo"))
+    godot.UndoRedo.from_address(godot.Classes.create_slot(861, "UndoRedo"))
 }
 
 pub fn UndoRedo.free(this: godot.UndoRedo) needs { godot.Engine } {
@@ -38,41 +38,59 @@ pub const UndoRedo.MERGE_ALL: godot.UndoRedo.MergeMode = godot.UndoRedo.MergeMod
 pub fn UndoRedo.create_action<A: ?Discard + godot.Text>(this: godot.UndoRedo, name: A, merge_mode: godot.UndoRedo.MergeMode = godot.UndoRedo.MERGE_DISABLE, backward_undo_ops: bool = false) needs { godot.Engine } {
     let name_held = godot.Passed.text(4, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 3] = [name_held.word(0), merge_mode.value.to_u64(), if backward_undo_ops { 1 } else { 0 }]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14352, "UndoRedo", "create_action", 3171901514, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = merge_mode.value.to_u64()
+    let engine_a2: u64 = if backward_undo_ops { 1 } else { 0 }
+    if godot.Classes.call_3_void(14352, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14352, "UndoRedo", "create_action", 3171901514, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn UndoRedo.commit_action(this: godot.UndoRedo, execute: bool = true) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if execute { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14353, "UndoRedo", "commit_action", 3216645846, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if execute { 1 } else { 0 }
+    if godot.Classes.call_1_void(14353, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14353, "UndoRedo", "commit_action", 3216645846, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn UndoRedo.is_committing_action(this: godot.UndoRedo) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14354, "UndoRedo", "is_committing_action", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(14354, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14354, "UndoRedo", "is_committing_action", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn UndoRedo.add_do_method(this: godot.UndoRedo, callable: godot.Callable) needs { godot.Engine } {
     let callable_words = callable.raw_words()
-    let engine_args: [u64; 2] = [callable_words[0], callable_words[1]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14355, "UndoRedo", "add_do_method", 1611583062, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = callable_words[0]
+    let engine_a1: u64 = callable_words[1]
+    if godot.Classes.call_2w_void(14355, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14355, "UndoRedo", "add_do_method", 1611583062, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn UndoRedo.add_undo_method(this: godot.UndoRedo, callable: godot.Callable) needs { godot.Engine } {
     let callable_words = callable.raw_words()
-    let engine_args: [u64; 2] = [callable_words[0], callable_words[1]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14356, "UndoRedo", "add_undo_method", 1611583062, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = callable_words[0]
+    let engine_a1: u64 = callable_words[1]
+    if godot.Classes.call_2w_void(14356, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14356, "UndoRedo", "add_undo_method", 1611583062, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn UndoRedo.add_do_property<A: ?Discard + godot.Handle, B: ?Discard + godot.Text, C: ?Discard + godot.Argument>(this: godot.UndoRedo, object: A, property: B, value: C) needs { godot.Engine } {
@@ -98,123 +116,160 @@ pub fn UndoRedo.add_undo_property<A: ?Discard + godot.Handle, B: ?Discard + godo
 }
 
 pub fn UndoRedo.add_do_reference<A: ?Discard + godot.Handle>(this: godot.UndoRedo, object: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [object.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14359, "UndoRedo", "add_do_reference", 3975164845, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = object.object_address()
+    if godot.Classes.call_1_void(14359, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14359, "UndoRedo", "add_do_reference", 3975164845, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn UndoRedo.add_undo_reference<A: ?Discard + godot.Handle>(this: godot.UndoRedo, object: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [object.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14360, "UndoRedo", "add_undo_reference", 3975164845, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = object.object_address()
+    if godot.Classes.call_1_void(14360, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14360, "UndoRedo", "add_undo_reference", 3975164845, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn UndoRedo.start_force_keep_in_merge_ends(this: godot.UndoRedo) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14361, "UndoRedo", "start_force_keep_in_merge_ends", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(14361, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14361, "UndoRedo", "start_force_keep_in_merge_ends", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn UndoRedo.end_force_keep_in_merge_ends(this: godot.UndoRedo) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14362, "UndoRedo", "end_force_keep_in_merge_ends", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(14362, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14362, "UndoRedo", "end_force_keep_in_merge_ends", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn UndoRedo.get_history_count(this: godot.UndoRedo) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14363, "UndoRedo", "get_history_count", 2455072627, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(14363, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14363, "UndoRedo", "get_history_count", 2455072627, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn UndoRedo.get_current_action(this: godot.UndoRedo) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14364, "UndoRedo", "get_current_action", 2455072627, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(14364, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14364, "UndoRedo", "get_current_action", 2455072627, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn UndoRedo.get_action_name(this: godot.UndoRedo, id: i64) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [id.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = id.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14365, "UndoRedo", "get_action_name", 990163283, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_1_ret(14365, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(14365, "UndoRedo", "get_action_name", 990163283, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn UndoRedo.clear_history(this: godot.UndoRedo, increase_version: bool = true) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if increase_version { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14366, "UndoRedo", "clear_history", 3216645846, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if increase_version { 1 } else { 0 }
+    if godot.Classes.call_1_void(14366, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14366, "UndoRedo", "clear_history", 3216645846, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn UndoRedo.get_current_action_name(this: godot.UndoRedo) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14367, "UndoRedo", "get_current_action_name", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(14367, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14367, "UndoRedo", "get_current_action_name", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn UndoRedo.has_undo(this: godot.UndoRedo) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14368, "UndoRedo", "has_undo", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(14368, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14368, "UndoRedo", "has_undo", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn UndoRedo.has_redo(this: godot.UndoRedo) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14369, "UndoRedo", "has_redo", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(14369, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14369, "UndoRedo", "has_redo", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn UndoRedo.get_version(this: godot.UndoRedo) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14370, "UndoRedo", "get_version", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(14370, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14370, "UndoRedo", "get_version", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn UndoRedo.set_max_steps(this: godot.UndoRedo, max_steps: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [max_steps.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14371, "UndoRedo", "set_max_steps", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = max_steps.to_u64()
+    if godot.Classes.call_1_void(14371, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14371, "UndoRedo", "set_max_steps", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn UndoRedo.get_max_steps(this: godot.UndoRedo) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14372, "UndoRedo", "get_max_steps", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(14372, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14372, "UndoRedo", "get_max_steps", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn UndoRedo.redo(this: godot.UndoRedo) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14373, "UndoRedo", "redo", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(14373, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14373, "UndoRedo", "redo", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn UndoRedo.undo(this: godot.UndoRedo) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14374, "UndoRedo", "undo", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(14374, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14374, "UndoRedo", "undo", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }

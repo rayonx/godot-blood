@@ -43,16 +43,21 @@ pub fn TextureLayeredRD.release(move this: godot.TextureLayeredRD) needs { godot
 
 pub fn TextureLayeredRD.set_texture_rd_rid(this: godot.TextureLayeredRD, texture_rd_rid: godot.RID) needs { godot.Engine } {
     let texture_rd_rid_words = texture_rd_rid.raw_words()
-    let engine_args: [u64; 1] = [texture_rd_rid_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13438, "TextureLayeredRD", "set_texture_rd_rid", 2722037293, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = texture_rd_rid_words[0]
+    if godot.Classes.call_1_void(13438, this.parent.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13438, "TextureLayeredRD", "set_texture_rd_rid", 2722037293, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn TextureLayeredRD.get_texture_rd_rid(this: godot.TextureLayeredRD) -> godot.RID needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13439, "TextureLayeredRD", "get_texture_rd_rid", 2944877500, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    if godot.Classes.call_0_ret(13439, this.parent.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(13439, "TextureLayeredRD", "get_texture_rd_rid", 2944877500, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    }
     godot.RID.from_raw_words(engine_ret)
 }

@@ -29,7 +29,7 @@ pub fn OpenXRCompositionLayerQuad.is_null(this: godot.OpenXRCompositionLayerQuad
 pub fn OpenXRCompositionLayerQuad.cast<T: ?Discard + godot.EngineObject>(this: godot.OpenXRCompositionLayerQuad) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn OpenXRCompositionLayerQuad.new() -> godot.OpenXRCompositionLayerQuad needs { godot.Engine } {
-    godot.OpenXRCompositionLayerQuad.from_address(godot.Classes.create("OpenXRCompositionLayerQuad"))
+    godot.OpenXRCompositionLayerQuad.from_address(godot.Classes.create_slot(505, "OpenXRCompositionLayerQuad"))
 }
 
 pub fn OpenXRCompositionLayerQuad.free(this: godot.OpenXRCompositionLayerQuad) needs { godot.Engine } {
@@ -38,16 +38,21 @@ pub fn OpenXRCompositionLayerQuad.free(this: godot.OpenXRCompositionLayerQuad) n
 
 pub fn OpenXRCompositionLayerQuad.set_quad_size(this: godot.OpenXRCompositionLayerQuad, size: godot.Vector2) needs { godot.Engine } {
     let size_words = size.raw_words()
-    let engine_args: [u64; 1] = [size_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8443, "OpenXRCompositionLayerQuad", "set_quad_size", 743155724, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = size_words[0]
+    if godot.Classes.call_1_void(8443, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8443, "OpenXRCompositionLayerQuad", "set_quad_size", 743155724, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OpenXRCompositionLayerQuad.get_quad_size(this: godot.OpenXRCompositionLayerQuad) -> godot.Vector2 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8444, "OpenXRCompositionLayerQuad", "get_quad_size", 3341600327, this.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    if godot.Classes.call_0_ret(8444, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8444, "OpenXRCompositionLayerQuad", "get_quad_size", 3341600327, this.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    }
     godot.Vector2.from_raw_words(engine_ret)
 }

@@ -29,7 +29,7 @@ pub fn RectangleShape2D.is_null(this: godot.RectangleShape2D) -> bool { this.par
 pub fn RectangleShape2D.cast<T: ?Discard + godot.EngineObject>(this: godot.RectangleShape2D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn RectangleShape2D.new() -> godot.RectangleShape2D needs { godot.Engine } {
-    godot.RectangleShape2D.from_address(godot.Classes.create("RectangleShape2D"))
+    godot.RectangleShape2D.from_address(godot.Classes.create_slot(662, "RectangleShape2D"))
 }
 
 pub fn RectangleShape2D.retain(this: godot.RectangleShape2D) -> godot.RectangleShape2D needs { godot.Engine } {
@@ -44,16 +44,21 @@ pub fn RectangleShape2D.release(move this: godot.RectangleShape2D) needs { godot
 
 pub fn RectangleShape2D.set_size(this: godot.RectangleShape2D, size: godot.Vector2) needs { godot.Engine } {
     let size_words = size.raw_words()
-    let engine_args: [u64; 1] = [size_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10303, "RectangleShape2D", "set_size", 743155724, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = size_words[0]
+    if godot.Classes.call_1_void(10303, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(10303, "RectangleShape2D", "set_size", 743155724, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn RectangleShape2D.get_size(this: godot.RectangleShape2D) -> godot.Vector2 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10304, "RectangleShape2D", "get_size", 3341600327, this.parent.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    if godot.Classes.call_0_ret(10304, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(10304, "RectangleShape2D", "get_size", 3341600327, this.parent.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    }
     godot.Vector2.from_raw_words(engine_ret)
 }

@@ -36,6 +36,7 @@ static const GDExtensionInt HASH_OBJECT_NOTIFICATION = 4023243586;
 static const GDExtensionInt HASH_OBJECT_EMIT_SIGNAL = 4047867050;
 static const GDExtensionInt HASH_REF_COUNTED_COUNT = 2240911060;
 static const GDExtensionInt HASH_ENGINE_IS_EDITOR_HINT = 36873697;
+static const GDExtensionInt HASH_PACKED_RESIZE = 848867239;
 
 static const uint8_t type_sizes[TYPE_COUNT] = {
 	0, 1, 8, 8, 8, 8, 8, 16, 16, 12, 12, 24, 16, 16, 16, 16, 24, 36, 48, 64,
@@ -125,7 +126,10 @@ static GDExtensionMethodBindPtr ref_counted_unreference;
 static void *ref_counted_tag;
 static _Atomic int64_t live_instances;
 
+static GDExtensionPtrBuiltInMethod packed_resize[GDEXTENSION_VARIANT_TYPE_VARIANT_MAX];
+
 void gb_destroy(uint32_t type, void *value);
+void gb_classes_shutdown(void);
 static void instance_free(Instance *instance, uint32_t depth);
 
 static StringName string_name(const char *text, size_t length) {
@@ -138,33 +142,37 @@ static void name_free(StringName *name) {
 	gb_destroy(GDEXTENSION_VARIANT_TYPE_STRING_NAME, name);
 }
 
+void gb_default_value(uint32_t type, void *value) {
+	if (default_constructors[type]) default_constructors[type](value, NULL);
+}
+
 static void set_default(uint32_t type, void *value) {
 	if (type == TYPE_VOID) return;
-	if (type == TYPE_NIL || type == TYPE_VARIANT) gb_variant_new_nil(value);
+	if (type == TYPE_NIL || type == TYPE_VARIANT) gb_p_variant_new_nil(value);
 	else if (type == TYPE_OBJECT) *(uint64_t *)value = 0;
 	else default_constructors[type](value, NULL);
 }
 
 void gb_copy(uint32_t type, void *target, const void *source) {
-	if (type == TYPE_VARIANT) gb_variant_new_copy(target, source);
+	if (type == TYPE_VARIANT) gb_p_variant_new_copy(target, source);
 	else if (destructors[type]) copy_constructors[type](target, &source);
 	else memcpy(target, source, type_sizes[type]);
 }
 
 void gb_destroy(uint32_t type, void *value) {
-	if (type == TYPE_VARIANT) gb_variant_destroy(value);
+	if (type == TYPE_VARIANT) gb_p_variant_destroy(value);
 	else if (destructors[type]) destructors[type](value);
 }
 
 void gb_variant_from_type(uint32_t type, void *variant, void *value) {
-	if (type == TYPE_NIL || type == TYPE_VOID) gb_variant_new_nil(variant);
-	else if (type == TYPE_VARIANT) gb_variant_new_copy(variant, value);
+	if (type == TYPE_NIL || type == TYPE_VOID) gb_p_variant_new_nil(variant);
+	else if (type == TYPE_VARIANT) gb_p_variant_new_copy(variant, value);
 	else variant_from_type[type](variant, value);
 }
 
 void gb_type_from_variant(uint32_t type, void *value, const void *variant) {
 	if (type == TYPE_NIL) return;
-	if (type == TYPE_VARIANT) gb_variant_new_copy(value, variant);
+	if (type == TYPE_VARIANT) gb_p_variant_new_copy(value, variant);
 	else type_from_variant[type](value, (GDExtensionVariantPtr)variant);
 }
 
@@ -692,12 +700,98 @@ void gb_signal_emit(uint64_t object, const char *name, size_t length, const uint
 	free(pointers);
 }
 
+static inline void packed_init_resize(uint32_t type, void *packed, size_t count) {
+	default_constructors[type](packed, NULL);
+	if (!count) return;
+	int64_t size = (int64_t)count;
+	const void *args[1] = { &size };
+	int64_t ret = 0;
+	packed_resize[type](packed, args, &ret, 1);
+}
+
+void gb_packed_byte_from_slice(void *packed, const void *values, size_t count) {
+	packed_init_resize(GDEXTENSION_VARIANT_TYPE_PACKED_BYTE_ARRAY, packed, count);
+	if (count) memcpy(gb_p_packed_byte_array_operator_index(packed, 0), values, count);
+}
+
+void gb_packed_byte_read(const void *packed, void *values, size_t count) {
+	if (count) memcpy(values, gb_p_packed_byte_array_operator_index_const(packed, 0), count);
+}
+
+void gb_packed_int32_from_slice(void *packed, const void *values, size_t count) {
+	packed_init_resize(GDEXTENSION_VARIANT_TYPE_PACKED_INT32_ARRAY, packed, count);
+	if (count) memcpy(gb_p_packed_int32_array_operator_index(packed, 0), values, count * 4);
+}
+
+void gb_packed_int32_read(const void *packed, void *values, size_t count) {
+	if (count) memcpy(values, gb_p_packed_int32_array_operator_index_const(packed, 0), count * 4);
+}
+
+void gb_packed_int64_from_slice(void *packed, const void *values, size_t count) {
+	packed_init_resize(GDEXTENSION_VARIANT_TYPE_PACKED_INT64_ARRAY, packed, count);
+	if (count) memcpy(gb_p_packed_int64_array_operator_index(packed, 0), values, count * 8);
+}
+
+void gb_packed_int64_read(const void *packed, void *values, size_t count) {
+	if (count) memcpy(values, gb_p_packed_int64_array_operator_index_const(packed, 0), count * 8);
+}
+
+void gb_packed_float32_from_slice(void *packed, const void *values, size_t count) {
+	packed_init_resize(GDEXTENSION_VARIANT_TYPE_PACKED_FLOAT32_ARRAY, packed, count);
+	if (count) memcpy(gb_p_packed_float32_array_operator_index(packed, 0), values, count * 4);
+}
+
+void gb_packed_float32_read(const void *packed, void *values, size_t count) {
+	if (count) memcpy(values, gb_p_packed_float32_array_operator_index_const(packed, 0), count * 4);
+}
+
+void gb_packed_float64_from_slice(void *packed, const void *values, size_t count) {
+	packed_init_resize(GDEXTENSION_VARIANT_TYPE_PACKED_FLOAT64_ARRAY, packed, count);
+	if (count) memcpy(gb_p_packed_float64_array_operator_index(packed, 0), values, count * 8);
+}
+
+void gb_packed_float64_read(const void *packed, void *values, size_t count) {
+	if (count) memcpy(values, gb_p_packed_float64_array_operator_index_const(packed, 0), count * 8);
+}
+
 void gb_packed_vector2_write(void *packed, const void *values, size_t count) {
-	if (count) memcpy(gb_packed_vector2_array_operator_index(packed, 0), values, count * type_sizes[GDEXTENSION_VARIANT_TYPE_VECTOR2]);
+	if (count) memcpy(gb_p_packed_vector2_array_operator_index(packed, 0), values, count * 8);
+}
+
+void gb_packed_vector2_from_slice(void *packed, const void *values, size_t count) {
+	packed_init_resize(GDEXTENSION_VARIANT_TYPE_PACKED_VECTOR2_ARRAY, packed, count);
+	if (count) memcpy(gb_p_packed_vector2_array_operator_index(packed, 0), values, count * 8);
 }
 
 void gb_packed_vector2_read(const void *packed, void *values, size_t count) {
-	if (count) memcpy(values, gb_packed_vector2_array_operator_index_const(packed, 0), count * type_sizes[GDEXTENSION_VARIANT_TYPE_VECTOR2]);
+	if (count) memcpy(values, gb_p_packed_vector2_array_operator_index_const(packed, 0), count * 8);
+}
+
+void gb_packed_vector3_from_slice(void *packed, const void *values, size_t count) {
+	packed_init_resize(GDEXTENSION_VARIANT_TYPE_PACKED_VECTOR3_ARRAY, packed, count);
+	if (count) memcpy(gb_p_packed_vector3_array_operator_index(packed, 0), values, count * 12);
+}
+
+void gb_packed_vector3_read(const void *packed, void *values, size_t count) {
+	if (count) memcpy(values, gb_p_packed_vector3_array_operator_index_const(packed, 0), count * 12);
+}
+
+void gb_packed_vector4_from_slice(void *packed, const void *values, size_t count) {
+	packed_init_resize(GDEXTENSION_VARIANT_TYPE_PACKED_VECTOR4_ARRAY, packed, count);
+	if (count) memcpy(gb_p_packed_vector4_array_operator_index(packed, 0), values, count * 16);
+}
+
+void gb_packed_vector4_read(const void *packed, void *values, size_t count) {
+	if (count) memcpy(values, gb_p_packed_vector4_array_operator_index_const(packed, 0), count * 16);
+}
+
+void gb_packed_color_from_slice(void *packed, const void *values, size_t count) {
+	packed_init_resize(GDEXTENSION_VARIANT_TYPE_PACKED_COLOR_ARRAY, packed, count);
+	if (count) memcpy(gb_p_packed_color_array_operator_index(packed, 0), values, count * 16);
+}
+
+void gb_packed_color_read(const void *packed, void *values, size_t count) {
+	if (count) memcpy(values, gb_p_packed_color_array_operator_index_const(packed, 0), count * 16);
 }
 
 static void free_methods(Method *method) {
@@ -777,6 +871,22 @@ static void initialize(void *userdata, GDExtensionInitializationLevel level) {
 	object_emit_signal = find_method("Object", "emit_signal", HASH_OBJECT_EMIT_SIGNAL);
 	ref_counted_init_ref = find_method("RefCounted", "init_ref", HASH_REF_COUNTED_COUNT);
 	ref_counted_unreference = find_method("RefCounted", "unreference", HASH_REF_COUNTED_COUNT);
+	static const int packed_types[] = {
+		GDEXTENSION_VARIANT_TYPE_PACKED_BYTE_ARRAY,
+		GDEXTENSION_VARIANT_TYPE_PACKED_INT32_ARRAY,
+		GDEXTENSION_VARIANT_TYPE_PACKED_INT64_ARRAY,
+		GDEXTENSION_VARIANT_TYPE_PACKED_FLOAT32_ARRAY,
+		GDEXTENSION_VARIANT_TYPE_PACKED_FLOAT64_ARRAY,
+		GDEXTENSION_VARIANT_TYPE_PACKED_VECTOR2_ARRAY,
+		GDEXTENSION_VARIANT_TYPE_PACKED_VECTOR3_ARRAY,
+		GDEXTENSION_VARIANT_TYPE_PACKED_VECTOR4_ARRAY,
+		GDEXTENSION_VARIANT_TYPE_PACKED_COLOR_ARRAY,
+	};
+	StringName resize_name = string_name("resize", 6);
+	for (size_t i = 0; i < sizeof(packed_types) / sizeof(packed_types[0]); i++) {
+		packed_resize[packed_types[i]] = gb_variant_get_ptr_builtin_method(packed_types[i], &resize_name, HASH_PACKED_RESIZE);
+	}
+	name_free(&resize_name);
 	StringName ref_counted = string_name("RefCounted", 10);
 	ref_counted_tag = gb_classdb_get_class_tag(&ref_counted);
 	name_free(&ref_counted);
@@ -787,7 +897,10 @@ static void initialize(void *userdata, GDExtensionInitializationLevel level) {
 }
 
 static void deinitialize(void *userdata, GDExtensionInitializationLevel level) {
-	if (level == GDEXTENSION_INITIALIZATION_SCENE) unregister_classes();
+	if (level == GDEXTENSION_INITIALIZATION_SCENE) {
+		unregister_classes();
+		gb_classes_shutdown();
+	}
 }
 
 uint8_t gb_start(uint64_t get_proc_address, uint64_t library_handle, uint64_t initialization) {

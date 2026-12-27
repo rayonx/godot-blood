@@ -31,7 +31,7 @@ pub fn VisualShaderNodeFloatConstant.is_null(this: godot.VisualShaderNodeFloatCo
 pub fn VisualShaderNodeFloatConstant.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeFloatConstant) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn VisualShaderNodeFloatConstant.new() -> godot.VisualShaderNodeFloatConstant needs { godot.Engine } {
-    godot.VisualShaderNodeFloatConstant.from_address(godot.Classes.create("VisualShaderNodeFloatConstant"))
+    godot.VisualShaderNodeFloatConstant.from_address(godot.Classes.create_slot(907, "VisualShaderNodeFloatConstant"))
 }
 
 pub fn VisualShaderNodeFloatConstant.retain(this: godot.VisualShaderNodeFloatConstant) -> godot.VisualShaderNodeFloatConstant needs { godot.Engine } {
@@ -45,16 +45,21 @@ pub fn VisualShaderNodeFloatConstant.release(move this: godot.VisualShaderNodeFl
 }
 
 pub fn VisualShaderNodeFloatConstant.set_constant(this: godot.VisualShaderNodeFloatConstant, constant: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [constant.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14712, "VisualShaderNodeFloatConstant", "set_constant", 373806689, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = constant.to_bits()
+    if godot.Classes.call_1_void(14712, this.parent.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14712, "VisualShaderNodeFloatConstant", "set_constant", 373806689, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn VisualShaderNodeFloatConstant.get_constant(this: godot.VisualShaderNodeFloatConstant) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14713, "VisualShaderNodeFloatConstant", "get_constant", 1740695150, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(14713, this.parent.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14713, "VisualShaderNodeFloatConstant", "get_constant", 1740695150, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }

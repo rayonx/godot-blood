@@ -149,27 +149,38 @@ pub const AccessibilityServer.SCROLL_HINT_LEFT_EDGE: godot.AccessibilityServer.A
 pub const AccessibilityServer.SCROLL_HINT_RIGHT_EDGE: godot.AccessibilityServer.AccessibilityScrollHint = godot.AccessibilityServer.AccessibilityScrollHint { value: 5 }
 
 pub fn AccessibilityServer.is_supported(this: godot.AccessibilityServer) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(103, "AccessibilityServer", "is_supported", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(103, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(103, "AccessibilityServer", "is_supported", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn AccessibilityServer.create_element(this: godot.AccessibilityServer, window_id: i64, role: godot.AccessibilityServer.AccessibilityRole) -> godot.RID needs { godot.Engine } {
-    let engine_args: [u64; 2] = [window_id.to_u64(), role.value.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = window_id.to_u64()
+    let engine_a1: u64 = role.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(104, "AccessibilityServer", "create_element", 3846965249, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    if godot.Classes.call_2_ret(104, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(104, "AccessibilityServer", "create_element", 3846965249, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    }
     godot.RID.from_raw_words(engine_ret)
 }
 
 pub fn AccessibilityServer.create_sub_element(this: godot.AccessibilityServer, parent_rid: godot.RID, role: godot.AccessibilityServer.AccessibilityRole, insert_pos: i64 = -1) -> godot.RID needs { godot.Engine } {
     let parent_rid_words = parent_rid.raw_words()
-    let engine_args: [u64; 3] = [parent_rid_words[0], role.value.to_u64(), insert_pos.to_u64()]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
+    let engine_a0: u64 = parent_rid_words[0]
+    let engine_a1: u64 = role.value.to_u64()
+    let engine_a2: u64 = insert_pos.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(105, "AccessibilityServer", "create_sub_element", 1151690429, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    if godot.Classes.call_3_ret(105, this.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        godot.Classes.call(105, "AccessibilityServer", "create_sub_element", 1151690429, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    }
     godot.RID.from_raw_words(engine_ret)
 }
 
@@ -185,19 +196,25 @@ pub fn AccessibilityServer.create_sub_text_edit_elements(this: godot.Accessibili
 
 pub fn AccessibilityServer.has_element(this: godot.AccessibilityServer, id: godot.RID) -> bool needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 1] = [id_words[0]]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = id_words[0]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(107, "AccessibilityServer", "has_element", 4155700596, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(107, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(107, "AccessibilityServer", "has_element", 4155700596, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn AccessibilityServer.free_element(this: godot.AccessibilityServer, id: godot.RID) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 1] = [id_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(108, "AccessibilityServer", "free_element", 2722037293, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    if godot.Classes.call_1_void(108, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(108, "AccessibilityServer", "free_element", 2722037293, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.element_set_meta<B: ?Discard + godot.Argument>(this: godot.AccessibilityServer, id: godot.RID, meta: B) needs { godot.Engine } {
@@ -212,10 +229,13 @@ pub fn AccessibilityServer.element_set_meta<B: ?Discard + godot.Argument>(this: 
 
 pub fn AccessibilityServer.element_get_meta(this: godot.AccessibilityServer, id: godot.RID) -> godot.Variant needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 1] = [id_words[0]]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = id_words[0]
     let engine_ret: [u64; 3] = [0, 0, 0]
-    godot.Classes.call(110, "AccessibilityServer", "element_get_meta", 4171304767, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    if godot.Classes.call_1_ret(110, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(110, "AccessibilityServer", "element_get_meta", 4171304767, this.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    }
     godot.Variant.from_raw_words(engine_ret)
 }
 
@@ -229,113 +249,160 @@ pub fn AccessibilityServer.set_window_rect(this: godot.AccessibilityServer, wind
 }
 
 pub fn AccessibilityServer.set_window_focused(this: godot.AccessibilityServer, window_id: i64, focused: bool) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [window_id.to_u64(), if focused { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(112, "AccessibilityServer", "set_window_focused", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = window_id.to_u64()
+    let engine_a1: u64 = if focused { 1 } else { 0 }
+    if godot.Classes.call_2_void(112, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(112, "AccessibilityServer", "set_window_focused", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_focus(this: godot.AccessibilityServer, id: godot.RID) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 1] = [id_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(113, "AccessibilityServer", "update_set_focus", 2722037293, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    if godot.Classes.call_1_void(113, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(113, "AccessibilityServer", "update_set_focus", 2722037293, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.get_window_root(this: godot.AccessibilityServer, window_id: i64) -> godot.RID needs { godot.Engine } {
-    let engine_args: [u64; 1] = [window_id.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = window_id.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(114, "AccessibilityServer", "get_window_root", 495598643, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    if godot.Classes.call_1_ret(114, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(114, "AccessibilityServer", "get_window_root", 495598643, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    }
     godot.RID.from_raw_words(engine_ret)
 }
 
 pub fn AccessibilityServer.update_set_role(this: godot.AccessibilityServer, id: godot.RID, role: godot.AccessibilityServer.AccessibilityRole) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], role.value.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(115, "AccessibilityServer", "update_set_role", 3747886520, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = role.value.to_u64()
+    if godot.Classes.call_2_void(115, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(115, "AccessibilityServer", "update_set_role", 3747886520, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_name<B: ?Discard + godot.Text>(this: godot.AccessibilityServer, id: godot.RID, name: B) needs { godot.Engine } {
     let id_words = id.raw_words()
     let name_held = godot.Passed.text(4, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 2] = [id_words[0], name_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(116, "AccessibilityServer", "update_set_name", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = name_held.word(0)
+    if godot.Classes.call_2_void(116, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(116, "AccessibilityServer", "update_set_name", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_braille_label<B: ?Discard + godot.Text>(this: godot.AccessibilityServer, id: godot.RID, name: B) needs { godot.Engine } {
     let id_words = id.raw_words()
     let name_held = godot.Passed.text(4, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 2] = [id_words[0], name_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(117, "AccessibilityServer", "update_set_braille_label", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = name_held.word(0)
+    if godot.Classes.call_2_void(117, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(117, "AccessibilityServer", "update_set_braille_label", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_braille_role_description<B: ?Discard + godot.Text>(this: godot.AccessibilityServer, id: godot.RID, description: B) needs { godot.Engine } {
     let id_words = id.raw_words()
     let description_held = godot.Passed.text(4, description)
     defer godot.Passed.drop(move description_held)
-    let engine_args: [u64; 2] = [id_words[0], description_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(118, "AccessibilityServer", "update_set_braille_role_description", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = description_held.word(0)
+    if godot.Classes.call_2_void(118, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(118, "AccessibilityServer", "update_set_braille_role_description", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_extra_info<B: ?Discard + godot.Text>(this: godot.AccessibilityServer, id: godot.RID, name: B) needs { godot.Engine } {
     let id_words = id.raw_words()
     let name_held = godot.Passed.text(4, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 2] = [id_words[0], name_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(119, "AccessibilityServer", "update_set_extra_info", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = name_held.word(0)
+    if godot.Classes.call_2_void(119, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(119, "AccessibilityServer", "update_set_extra_info", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_description<B: ?Discard + godot.Text>(this: godot.AccessibilityServer, id: godot.RID, description: B) needs { godot.Engine } {
     let id_words = id.raw_words()
     let description_held = godot.Passed.text(4, description)
     defer godot.Passed.drop(move description_held)
-    let engine_args: [u64; 2] = [id_words[0], description_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(120, "AccessibilityServer", "update_set_description", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = description_held.word(0)
+    if godot.Classes.call_2_void(120, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(120, "AccessibilityServer", "update_set_description", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_value<B: ?Discard + godot.Text>(this: godot.AccessibilityServer, id: godot.RID, value: B) needs { godot.Engine } {
     let id_words = id.raw_words()
     let value_held = godot.Passed.text(4, value)
     defer godot.Passed.drop(move value_held)
-    let engine_args: [u64; 2] = [id_words[0], value_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(121, "AccessibilityServer", "update_set_value", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = value_held.word(0)
+    if godot.Classes.call_2_void(121, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(121, "AccessibilityServer", "update_set_value", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_tooltip<B: ?Discard + godot.Text>(this: godot.AccessibilityServer, id: godot.RID, tooltip: B) needs { godot.Engine } {
     let id_words = id.raw_words()
     let tooltip_held = godot.Passed.text(4, tooltip)
     defer godot.Passed.drop(move tooltip_held)
-    let engine_args: [u64; 2] = [id_words[0], tooltip_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(122, "AccessibilityServer", "update_set_tooltip", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = tooltip_held.word(0)
+    if godot.Classes.call_2_void(122, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(122, "AccessibilityServer", "update_set_tooltip", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_bounds(this: godot.AccessibilityServer, id: godot.RID, rect: godot.Rect2) needs { godot.Engine } {
     let id_words = id.raw_words()
     let rect_words = rect.raw_words()
-    let engine_args: [u64; 3] = [id_words[0], rect_words[0], rect_words[1]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(123, "AccessibilityServer", "update_set_bounds", 1378122625, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = rect_words[0]
+    let engine_a2: u64 = rect_words[1]
+    if godot.Classes.call_1_2w_void(123, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(123, "AccessibilityServer", "update_set_bounds", 1378122625, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_transform(this: godot.AccessibilityServer, id: godot.RID, transform: godot.Transform2D) needs { godot.Engine } {
@@ -350,126 +417,182 @@ pub fn AccessibilityServer.update_set_transform(this: godot.AccessibilityServer,
 pub fn AccessibilityServer.update_add_child(this: godot.AccessibilityServer, id: godot.RID, child_id: godot.RID) needs { godot.Engine } {
     let id_words = id.raw_words()
     let child_id_words = child_id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], child_id_words[0]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(125, "AccessibilityServer", "update_add_child", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = child_id_words[0]
+    if godot.Classes.call_2_void(125, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(125, "AccessibilityServer", "update_add_child", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_add_related_controls(this: godot.AccessibilityServer, id: godot.RID, related_id: godot.RID) needs { godot.Engine } {
     let id_words = id.raw_words()
     let related_id_words = related_id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], related_id_words[0]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(126, "AccessibilityServer", "update_add_related_controls", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = related_id_words[0]
+    if godot.Classes.call_2_void(126, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(126, "AccessibilityServer", "update_add_related_controls", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_add_related_details(this: godot.AccessibilityServer, id: godot.RID, related_id: godot.RID) needs { godot.Engine } {
     let id_words = id.raw_words()
     let related_id_words = related_id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], related_id_words[0]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(127, "AccessibilityServer", "update_add_related_details", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = related_id_words[0]
+    if godot.Classes.call_2_void(127, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(127, "AccessibilityServer", "update_add_related_details", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_add_related_described_by(this: godot.AccessibilityServer, id: godot.RID, related_id: godot.RID) needs { godot.Engine } {
     let id_words = id.raw_words()
     let related_id_words = related_id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], related_id_words[0]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(128, "AccessibilityServer", "update_add_related_described_by", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = related_id_words[0]
+    if godot.Classes.call_2_void(128, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(128, "AccessibilityServer", "update_add_related_described_by", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_add_related_flow_to(this: godot.AccessibilityServer, id: godot.RID, related_id: godot.RID) needs { godot.Engine } {
     let id_words = id.raw_words()
     let related_id_words = related_id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], related_id_words[0]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(129, "AccessibilityServer", "update_add_related_flow_to", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = related_id_words[0]
+    if godot.Classes.call_2_void(129, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(129, "AccessibilityServer", "update_add_related_flow_to", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_add_related_labeled_by(this: godot.AccessibilityServer, id: godot.RID, related_id: godot.RID) needs { godot.Engine } {
     let id_words = id.raw_words()
     let related_id_words = related_id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], related_id_words[0]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(130, "AccessibilityServer", "update_add_related_labeled_by", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = related_id_words[0]
+    if godot.Classes.call_2_void(130, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(130, "AccessibilityServer", "update_add_related_labeled_by", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_add_related_radio_group(this: godot.AccessibilityServer, id: godot.RID, related_id: godot.RID) needs { godot.Engine } {
     let id_words = id.raw_words()
     let related_id_words = related_id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], related_id_words[0]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(131, "AccessibilityServer", "update_add_related_radio_group", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = related_id_words[0]
+    if godot.Classes.call_2_void(131, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(131, "AccessibilityServer", "update_add_related_radio_group", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_active_descendant(this: godot.AccessibilityServer, id: godot.RID, other_id: godot.RID) needs { godot.Engine } {
     let id_words = id.raw_words()
     let other_id_words = other_id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], other_id_words[0]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(132, "AccessibilityServer", "update_set_active_descendant", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = other_id_words[0]
+    if godot.Classes.call_2_void(132, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(132, "AccessibilityServer", "update_set_active_descendant", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_next_on_line(this: godot.AccessibilityServer, id: godot.RID, other_id: godot.RID) needs { godot.Engine } {
     let id_words = id.raw_words()
     let other_id_words = other_id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], other_id_words[0]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(133, "AccessibilityServer", "update_set_next_on_line", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = other_id_words[0]
+    if godot.Classes.call_2_void(133, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(133, "AccessibilityServer", "update_set_next_on_line", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_previous_on_line(this: godot.AccessibilityServer, id: godot.RID, other_id: godot.RID) needs { godot.Engine } {
     let id_words = id.raw_words()
     let other_id_words = other_id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], other_id_words[0]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(134, "AccessibilityServer", "update_set_previous_on_line", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = other_id_words[0]
+    if godot.Classes.call_2_void(134, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(134, "AccessibilityServer", "update_set_previous_on_line", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_member_of(this: godot.AccessibilityServer, id: godot.RID, group_id: godot.RID) needs { godot.Engine } {
     let id_words = id.raw_words()
     let group_id_words = group_id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], group_id_words[0]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(135, "AccessibilityServer", "update_set_member_of", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = group_id_words[0]
+    if godot.Classes.call_2_void(135, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(135, "AccessibilityServer", "update_set_member_of", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_in_page_link_target(this: godot.AccessibilityServer, id: godot.RID, other_id: godot.RID) needs { godot.Engine } {
     let id_words = id.raw_words()
     let other_id_words = other_id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], other_id_words[0]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(136, "AccessibilityServer", "update_set_in_page_link_target", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = other_id_words[0]
+    if godot.Classes.call_2_void(136, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(136, "AccessibilityServer", "update_set_in_page_link_target", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_error_message(this: godot.AccessibilityServer, id: godot.RID, other_id: godot.RID) needs { godot.Engine } {
     let id_words = id.raw_words()
     let other_id_words = other_id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], other_id_words[0]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(137, "AccessibilityServer", "update_set_error_message", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = other_id_words[0]
+    if godot.Classes.call_2_void(137, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(137, "AccessibilityServer", "update_set_error_message", 395945892, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_live(this: godot.AccessibilityServer, id: godot.RID, live: godot.AccessibilityServer.AccessibilityLiveMode) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], live.value.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(138, "AccessibilityServer", "update_set_live", 2993365237, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = live.value.to_u64()
+    if godot.Classes.call_2_void(138, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(138, "AccessibilityServer", "update_set_live", 2993365237, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_add_action(this: godot.AccessibilityServer, id: godot.RID, action: godot.AccessibilityServer.AccessibilityAction, callable: godot.Callable) needs { godot.Engine } {
@@ -485,178 +608,272 @@ pub fn AccessibilityServer.update_add_custom_action<C: ?Discard + godot.Text>(th
     let id_words = id.raw_words()
     let action_description_held = godot.Passed.text(4, action_description)
     defer godot.Passed.drop(move action_description_held)
-    let engine_args: [u64; 3] = [id_words[0], action_id.to_u64(), action_description_held.word(0)]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(140, "AccessibilityServer", "update_add_custom_action", 4153150897, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = action_id.to_u64()
+    let engine_a2: u64 = action_description_held.word(0)
+    if godot.Classes.call_3_void(140, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(140, "AccessibilityServer", "update_add_custom_action", 4153150897, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_table_row_count(this: godot.AccessibilityServer, id: godot.RID, count: i64) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], count.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(141, "AccessibilityServer", "update_set_table_row_count", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = count.to_u64()
+    if godot.Classes.call_2_void(141, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(141, "AccessibilityServer", "update_set_table_row_count", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_table_column_count(this: godot.AccessibilityServer, id: godot.RID, count: i64) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], count.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(142, "AccessibilityServer", "update_set_table_column_count", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = count.to_u64()
+    if godot.Classes.call_2_void(142, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(142, "AccessibilityServer", "update_set_table_column_count", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_table_row_index(this: godot.AccessibilityServer, id: godot.RID, index: i64) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], index.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(143, "AccessibilityServer", "update_set_table_row_index", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = index.to_u64()
+    if godot.Classes.call_2_void(143, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(143, "AccessibilityServer", "update_set_table_row_index", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_table_column_index(this: godot.AccessibilityServer, id: godot.RID, index: i64) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], index.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(144, "AccessibilityServer", "update_set_table_column_index", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = index.to_u64()
+    if godot.Classes.call_2_void(144, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(144, "AccessibilityServer", "update_set_table_column_index", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_table_cell_position(this: godot.AccessibilityServer, id: godot.RID, row_index: i64, column_index: i64) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 3] = [id_words[0], row_index.to_u64(), column_index.to_u64()]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(145, "AccessibilityServer", "update_set_table_cell_position", 4288446313, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = row_index.to_u64()
+    let engine_a2: u64 = column_index.to_u64()
+    if godot.Classes.call_3_void(145, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(145, "AccessibilityServer", "update_set_table_cell_position", 4288446313, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_table_cell_span(this: godot.AccessibilityServer, id: godot.RID, row_span: i64, column_span: i64) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 3] = [id_words[0], row_span.to_u64(), column_span.to_u64()]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(146, "AccessibilityServer", "update_set_table_cell_span", 4288446313, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = row_span.to_u64()
+    let engine_a2: u64 = column_span.to_u64()
+    if godot.Classes.call_3_void(146, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(146, "AccessibilityServer", "update_set_table_cell_span", 4288446313, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_list_item_count(this: godot.AccessibilityServer, id: godot.RID, size: i64) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], size.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(147, "AccessibilityServer", "update_set_list_item_count", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = size.to_u64()
+    if godot.Classes.call_2_void(147, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(147, "AccessibilityServer", "update_set_list_item_count", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_list_item_index(this: godot.AccessibilityServer, id: godot.RID, index: i64) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], index.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(148, "AccessibilityServer", "update_set_list_item_index", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = index.to_u64()
+    if godot.Classes.call_2_void(148, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(148, "AccessibilityServer", "update_set_list_item_index", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_list_item_level(this: godot.AccessibilityServer, id: godot.RID, level: i64) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], level.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(149, "AccessibilityServer", "update_set_list_item_level", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = level.to_u64()
+    if godot.Classes.call_2_void(149, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(149, "AccessibilityServer", "update_set_list_item_level", 3411492887, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_list_item_selected(this: godot.AccessibilityServer, id: godot.RID, selected: bool) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], if selected { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(150, "AccessibilityServer", "update_set_list_item_selected", 1265174801, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = if selected { 1 } else { 0 }
+    if godot.Classes.call_2_void(150, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(150, "AccessibilityServer", "update_set_list_item_selected", 1265174801, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_list_item_expanded(this: godot.AccessibilityServer, id: godot.RID, expanded: bool) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], if expanded { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(151, "AccessibilityServer", "update_set_list_item_expanded", 1265174801, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = if expanded { 1 } else { 0 }
+    if godot.Classes.call_2_void(151, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(151, "AccessibilityServer", "update_set_list_item_expanded", 1265174801, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_popup_type(this: godot.AccessibilityServer, id: godot.RID, popup: godot.AccessibilityServer.AccessibilityPopupType) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], popup.value.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(152, "AccessibilityServer", "update_set_popup_type", 690307634, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = popup.value.to_u64()
+    if godot.Classes.call_2_void(152, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(152, "AccessibilityServer", "update_set_popup_type", 690307634, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_checked(this: godot.AccessibilityServer, id: godot.RID, checekd: bool) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], if checekd { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(153, "AccessibilityServer", "update_set_checked", 1265174801, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = if checekd { 1 } else { 0 }
+    if godot.Classes.call_2_void(153, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(153, "AccessibilityServer", "update_set_checked", 1265174801, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_num_value(this: godot.AccessibilityServer, id: godot.RID, position: f64) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], position.to_bits()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(154, "AccessibilityServer", "update_set_num_value", 1794382983, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = position.to_bits()
+    if godot.Classes.call_2_void(154, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(154, "AccessibilityServer", "update_set_num_value", 1794382983, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_num_range(this: godot.AccessibilityServer, id: godot.RID, min: f64, max: f64) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 3] = [id_words[0], min.to_bits(), max.to_bits()]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(155, "AccessibilityServer", "update_set_num_range", 2513314492, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = min.to_bits()
+    let engine_a2: u64 = max.to_bits()
+    if godot.Classes.call_3_void(155, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(155, "AccessibilityServer", "update_set_num_range", 2513314492, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_num_step(this: godot.AccessibilityServer, id: godot.RID, step: f64) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], step.to_bits()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(156, "AccessibilityServer", "update_set_num_step", 1794382983, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = step.to_bits()
+    if godot.Classes.call_2_void(156, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(156, "AccessibilityServer", "update_set_num_step", 1794382983, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_num_jump(this: godot.AccessibilityServer, id: godot.RID, jump: f64) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], jump.to_bits()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(157, "AccessibilityServer", "update_set_num_jump", 1794382983, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = jump.to_bits()
+    if godot.Classes.call_2_void(157, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(157, "AccessibilityServer", "update_set_num_jump", 1794382983, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_scroll_x(this: godot.AccessibilityServer, id: godot.RID, position: f64) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], position.to_bits()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(158, "AccessibilityServer", "update_set_scroll_x", 1794382983, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = position.to_bits()
+    if godot.Classes.call_2_void(158, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(158, "AccessibilityServer", "update_set_scroll_x", 1794382983, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_scroll_x_range(this: godot.AccessibilityServer, id: godot.RID, min: f64, max: f64) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 3] = [id_words[0], min.to_bits(), max.to_bits()]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(159, "AccessibilityServer", "update_set_scroll_x_range", 2513314492, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = min.to_bits()
+    let engine_a2: u64 = max.to_bits()
+    if godot.Classes.call_3_void(159, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(159, "AccessibilityServer", "update_set_scroll_x_range", 2513314492, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_scroll_y(this: godot.AccessibilityServer, id: godot.RID, position: f64) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], position.to_bits()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(160, "AccessibilityServer", "update_set_scroll_y", 1794382983, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = position.to_bits()
+    if godot.Classes.call_2_void(160, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(160, "AccessibilityServer", "update_set_scroll_y", 1794382983, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_scroll_y_range(this: godot.AccessibilityServer, id: godot.RID, min: f64, max: f64) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 3] = [id_words[0], min.to_bits(), max.to_bits()]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(161, "AccessibilityServer", "update_set_scroll_y_range", 2513314492, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = min.to_bits()
+    let engine_a2: u64 = max.to_bits()
+    if godot.Classes.call_3_void(161, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(161, "AccessibilityServer", "update_set_scroll_y_range", 2513314492, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_text_decorations(this: godot.AccessibilityServer, id: godot.RID, underline: bool, strikethrough: bool, overline: bool, color: godot.Color = godot.Color { r: 0.0, g: 0.0, b: 0.0, a: 1.0 }) needs { godot.Engine } {
@@ -670,10 +887,14 @@ pub fn AccessibilityServer.update_set_text_decorations(this: godot.Accessibility
 
 pub fn AccessibilityServer.update_set_text_align(this: godot.AccessibilityServer, id: godot.RID, align: godot.HorizontalAlignment) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], align.value.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(163, "AccessibilityServer", "update_set_text_align", 3725995085, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = align.value.to_u64()
+    if godot.Classes.call_2_void(163, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(163, "AccessibilityServer", "update_set_text_align", 3725995085, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_text_selection(this: godot.AccessibilityServer, id: godot.RID, text_start_id: godot.RID, start_char: i64, text_end_id: godot.RID, end_char: i64) needs { godot.Engine } {
@@ -688,121 +909,177 @@ pub fn AccessibilityServer.update_set_text_selection(this: godot.AccessibilitySe
 
 pub fn AccessibilityServer.update_set_flag(this: godot.AccessibilityServer, id: godot.RID, flag: godot.AccessibilityServer.AccessibilityFlags, value: bool) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 3] = [id_words[0], flag.value.to_u64(), if value { 1 } else { 0 }]
-    let engine_offsets: [u32; 3] = [0, 1, 2]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(165, "AccessibilityServer", "update_set_flag", 1473043386, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = flag.value.to_u64()
+    let engine_a2: u64 = if value { 1 } else { 0 }
+    if godot.Classes.call_3_void(165, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(165, "AccessibilityServer", "update_set_flag", 1473043386, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_classname<B: ?Discard + godot.Text>(this: godot.AccessibilityServer, id: godot.RID, classname: B) needs { godot.Engine } {
     let id_words = id.raw_words()
     let classname_held = godot.Passed.text(4, classname)
     defer godot.Passed.drop(move classname_held)
-    let engine_args: [u64; 2] = [id_words[0], classname_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(166, "AccessibilityServer", "update_set_classname", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = classname_held.word(0)
+    if godot.Classes.call_2_void(166, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(166, "AccessibilityServer", "update_set_classname", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_placeholder<B: ?Discard + godot.Text>(this: godot.AccessibilityServer, id: godot.RID, placeholder: B) needs { godot.Engine } {
     let id_words = id.raw_words()
     let placeholder_held = godot.Passed.text(4, placeholder)
     defer godot.Passed.drop(move placeholder_held)
-    let engine_args: [u64; 2] = [id_words[0], placeholder_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(167, "AccessibilityServer", "update_set_placeholder", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = placeholder_held.word(0)
+    if godot.Classes.call_2_void(167, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(167, "AccessibilityServer", "update_set_placeholder", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_language<B: ?Discard + godot.Text>(this: godot.AccessibilityServer, id: godot.RID, language: B) needs { godot.Engine } {
     let id_words = id.raw_words()
     let language_held = godot.Passed.text(4, language)
     defer godot.Passed.drop(move language_held)
-    let engine_args: [u64; 2] = [id_words[0], language_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(168, "AccessibilityServer", "update_set_language", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = language_held.word(0)
+    if godot.Classes.call_2_void(168, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(168, "AccessibilityServer", "update_set_language", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_text_orientation(this: godot.AccessibilityServer, id: godot.RID, vertical: bool) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], if vertical { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(169, "AccessibilityServer", "update_set_text_orientation", 1265174801, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = if vertical { 1 } else { 0 }
+    if godot.Classes.call_2_void(169, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(169, "AccessibilityServer", "update_set_text_orientation", 1265174801, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_list_orientation(this: godot.AccessibilityServer, id: godot.RID, vertical: bool) needs { godot.Engine } {
     let id_words = id.raw_words()
-    let engine_args: [u64; 2] = [id_words[0], if vertical { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(170, "AccessibilityServer", "update_set_list_orientation", 1265174801, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = if vertical { 1 } else { 0 }
+    if godot.Classes.call_2_void(170, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(170, "AccessibilityServer", "update_set_list_orientation", 1265174801, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_shortcut<B: ?Discard + godot.Text>(this: godot.AccessibilityServer, id: godot.RID, shortcut: B) needs { godot.Engine } {
     let id_words = id.raw_words()
     let shortcut_held = godot.Passed.text(4, shortcut)
     defer godot.Passed.drop(move shortcut_held)
-    let engine_args: [u64; 2] = [id_words[0], shortcut_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(171, "AccessibilityServer", "update_set_shortcut", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = shortcut_held.word(0)
+    if godot.Classes.call_2_void(171, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(171, "AccessibilityServer", "update_set_shortcut", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_url<B: ?Discard + godot.Text>(this: godot.AccessibilityServer, id: godot.RID, url: B) needs { godot.Engine } {
     let id_words = id.raw_words()
     let url_held = godot.Passed.text(4, url)
     defer godot.Passed.drop(move url_held)
-    let engine_args: [u64; 2] = [id_words[0], url_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(172, "AccessibilityServer", "update_set_url", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = url_held.word(0)
+    if godot.Classes.call_2_void(172, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(172, "AccessibilityServer", "update_set_url", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_role_description<B: ?Discard + godot.Text>(this: godot.AccessibilityServer, id: godot.RID, description: B) needs { godot.Engine } {
     let id_words = id.raw_words()
     let description_held = godot.Passed.text(4, description)
     defer godot.Passed.drop(move description_held)
-    let engine_args: [u64; 2] = [id_words[0], description_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(173, "AccessibilityServer", "update_set_role_description", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = description_held.word(0)
+    if godot.Classes.call_2_void(173, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(173, "AccessibilityServer", "update_set_role_description", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_state_description<B: ?Discard + godot.Text>(this: godot.AccessibilityServer, id: godot.RID, description: B) needs { godot.Engine } {
     let id_words = id.raw_words()
     let description_held = godot.Passed.text(4, description)
     defer godot.Passed.drop(move description_held)
-    let engine_args: [u64; 2] = [id_words[0], description_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(174, "AccessibilityServer", "update_set_state_description", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = description_held.word(0)
+    if godot.Classes.call_2_void(174, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(174, "AccessibilityServer", "update_set_state_description", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_color_value(this: godot.AccessibilityServer, id: godot.RID, color: godot.Color) needs { godot.Engine } {
     let id_words = id.raw_words()
     let color_words = color.raw_words()
-    let engine_args: [u64; 3] = [id_words[0], color_words[0], color_words[1]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(175, "AccessibilityServer", "update_set_color_value", 2948539648, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = color_words[0]
+    let engine_a2: u64 = color_words[1]
+    if godot.Classes.call_1_2w_void(175, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(175, "AccessibilityServer", "update_set_color_value", 2948539648, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_background_color(this: godot.AccessibilityServer, id: godot.RID, color: godot.Color) needs { godot.Engine } {
     let id_words = id.raw_words()
     let color_words = color.raw_words()
-    let engine_args: [u64; 3] = [id_words[0], color_words[0], color_words[1]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(176, "AccessibilityServer", "update_set_background_color", 2948539648, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = color_words[0]
+    let engine_a2: u64 = color_words[1]
+    if godot.Classes.call_1_2w_void(176, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(176, "AccessibilityServer", "update_set_background_color", 2948539648, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AccessibilityServer.update_set_foreground_color(this: godot.AccessibilityServer, id: godot.RID, color: godot.Color) needs { godot.Engine } {
     let id_words = id.raw_words()
     let color_words = color.raw_words()
-    let engine_args: [u64; 3] = [id_words[0], color_words[0], color_words[1]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(177, "AccessibilityServer", "update_set_foreground_color", 2948539648, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = id_words[0]
+    let engine_a1: u64 = color_words[0]
+    let engine_a2: u64 = color_words[1]
+    if godot.Classes.call_1_2w_void(177, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(177, "AccessibilityServer", "update_set_foreground_color", 2948539648, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }

@@ -31,7 +31,7 @@ pub fn VisualShaderNodeVec4Constant.is_null(this: godot.VisualShaderNodeVec4Cons
 pub fn VisualShaderNodeVec4Constant.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeVec4Constant) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn VisualShaderNodeVec4Constant.new() -> godot.VisualShaderNodeVec4Constant needs { godot.Engine } {
-    godot.VisualShaderNodeVec4Constant.from_address(godot.Classes.create("VisualShaderNodeVec4Constant"))
+    godot.VisualShaderNodeVec4Constant.from_address(godot.Classes.create_slot(984, "VisualShaderNodeVec4Constant"))
 }
 
 pub fn VisualShaderNodeVec4Constant.retain(this: godot.VisualShaderNodeVec4Constant) -> godot.VisualShaderNodeVec4Constant needs { godot.Engine } {
@@ -46,16 +46,22 @@ pub fn VisualShaderNodeVec4Constant.release(move this: godot.VisualShaderNodeVec
 
 pub fn VisualShaderNodeVec4Constant.set_constant(this: godot.VisualShaderNodeVec4Constant, constant: godot.Quaternion) needs { godot.Engine } {
     let constant_words = constant.raw_words()
-    let engine_args: [u64; 2] = [constant_words[0], constant_words[1]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14889, "VisualShaderNodeVec4Constant", "set_constant", 1727505552, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = constant_words[0]
+    let engine_a1: u64 = constant_words[1]
+    if godot.Classes.call_2w_void(14889, this.parent.parent.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14889, "VisualShaderNodeVec4Constant", "set_constant", 1727505552, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn VisualShaderNodeVec4Constant.get_constant(this: godot.VisualShaderNodeVec4Constant) -> godot.Quaternion needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(14890, "VisualShaderNodeVec4Constant", "get_constant", 1222331677, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 15, mut engine_ret)
+    if godot.Classes.call_0_ret(14890, this.parent.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14890, "VisualShaderNodeVec4Constant", "get_constant", 1222331677, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 15, mut engine_ret)
+    }
     godot.Quaternion.from_raw_words(engine_ret)
 }

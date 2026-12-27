@@ -29,7 +29,7 @@ pub fn VisualShaderNodeInput.is_null(this: godot.VisualShaderNodeInput) -> bool 
 pub fn VisualShaderNodeInput.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeInput) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn VisualShaderNodeInput.new() -> godot.VisualShaderNodeInput needs { godot.Engine } {
-    godot.VisualShaderNodeInput.from_address(godot.Classes.create("VisualShaderNodeInput"))
+    godot.VisualShaderNodeInput.from_address(godot.Classes.create_slot(916, "VisualShaderNodeInput"))
 }
 
 pub fn VisualShaderNodeInput.retain(this: godot.VisualShaderNodeInput) -> godot.VisualShaderNodeInput needs { godot.Engine } {
@@ -45,24 +45,31 @@ pub fn VisualShaderNodeInput.release(move this: godot.VisualShaderNodeInput) nee
 pub fn VisualShaderNodeInput.set_input_name<A: ?Discard + godot.Text>(this: godot.VisualShaderNodeInput, name: A) needs { godot.Engine } {
     let name_held = godot.Passed.text(4, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14763, "VisualShaderNodeInput", "set_input_name", 83702148, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = name_held.word(0)
+    if godot.Classes.call_1_void(14763, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14763, "VisualShaderNodeInput", "set_input_name", 83702148, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn VisualShaderNodeInput.get_input_name(this: godot.VisualShaderNodeInput) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14764, "VisualShaderNodeInput", "get_input_name", 201670096, this.parent.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(14764, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14764, "VisualShaderNodeInput", "get_input_name", 201670096, this.parent.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn VisualShaderNodeInput.get_input_real_name(this: godot.VisualShaderNodeInput) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14765, "VisualShaderNodeInput", "get_input_real_name", 201670096, this.parent.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(14765, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14765, "VisualShaderNodeInput", "get_input_real_name", 201670096, this.parent.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }

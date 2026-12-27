@@ -29,7 +29,7 @@ pub fn PrimitiveMesh.is_null(this: godot.PrimitiveMesh) -> bool { this.parent.pa
 pub fn PrimitiveMesh.cast<T: ?Discard + godot.EngineObject>(this: godot.PrimitiveMesh) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn PrimitiveMesh.new() -> godot.PrimitiveMesh needs { godot.Engine } {
-    godot.PrimitiveMesh.from_address(godot.Classes.create("PrimitiveMesh"))
+    godot.PrimitiveMesh.from_address(godot.Classes.create_slot(630, "PrimitiveMesh"))
 }
 
 pub fn PrimitiveMesh.retain(this: godot.PrimitiveMesh) -> godot.PrimitiveMesh needs { godot.Engine } {
@@ -43,17 +43,22 @@ pub fn PrimitiveMesh.release(move this: godot.PrimitiveMesh) needs { godot.Engin
 }
 
 pub fn PrimitiveMesh.set_material<A: ?Discard + godot.Handle + godot.IsMaterial>(this: godot.PrimitiveMesh, material: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [material.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(9855, "PrimitiveMesh", "set_material", 2757459619, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = material.object_address()
+    if godot.Classes.call_1_void(9855, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(9855, "PrimitiveMesh", "set_material", 2757459619, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn PrimitiveMesh.get_material(this: godot.PrimitiveMesh) -> godot.Material needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(9856, "PrimitiveMesh", "get_material", 5934680, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(9856, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(9856, "PrimitiveMesh", "get_material", 5934680, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.Material.from_address(engine_ret[0])
 }
 
@@ -74,63 +79,82 @@ pub fn PrimitiveMesh.set_custom_aabb(this: godot.PrimitiveMesh, aabb: godot.AABB
 }
 
 pub fn PrimitiveMesh.get_custom_aabb(this: godot.PrimitiveMesh) -> godot.AABB needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 3] = [0, 0, 0]
-    godot.Classes.call(9859, "PrimitiveMesh", "get_custom_aabb", 1068685055, this.parent.parent.parent.pointer, engine_args, engine_offsets, 16, mut engine_ret)
+    if godot.Classes.call_0_ret(9859, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(9859, "PrimitiveMesh", "get_custom_aabb", 1068685055, this.parent.parent.parent.pointer, engine_args, engine_offsets, 16, mut engine_ret)
+    }
     godot.AABB.from_raw_words(engine_ret)
 }
 
 pub fn PrimitiveMesh.set_flip_faces(this: godot.PrimitiveMesh, flip_faces: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if flip_faces { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(9860, "PrimitiveMesh", "set_flip_faces", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if flip_faces { 1 } else { 0 }
+    if godot.Classes.call_1_void(9860, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(9860, "PrimitiveMesh", "set_flip_faces", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn PrimitiveMesh.get_flip_faces(this: godot.PrimitiveMesh) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(9861, "PrimitiveMesh", "get_flip_faces", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(9861, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(9861, "PrimitiveMesh", "get_flip_faces", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn PrimitiveMesh.set_add_uv2(this: godot.PrimitiveMesh, add_uv2: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if add_uv2 { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(9862, "PrimitiveMesh", "set_add_uv2", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if add_uv2 { 1 } else { 0 }
+    if godot.Classes.call_1_void(9862, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(9862, "PrimitiveMesh", "set_add_uv2", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn PrimitiveMesh.get_add_uv2(this: godot.PrimitiveMesh) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(9863, "PrimitiveMesh", "get_add_uv2", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(9863, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(9863, "PrimitiveMesh", "get_add_uv2", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn PrimitiveMesh.set_uv2_padding(this: godot.PrimitiveMesh, uv2_padding: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [uv2_padding.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(9864, "PrimitiveMesh", "set_uv2_padding", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = uv2_padding.to_bits()
+    if godot.Classes.call_1_void(9864, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(9864, "PrimitiveMesh", "set_uv2_padding", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn PrimitiveMesh.get_uv2_padding(this: godot.PrimitiveMesh) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(9865, "PrimitiveMesh", "get_uv2_padding", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(9865, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(9865, "PrimitiveMesh", "get_uv2_padding", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn PrimitiveMesh.request_update(this: godot.PrimitiveMesh) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(9866, "PrimitiveMesh", "request_update", 3218959716, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(9866, this.parent.parent.parent.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(9866, "PrimitiveMesh", "request_update", 3218959716, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn PrimitiveMesh.on_create_mesh_array<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Array) needs { godot.Engine } {

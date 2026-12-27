@@ -32,7 +32,7 @@ pub fn ImageTexture3D.is_null(this: godot.ImageTexture3D) -> bool { this.parent.
 pub fn ImageTexture3D.cast<T: ?Discard + godot.EngineObject>(this: godot.ImageTexture3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn ImageTexture3D.new() -> godot.ImageTexture3D needs { godot.Engine } {
-    godot.ImageTexture3D.from_address(godot.Classes.create("ImageTexture3D"))
+    godot.ImageTexture3D.from_address(godot.Classes.create_slot(361, "ImageTexture3D"))
 }
 
 pub fn ImageTexture3D.retain(this: godot.ImageTexture3D) -> godot.ImageTexture3D needs { godot.Engine } {
@@ -56,8 +56,11 @@ pub fn ImageTexture3D.create(this: godot.ImageTexture3D, format: godot.Image.For
 
 pub fn ImageTexture3D.update(this: godot.ImageTexture3D, data: godot.Array) needs { godot.Engine } {
     let data_words = data.raw_words()
-    let engine_args: [u64; 1] = [data_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5667, "ImageTexture3D", "update", 381264803, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = data_words[0]
+    if godot.Classes.call_1_void(5667, this.parent.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(5667, "ImageTexture3D", "update", 381264803, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }

@@ -26,7 +26,7 @@ pub fn JSON.is_null(this: godot.JSON) -> bool { this.parent.parent.pointer == 0 
 pub fn JSON.cast<T: ?Discard + godot.EngineObject>(this: godot.JSON) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn JSON.new() -> godot.JSON needs { godot.Engine } {
-    godot.JSON.from_address(godot.Classes.create("JSON"))
+    godot.JSON.from_address(godot.Classes.create_slot(390, "JSON"))
 }
 
 pub fn JSON.retain(this: godot.JSON) -> godot.JSON needs { godot.Engine } {
@@ -64,18 +64,24 @@ pub fn JSON.parse_string<A: ?Discard + godot.Text>(json_string: A) -> godot.Vari
 pub fn JSON.parse<A: ?Discard + godot.Text>(this: godot.JSON, json_text: A, keep_text: bool = false) -> godot.Error needs { godot.Engine } {
     let json_text_held = godot.Passed.text(4, json_text)
     defer godot.Passed.drop(move json_text_held)
-    let engine_args: [u64; 2] = [json_text_held.word(0), if keep_text { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = json_text_held.word(0)
+    let engine_a1: u64 = if keep_text { 1 } else { 0 }
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6071, "JSON", "parse", 885841341, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_2_ret(6071, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(6071, "JSON", "parse", 885841341, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn JSON.get_data(this: godot.JSON) -> godot.Variant needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 3] = [0, 0, 0]
-    godot.Classes.call(6072, "JSON", "get_data", 1214101251, this.parent.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    if godot.Classes.call_0_ret(6072, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6072, "JSON", "get_data", 1214101251, this.parent.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+    }
     godot.Variant.from_raw_words(engine_ret)
 }
 
@@ -89,26 +95,32 @@ pub fn JSON.set_data<A: ?Discard + godot.Argument>(this: godot.JSON, data: A) ne
 }
 
 pub fn JSON.get_parsed_text(this: godot.JSON) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6074, "JSON", "get_parsed_text", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(6074, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6074, "JSON", "get_parsed_text", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn JSON.get_error_line(this: godot.JSON) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6075, "JSON", "get_error_line", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(6075, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6075, "JSON", "get_error_line", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn JSON.get_error_message(this: godot.JSON) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(6076, "JSON", "get_error_message", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(6076, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(6076, "JSON", "get_error_message", 201670096, this.parent.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 

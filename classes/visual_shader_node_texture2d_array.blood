@@ -31,7 +31,7 @@ pub fn VisualShaderNodeTexture2DArray.is_null(this: godot.VisualShaderNodeTextur
 pub fn VisualShaderNodeTexture2DArray.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeTexture2DArray) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn VisualShaderNodeTexture2DArray.new() -> godot.VisualShaderNodeTexture2DArray needs { godot.Engine } {
-    godot.VisualShaderNodeTexture2DArray.from_address(godot.Classes.create("VisualShaderNodeTexture2DArray"))
+    godot.VisualShaderNodeTexture2DArray.from_address(godot.Classes.create_slot(955, "VisualShaderNodeTexture2DArray"))
 }
 
 pub fn VisualShaderNodeTexture2DArray.retain(this: godot.VisualShaderNodeTexture2DArray) -> godot.VisualShaderNodeTexture2DArray needs { godot.Engine } {
@@ -45,16 +45,21 @@ pub fn VisualShaderNodeTexture2DArray.release(move this: godot.VisualShaderNodeT
 }
 
 pub fn VisualShaderNodeTexture2DArray.set_texture_array<A: ?Discard + godot.Handle + godot.IsTextureLayered>(this: godot.VisualShaderNodeTexture2DArray, value: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [value.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14835, "VisualShaderNodeTexture2DArray", "set_texture_array", 1278366092, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = value.object_address()
+    if godot.Classes.call_1_void(14835, this.parent.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14835, "VisualShaderNodeTexture2DArray", "set_texture_array", 1278366092, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn VisualShaderNodeTexture2DArray.get_texture_array(this: godot.VisualShaderNodeTexture2DArray) -> godot.TextureLayered needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14836, "VisualShaderNodeTexture2DArray", "get_texture_array", 3984243839, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_0_ret(14836, this.parent.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14836, "VisualShaderNodeTexture2DArray", "get_texture_array", 3984243839, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.TextureLayered.from_address(engine_ret[0])
 }

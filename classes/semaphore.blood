@@ -22,7 +22,7 @@ pub fn Semaphore.is_null(this: godot.Semaphore) -> bool { this.parent.pointer ==
 pub fn Semaphore.cast<T: ?Discard + godot.EngineObject>(this: godot.Semaphore) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn Semaphore.new() -> godot.Semaphore needs { godot.Engine } {
-    godot.Semaphore.from_address(godot.Classes.create("Semaphore"))
+    godot.Semaphore.from_address(godot.Classes.create_slot(729, "Semaphore"))
 }
 
 pub fn Semaphore.retain(this: godot.Semaphore) -> godot.Semaphore needs { godot.Engine } {
@@ -36,23 +36,30 @@ pub fn Semaphore.release(move this: godot.Semaphore) needs { godot.Engine } {
 }
 
 pub fn Semaphore.wait(this: godot.Semaphore) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11657, "Semaphore", "wait", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(11657, this.parent.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(11657, "Semaphore", "wait", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn Semaphore.try_wait(this: godot.Semaphore) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11658, "Semaphore", "try_wait", 2240911060, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(11658, this.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(11658, "Semaphore", "try_wait", 2240911060, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Semaphore.post(this: godot.Semaphore, count: i64 = 1) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [count.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(11659, "Semaphore", "post", 1667783136, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = count.to_u64()
+    if godot.Classes.call_1_void(11659, this.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(11659, "Semaphore", "post", 1667783136, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }

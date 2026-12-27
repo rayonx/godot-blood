@@ -29,7 +29,7 @@ pub fn VisualShaderNodeFloatFunc.is_null(this: godot.VisualShaderNodeFloatFunc) 
 pub fn VisualShaderNodeFloatFunc.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeFloatFunc) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn VisualShaderNodeFloatFunc.new() -> godot.VisualShaderNodeFloatFunc needs { godot.Engine } {
-    godot.VisualShaderNodeFloatFunc.from_address(godot.Classes.create("VisualShaderNodeFloatFunc"))
+    godot.VisualShaderNodeFloatFunc.from_address(godot.Classes.create_slot(908, "VisualShaderNodeFloatFunc"))
 }
 
 pub fn VisualShaderNodeFloatFunc.retain(this: godot.VisualShaderNodeFloatFunc) -> godot.VisualShaderNodeFloatFunc needs { godot.Engine } {
@@ -80,16 +80,21 @@ pub const VisualShaderNodeFloatFunc.FUNC_ONEMINUS: godot.VisualShaderNodeFloatFu
 pub const VisualShaderNodeFloatFunc.FUNC_MAX: godot.VisualShaderNodeFloatFunc.Function = godot.VisualShaderNodeFloatFunc.Function { value: 32 }
 
 pub fn VisualShaderNodeFloatFunc.set_function(this: godot.VisualShaderNodeFloatFunc, func: godot.VisualShaderNodeFloatFunc.Function) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [func.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14714, "VisualShaderNodeFloatFunc", "set_function", 536026177, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = func.value.to_u64()
+    if godot.Classes.call_1_void(14714, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14714, "VisualShaderNodeFloatFunc", "set_function", 536026177, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn VisualShaderNodeFloatFunc.get_function(this: godot.VisualShaderNodeFloatFunc) -> godot.VisualShaderNodeFloatFunc.Function needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14715, "VisualShaderNodeFloatFunc", "get_function", 2033948868, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(14715, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14715, "VisualShaderNodeFloatFunc", "get_function", 2033948868, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.VisualShaderNodeFloatFunc.Function { value: engine_ret[0].to_i64() }
 }

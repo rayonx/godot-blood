@@ -29,7 +29,7 @@ pub fn VisualShaderNodeUIntFunc.is_null(this: godot.VisualShaderNodeUIntFunc) ->
 pub fn VisualShaderNodeUIntFunc.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeUIntFunc) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn VisualShaderNodeUIntFunc.new() -> godot.VisualShaderNodeUIntFunc needs { godot.Engine } {
-    godot.VisualShaderNodeUIntFunc.from_address(godot.Classes.create("VisualShaderNodeUIntFunc"))
+    godot.VisualShaderNodeUIntFunc.from_address(godot.Classes.create_slot(972, "VisualShaderNodeUIntFunc"))
 }
 
 pub fn VisualShaderNodeUIntFunc.retain(this: godot.VisualShaderNodeUIntFunc) -> godot.VisualShaderNodeUIntFunc needs { godot.Engine } {
@@ -50,16 +50,21 @@ pub const VisualShaderNodeUIntFunc.FUNC_BITWISE_NOT: godot.VisualShaderNodeUIntF
 pub const VisualShaderNodeUIntFunc.FUNC_MAX: godot.VisualShaderNodeUIntFunc.Function = godot.VisualShaderNodeUIntFunc.Function { value: 2 }
 
 pub fn VisualShaderNodeUIntFunc.set_function(this: godot.VisualShaderNodeUIntFunc, func: godot.VisualShaderNodeUIntFunc.Function) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [func.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14863, "VisualShaderNodeUIntFunc", "set_function", 2273148961, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = func.value.to_u64()
+    if godot.Classes.call_1_void(14863, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14863, "VisualShaderNodeUIntFunc", "set_function", 2273148961, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn VisualShaderNodeUIntFunc.get_function(this: godot.VisualShaderNodeUIntFunc) -> godot.VisualShaderNodeUIntFunc.Function needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14864, "VisualShaderNodeUIntFunc", "get_function", 4187123296, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(14864, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14864, "VisualShaderNodeUIntFunc", "get_function", 4187123296, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.VisualShaderNodeUIntFunc.Function { value: engine_ret[0].to_i64() }
 }

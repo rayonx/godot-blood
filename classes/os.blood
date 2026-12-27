@@ -54,41 +54,52 @@ pub const OS.STD_HANDLE_PIPE: godot.OS.StdHandleType = godot.OS.StdHandleType { 
 pub const OS.STD_HANDLE_UNKNOWN: godot.OS.StdHandleType = godot.OS.StdHandleType { value: 4 }
 
 pub fn OS.get_entropy(this: godot.OS, size: i64) -> godot.PackedByteArray needs { godot.Engine } {
-    let engine_args: [u64; 1] = [size.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = size.to_u64()
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(8132, "OS", "get_entropy", 47165747, this.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    if godot.Classes.call_1_ret(8132, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8132, "OS", "get_entropy", 47165747, this.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    }
     godot.PackedByteArray.from_raw_words(engine_ret)
 }
 
 pub fn OS.get_system_ca_certificates(this: godot.OS) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8133, "OS", "get_system_ca_certificates", 2841200299, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(8133, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8133, "OS", "get_system_ca_certificates", 2841200299, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn OS.get_connected_midi_inputs(this: godot.OS) -> godot.PackedStringArray needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(8134, "OS", "get_connected_midi_inputs", 2981934095, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    if godot.Classes.call_0_ret(8134, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8134, "OS", "get_connected_midi_inputs", 2981934095, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn OS.open_midi_inputs(this: godot.OS) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8135, "OS", "open_midi_inputs", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(8135, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8135, "OS", "open_midi_inputs", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OS.close_midi_inputs(this: godot.OS) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8136, "OS", "close_midi_inputs", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(8136, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8136, "OS", "close_midi_inputs", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OS.alert<A: ?Discard + godot.Text>(this: godot.OS, text: A, title: str = "Alert!") needs { godot.Engine } {
@@ -96,87 +107,115 @@ pub fn OS.alert<A: ?Discard + godot.Text>(this: godot.OS, text: A, title: str = 
     defer godot.Passed.drop(move text_held)
     let title_held = godot.Passed.text(4, title)
     defer godot.Passed.drop(move title_held)
-    let engine_args: [u64; 2] = [text_held.word(0), title_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8137, "OS", "alert", 1783970740, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = text_held.word(0)
+    let engine_a1: u64 = title_held.word(0)
+    if godot.Classes.call_2_void(8137, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8137, "OS", "alert", 1783970740, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OS.crash<A: ?Discard + godot.Text>(this: godot.OS, message: A) needs { godot.Engine } {
     let message_held = godot.Passed.text(4, message)
     defer godot.Passed.drop(move message_held)
-    let engine_args: [u64; 1] = [message_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8138, "OS", "crash", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = message_held.word(0)
+    if godot.Classes.call_1_void(8138, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8138, "OS", "crash", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OS.set_low_processor_usage_mode(this: godot.OS, enable: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enable { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8139, "OS", "set_low_processor_usage_mode", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enable { 1 } else { 0 }
+    if godot.Classes.call_1_void(8139, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8139, "OS", "set_low_processor_usage_mode", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OS.is_in_low_processor_usage_mode(this: godot.OS) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8140, "OS", "is_in_low_processor_usage_mode", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(8140, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8140, "OS", "is_in_low_processor_usage_mode", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OS.set_low_processor_usage_mode_sleep_usec(this: godot.OS, usec: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [usec.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8141, "OS", "set_low_processor_usage_mode_sleep_usec", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = usec.to_u64()
+    if godot.Classes.call_1_void(8141, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8141, "OS", "set_low_processor_usage_mode_sleep_usec", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OS.get_low_processor_usage_mode_sleep_usec(this: godot.OS) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8142, "OS", "get_low_processor_usage_mode_sleep_usec", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8142, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8142, "OS", "get_low_processor_usage_mode_sleep_usec", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn OS.set_delta_smoothing(this: godot.OS, delta_smoothing_enabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if delta_smoothing_enabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8143, "OS", "set_delta_smoothing", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if delta_smoothing_enabled { 1 } else { 0 }
+    if godot.Classes.call_1_void(8143, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8143, "OS", "set_delta_smoothing", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OS.is_delta_smoothing_enabled(this: godot.OS) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8144, "OS", "is_delta_smoothing_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(8144, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8144, "OS", "is_delta_smoothing_enabled", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OS.get_processor_count(this: godot.OS) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8145, "OS", "get_processor_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8145, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8145, "OS", "get_processor_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn OS.get_processor_name(this: godot.OS) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8146, "OS", "get_processor_name", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(8146, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8146, "OS", "get_processor_name", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn OS.get_system_fonts(this: godot.OS) -> godot.PackedStringArray needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(8147, "OS", "get_system_fonts", 1139954409, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    if godot.Classes.call_0_ret(8147, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8147, "OS", "get_system_fonts", 1139954409, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
@@ -207,50 +246,64 @@ pub fn OS.get_system_font_path_for_text<A: ?Discard + godot.Text, B: ?Discard + 
 }
 
 pub fn OS.get_executable_path(this: godot.OS) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8150, "OS", "get_executable_path", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(8150, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8150, "OS", "get_executable_path", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn OS.read_string_from_stdin(this: godot.OS, buffer_size: i64 = 1024) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [buffer_size.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = buffer_size.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8151, "OS", "read_string_from_stdin", 723587915, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_1_ret(8151, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8151, "OS", "read_string_from_stdin", 723587915, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn OS.read_buffer_from_stdin(this: godot.OS, buffer_size: i64 = 1024) -> godot.PackedByteArray needs { godot.Engine } {
-    let engine_args: [u64; 1] = [buffer_size.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = buffer_size.to_u64()
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(8152, "OS", "read_buffer_from_stdin", 3249455752, this.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    if godot.Classes.call_1_ret(8152, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8152, "OS", "read_buffer_from_stdin", 3249455752, this.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    }
     godot.PackedByteArray.from_raw_words(engine_ret)
 }
 
 pub fn OS.get_stdin_type(this: godot.OS) -> godot.OS.StdHandleType needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8153, "OS", "get_stdin_type", 1704816237, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8153, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8153, "OS", "get_stdin_type", 1704816237, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.OS.StdHandleType { value: engine_ret[0].to_i64() }
 }
 
 pub fn OS.get_stdout_type(this: godot.OS) -> godot.OS.StdHandleType needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8154, "OS", "get_stdout_type", 1704816237, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8154, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8154, "OS", "get_stdout_type", 1704816237, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.OS.StdHandleType { value: engine_ret[0].to_i64() }
 }
 
 pub fn OS.get_stderr_type(this: godot.OS) -> godot.OS.StdHandleType needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8155, "OS", "get_stderr_type", 1704816237, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8155, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8155, "OS", "get_stderr_type", 1704816237, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.OS.StdHandleType { value: engine_ret[0].to_i64() }
 }
 
@@ -292,10 +345,14 @@ pub fn OS.create_process<A: ?Discard + godot.Text>(this: godot.OS, path: A, argu
 
 pub fn OS.create_instance(this: godot.OS, arguments: godot.PackedStringArray) -> i64 needs { godot.Engine } {
     let arguments_words = arguments.raw_words()
-    let engine_args: [u64; 2] = [arguments_words[0], arguments_words[1]]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = arguments_words[0]
+    let engine_a1: u64 = arguments_words[1]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8159, "OS", "create_instance", 1080601263, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_2w_ret(8159, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8159, "OS", "create_instance", 1080601263, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
@@ -311,74 +368,98 @@ pub fn OS.open_with_program<A: ?Discard + godot.Text>(this: godot.OS, program_pa
 }
 
 pub fn OS.kill(this: godot.OS, pid: i64) -> godot.Error needs { godot.Engine } {
-    let engine_args: [u64; 1] = [pid.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = pid.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8161, "OS", "kill", 844576869, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(8161, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8161, "OS", "kill", 844576869, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn OS.shell_open<A: ?Discard + godot.Text>(this: godot.OS, uri: A) -> godot.Error needs { godot.Engine } {
     let uri_held = godot.Passed.text(4, uri)
     defer godot.Passed.drop(move uri_held)
-    let engine_args: [u64; 1] = [uri_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = uri_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8162, "OS", "shell_open", 166001499, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(8162, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8162, "OS", "shell_open", 166001499, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn OS.shell_show_in_file_manager<A: ?Discard + godot.Text>(this: godot.OS, file_or_dir_path: A, open_folder: bool = true) -> godot.Error needs { godot.Engine } {
     let file_or_dir_path_held = godot.Passed.text(4, file_or_dir_path)
     defer godot.Passed.drop(move file_or_dir_path_held)
-    let engine_args: [u64; 2] = [file_or_dir_path_held.word(0), if open_folder { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = file_or_dir_path_held.word(0)
+    let engine_a1: u64 = if open_folder { 1 } else { 0 }
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8163, "OS", "shell_show_in_file_manager", 3565188097, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_2_ret(8163, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(8163, "OS", "shell_show_in_file_manager", 3565188097, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn OS.is_process_running(this: godot.OS, pid: i64) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [pid.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = pid.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8164, "OS", "is_process_running", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(8164, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8164, "OS", "is_process_running", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OS.get_process_exit_code(this: godot.OS, pid: i64) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [pid.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = pid.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8165, "OS", "get_process_exit_code", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(8165, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8165, "OS", "get_process_exit_code", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn OS.get_process_id(this: godot.OS) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8166, "OS", "get_process_id", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8166, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8166, "OS", "get_process_id", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn OS.has_environment<A: ?Discard + godot.Text>(this: godot.OS, variable: A) -> bool needs { godot.Engine } {
     let variable_held = godot.Passed.text(4, variable)
     defer godot.Passed.drop(move variable_held)
-    let engine_args: [u64; 1] = [variable_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = variable_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8167, "OS", "has_environment", 3927539163, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(8167, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8167, "OS", "has_environment", 3927539163, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OS.get_environment<A: ?Discard + godot.Text>(this: godot.OS, variable: A) -> godot.GString needs { godot.Engine } {
     let variable_held = godot.Passed.text(4, variable)
     defer godot.Passed.drop(move variable_held)
-    let engine_args: [u64; 1] = [variable_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = variable_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8168, "OS", "get_environment", 3135753539, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_1_ret(8168, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8168, "OS", "get_environment", 3135753539, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
@@ -387,176 +468,228 @@ pub fn OS.set_environment<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(th
     defer godot.Passed.drop(move variable_held)
     let value_held = godot.Passed.text(4, value)
     defer godot.Passed.drop(move value_held)
-    let engine_args: [u64; 2] = [variable_held.word(0), value_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8169, "OS", "set_environment", 3605043004, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = variable_held.word(0)
+    let engine_a1: u64 = value_held.word(0)
+    if godot.Classes.call_2_void(8169, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8169, "OS", "set_environment", 3605043004, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OS.unset_environment<A: ?Discard + godot.Text>(this: godot.OS, variable: A) needs { godot.Engine } {
     let variable_held = godot.Passed.text(4, variable)
     defer godot.Passed.drop(move variable_held)
-    let engine_args: [u64; 1] = [variable_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8170, "OS", "unset_environment", 3089850668, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = variable_held.word(0)
+    if godot.Classes.call_1_void(8170, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8170, "OS", "unset_environment", 3089850668, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OS.get_name(this: godot.OS) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8171, "OS", "get_name", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(8171, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8171, "OS", "get_name", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn OS.get_distribution_name(this: godot.OS) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8172, "OS", "get_distribution_name", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(8172, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8172, "OS", "get_distribution_name", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn OS.get_version(this: godot.OS) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8173, "OS", "get_version", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(8173, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8173, "OS", "get_version", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn OS.get_version_alias(this: godot.OS) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8174, "OS", "get_version_alias", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(8174, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8174, "OS", "get_version_alias", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn OS.get_cmdline_args(this: godot.OS) -> godot.PackedStringArray needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(8175, "OS", "get_cmdline_args", 2981934095, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    if godot.Classes.call_0_ret(8175, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8175, "OS", "get_cmdline_args", 2981934095, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn OS.get_cmdline_user_args(this: godot.OS) -> godot.PackedStringArray needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(8176, "OS", "get_cmdline_user_args", 2981934095, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    if godot.Classes.call_0_ret(8176, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8176, "OS", "get_cmdline_user_args", 2981934095, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn OS.get_video_adapter_driver_info(this: godot.OS) -> godot.PackedStringArray needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(8177, "OS", "get_video_adapter_driver_info", 1139954409, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    if godot.Classes.call_0_ret(8177, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8177, "OS", "get_video_adapter_driver_info", 1139954409, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn OS.set_restart_on_exit(this: godot.OS, restart: bool, arguments: Option<view godot.PackedStringArray> = .None) needs { godot.Engine } {
     let arguments_words: [u64; 2] = if arguments is .Some(given) { given.raw_words() } else { [0, 0] }
-    let engine_args: [u64; 3] = [if restart { 1 } else { 0 }, arguments_words[0], arguments_words[1]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8178, "OS", "set_restart_on_exit", 3331453935, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if restart { 1 } else { 0 }
+    let engine_a1: u64 = arguments_words[0]
+    let engine_a2: u64 = arguments_words[1]
+    if godot.Classes.call_1_2w_void(8178, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8178, "OS", "set_restart_on_exit", 3331453935, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OS.is_restart_on_exit_set(this: godot.OS) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8179, "OS", "is_restart_on_exit_set", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(8179, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8179, "OS", "is_restart_on_exit_set", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OS.get_restart_on_exit_arguments(this: godot.OS) -> godot.PackedStringArray needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(8180, "OS", "get_restart_on_exit_arguments", 1139954409, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    if godot.Classes.call_0_ret(8180, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8180, "OS", "get_restart_on_exit_arguments", 1139954409, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn OS.delay_usec(this: godot.OS, usec: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [usec.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8181, "OS", "delay_usec", 998575451, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = usec.to_u64()
+    if godot.Classes.call_1_void(8181, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8181, "OS", "delay_usec", 998575451, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OS.delay_msec(this: godot.OS, msec: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [msec.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8182, "OS", "delay_msec", 998575451, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = msec.to_u64()
+    if godot.Classes.call_1_void(8182, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8182, "OS", "delay_msec", 998575451, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OS.get_locale(this: godot.OS) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8183, "OS", "get_locale", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(8183, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8183, "OS", "get_locale", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn OS.get_locale_language(this: godot.OS) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8184, "OS", "get_locale_language", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(8184, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8184, "OS", "get_locale_language", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn OS.get_model_name(this: godot.OS) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8185, "OS", "get_model_name", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(8185, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8185, "OS", "get_model_name", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn OS.is_userfs_persistent(this: godot.OS) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8186, "OS", "is_userfs_persistent", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(8186, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8186, "OS", "is_userfs_persistent", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OS.is_stdout_verbose(this: godot.OS) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8187, "OS", "is_stdout_verbose", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(8187, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8187, "OS", "is_stdout_verbose", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OS.is_debug_build(this: godot.OS) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8188, "OS", "is_debug_build", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(8188, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8188, "OS", "is_debug_build", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OS.get_static_memory_usage(this: godot.OS) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8189, "OS", "get_static_memory_usage", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8189, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8189, "OS", "get_static_memory_usage", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn OS.get_static_memory_peak_usage(this: godot.OS) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8190, "OS", "get_static_memory_peak_usage", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8190, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8190, "OS", "get_static_memory_peak_usage", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
@@ -571,189 +704,247 @@ pub fn OS.get_memory_info(this: godot.OS) -> godot.Dictionary needs { godot.Engi
 pub fn OS.move_to_trash<A: ?Discard + godot.Text>(this: godot.OS, path: A) -> godot.Error needs { godot.Engine } {
     let path_held = godot.Passed.text(4, path)
     defer godot.Passed.drop(move path_held)
-    let engine_args: [u64; 1] = [path_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = path_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8192, "OS", "move_to_trash", 2113323047, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(8192, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8192, "OS", "move_to_trash", 2113323047, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn OS.get_user_data_dir(this: godot.OS) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8193, "OS", "get_user_data_dir", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(8193, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8193, "OS", "get_user_data_dir", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn OS.get_system_dir(this: godot.OS, dir: godot.OS.SystemDir, shared_storage: bool = true) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 2] = [dir.value.to_u64(), if shared_storage { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
+    let engine_a0: u64 = dir.value.to_u64()
+    let engine_a1: u64 = if shared_storage { 1 } else { 0 }
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8194, "OS", "get_system_dir", 3073895123, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_2_ret(8194, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(8194, "OS", "get_system_dir", 3073895123, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn OS.get_config_dir(this: godot.OS) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8195, "OS", "get_config_dir", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(8195, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8195, "OS", "get_config_dir", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn OS.get_data_dir(this: godot.OS) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8196, "OS", "get_data_dir", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(8196, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8196, "OS", "get_data_dir", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn OS.get_cache_dir(this: godot.OS) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8197, "OS", "get_cache_dir", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(8197, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8197, "OS", "get_cache_dir", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn OS.get_temp_dir(this: godot.OS) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8198, "OS", "get_temp_dir", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(8198, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8198, "OS", "get_temp_dir", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn OS.get_unique_id(this: godot.OS) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8199, "OS", "get_unique_id", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_0_ret(8199, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8199, "OS", "get_unique_id", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn OS.get_keycode_string(this: godot.OS, code: godot.Key) -> godot.GString needs { godot.Engine } {
-    let engine_args: [u64; 1] = [code.value.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = code.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8200, "OS", "get_keycode_string", 2261993717, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    if godot.Classes.call_1_ret(8200, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8200, "OS", "get_keycode_string", 2261993717, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn OS.is_keycode_unicode(this: godot.OS, code: i64) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [code.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = code.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8201, "OS", "is_keycode_unicode", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(8201, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8201, "OS", "is_keycode_unicode", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OS.find_keycode_from_string<A: ?Discard + godot.Text>(this: godot.OS, string: A) -> godot.Key needs { godot.Engine } {
     let string_held = godot.Passed.text(4, string)
     defer godot.Passed.drop(move string_held)
-    let engine_args: [u64; 1] = [string_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = string_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8202, "OS", "find_keycode_from_string", 1084858572, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(8202, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8202, "OS", "find_keycode_from_string", 1084858572, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Key { value: engine_ret[0].to_i64() }
 }
 
 pub fn OS.set_use_file_access_save_and_swap(this: godot.OS, enabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if enabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8203, "OS", "set_use_file_access_save_and_swap", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if enabled { 1 } else { 0 }
+    if godot.Classes.call_1_void(8203, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8203, "OS", "set_use_file_access_save_and_swap", 2586408642, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OS.set_thread_name<A: ?Discard + godot.Text>(this: godot.OS, name: A) -> godot.Error needs { godot.Engine } {
     let name_held = godot.Passed.text(4, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8204, "OS", "set_thread_name", 166001499, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(8204, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8204, "OS", "set_thread_name", 166001499, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn OS.get_thread_caller_id(this: godot.OS) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8205, "OS", "get_thread_caller_id", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8205, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8205, "OS", "get_thread_caller_id", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn OS.get_main_thread_id(this: godot.OS) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8206, "OS", "get_main_thread_id", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(8206, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8206, "OS", "get_main_thread_id", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn OS.has_feature<A: ?Discard + godot.Text>(this: godot.OS, tag_name: A) -> bool needs { godot.Engine } {
     let tag_name_held = godot.Passed.text(4, tag_name)
     defer godot.Passed.drop(move tag_name_held)
-    let engine_args: [u64; 1] = [tag_name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = tag_name_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8207, "OS", "has_feature", 3927539163, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(8207, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8207, "OS", "has_feature", 3927539163, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OS.is_sandboxed(this: godot.OS) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8208, "OS", "is_sandboxed", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(8208, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8208, "OS", "is_sandboxed", 36873697, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OS.request_permission<A: ?Discard + godot.Text>(this: godot.OS, name: A) -> bool needs { godot.Engine } {
     let name_held = godot.Passed.text(4, name)
     defer godot.Passed.drop(move name_held)
-    let engine_args: [u64; 1] = [name_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8209, "OS", "request_permission", 2323990056, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(8209, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(8209, "OS", "request_permission", 2323990056, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OS.request_permissions(this: godot.OS) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8210, "OS", "request_permissions", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(8210, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8210, "OS", "request_permissions", 2240911060, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OS.get_granted_permissions(this: godot.OS) -> godot.PackedStringArray needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(8211, "OS", "get_granted_permissions", 1139954409, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    if godot.Classes.call_0_ret(8211, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8211, "OS", "get_granted_permissions", 1139954409, this.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn OS.revoke_granted_permissions(this: godot.OS) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8212, "OS", "revoke_granted_permissions", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(8212, this.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8212, "OS", "revoke_granted_permissions", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OS.add_logger<A: ?Discard + godot.Handle + godot.IsLogger>(this: godot.OS, logger: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [logger.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8213, "OS", "add_logger", 4261188958, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = logger.object_address()
+    if godot.Classes.call_1_void(8213, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8213, "OS", "add_logger", 4261188958, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn OS.remove_logger<A: ?Discard + godot.Handle + godot.IsLogger>(this: godot.OS, logger: A) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [logger.object_address()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8214, "OS", "remove_logger", 4261188958, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = logger.object_address()
+    if godot.Classes.call_1_void(8214, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8214, "OS", "remove_logger", 4261188958, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }

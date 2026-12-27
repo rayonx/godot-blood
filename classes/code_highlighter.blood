@@ -29,7 +29,7 @@ pub fn CodeHighlighter.is_null(this: godot.CodeHighlighter) -> bool { this.paren
 pub fn CodeHighlighter.cast<T: ?Discard + godot.EngineObject>(this: godot.CodeHighlighter) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn CodeHighlighter.new() -> godot.CodeHighlighter needs { godot.Engine } {
-    godot.CodeHighlighter.from_address(godot.Classes.create("CodeHighlighter"))
+    godot.CodeHighlighter.from_address(godot.Classes.create_slot(160, "CodeHighlighter"))
 }
 
 pub fn CodeHighlighter.retain(this: godot.CodeHighlighter) -> godot.CodeHighlighter needs { godot.Engine } {
@@ -46,54 +46,73 @@ pub fn CodeHighlighter.add_keyword_color<A: ?Discard + godot.Text>(this: godot.C
     let keyword_held = godot.Passed.text(4, keyword)
     defer godot.Passed.drop(move keyword_held)
     let color_words = color.raw_words()
-    let engine_args: [u64; 3] = [keyword_held.word(0), color_words[0], color_words[1]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2493, "CodeHighlighter", "add_keyword_color", 1636512886, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = keyword_held.word(0)
+    let engine_a1: u64 = color_words[0]
+    let engine_a2: u64 = color_words[1]
+    if godot.Classes.call_1_2w_void(2493, this.parent.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(2493, "CodeHighlighter", "add_keyword_color", 1636512886, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CodeHighlighter.remove_keyword_color<A: ?Discard + godot.Text>(this: godot.CodeHighlighter, keyword: A) needs { godot.Engine } {
     let keyword_held = godot.Passed.text(4, keyword)
     defer godot.Passed.drop(move keyword_held)
-    let engine_args: [u64; 1] = [keyword_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2494, "CodeHighlighter", "remove_keyword_color", 83702148, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = keyword_held.word(0)
+    if godot.Classes.call_1_void(2494, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(2494, "CodeHighlighter", "remove_keyword_color", 83702148, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CodeHighlighter.has_keyword_color<A: ?Discard + godot.Text>(this: godot.CodeHighlighter, keyword: A) -> bool needs { godot.Engine } {
     let keyword_held = godot.Passed.text(4, keyword)
     defer godot.Passed.drop(move keyword_held)
-    let engine_args: [u64; 1] = [keyword_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = keyword_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2495, "CodeHighlighter", "has_keyword_color", 3927539163, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(2495, this.parent.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(2495, "CodeHighlighter", "has_keyword_color", 3927539163, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn CodeHighlighter.get_keyword_color<A: ?Discard + godot.Text>(this: godot.CodeHighlighter, keyword: A) -> godot.Color needs { godot.Engine } {
     let keyword_held = godot.Passed.text(4, keyword)
     defer godot.Passed.drop(move keyword_held)
-    let engine_args: [u64; 1] = [keyword_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = keyword_held.word(0)
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(2496, "CodeHighlighter", "get_keyword_color", 3855908743, this.parent.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    if godot.Classes.call_1_ret(2496, this.parent.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(2496, "CodeHighlighter", "get_keyword_color", 3855908743, this.parent.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    }
     godot.Color.from_raw_words(engine_ret)
 }
 
 pub fn CodeHighlighter.set_keyword_colors(this: godot.CodeHighlighter, keywords: godot.Dictionary) needs { godot.Engine } {
     let keywords_words = keywords.raw_words()
-    let engine_args: [u64; 1] = [keywords_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2497, "CodeHighlighter", "set_keyword_colors", 4155329257, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = keywords_words[0]
+    if godot.Classes.call_1_void(2497, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(2497, "CodeHighlighter", "set_keyword_colors", 4155329257, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CodeHighlighter.clear_keyword_colors(this: godot.CodeHighlighter) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2498, "CodeHighlighter", "clear_keyword_colors", 3218959716, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(2498, this.parent.parent.parent.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(2498, "CodeHighlighter", "clear_keyword_colors", 3218959716, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CodeHighlighter.get_keyword_colors(this: godot.CodeHighlighter) -> godot.Dictionary needs { godot.Engine } {
@@ -108,54 +127,73 @@ pub fn CodeHighlighter.add_member_keyword_color<A: ?Discard + godot.Text>(this: 
     let member_keyword_held = godot.Passed.text(4, member_keyword)
     defer godot.Passed.drop(move member_keyword_held)
     let color_words = color.raw_words()
-    let engine_args: [u64; 3] = [member_keyword_held.word(0), color_words[0], color_words[1]]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2500, "CodeHighlighter", "add_member_keyword_color", 1636512886, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = member_keyword_held.word(0)
+    let engine_a1: u64 = color_words[0]
+    let engine_a2: u64 = color_words[1]
+    if godot.Classes.call_1_2w_void(2500, this.parent.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(2500, "CodeHighlighter", "add_member_keyword_color", 1636512886, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CodeHighlighter.remove_member_keyword_color<A: ?Discard + godot.Text>(this: godot.CodeHighlighter, member_keyword: A) needs { godot.Engine } {
     let member_keyword_held = godot.Passed.text(4, member_keyword)
     defer godot.Passed.drop(move member_keyword_held)
-    let engine_args: [u64; 1] = [member_keyword_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2501, "CodeHighlighter", "remove_member_keyword_color", 83702148, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = member_keyword_held.word(0)
+    if godot.Classes.call_1_void(2501, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(2501, "CodeHighlighter", "remove_member_keyword_color", 83702148, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CodeHighlighter.has_member_keyword_color<A: ?Discard + godot.Text>(this: godot.CodeHighlighter, member_keyword: A) -> bool needs { godot.Engine } {
     let member_keyword_held = godot.Passed.text(4, member_keyword)
     defer godot.Passed.drop(move member_keyword_held)
-    let engine_args: [u64; 1] = [member_keyword_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = member_keyword_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2502, "CodeHighlighter", "has_member_keyword_color", 3927539163, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(2502, this.parent.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(2502, "CodeHighlighter", "has_member_keyword_color", 3927539163, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn CodeHighlighter.get_member_keyword_color<A: ?Discard + godot.Text>(this: godot.CodeHighlighter, member_keyword: A) -> godot.Color needs { godot.Engine } {
     let member_keyword_held = godot.Passed.text(4, member_keyword)
     defer godot.Passed.drop(move member_keyword_held)
-    let engine_args: [u64; 1] = [member_keyword_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = member_keyword_held.word(0)
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(2503, "CodeHighlighter", "get_member_keyword_color", 3855908743, this.parent.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    if godot.Classes.call_1_ret(2503, this.parent.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(2503, "CodeHighlighter", "get_member_keyword_color", 3855908743, this.parent.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    }
     godot.Color.from_raw_words(engine_ret)
 }
 
 pub fn CodeHighlighter.set_member_keyword_colors(this: godot.CodeHighlighter, member_keyword: godot.Dictionary) needs { godot.Engine } {
     let member_keyword_words = member_keyword.raw_words()
-    let engine_args: [u64; 1] = [member_keyword_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2504, "CodeHighlighter", "set_member_keyword_colors", 4155329257, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = member_keyword_words[0]
+    if godot.Classes.call_1_void(2504, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(2504, "CodeHighlighter", "set_member_keyword_colors", 4155329257, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CodeHighlighter.clear_member_keyword_colors(this: godot.CodeHighlighter) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2505, "CodeHighlighter", "clear_member_keyword_colors", 3218959716, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(2505, this.parent.parent.parent.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(2505, "CodeHighlighter", "clear_member_keyword_colors", 3218959716, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CodeHighlighter.get_member_keyword_colors(this: godot.CodeHighlighter) -> godot.Dictionary needs { godot.Engine } {
@@ -181,35 +219,46 @@ pub fn CodeHighlighter.add_color_region<A: ?Discard + godot.Text, B: ?Discard + 
 pub fn CodeHighlighter.remove_color_region<A: ?Discard + godot.Text>(this: godot.CodeHighlighter, start_key: A) needs { godot.Engine } {
     let start_key_held = godot.Passed.text(4, start_key)
     defer godot.Passed.drop(move start_key_held)
-    let engine_args: [u64; 1] = [start_key_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2508, "CodeHighlighter", "remove_color_region", 83702148, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = start_key_held.word(0)
+    if godot.Classes.call_1_void(2508, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(2508, "CodeHighlighter", "remove_color_region", 83702148, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CodeHighlighter.has_color_region<A: ?Discard + godot.Text>(this: godot.CodeHighlighter, start_key: A) -> bool needs { godot.Engine } {
     let start_key_held = godot.Passed.text(4, start_key)
     defer godot.Passed.drop(move start_key_held)
-    let engine_args: [u64; 1] = [start_key_held.word(0)]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = start_key_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2509, "CodeHighlighter", "has_color_region", 3927539163, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(2509, this.parent.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(2509, "CodeHighlighter", "has_color_region", 3927539163, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn CodeHighlighter.set_color_regions(this: godot.CodeHighlighter, color_regions: godot.Dictionary) needs { godot.Engine } {
     let color_regions_words = color_regions.raw_words()
-    let engine_args: [u64; 1] = [color_regions_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2510, "CodeHighlighter", "set_color_regions", 4155329257, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = color_regions_words[0]
+    if godot.Classes.call_1_void(2510, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(2510, "CodeHighlighter", "set_color_regions", 4155329257, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CodeHighlighter.clear_color_regions(this: godot.CodeHighlighter) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2511, "CodeHighlighter", "clear_color_regions", 3218959716, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    if godot.Classes.call_0_void(2511, this.parent.parent.parent.pointer) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(2511, "CodeHighlighter", "clear_color_regions", 3218959716, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CodeHighlighter.get_color_regions(this: godot.CodeHighlighter) -> godot.Dictionary needs { godot.Engine } {
@@ -222,64 +271,88 @@ pub fn CodeHighlighter.get_color_regions(this: godot.CodeHighlighter) -> godot.D
 
 pub fn CodeHighlighter.set_function_color(this: godot.CodeHighlighter, color: godot.Color) needs { godot.Engine } {
     let color_words = color.raw_words()
-    let engine_args: [u64; 2] = [color_words[0], color_words[1]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2513, "CodeHighlighter", "set_function_color", 2920490490, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = color_words[0]
+    let engine_a1: u64 = color_words[1]
+    if godot.Classes.call_2w_void(2513, this.parent.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(2513, "CodeHighlighter", "set_function_color", 2920490490, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CodeHighlighter.get_function_color(this: godot.CodeHighlighter) -> godot.Color needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(2514, "CodeHighlighter", "get_function_color", 3444240500, this.parent.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    if godot.Classes.call_0_ret(2514, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(2514, "CodeHighlighter", "get_function_color", 3444240500, this.parent.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    }
     godot.Color.from_raw_words(engine_ret)
 }
 
 pub fn CodeHighlighter.set_number_color(this: godot.CodeHighlighter, color: godot.Color) needs { godot.Engine } {
     let color_words = color.raw_words()
-    let engine_args: [u64; 2] = [color_words[0], color_words[1]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2515, "CodeHighlighter", "set_number_color", 2920490490, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = color_words[0]
+    let engine_a1: u64 = color_words[1]
+    if godot.Classes.call_2w_void(2515, this.parent.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(2515, "CodeHighlighter", "set_number_color", 2920490490, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CodeHighlighter.get_number_color(this: godot.CodeHighlighter) -> godot.Color needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(2516, "CodeHighlighter", "get_number_color", 3444240500, this.parent.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    if godot.Classes.call_0_ret(2516, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(2516, "CodeHighlighter", "get_number_color", 3444240500, this.parent.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    }
     godot.Color.from_raw_words(engine_ret)
 }
 
 pub fn CodeHighlighter.set_symbol_color(this: godot.CodeHighlighter, color: godot.Color) needs { godot.Engine } {
     let color_words = color.raw_words()
-    let engine_args: [u64; 2] = [color_words[0], color_words[1]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2517, "CodeHighlighter", "set_symbol_color", 2920490490, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = color_words[0]
+    let engine_a1: u64 = color_words[1]
+    if godot.Classes.call_2w_void(2517, this.parent.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(2517, "CodeHighlighter", "set_symbol_color", 2920490490, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CodeHighlighter.get_symbol_color(this: godot.CodeHighlighter) -> godot.Color needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(2518, "CodeHighlighter", "get_symbol_color", 3444240500, this.parent.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    if godot.Classes.call_0_ret(2518, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(2518, "CodeHighlighter", "get_symbol_color", 3444240500, this.parent.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    }
     godot.Color.from_raw_words(engine_ret)
 }
 
 pub fn CodeHighlighter.set_member_variable_color(this: godot.CodeHighlighter, color: godot.Color) needs { godot.Engine } {
     let color_words = color.raw_words()
-    let engine_args: [u64; 2] = [color_words[0], color_words[1]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2519, "CodeHighlighter", "set_member_variable_color", 2920490490, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = color_words[0]
+    let engine_a1: u64 = color_words[1]
+    if godot.Classes.call_2w_void(2519, this.parent.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(2519, "CodeHighlighter", "set_member_variable_color", 2920490490, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn CodeHighlighter.get_member_variable_color(this: godot.CodeHighlighter) -> godot.Color needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(2520, "CodeHighlighter", "get_member_variable_color", 3444240500, this.parent.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    if godot.Classes.call_0_ret(2520, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(2520, "CodeHighlighter", "get_member_variable_color", 3444240500, this.parent.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+    }
     godot.Color.from_raw_words(engine_ret)
 }

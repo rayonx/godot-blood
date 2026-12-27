@@ -33,7 +33,7 @@ pub fn SplineIK3D.is_null(this: godot.SplineIK3D) -> bool { this.pointer == 0 }
 pub fn SplineIK3D.cast<T: ?Discard + godot.EngineObject>(this: godot.SplineIK3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn SplineIK3D.new() -> godot.SplineIK3D needs { godot.Engine } {
-    godot.SplineIK3D.from_address(godot.Classes.create("SplineIK3D"))
+    godot.SplineIK3D.from_address(godot.Classes.create_slot(769, "SplineIK3D"))
 }
 
 pub fn SplineIK3D.free(this: godot.SplineIK3D) needs { godot.Engine } {
@@ -43,61 +43,89 @@ pub fn SplineIK3D.free(this: godot.SplineIK3D) needs { godot.Engine } {
 pub fn SplineIK3D.set_path_3d<B: ?Discard + godot.Text>(this: godot.SplineIK3D, index: i64, path_3d: B) needs { godot.Engine } {
     let path_3d_held = godot.Passed.text(22, path_3d)
     defer godot.Passed.drop(move path_3d_held)
-    let engine_args: [u64; 2] = [index.to_u64(), path_3d_held.word(0)]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12138, "SplineIK3D", "set_path_3d", 2761262315, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = index.to_u64()
+    let engine_a1: u64 = path_3d_held.word(0)
+    if godot.Classes.call_2_void(12138, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(12138, "SplineIK3D", "set_path_3d", 2761262315, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn SplineIK3D.get_path_3d(this: godot.SplineIK3D, index: i64) -> godot.NodePath needs { godot.Engine } {
-    let engine_args: [u64; 1] = [index.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = index.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12139, "SplineIK3D", "get_path_3d", 408788394, this.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    if godot.Classes.call_1_ret(12139, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(12139, "SplineIK3D", "get_path_3d", 408788394, this.pointer, engine_args, engine_offsets, 22, mut engine_ret)
+    }
     godot.NodePath.from_raw_words(engine_ret)
 }
 
 pub fn SplineIK3D.set_tilt_enabled(this: godot.SplineIK3D, index: i64, enabled: bool) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [index.to_u64(), if enabled { 1 } else { 0 }]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12140, "SplineIK3D", "set_tilt_enabled", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = index.to_u64()
+    let engine_a1: u64 = if enabled { 1 } else { 0 }
+    if godot.Classes.call_2_void(12140, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(12140, "SplineIK3D", "set_tilt_enabled", 300928843, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn SplineIK3D.is_tilt_enabled(this: godot.SplineIK3D, index: i64) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [index.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = index.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12141, "SplineIK3D", "is_tilt_enabled", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_1_ret(12141, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(12141, "SplineIK3D", "is_tilt_enabled", 1116898809, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn SplineIK3D.set_tilt_fade_in(this: godot.SplineIK3D, index: i64, size: i64) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [index.to_u64(), size.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12142, "SplineIK3D", "set_tilt_fade_in", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = index.to_u64()
+    let engine_a1: u64 = size.to_u64()
+    if godot.Classes.call_2_void(12142, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(12142, "SplineIK3D", "set_tilt_fade_in", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn SplineIK3D.get_tilt_fade_in(this: godot.SplineIK3D, index: i64) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [index.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = index.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12143, "SplineIK3D", "get_tilt_fade_in", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(12143, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(12143, "SplineIK3D", "get_tilt_fade_in", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn SplineIK3D.set_tilt_fade_out(this: godot.SplineIK3D, index: i64, size: i64) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [index.to_u64(), size.to_u64()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12144, "SplineIK3D", "set_tilt_fade_out", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = index.to_u64()
+    let engine_a1: u64 = size.to_u64()
+    if godot.Classes.call_2_void(12144, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(12144, "SplineIK3D", "set_tilt_fade_out", 3937882851, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn SplineIK3D.get_tilt_fade_out(this: godot.SplineIK3D, index: i64) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [index.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = index.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(12145, "SplineIK3D", "get_tilt_fade_out", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_1_ret(12145, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(12145, "SplineIK3D", "get_tilt_fade_out", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }

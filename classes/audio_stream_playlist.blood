@@ -29,7 +29,7 @@ pub fn AudioStreamPlaylist.is_null(this: godot.AudioStreamPlaylist) -> bool { th
 pub fn AudioStreamPlaylist.cast<T: ?Discard + godot.EngineObject>(this: godot.AudioStreamPlaylist) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn AudioStreamPlaylist.new() -> godot.AudioStreamPlaylist needs { godot.Engine } {
-    godot.AudioStreamPlaylist.from_address(godot.Classes.create("AudioStreamPlaylist"))
+    godot.AudioStreamPlaylist.from_address(godot.Classes.create_slot(98, "AudioStreamPlaylist"))
 }
 
 pub fn AudioStreamPlaylist.retain(this: godot.AudioStreamPlaylist) -> godot.AudioStreamPlaylist needs { godot.Engine } {
@@ -45,85 +45,114 @@ pub fn AudioStreamPlaylist.release(move this: godot.AudioStreamPlaylist) needs {
 pub const AudioStreamPlaylist.MAX_STREAMS: i64 = 64
 
 pub fn AudioStreamPlaylist.set_stream_count(this: godot.AudioStreamPlaylist, stream_count: i64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [stream_count.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1210, "AudioStreamPlaylist", "set_stream_count", 1286410249, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = stream_count.to_u64()
+    if godot.Classes.call_1_void(1210, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1210, "AudioStreamPlaylist", "set_stream_count", 1286410249, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AudioStreamPlaylist.get_stream_count(this: godot.AudioStreamPlaylist) -> i64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1211, "AudioStreamPlaylist", "get_stream_count", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_0_ret(1211, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1211, "AudioStreamPlaylist", "get_stream_count", 3905245786, this.parent.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
     engine_ret[0].to_i64()
 }
 
 pub fn AudioStreamPlaylist.get_bpm(this: godot.AudioStreamPlaylist) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1212, "AudioStreamPlaylist", "get_bpm", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(1212, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1212, "AudioStreamPlaylist", "get_bpm", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn AudioStreamPlaylist.set_list_stream<B: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.AudioStreamPlaylist, stream_index: i64, audio_stream: B) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [stream_index.to_u64(), audio_stream.object_address()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1213, "AudioStreamPlaylist", "set_list_stream", 111075094, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = stream_index.to_u64()
+    let engine_a1: u64 = audio_stream.object_address()
+    if godot.Classes.call_2_void(1213, this.parent.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1213, "AudioStreamPlaylist", "set_list_stream", 111075094, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AudioStreamPlaylist.get_list_stream(this: godot.AudioStreamPlaylist, stream_index: i64) -> godot.AudioStream needs { godot.Engine } {
-    let engine_args: [u64; 1] = [stream_index.to_u64()]
-    let engine_offsets: [u32; 1] = [0]
+    let engine_a0: u64 = stream_index.to_u64()
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1214, "AudioStreamPlaylist", "get_list_stream", 2739380747, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    if godot.Classes.call_1_ret(1214, this.parent.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(1214, "AudioStreamPlaylist", "get_list_stream", 2739380747, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
     godot.AudioStream.from_address(engine_ret[0])
 }
 
 pub fn AudioStreamPlaylist.set_shuffle(this: godot.AudioStreamPlaylist, shuffle: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if shuffle { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1215, "AudioStreamPlaylist", "set_shuffle", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if shuffle { 1 } else { 0 }
+    if godot.Classes.call_1_void(1215, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1215, "AudioStreamPlaylist", "set_shuffle", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AudioStreamPlaylist.get_shuffle(this: godot.AudioStreamPlaylist) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1216, "AudioStreamPlaylist", "get_shuffle", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(1216, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1216, "AudioStreamPlaylist", "get_shuffle", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 
 pub fn AudioStreamPlaylist.set_fade_time(this: godot.AudioStreamPlaylist, dec: f64) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [dec.to_bits()]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1217, "AudioStreamPlaylist", "set_fade_time", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = dec.to_bits()
+    if godot.Classes.call_1_void(1217, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1217, "AudioStreamPlaylist", "set_fade_time", 373806689, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AudioStreamPlaylist.get_fade_time(this: godot.AudioStreamPlaylist) -> f64 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1218, "AudioStreamPlaylist", "get_fade_time", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    if godot.Classes.call_0_ret(1218, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1218, "AudioStreamPlaylist", "get_fade_time", 1740695150, this.parent.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+    }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn AudioStreamPlaylist.set_loop(this: godot.AudioStreamPlaylist, r#loop: bool) needs { godot.Engine } {
-    let engine_args: [u64; 1] = [if r#loop { 1 } else { 0 }]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1219, "AudioStreamPlaylist", "set_loop", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = if r#loop { 1 } else { 0 }
+    if godot.Classes.call_1_void(1219, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(1219, "AudioStreamPlaylist", "set_loop", 2586408642, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn AudioStreamPlaylist.has_loop(this: godot.AudioStreamPlaylist) -> bool needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(1220, "AudioStreamPlaylist", "has_loop", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    if godot.Classes.call_0_ret(1220, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(1220, "AudioStreamPlaylist", "has_loop", 36873697, this.parent.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
     engine_ret[0] & 255 != 0
 }
 

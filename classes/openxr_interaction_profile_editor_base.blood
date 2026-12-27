@@ -40,8 +40,12 @@ pub fn OpenXRInteractionProfileEditorBase.free(this: godot.OpenXRInteractionProf
 }
 
 pub fn OpenXRInteractionProfileEditorBase.setup<A: ?Discard + godot.Handle + godot.IsOpenXRActionMap, B: ?Discard + godot.Handle + godot.IsOpenXRInteractionProfile>(this: godot.OpenXRInteractionProfileEditorBase, action_map: A, interaction_profile: B) needs { godot.Engine } {
-    let engine_args: [u64; 2] = [action_map.object_address(), interaction_profile.object_address()]
-    let engine_offsets: [u32; 2] = [0, 1]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8519, "OpenXRInteractionProfileEditorBase", "setup", 421962938, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = action_map.object_address()
+    let engine_a1: u64 = interaction_profile.object_address()
+    if godot.Classes.call_2_void(8519, this.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(8519, "OpenXRInteractionProfileEditorBase", "setup", 421962938, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }

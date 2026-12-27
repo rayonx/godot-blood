@@ -31,7 +31,7 @@ pub fn VisualShaderNodeVec2Constant.is_null(this: godot.VisualShaderNodeVec2Cons
 pub fn VisualShaderNodeVec2Constant.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeVec2Constant) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn VisualShaderNodeVec2Constant.new() -> godot.VisualShaderNodeVec2Constant needs { godot.Engine } {
-    godot.VisualShaderNodeVec2Constant.from_address(godot.Classes.create("VisualShaderNodeVec2Constant"))
+    godot.VisualShaderNodeVec2Constant.from_address(godot.Classes.create_slot(980, "VisualShaderNodeVec2Constant"))
 }
 
 pub fn VisualShaderNodeVec2Constant.retain(this: godot.VisualShaderNodeVec2Constant) -> godot.VisualShaderNodeVec2Constant needs { godot.Engine } {
@@ -46,16 +46,21 @@ pub fn VisualShaderNodeVec2Constant.release(move this: godot.VisualShaderNodeVec
 
 pub fn VisualShaderNodeVec2Constant.set_constant(this: godot.VisualShaderNodeVec2Constant, constant: godot.Vector2) needs { godot.Engine } {
     let constant_words = constant.raw_words()
-    let engine_args: [u64; 1] = [constant_words[0]]
-    let engine_offsets: [u32; 1] = [0]
-    let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14877, "VisualShaderNodeVec2Constant", "set_constant", 743155724, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    let engine_a0: u64 = constant_words[0]
+    if godot.Classes.call_1_void(14877, this.parent.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(14877, "VisualShaderNodeVec2Constant", "set_constant", 743155724, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
 }
 
 pub fn VisualShaderNodeVec2Constant.get_constant(this: godot.VisualShaderNodeVec2Constant) -> godot.Vector2 needs { godot.Engine } {
-    let engine_args: [u64; 1] = [0]
-    let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(14878, "VisualShaderNodeVec2Constant", "get_constant", 3341600327, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    if godot.Classes.call_0_ret(14878, this.parent.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(14878, "VisualShaderNodeVec2Constant", "get_constant", 3341600327, this.parent.parent.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    }
     godot.Vector2.from_raw_words(engine_ret)
 }
