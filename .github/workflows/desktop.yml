@@ -43,7 +43,9 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y bubblewrap
           bwrap --ro-bind / / --unshare-net --unshare-pid --die-with-parent true
-          dirname "$(command -v swiftc)" >> "$GITHUB_PATH"
+          clang="$(dirname "$(realpath "$(command -v swiftc)")")/clang"
+          "$clang" --version
+          echo "BLOOD_CC=$clang" >> "$GITHUB_ENV"
       - name: Install Blood 0.0.23 and Godot 4.7.2
         shell: bash
         run: |
