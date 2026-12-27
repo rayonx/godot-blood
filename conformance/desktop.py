@@ -4,6 +4,7 @@ import re
 import shutil
 import subprocess
 import sys
+from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -130,13 +131,22 @@ def classes(prefix, work):
     verify(cases, expected, actual, compare.read_table(ROOT / 'class_expected.tsv', 3))
 
 
+@contextmanager
+def linux_command(editor, work):
+    data = work / 'data'
+    yield [
+        'bwrap', '--ro-bind', '/', '/', '--dev', '/dev', '--proc', '/proc', '--tmpfs', '/tmp',
+        '--ro-bind', work, work, '--bind', data, data, '--chdir', data,
+        '--unshare-net', '--unshare-pid', '--die-with-parent', 'prlimit', '--core=1:1', editor,
+    ]
+
+
 def main():
     host = platform.system(), platform.machine().lower()
     if host == ('Linux', 'x86_64'):
-        for name in ('runner', 'class_runner'):
-            subprocess.run([ROOT / name / 'run.sh'], check=True)
-        return
-    if host == ('Darwin', 'arm64'):
+        command = linux_command
+        library = 'lib{}.so'
+    elif host == ('Darwin', 'arm64'):
         from macos_box import command
         library = 'lib{}.dylib'
     elif host == ('Windows', 'amd64'):
