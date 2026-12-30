@@ -107,7 +107,7 @@ pub fn init(get_proc_address: u64, handle: u64, initialization: u64) -> u8 needs
 </div>
 
 {heading(2, "overview", "Overview")}
-<p><code>godot-blood</code> is a full GDExtension binding for <strong>Godot 4.7.2</strong> written in <strong>Blood 0.0.23</strong>.
+<p><code>godot-blood</code> is a full GDExtension binding for <strong>Godot 4.7.2</strong> written in <strong>Blood 0.0.28</strong>.
 It exposes every Godot utility function, builtin type, global enum, and engine class directly to Blood through two packages in the shared <code>godot</code> namespace: <code>godot</code> (hand-written runtime + builtins + globals) and <code>godot_classes</code> (generated engine classes).</p>
 <p>New to the binding or coming from Rust's <code>gdext</code>? Read the <a href="concepts.html">Concepts &amp; Design Guide</a> first, including the <a href="concepts.html#coming-from-gdext">Coming from gdext</a> reference table.</p>
 
@@ -158,7 +158,7 @@ It exposes every Godot utility function, builtin type, global enum, and engine c
 {heading(2, "limits", "Versions & limits")}
 <ul>
   <li><strong>Target engine:</strong> Godot 4.7.2 (<code>float_64</code> build configuration, Linux x86_64).</li>
-  <li><strong>Compiler:</strong> Blood 0.0.23.</li>
+  <li><strong>Compiler:</strong> Blood 0.0.28.</li>
   <li><strong>Known limits:</strong> Blood objects are bound to the thread that created them; <code>tool</code> / editor-mode script execution and <code>#[rpc]</code> declaration attributes are not built yet; after a Blood trap inside a callback, that object remains unusable and live Godot values in the trapped frame leak.</li>
 </ul>
 """
@@ -167,7 +167,7 @@ It exposes every Godot utility function, builtin type, global enum, and engine c
         "title": "godot-blood — API Documentation",
         "heading": "godot-blood",
         "kind_prefix": "Crate",
-        "lead": "GDExtension bindings for Godot 4.7.2 in Blood 0.0.23.",
+        "lead": "GDExtension bindings for Godot 4.7.2 in Blood 0.0.28.",
         "toc": toc,
         "body": body,
         "search": [("M", "index", "overview")],

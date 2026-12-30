@@ -123,12 +123,12 @@ pub fn Class.defaults<T>(mut class: Class<T>, values: [Arg]) needs { Engine } {
     }
 }
 
-pub fn Class.property<T: std.Storable, V: ?Discard + Convert>(mut class: Class<T>, name: [u8], get: (T) -> V, set: (mut T, V) -> ()) needs { Engine } {
+pub fn Class.property<T: std.Storable, V: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], get: (T) -> V, set: (mut T, V) -> ()) needs { Engine } {
     if is_next(mut class) { bind0(class, MEMBER_GETTER, name, { instance => get(instance) }) }
     if is_next(mut class) { bind1(class, MEMBER_SETTER, name, "value", set) }
 }
 
-pub fn Class.property_hinted<T: std.Storable, V: ?Discard + Convert>(mut class: Class<T>, name: [u8], hint: PropertyHint, hint_string: [u8], get: (T) -> V, set: (mut T, V) -> (), usage: PropertyUsageFlags = PROPERTY_USAGE_DEFAULT, class_name: [u8] = "") needs { Engine } {
+pub fn Class.property_hinted<T: std.Storable, V: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], hint: PropertyHint, hint_string: [u8], get: (T) -> V, set: (mut T, V) -> (), usage: PropertyUsageFlags = PROPERTY_USAGE_DEFAULT, class_name: [u8] = "") needs { Engine } {
     if is_next(mut class) { bind0(class, MEMBER_GETTER, name, { instance => get(instance) }) }
     if is_next(mut class) {
         if class.is_registering { Core.property_hint(hint.value.to_u32(), hint_string, class_name, usage.value.to_u32()) }
@@ -136,11 +136,11 @@ pub fn Class.property_hinted<T: std.Storable, V: ?Discard + Convert>(mut class: 
     }
 }
 
-pub fn Class.read_only_property<T: std.Storable, V: ?Discard + Convert>(mut class: Class<T>, name: [u8], get: (T) -> V) needs { Engine } {
+pub fn Class.read_only_property<T: std.Storable, V: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], get: (T) -> V) needs { Engine } {
     if is_next(mut class) { bind0(class, MEMBER_READ_ONLY, name, { instance => get(instance) }) }
 }
 
-pub fn Class.read_only_property_hinted<T: std.Storable, V: ?Discard + Convert>(mut class: Class<T>, name: [u8], hint: PropertyHint, hint_string: [u8], get: (T) -> V, usage: PropertyUsageFlags = PROPERTY_USAGE_DEFAULT, class_name: [u8] = "") needs { Engine } {
+pub fn Class.read_only_property_hinted<T: std.Storable, V: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], hint: PropertyHint, hint_string: [u8], get: (T) -> V, usage: PropertyUsageFlags = PROPERTY_USAGE_DEFAULT, class_name: [u8] = "") needs { Engine } {
     if is_next(mut class) {
         if class.is_registering { Core.property_hint(hint.value.to_u32(), hint_string, class_name, usage.value.to_u32()) }
         bind0(class, MEMBER_READ_ONLY, name, { instance => get(instance) })
