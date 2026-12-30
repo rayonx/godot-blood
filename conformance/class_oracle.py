@@ -16,7 +16,7 @@ import api as model
 import class_cases
 from cases import CASE_COLUMNS, write_table
 
-GODOT = os.environ.get("GODOT", str(Path.home() / ".local/opt/godot/Godot_v4.7.2-stable_linux.x86_64"))
+GODOT = os.environ.get("GODOT", str(Path.home() / ".local/opt/godot/Godot_v4.8-stable_linux.x86_64"))
 PROCESSES = 7
 TIMEOUT = 90
 SINGLE_TIMEOUT = 15

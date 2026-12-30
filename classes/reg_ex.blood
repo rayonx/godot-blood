@@ -3,7 +3,7 @@ namespace godot
 pub linear struct RegEx { priv parent: godot.RefCounted }
 
 impl godot.EngineObject for RegEx {
-    fn class_slot() -> u32 { 666 }
+    fn class_slot() -> u32 { 690 }
     fn class_name() -> str { "RegEx" }
     fn is_counted() -> bool { true }
     fn from_address(address: u64) -> RegEx { godot.RegEx { parent: godot.RefCounted { pointer: address } } }
@@ -22,7 +22,7 @@ pub fn RegEx.is_null(this: godot.RegEx) -> bool { this.parent.pointer == 0 }
 pub fn RegEx.cast<T: ?Discard + godot.EngineObject>(this: godot.RegEx) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn RegEx.new() -> godot.RegEx needs { godot.Engine } {
-    godot.RegEx.from_address(godot.Classes.create_slot(666, "RegEx"))
+    godot.RegEx.from_address(godot.Classes.create_slot(690, "RegEx"))
 }
 
 pub fn RegEx.retain(this: godot.RegEx) -> godot.RegEx needs { godot.Engine } {
@@ -41,16 +41,16 @@ pub fn RegEx.create_from_string<A: ?Discard + godot.Text>(pattern: A, show_error
     let engine_args: [u64; 2] = [pattern_held.word(0), if show_error { 1 } else { 0 }]
     let engine_offsets: [u32; 2] = [0, 1]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call_static(10345, "RegEx", "create_from_string", 4249111514, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Classes.call_static(10562, "RegEx", "create_from_string", 4249111514, engine_args, engine_offsets, 24, mut engine_ret)
     godot.RegEx.from_address(engine_ret[0])
 }
 
 pub fn RegEx.clear(this: godot.RegEx) needs { godot.Engine } {
-    if godot.Classes.call_0_void(10346, this.parent.pointer) == 0 {
+    if godot.Classes.call_0_void(10563, this.parent.pointer) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10346, "RegEx", "clear", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10563, "RegEx", "clear", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -60,10 +60,10 @@ pub fn RegEx.compile<A: ?Discard + godot.Text>(this: godot.RegEx, pattern: A, sh
     let engine_a0: u64 = pattern_held.word(0)
     let engine_a1: u64 = if show_error { 1 } else { 0 }
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(10347, this.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(10564, this.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(10347, "RegEx", "compile", 3565188097, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10564, "RegEx", "compile", 3565188097, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
@@ -75,10 +75,10 @@ pub fn RegEx.search<A: ?Discard + godot.Text>(this: godot.RegEx, subject: A, off
     let engine_a1: u64 = offset.to_u64()
     let engine_a2: u64 = end.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_3_ret(10348, this.parent.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+    if godot.Classes.call_3_ret(10565, this.parent.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
-        godot.Classes.call(10348, "RegEx", "search", 3365977994, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+        godot.Classes.call(10565, "RegEx", "search", 3365977994, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
     }
     godot.RegExMatch.from_address(engine_ret[0])
 }
@@ -89,7 +89,7 @@ pub fn RegEx.search_all<A: ?Discard + godot.Text>(this: godot.RegEx, subject: A,
     let engine_args: [u64; 3] = [subject_held.word(0), offset.to_u64(), end.to_u64()]
     let engine_offsets: [u32; 3] = [0, 1, 2]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10349, "RegEx", "search_all", 849021363, this.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Classes.call(10566, "RegEx", "search_all", 849021363, this.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
     godot.Array.from_raw_words(engine_ret)
 }
 
@@ -101,46 +101,46 @@ pub fn RegEx.sub<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot
     let engine_args: [u64; 5] = [subject_held.word(0), replacement_held.word(0), if r#all { 1 } else { 0 }, offset.to_u64(), end.to_u64()]
     let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10350, "RegEx", "sub", 54019702, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+    godot.Classes.call(10567, "RegEx", "sub", 54019702, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn RegEx.is_valid(this: godot.RegEx) -> bool needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(10351, this.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(10568, this.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(10351, "RegEx", "is_valid", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(10568, "RegEx", "is_valid", 36873697, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
 
 pub fn RegEx.get_pattern(this: godot.RegEx) -> godot.GString needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(10352, this.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(10569, this.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(10352, "RegEx", "get_pattern", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+        godot.Classes.call(10569, "RegEx", "get_pattern", 201670096, this.parent.pointer, engine_args, engine_offsets, 4, mut engine_ret)
     }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn RegEx.get_group_count(this: godot.RegEx) -> i64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(10353, this.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(10570, this.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(10353, "RegEx", "get_group_count", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10570, "RegEx", "get_group_count", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
 
 pub fn RegEx.get_names(this: godot.RegEx) -> godot.PackedStringArray needs { godot.Engine } {
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_0_ret(10354, this.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(10571, this.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(10354, "RegEx", "get_names", 1139954409, this.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+        godot.Classes.call(10571, "RegEx", "get_names", 1139954409, this.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
     }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }

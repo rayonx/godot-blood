@@ -3,7 +3,7 @@ namespace godot
 pub linear struct Image { priv parent: godot.Resource }
 
 impl godot.EngineObject for Image {
-    fn class_slot() -> u32 { 357 }
+    fn class_slot() -> u32 { 364 }
     fn class_name() -> str { "Image" }
     fn is_counted() -> bool { true }
     fn from_address(address: u64) -> Image { godot.Image { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
@@ -31,7 +31,7 @@ pub fn Image.is_null(this: godot.Image) -> bool { this.parent.parent.pointer == 
 pub fn Image.cast<T: ?Discard + godot.EngineObject>(this: godot.Image) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn Image.new() -> godot.Image needs { godot.Engine } {
-    godot.Image.from_address(godot.Classes.create_slot(357, "Image"))
+    godot.Image.from_address(godot.Classes.create_slot(364, "Image"))
 }
 
 pub fn Image.retain(this: godot.Image) -> godot.Image needs { godot.Engine } {
@@ -94,7 +94,9 @@ pub const Image.FORMAT_R16I: godot.Image.Format = godot.Image.Format { value: 43
 pub const Image.FORMAT_RG16I: godot.Image.Format = godot.Image.Format { value: 44 }
 pub const Image.FORMAT_RGB16I: godot.Image.Format = godot.Image.Format { value: 45 }
 pub const Image.FORMAT_RGBA16I: godot.Image.Format = godot.Image.Format { value: 46 }
-pub const Image.FORMAT_MAX: godot.Image.Format = godot.Image.Format { value: 47 }
+pub const Image.FORMAT_ASTC_6x6: godot.Image.Format = godot.Image.Format { value: 47 }
+pub const Image.FORMAT_ASTC_6x6_HDR: godot.Image.Format = godot.Image.Format { value: 48 }
+pub const Image.FORMAT_MAX: godot.Image.Format = godot.Image.Format { value: 49 }
 
 @derive(Copy, Eq)
 pub struct Image.Interpolation { pub value: i64 }
@@ -140,6 +142,15 @@ pub const Image.COMPRESS_SOURCE_SRGB: godot.Image.CompressSource = godot.Image.C
 pub const Image.COMPRESS_SOURCE_NORMAL: godot.Image.CompressSource = godot.Image.CompressSource { value: 2 }
 
 @derive(Copy, Eq)
+pub struct Image.CompressProfile { pub value: i64 }
+
+pub const Image.COMPRESS_PROFILE_AUTOMATIC: godot.Image.CompressProfile = godot.Image.CompressProfile { value: 0 }
+pub const Image.COMPRESS_PROFILE_MAX_QUALITY: godot.Image.CompressProfile = godot.Image.CompressProfile { value: 1 }
+pub const Image.COMPRESS_PROFILE_COMPRESSED: godot.Image.CompressProfile = godot.Image.CompressProfile { value: 2 }
+pub const Image.COMPRESS_PROFILE_MAX_COMPRESSION: godot.Image.CompressProfile = godot.Image.CompressProfile { value: 3 }
+pub const Image.COMPRESS_PROFILE_MAX: godot.Image.CompressProfile = godot.Image.CompressProfile { value: 4 }
+
+@derive(Copy, Eq)
 pub struct Image.ASTCFormat { pub value: i64 }
 
 pub const Image.ASTC_FORMAT_4x4: godot.Image.ASTCFormat = godot.Image.ASTCFormat { value: 0 }
@@ -150,90 +161,90 @@ pub const Image.MAX_HEIGHT: i64 = 16777216
 
 pub fn Image.get_width(this: godot.Image) -> i64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(5584, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(5662, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(5584, "Image", "get_width", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5662, "Image", "get_width", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
 
 pub fn Image.get_height(this: godot.Image) -> i64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(5585, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(5663, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(5585, "Image", "get_height", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5663, "Image", "get_height", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
 
 pub fn Image.get_size(this: godot.Image) -> godot.Vector2i needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(5586, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(5664, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(5586, "Image", "get_size", 3690982128, this.parent.parent.pointer, engine_args, engine_offsets, 6, mut engine_ret)
+        godot.Classes.call(5664, "Image", "get_size", 3690982128, this.parent.parent.pointer, engine_args, engine_offsets, 6, mut engine_ret)
     }
     godot.Vector2i.from_raw_words(engine_ret)
 }
 
 pub fn Image.has_mipmaps(this: godot.Image) -> bool needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(5587, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(5665, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(5587, "Image", "has_mipmaps", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(5665, "Image", "has_mipmaps", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Image.get_format(this: godot.Image) -> godot.Image.Format needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(5588, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(5666, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(5588, "Image", "get_format", 3847873762, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5666, "Image", "get_format", 3847873762, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Image.Format { value: engine_ret[0].to_i64() }
 }
 
 pub fn Image.get_data(this: godot.Image) -> godot.PackedByteArray needs { godot.Engine } {
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_0_ret(5589, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(5667, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(5589, "Image", "get_data", 2362200018, this.parent.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+        godot.Classes.call(5667, "Image", "get_data", 2362200018, this.parent.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
     }
     godot.PackedByteArray.from_raw_words(engine_ret)
 }
 
 pub fn Image.get_data_size(this: godot.Image) -> i64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(5590, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(5668, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(5590, "Image", "get_data_size", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5668, "Image", "get_data_size", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
 
 pub fn Image.convert(this: godot.Image, format: godot.Image.Format) needs { godot.Engine } {
     let engine_a0: u64 = format.value.to_u64()
-    if godot.Classes.call_1_void(5591, this.parent.parent.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(5669, this.parent.parent.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(5591, "Image", "convert", 2120693146, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(5669, "Image", "convert", 2120693146, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn Image.get_mipmap_count(this: godot.Image) -> i64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(5592, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(5670, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(5592, "Image", "get_mipmap_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5670, "Image", "get_mipmap_count", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -241,10 +252,10 @@ pub fn Image.get_mipmap_count(this: godot.Image) -> i64 needs { godot.Engine } {
 pub fn Image.get_mipmap_offset(this: godot.Image, mipmap: i64) -> i64 needs { godot.Engine } {
     let engine_a0: u64 = mipmap.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(5593, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(5671, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(5593, "Image", "get_mipmap_offset", 923996154, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5671, "Image", "get_mipmap_offset", 923996154, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -252,11 +263,11 @@ pub fn Image.get_mipmap_offset(this: godot.Image, mipmap: i64) -> i64 needs { go
 pub fn Image.resize_to_po2(this: godot.Image, square: bool = false, interpolation: godot.Image.Interpolation = godot.Image.INTERPOLATE_BILINEAR) needs { godot.Engine } {
     let engine_a0: u64 = if square { 1 } else { 0 }
     let engine_a1: u64 = interpolation.value.to_u64()
-    if godot.Classes.call_2_void(5594, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+    if godot.Classes.call_2_void(5672, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(5594, "Image", "resize_to_po2", 4189212329, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(5672, "Image", "resize_to_po2", 4189212329, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -264,69 +275,71 @@ pub fn Image.resize(this: godot.Image, width: i64, height: i64, interpolation: g
     let engine_a0: u64 = width.to_u64()
     let engine_a1: u64 = height.to_u64()
     let engine_a2: u64 = interpolation.value.to_u64()
-    if godot.Classes.call_3_void(5595, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_3_void(5673, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(5595, "Image", "resize", 994498151, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(5673, "Image", "resize", 994498151, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn Image.shrink_x2(this: godot.Image) needs { godot.Engine } {
-    if godot.Classes.call_0_void(5596, this.parent.parent.pointer) == 0 {
+    if godot.Classes.call_0_void(5674, this.parent.parent.pointer) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(5596, "Image", "shrink_x2", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(5674, "Image", "shrink_x2", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn Image.crop(this: godot.Image, width: i64, height: i64) needs { godot.Engine } {
     let engine_a0: u64 = width.to_u64()
     let engine_a1: u64 = height.to_u64()
-    if godot.Classes.call_2_void(5597, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+    if godot.Classes.call_2_void(5675, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(5597, "Image", "crop", 3937882851, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(5675, "Image", "crop", 3937882851, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn Image.flip_x(this: godot.Image) needs { godot.Engine } {
-    if godot.Classes.call_0_void(5598, this.parent.parent.pointer) == 0 {
+    if godot.Classes.call_0_void(5676, this.parent.parent.pointer) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(5598, "Image", "flip_x", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(5676, "Image", "flip_x", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn Image.flip_y(this: godot.Image) needs { godot.Engine } {
-    if godot.Classes.call_0_void(5599, this.parent.parent.pointer) == 0 {
+    if godot.Classes.call_0_void(5677, this.parent.parent.pointer) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(5599, "Image", "flip_y", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(5677, "Image", "flip_y", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
-pub fn Image.generate_mipmaps(this: godot.Image, renormalize: bool = false) -> godot.Error needs { godot.Engine } {
+pub fn Image.generate_mipmaps(this: godot.Image, renormalize: bool = false, preserve_alpha_test_coverage: bool = false, alpha_test_threshold: f64 = 0.5) -> godot.Error needs { godot.Engine } {
     let engine_a0: u64 = if renormalize { 1 } else { 0 }
+    let engine_a1: u64 = if preserve_alpha_test_coverage { 1 } else { 0 }
+    let engine_a2: u64 = alpha_test_threshold.to_bits()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(5600, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
-        let engine_args: [u64; 1] = [engine_a0]
-        let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(5600, "Image", "generate_mipmaps", 1633102583, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    if godot.Classes.call_3_ret(5678, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        godot.Classes.call(5678, "Image", "generate_mipmaps", 991832544, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn Image.clear_mipmaps(this: godot.Image) needs { godot.Engine } {
-    if godot.Classes.call_0_void(5601, this.parent.parent.pointer) == 0 {
+    if godot.Classes.call_0_void(5679, this.parent.parent.pointer) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(5601, "Image", "clear_mipmaps", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(5679, "Image", "clear_mipmaps", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -334,7 +347,7 @@ pub fn Image.create(width: i64, height: i64, use_mipmaps: bool, format: godot.Im
     let engine_args: [u64; 4] = [width.to_u64(), height.to_u64(), if use_mipmaps { 1 } else { 0 }, format.value.to_u64()]
     let engine_offsets: [u32; 4] = [0, 1, 2, 3]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call_static(5602, "Image", "create", 986942177, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Classes.call_static(5680, "Image", "create", 986942177, engine_args, engine_offsets, 24, mut engine_ret)
     godot.Image.from_address(engine_ret[0])
 }
 
@@ -342,7 +355,7 @@ pub fn Image.create_empty(width: i64, height: i64, use_mipmaps: bool, format: go
     let engine_args: [u64; 4] = [width.to_u64(), height.to_u64(), if use_mipmaps { 1 } else { 0 }, format.value.to_u64()]
     let engine_offsets: [u32; 4] = [0, 1, 2, 3]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call_static(5603, "Image", "create_empty", 986942177, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Classes.call_static(5681, "Image", "create_empty", 986942177, engine_args, engine_offsets, 24, mut engine_ret)
     godot.Image.from_address(engine_ret[0])
 }
 
@@ -351,7 +364,7 @@ pub fn Image.create_from_data(width: i64, height: i64, use_mipmaps: bool, format
     let engine_args: [u64; 6] = [width.to_u64(), height.to_u64(), if use_mipmaps { 1 } else { 0 }, format.value.to_u64(), data_words[0], data_words[1]]
     let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call_static(5604, "Image", "create_from_data", 299398494, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Classes.call_static(5682, "Image", "create_from_data", 299398494, engine_args, engine_offsets, 24, mut engine_ret)
     godot.Image.from_address(engine_ret[0])
 }
 
@@ -360,15 +373,15 @@ pub fn Image.set_data(this: godot.Image, width: i64, height: i64, use_mipmaps: b
     let engine_args: [u64; 6] = [width.to_u64(), height.to_u64(), if use_mipmaps { 1 } else { 0 }, format.value.to_u64(), data_words[0], data_words[1]]
     let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5605, "Image", "set_data", 2740482212, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    godot.Classes.call(5683, "Image", "set_data", 2740482212, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
 }
 
 pub fn Image.is_empty(this: godot.Image) -> bool needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(5606, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(5684, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(5606, "Image", "is_empty", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(5684, "Image", "is_empty", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
@@ -378,10 +391,10 @@ pub fn Image.load<A: ?Discard + godot.Text>(this: godot.Image, path: A) -> godot
     defer godot.Passed.drop(move path_held)
     let engine_a0: u64 = path_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(5607, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(5685, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(5607, "Image", "load", 166001499, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5685, "Image", "load", 166001499, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
@@ -392,7 +405,7 @@ pub fn Image.load_from_file<A: ?Discard + godot.Text>(path: A) -> godot.Image ne
     let engine_args: [u64; 1] = [path_held.word(0)]
     let engine_offsets: [u32; 1] = [0]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call_static(5608, "Image", "load_from_file", 736337515, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Classes.call_static(5686, "Image", "load_from_file", 736337515, engine_args, engine_offsets, 24, mut engine_ret)
     godot.Image.from_address(engine_ret[0])
 }
 
@@ -401,20 +414,20 @@ pub fn Image.save_png<A: ?Discard + godot.Text>(this: godot.Image, path: A) -> g
     defer godot.Passed.drop(move path_held)
     let engine_a0: u64 = path_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(5609, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(5687, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(5609, "Image", "save_png", 2113323047, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5687, "Image", "save_png", 2113323047, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn Image.save_png_to_buffer(this: godot.Image) -> godot.PackedByteArray needs { godot.Engine } {
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_0_ret(5610, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(5688, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(5610, "Image", "save_png_to_buffer", 2362200018, this.parent.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+        godot.Classes.call(5688, "Image", "save_png_to_buffer", 2362200018, this.parent.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
     }
     godot.PackedByteArray.from_raw_words(engine_ret)
 }
@@ -425,10 +438,10 @@ pub fn Image.save_jpg<A: ?Discard + godot.Text>(this: godot.Image, path: A, qual
     let engine_a0: u64 = path_held.word(0)
     let engine_a1: u64 = quality.to_bits()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(5611, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(5689, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(5611, "Image", "save_jpg", 2800019068, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5689, "Image", "save_jpg", 2800019068, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
@@ -436,10 +449,10 @@ pub fn Image.save_jpg<A: ?Discard + godot.Text>(this: godot.Image, path: A, qual
 pub fn Image.save_jpg_to_buffer(this: godot.Image, quality: f64 = 0.75) -> godot.PackedByteArray needs { godot.Engine } {
     let engine_a0: u64 = quality.to_bits()
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_1_ret(5612, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(5690, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(5612, "Image", "save_jpg_to_buffer", 592235273, this.parent.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+        godot.Classes.call(5690, "Image", "save_jpg_to_buffer", 592235273, this.parent.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
     }
     godot.PackedByteArray.from_raw_words(engine_ret)
 }
@@ -450,7 +463,7 @@ pub fn Image.save_exr<A: ?Discard + godot.Text>(this: godot.Image, path: A, gray
     let engine_args: [u64; 4] = [path_held.word(0), if grayscale { 1 } else { 0 }, if color_image { 1 } else { 0 }, max_linear_value.to_bits()]
     let engine_offsets: [u32; 4] = [0, 1, 2, 3]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5613, "Image", "save_exr", 2018602448, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Classes.call(5691, "Image", "save_exr", 2018602448, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
@@ -459,10 +472,10 @@ pub fn Image.save_exr_to_buffer(this: godot.Image, grayscale: bool = false, colo
     let engine_a1: u64 = if color_image { 1 } else { 0 }
     let engine_a2: u64 = max_linear_value.to_bits()
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_3_ret(5614, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+    if godot.Classes.call_3_ret(5692, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
-        godot.Classes.call(5614, "Image", "save_exr_to_buffer", 1477518536, this.parent.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+        godot.Classes.call(5692, "Image", "save_exr_to_buffer", 1477518536, this.parent.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
     }
     godot.PackedByteArray.from_raw_words(engine_ret)
 }
@@ -472,20 +485,20 @@ pub fn Image.save_dds<A: ?Discard + godot.Text>(this: godot.Image, path: A) -> g
     defer godot.Passed.drop(move path_held)
     let engine_a0: u64 = path_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(5615, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(5693, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(5615, "Image", "save_dds", 2113323047, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5693, "Image", "save_dds", 2113323047, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn Image.save_dds_to_buffer(this: godot.Image) -> godot.PackedByteArray needs { godot.Engine } {
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_0_ret(5616, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(5694, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(5616, "Image", "save_dds_to_buffer", 2362200018, this.parent.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+        godot.Classes.call(5694, "Image", "save_dds_to_buffer", 2362200018, this.parent.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
     }
     godot.PackedByteArray.from_raw_words(engine_ret)
 }
@@ -497,10 +510,10 @@ pub fn Image.save_webp<A: ?Discard + godot.Text>(this: godot.Image, path: A, los
     let engine_a1: u64 = if lossy { 1 } else { 0 }
     let engine_a2: u64 = quality.to_bits()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_3_ret(5617, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+    if godot.Classes.call_3_ret(5695, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
-        godot.Classes.call(5617, "Image", "save_webp", 2781156876, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5695, "Image", "save_webp", 2781156876, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
@@ -509,30 +522,30 @@ pub fn Image.save_webp_to_buffer(this: godot.Image, lossy: bool = false, quality
     let engine_a0: u64 = if lossy { 1 } else { 0 }
     let engine_a1: u64 = quality.to_bits()
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_2_ret(5618, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(5696, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(5618, "Image", "save_webp_to_buffer", 1214628238, this.parent.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+        godot.Classes.call(5696, "Image", "save_webp_to_buffer", 1214628238, this.parent.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
     }
     godot.PackedByteArray.from_raw_words(engine_ret)
 }
 
 pub fn Image.detect_alpha(this: godot.Image) -> godot.Image.AlphaMode needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(5619, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(5697, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(5619, "Image", "detect_alpha", 2030116505, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5697, "Image", "detect_alpha", 2030116505, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Image.AlphaMode { value: engine_ret[0].to_i64() }
 }
 
 pub fn Image.is_invisible(this: godot.Image) -> bool needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(5620, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(5698, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(5620, "Image", "is_invisible", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(5698, "Image", "is_invisible", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
@@ -540,141 +553,141 @@ pub fn Image.is_invisible(this: godot.Image) -> bool needs { godot.Engine } {
 pub fn Image.detect_used_channels(this: godot.Image, source: godot.Image.CompressSource = godot.Image.COMPRESS_SOURCE_GENERIC) -> godot.Image.UsedChannels needs { godot.Engine } {
     let engine_a0: u64 = source.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(5621, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(5699, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(5621, "Image", "detect_used_channels", 2703139984, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5699, "Image", "detect_used_channels", 2703139984, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Image.UsedChannels { value: engine_ret[0].to_i64() }
 }
 
-pub fn Image.compress(this: godot.Image, mode: godot.Image.CompressMode, source: godot.Image.CompressSource = godot.Image.COMPRESS_SOURCE_GENERIC, astc_format: godot.Image.ASTCFormat = godot.Image.ASTC_FORMAT_4x4) -> godot.Error needs { godot.Engine } {
+pub fn Image.compress(this: godot.Image, mode: godot.Image.CompressMode, source: godot.Image.CompressSource = godot.Image.COMPRESS_SOURCE_GENERIC, profile: godot.Image.CompressProfile = godot.Image.COMPRESS_PROFILE_AUTOMATIC) -> godot.Error needs { godot.Engine } {
     let engine_a0: u64 = mode.value.to_u64()
     let engine_a1: u64 = source.value.to_u64()
-    let engine_a2: u64 = astc_format.value.to_u64()
+    let engine_a2: u64 = profile.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_3_ret(5622, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+    if godot.Classes.call_3_ret(5700, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
-        godot.Classes.call(5622, "Image", "compress", 2975424957, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5700, "Image", "compress", 3872125418, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
-pub fn Image.compress_from_channels(this: godot.Image, mode: godot.Image.CompressMode, channels: godot.Image.UsedChannels, astc_format: godot.Image.ASTCFormat = godot.Image.ASTC_FORMAT_4x4) -> godot.Error needs { godot.Engine } {
+pub fn Image.compress_from_channels(this: godot.Image, mode: godot.Image.CompressMode, channels: godot.Image.UsedChannels, profile: godot.Image.CompressProfile = godot.Image.COMPRESS_PROFILE_AUTOMATIC) -> godot.Error needs { godot.Engine } {
     let engine_a0: u64 = mode.value.to_u64()
     let engine_a1: u64 = channels.value.to_u64()
-    let engine_a2: u64 = astc_format.value.to_u64()
+    let engine_a2: u64 = profile.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_3_ret(5623, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+    if godot.Classes.call_3_ret(5701, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
-        godot.Classes.call(5623, "Image", "compress_from_channels", 4212890953, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5701, "Image", "compress_from_channels", 2576825933, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn Image.decompress(this: godot.Image) -> godot.Error needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(5624, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(5702, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(5624, "Image", "decompress", 166280745, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5702, "Image", "decompress", 166280745, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn Image.is_compressed(this: godot.Image) -> bool needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(5625, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(5703, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(5625, "Image", "is_compressed", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(5703, "Image", "is_compressed", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Image.rotate_90(this: godot.Image, direction: godot.ClockDirection) needs { godot.Engine } {
     let engine_a0: u64 = direction.value.to_u64()
-    if godot.Classes.call_1_void(5626, this.parent.parent.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(5704, this.parent.parent.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(5626, "Image", "rotate_90", 1901204267, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(5704, "Image", "rotate_90", 1901204267, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn Image.rotate_180(this: godot.Image) needs { godot.Engine } {
-    if godot.Classes.call_0_void(5627, this.parent.parent.pointer) == 0 {
+    if godot.Classes.call_0_void(5705, this.parent.parent.pointer) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(5627, "Image", "rotate_180", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(5705, "Image", "rotate_180", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn Image.fix_alpha_edges(this: godot.Image) needs { godot.Engine } {
-    if godot.Classes.call_0_void(5628, this.parent.parent.pointer) == 0 {
+    if godot.Classes.call_0_void(5706, this.parent.parent.pointer) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(5628, "Image", "fix_alpha_edges", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(5706, "Image", "fix_alpha_edges", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn Image.premultiply_alpha(this: godot.Image) needs { godot.Engine } {
-    if godot.Classes.call_0_void(5629, this.parent.parent.pointer) == 0 {
+    if godot.Classes.call_0_void(5707, this.parent.parent.pointer) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(5629, "Image", "premultiply_alpha", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(5707, "Image", "premultiply_alpha", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn Image.srgb_to_linear(this: godot.Image) needs { godot.Engine } {
-    if godot.Classes.call_0_void(5630, this.parent.parent.pointer) == 0 {
+    if godot.Classes.call_0_void(5708, this.parent.parent.pointer) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(5630, "Image", "srgb_to_linear", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(5708, "Image", "srgb_to_linear", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn Image.linear_to_srgb(this: godot.Image) needs { godot.Engine } {
-    if godot.Classes.call_0_void(5631, this.parent.parent.pointer) == 0 {
+    if godot.Classes.call_0_void(5709, this.parent.parent.pointer) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(5631, "Image", "linear_to_srgb", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(5709, "Image", "linear_to_srgb", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn Image.normal_map_to_xy(this: godot.Image) needs { godot.Engine } {
-    if godot.Classes.call_0_void(5632, this.parent.parent.pointer) == 0 {
+    if godot.Classes.call_0_void(5710, this.parent.parent.pointer) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(5632, "Image", "normal_map_to_xy", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(5710, "Image", "normal_map_to_xy", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn Image.rgbe_to_srgb(this: godot.Image) -> godot.Image needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(5633, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(5711, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(5633, "Image", "rgbe_to_srgb", 564927088, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+        godot.Classes.call(5711, "Image", "rgbe_to_srgb", 564927088, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
     }
     godot.Image.from_address(engine_ret[0])
 }
 
 pub fn Image.bump_map_to_normal_map(this: godot.Image, bump_scale: f64 = 1.0) needs { godot.Engine } {
     let engine_a0: u64 = bump_scale.to_bits()
-    if godot.Classes.call_1_void(5634, this.parent.parent.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(5712, this.parent.parent.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(5634, "Image", "bump_map_to_normal_map", 3423495036, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(5712, "Image", "bump_map_to_normal_map", 3423495036, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -682,7 +695,7 @@ pub fn Image.compute_image_metrics<A: ?Discard + godot.Handle + godot.IsImage>(t
     let engine_args: [u64; 2] = [compared_image.object_address(), if use_luma { 1 } else { 0 }]
     let engine_offsets: [u32; 2] = [0, 1]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5635, "Image", "compute_image_metrics", 3080961247, this.parent.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
+    godot.Classes.call(5713, "Image", "compute_image_metrics", 3080961247, this.parent.parent.pointer, engine_args, engine_offsets, 27, mut engine_ret)
     godot.Dictionary.from_raw_words(engine_ret)
 }
 
@@ -692,7 +705,7 @@ pub fn Image.blit_rect<A: ?Discard + godot.Handle + godot.IsImage>(this: godot.I
     let engine_args: [u64; 4] = [src.object_address(), src_rect_words[0], src_rect_words[1], dst_words[0]]
     let engine_offsets: [u32; 3] = [0, 1, 3]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5636, "Image", "blit_rect", 2903928755, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    godot.Classes.call(5714, "Image", "blit_rect", 2903928755, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
 }
 
 pub fn Image.blit_rect_mask<A: ?Discard + godot.Handle + godot.IsImage, B: ?Discard + godot.Handle + godot.IsImage>(this: godot.Image, src: A, mask: B, src_rect: godot.Rect2i, dst: godot.Vector2i) needs { godot.Engine } {
@@ -701,7 +714,7 @@ pub fn Image.blit_rect_mask<A: ?Discard + godot.Handle + godot.IsImage, B: ?Disc
     let engine_args: [u64; 5] = [src.object_address(), mask.object_address(), src_rect_words[0], src_rect_words[1], dst_words[0]]
     let engine_offsets: [u32; 4] = [0, 1, 2, 4]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5637, "Image", "blit_rect_mask", 3383581145, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    godot.Classes.call(5715, "Image", "blit_rect_mask", 3383581145, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
 }
 
 pub fn Image.blend_rect<A: ?Discard + godot.Handle + godot.IsImage>(this: godot.Image, src: A, src_rect: godot.Rect2i, dst: godot.Vector2i) needs { godot.Engine } {
@@ -710,7 +723,7 @@ pub fn Image.blend_rect<A: ?Discard + godot.Handle + godot.IsImage>(this: godot.
     let engine_args: [u64; 4] = [src.object_address(), src_rect_words[0], src_rect_words[1], dst_words[0]]
     let engine_offsets: [u32; 3] = [0, 1, 3]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5638, "Image", "blend_rect", 2903928755, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    godot.Classes.call(5716, "Image", "blend_rect", 2903928755, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
 }
 
 pub fn Image.blend_rect_mask<A: ?Discard + godot.Handle + godot.IsImage, B: ?Discard + godot.Handle + godot.IsImage>(this: godot.Image, src: A, mask: B, src_rect: godot.Rect2i, dst: godot.Vector2i) needs { godot.Engine } {
@@ -719,18 +732,18 @@ pub fn Image.blend_rect_mask<A: ?Discard + godot.Handle + godot.IsImage, B: ?Dis
     let engine_args: [u64; 5] = [src.object_address(), mask.object_address(), src_rect_words[0], src_rect_words[1], dst_words[0]]
     let engine_offsets: [u32; 4] = [0, 1, 2, 4]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5639, "Image", "blend_rect_mask", 3383581145, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    godot.Classes.call(5717, "Image", "blend_rect_mask", 3383581145, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
 }
 
 pub fn Image.fill(this: godot.Image, color: godot.Color) needs { godot.Engine } {
     let color_words = color.raw_words()
     let engine_a0: u64 = color_words[0]
     let engine_a1: u64 = color_words[1]
-    if godot.Classes.call_2w_void(5640, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+    if godot.Classes.call_2w_void(5718, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(5640, "Image", "fill", 2920490490, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(5718, "Image", "fill", 2920490490, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -740,15 +753,15 @@ pub fn Image.fill_rect(this: godot.Image, rect: godot.Rect2i, color: godot.Color
     let engine_args: [u64; 4] = [rect_words[0], rect_words[1], color_words[0], color_words[1]]
     let engine_offsets: [u32; 2] = [0, 2]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5641, "Image", "fill_rect", 514693913, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    godot.Classes.call(5719, "Image", "fill_rect", 514693913, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
 }
 
 pub fn Image.get_used_rect(this: godot.Image) -> godot.Rect2i needs { godot.Engine } {
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_0_ret(5642, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(5720, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(5642, "Image", "get_used_rect", 410525958, this.parent.parent.pointer, engine_args, engine_offsets, 8, mut engine_ret)
+        godot.Classes.call(5720, "Image", "get_used_rect", 410525958, this.parent.parent.pointer, engine_args, engine_offsets, 8, mut engine_ret)
     }
     godot.Rect2i.from_raw_words(engine_ret)
 }
@@ -758,21 +771,21 @@ pub fn Image.get_region(this: godot.Image, r#region: godot.Rect2i) -> godot.Imag
     let engine_a0: u64 = region_words[0]
     let engine_a1: u64 = region_words[1]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2w_ret(5643, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2w_ret(5721, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(5643, "Image", "get_region", 2601441065, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+        godot.Classes.call(5721, "Image", "get_region", 2601441065, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
     }
     godot.Image.from_address(engine_ret[0])
 }
 
 pub fn Image.copy_from<A: ?Discard + godot.Handle + godot.IsImage>(this: godot.Image, src: A) needs { godot.Engine } {
     let engine_a0: u64 = src.object_address()
-    if godot.Classes.call_1_void(5644, this.parent.parent.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(5722, this.parent.parent.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(5644, "Image", "copy_from", 532598488, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(5722, "Image", "copy_from", 532598488, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -780,10 +793,10 @@ pub fn Image.get_pixelv(this: godot.Image, point: godot.Vector2i) -> godot.Color
     let point_words = point.raw_words()
     let engine_a0: u64 = point_words[0]
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_1_ret(5645, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(5723, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(5645, "Image", "get_pixelv", 1532707496, this.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+        godot.Classes.call(5723, "Image", "get_pixelv", 1532707496, this.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
     }
     godot.Color.from_raw_words(engine_ret)
 }
@@ -792,10 +805,10 @@ pub fn Image.get_pixel(this: godot.Image, x: i64, y: i64) -> godot.Color needs {
     let engine_a0: u64 = x.to_u64()
     let engine_a1: u64 = y.to_u64()
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_2_ret(5646, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(5724, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(5646, "Image", "get_pixel", 2165839948, this.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+        godot.Classes.call(5724, "Image", "get_pixel", 2165839948, this.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
     }
     godot.Color.from_raw_words(engine_ret)
 }
@@ -806,11 +819,11 @@ pub fn Image.set_pixelv(this: godot.Image, point: godot.Vector2i, color: godot.C
     let engine_a0: u64 = point_words[0]
     let engine_a1: u64 = color_words[0]
     let engine_a2: u64 = color_words[1]
-    if godot.Classes.call_1_2w_void(5647, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_1_2w_void(5725, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(5647, "Image", "set_pixelv", 287851464, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(5725, "Image", "set_pixelv", 287851464, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -819,18 +832,18 @@ pub fn Image.set_pixel(this: godot.Image, x: i64, y: i64, color: godot.Color) ne
     let engine_args: [u64; 4] = [x.to_u64(), y.to_u64(), color_words[0], color_words[1]]
     let engine_offsets: [u32; 3] = [0, 1, 2]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5648, "Image", "set_pixel", 3733378741, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    godot.Classes.call(5726, "Image", "set_pixel", 3733378741, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
 }
 
 pub fn Image.adjust_bcs(this: godot.Image, brightness: f64, contrast: f64, saturation: f64) needs { godot.Engine } {
     let engine_a0: u64 = brightness.to_bits()
     let engine_a1: u64 = contrast.to_bits()
     let engine_a2: u64 = saturation.to_bits()
-    if godot.Classes.call_3_void(5649, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_3_void(5727, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(5649, "Image", "adjust_bcs", 2385087082, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(5727, "Image", "adjust_bcs", 2385087082, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -839,10 +852,10 @@ pub fn Image.load_png_from_buffer(this: godot.Image, buffer: godot.PackedByteArr
     let engine_a0: u64 = buffer_words[0]
     let engine_a1: u64 = buffer_words[1]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2w_ret(5650, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2w_ret(5728, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(5650, "Image", "load_png_from_buffer", 680677267, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5728, "Image", "load_png_from_buffer", 680677267, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
@@ -852,10 +865,10 @@ pub fn Image.load_jpg_from_buffer(this: godot.Image, buffer: godot.PackedByteArr
     let engine_a0: u64 = buffer_words[0]
     let engine_a1: u64 = buffer_words[1]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2w_ret(5651, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2w_ret(5729, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(5651, "Image", "load_jpg_from_buffer", 680677267, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5729, "Image", "load_jpg_from_buffer", 680677267, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
@@ -865,10 +878,10 @@ pub fn Image.load_webp_from_buffer(this: godot.Image, buffer: godot.PackedByteAr
     let engine_a0: u64 = buffer_words[0]
     let engine_a1: u64 = buffer_words[1]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2w_ret(5652, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2w_ret(5730, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(5652, "Image", "load_webp_from_buffer", 680677267, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5730, "Image", "load_webp_from_buffer", 680677267, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
@@ -878,10 +891,10 @@ pub fn Image.load_tga_from_buffer(this: godot.Image, buffer: godot.PackedByteArr
     let engine_a0: u64 = buffer_words[0]
     let engine_a1: u64 = buffer_words[1]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2w_ret(5653, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2w_ret(5731, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(5653, "Image", "load_tga_from_buffer", 680677267, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5731, "Image", "load_tga_from_buffer", 680677267, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
@@ -891,10 +904,10 @@ pub fn Image.load_bmp_from_buffer(this: godot.Image, buffer: godot.PackedByteArr
     let engine_a0: u64 = buffer_words[0]
     let engine_a1: u64 = buffer_words[1]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2w_ret(5654, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2w_ret(5732, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(5654, "Image", "load_bmp_from_buffer", 680677267, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5732, "Image", "load_bmp_from_buffer", 680677267, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
@@ -904,10 +917,10 @@ pub fn Image.load_ktx_from_buffer(this: godot.Image, buffer: godot.PackedByteArr
     let engine_a0: u64 = buffer_words[0]
     let engine_a1: u64 = buffer_words[1]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2w_ret(5655, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2w_ret(5733, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(5655, "Image", "load_ktx_from_buffer", 680677267, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5733, "Image", "load_ktx_from_buffer", 680677267, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
@@ -917,10 +930,10 @@ pub fn Image.load_dds_from_buffer(this: godot.Image, buffer: godot.PackedByteArr
     let engine_a0: u64 = buffer_words[0]
     let engine_a1: u64 = buffer_words[1]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2w_ret(5656, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2w_ret(5734, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(5656, "Image", "load_dds_from_buffer", 680677267, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5734, "Image", "load_dds_from_buffer", 680677267, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
@@ -930,10 +943,10 @@ pub fn Image.load_exr_from_buffer(this: godot.Image, buffer: godot.PackedByteArr
     let engine_a0: u64 = buffer_words[0]
     let engine_a1: u64 = buffer_words[1]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2w_ret(5657, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2w_ret(5735, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(5657, "Image", "load_exr_from_buffer", 680677267, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5735, "Image", "load_exr_from_buffer", 680677267, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
@@ -943,7 +956,7 @@ pub fn Image.load_svg_from_buffer(this: godot.Image, buffer: godot.PackedByteArr
     let engine_args: [u64; 3] = [buffer_words[0], buffer_words[1], scale.to_bits()]
     let engine_offsets: [u32; 2] = [0, 2]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(5658, "Image", "load_svg_from_buffer", 311853421, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Classes.call(5736, "Image", "load_svg_from_buffer", 311853421, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
@@ -953,10 +966,10 @@ pub fn Image.load_svg_from_string<A: ?Discard + godot.Text>(this: godot.Image, s
     let engine_a0: u64 = svg_str_held.word(0)
     let engine_a1: u64 = scale.to_bits()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(5659, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(5737, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(5659, "Image", "load_svg_from_string", 3254053600, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(5737, "Image", "load_svg_from_string", 3254053600, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }

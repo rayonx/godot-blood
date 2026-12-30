@@ -3,7 +3,7 @@ namespace godot
 pub linear struct ENetConnection { priv parent: godot.RefCounted }
 
 impl godot.EngineObject for ENetConnection {
-    fn class_slot() -> u32 { 210 }
+    fn class_slot() -> u32 { 215 }
     fn class_name() -> str { "ENetConnection" }
     fn is_counted() -> bool { true }
     fn from_address(address: u64) -> ENetConnection { godot.ENetConnection { parent: godot.RefCounted { pointer: address } } }
@@ -28,7 +28,7 @@ pub fn ENetConnection.is_null(this: godot.ENetConnection) -> bool { this.parent.
 pub fn ENetConnection.cast<T: ?Discard + godot.EngineObject>(this: godot.ENetConnection) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn ENetConnection.new() -> godot.ENetConnection needs { godot.Engine } {
-    godot.ENetConnection.from_address(godot.Classes.create_slot(210, "ENetConnection"))
+    godot.ENetConnection.from_address(godot.Classes.create_slot(215, "ENetConnection"))
 }
 
 pub fn ENetConnection.retain(this: godot.ENetConnection) -> godot.ENetConnection needs { godot.Engine } {
@@ -73,7 +73,7 @@ pub fn ENetConnection.create_host_bound<A: ?Discard + godot.Text>(this: godot.EN
     let engine_args: [u64; 6] = [bind_address_held.word(0), bind_port.to_u64(), max_peers.to_u64(), max_channels.to_u64(), in_bandwidth.to_u64(), out_bandwidth.to_u64()]
     let engine_offsets: [u32; 6] = [0, 1, 2, 3, 4, 5]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3491, "ENetConnection", "create_host_bound", 1515002313, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Classes.call(3523, "ENetConnection", "create_host_bound", 1515002313, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
@@ -81,16 +81,16 @@ pub fn ENetConnection.create_host(this: godot.ENetConnection, max_peers: i64 = 3
     let engine_args: [u64; 4] = [max_peers.to_u64(), max_channels.to_u64(), in_bandwidth.to_u64(), out_bandwidth.to_u64()]
     let engine_offsets: [u32; 4] = [0, 1, 2, 3]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3492, "ENetConnection", "create_host", 117198950, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Classes.call(3524, "ENetConnection", "create_host", 117198950, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn ENetConnection.destroy(this: godot.ENetConnection) needs { godot.Engine } {
-    if godot.Classes.call_0_void(3493, this.parent.pointer) == 0 {
+    if godot.Classes.call_0_void(3525, this.parent.pointer) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(3493, "ENetConnection", "destroy", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(3525, "ENetConnection", "destroy", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -100,7 +100,7 @@ pub fn ENetConnection.connect_to_host<A: ?Discard + godot.Text>(this: godot.ENet
     let engine_args: [u64; 4] = [address_held.word(0), port.to_u64(), channels.to_u64(), data.to_u64()]
     let engine_offsets: [u32; 4] = [0, 1, 2, 3]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3494, "ENetConnection", "connect_to_host", 2171300490, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Classes.call(3526, "ENetConnection", "connect_to_host", 2171300490, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
     godot.ENetPacketPeer.from_address(engine_ret[0])
 }
 
@@ -108,37 +108,37 @@ pub fn ENetConnection.r#service(this: godot.ENetConnection, timeout: i64 = 0) ->
     let engine_args: [u64; 1] = [timeout.to_u64()]
     let engine_offsets: [u32; 1] = [0]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3495, "ENetConnection", "service", 2402345344, this.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Classes.call(3527, "ENetConnection", "service", 2402345344, this.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
     godot.Array.from_raw_words(engine_ret)
 }
 
 pub fn ENetConnection.flush(this: godot.ENetConnection) needs { godot.Engine } {
-    if godot.Classes.call_0_void(3496, this.parent.pointer) == 0 {
+    if godot.Classes.call_0_void(3528, this.parent.pointer) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(3496, "ENetConnection", "flush", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(3528, "ENetConnection", "flush", 3218959716, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn ENetConnection.bandwidth_limit(this: godot.ENetConnection, in_bandwidth: i64 = 0, out_bandwidth: i64 = 0) needs { godot.Engine } {
     let engine_a0: u64 = in_bandwidth.to_u64()
     let engine_a1: u64 = out_bandwidth.to_u64()
-    if godot.Classes.call_2_void(3497, this.parent.pointer, engine_a0, engine_a1) == 0 {
+    if godot.Classes.call_2_void(3529, this.parent.pointer, engine_a0, engine_a1) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(3497, "ENetConnection", "bandwidth_limit", 2302169788, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(3529, "ENetConnection", "bandwidth_limit", 2302169788, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn ENetConnection.channel_limit(this: godot.ENetConnection, limit: i64) needs { godot.Engine } {
     let engine_a0: u64 = limit.to_u64()
-    if godot.Classes.call_1_void(3498, this.parent.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(3530, this.parent.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(3498, "ENetConnection", "channel_limit", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(3530, "ENetConnection", "channel_limit", 1286410249, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -147,26 +147,26 @@ pub fn ENetConnection.broadcast(this: godot.ENetConnection, channel: i64, packet
     let engine_args: [u64; 4] = [channel.to_u64(), packet_words[0], packet_words[1], flags.to_u64()]
     let engine_offsets: [u32; 3] = [0, 1, 3]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3499, "ENetConnection", "broadcast", 2772371345, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    godot.Classes.call(3531, "ENetConnection", "broadcast", 2772371345, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
 }
 
 pub fn ENetConnection.compress(this: godot.ENetConnection, mode: godot.ENetConnection.CompressionMode) needs { godot.Engine } {
     let engine_a0: u64 = mode.value.to_u64()
-    if godot.Classes.call_1_void(3500, this.parent.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(3532, this.parent.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(3500, "ENetConnection", "compress", 2660215187, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(3532, "ENetConnection", "compress", 2660215187, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn ENetConnection.dtls_server_setup<A: ?Discard + godot.Handle + godot.IsTLSOptions>(this: godot.ENetConnection, server_options: A) -> godot.Error needs { godot.Engine } {
     let engine_a0: u64 = server_options.object_address()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(3501, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(3533, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(3501, "ENetConnection", "dtls_server_setup", 1262296096, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(3533, "ENetConnection", "dtls_server_setup", 1262296096, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
@@ -178,51 +178,51 @@ pub fn ENetConnection.dtls_client_setup<A: ?Discard + godot.Text>(this: godot.EN
     let engine_a0: u64 = hostname_held.word(0)
     let engine_a1: u64 = client_options_address
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(3502, this.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(3534, this.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(3502, "ENetConnection", "dtls_client_setup", 1966198364, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(3534, "ENetConnection", "dtls_client_setup", 1966198364, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn ENetConnection.refuse_new_connections(this: godot.ENetConnection, refuse: bool) needs { godot.Engine } {
     let engine_a0: u64 = if refuse { 1 } else { 0 }
-    if godot.Classes.call_1_void(3503, this.parent.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(3535, this.parent.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(3503, "ENetConnection", "refuse_new_connections", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(3535, "ENetConnection", "refuse_new_connections", 2586408642, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn ENetConnection.pop_statistic(this: godot.ENetConnection, statistic: godot.ENetConnection.HostStatistic) -> f64 needs { godot.Engine } {
     let engine_a0: u64 = statistic.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(3504, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(3536, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(3504, "ENetConnection", "pop_statistic", 2166904170, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+        godot.Classes.call(3536, "ENetConnection", "pop_statistic", 2166904170, this.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
     }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn ENetConnection.get_max_channels(this: godot.ENetConnection) -> i64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(3505, this.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(3537, this.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(3505, "ENetConnection", "get_max_channels", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(3537, "ENetConnection", "get_max_channels", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
 
 pub fn ENetConnection.get_local_port(this: godot.ENetConnection) -> i64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(3506, this.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(3538, this.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(3506, "ENetConnection", "get_local_port", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(3538, "ENetConnection", "get_local_port", 3905245786, this.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -231,7 +231,7 @@ pub fn ENetConnection.get_peers(this: godot.ENetConnection) -> godot.Array needs
     let engine_args: [u64; 1] = [0]
     let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3507, "ENetConnection", "get_peers", 2915620761, this.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Classes.call(3539, "ENetConnection", "get_peers", 2915620761, this.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
     godot.Array.from_raw_words(engine_ret)
 }
 
@@ -242,5 +242,5 @@ pub fn ENetConnection.socket_send<A: ?Discard + godot.Text>(this: godot.ENetConn
     let engine_args: [u64; 4] = [destination_address_held.word(0), destination_port.to_u64(), packet_words[0], packet_words[1]]
     let engine_offsets: [u32; 3] = [0, 1, 2]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3508, "ENetConnection", "socket_send", 1100646812, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    godot.Classes.call(3540, "ENetConnection", "socket_send", 1100646812, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
 }

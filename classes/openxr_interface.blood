@@ -3,7 +3,7 @@ namespace godot
 pub linear struct OpenXRInterface { priv parent: godot.XRInterface }
 
 impl godot.EngineObject for OpenXRInterface {
-    fn class_slot() -> u32 { 521 }
+    fn class_slot() -> u32 { 530 }
     fn class_name() -> str { "OpenXRInterface" }
     fn is_counted() -> bool { true }
     fn from_address(address: u64) -> OpenXRInterface { godot.OpenXRInterface { parent: godot.XRInterface { parent: godot.RefCounted { pointer: address } } } }
@@ -26,7 +26,7 @@ pub fn OpenXRInterface.is_null(this: godot.OpenXRInterface) -> bool { this.paren
 pub fn OpenXRInterface.cast<T: ?Discard + godot.EngineObject>(this: godot.OpenXRInterface) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn OpenXRInterface.new() -> godot.OpenXRInterface needs { godot.Engine } {
-    godot.OpenXRInterface.from_address(godot.Classes.create_slot(521, "OpenXRInterface"))
+    godot.OpenXRInterface.from_address(godot.Classes.create_slot(530, "OpenXRInterface"))
 }
 
 pub fn OpenXRInterface.retain(this: godot.OpenXRInterface) -> godot.OpenXRInterface needs { godot.Engine } {
@@ -51,6 +51,15 @@ pub const OpenXRInterface.SESSION_STATE_FOCUSED: godot.OpenXRInterface.SessionSt
 pub const OpenXRInterface.SESSION_STATE_STOPPING: godot.OpenXRInterface.SessionState = godot.OpenXRInterface.SessionState { value: 6 }
 pub const OpenXRInterface.SESSION_STATE_LOSS_PENDING: godot.OpenXRInterface.SessionState = godot.OpenXRInterface.SessionState { value: 7 }
 pub const OpenXRInterface.SESSION_STATE_EXITING: godot.OpenXRInterface.SessionState = godot.OpenXRInterface.SessionState { value: 8 }
+
+@derive(Copy, Eq)
+pub struct OpenXRInterface.ViewConfiguration { pub value: i64 }
+
+pub const OpenXRInterface.VIEW_CONFIGURATION_MONO: godot.OpenXRInterface.ViewConfiguration = godot.OpenXRInterface.ViewConfiguration { value: 0 }
+pub const OpenXRInterface.VIEW_CONFIGURATION_STEREO: godot.OpenXRInterface.ViewConfiguration = godot.OpenXRInterface.ViewConfiguration { value: 1 }
+pub const OpenXRInterface.VIEW_CONFIGURATION_STEREO_WITH_INSET: godot.OpenXRInterface.ViewConfiguration = godot.OpenXRInterface.ViewConfiguration { value: 2 }
+pub const OpenXRInterface.VIEW_CONFIGURATION_UNSET: godot.OpenXRInterface.ViewConfiguration = godot.OpenXRInterface.ViewConfiguration { value: 254 }
+pub const OpenXRInterface.VIEW_CONFIGURATION_UNKNOWN: godot.OpenXRInterface.ViewConfiguration = godot.OpenXRInterface.ViewConfiguration { value: 255 }
 
 @derive(Copy, Eq)
 pub struct OpenXRInterface.Hand { pub value: i64 }
@@ -144,141 +153,161 @@ pub const OpenXRInterface.HAND_JOINT_ANGULAR_VELOCITY_VALID: godot.OpenXRInterfa
 
 pub fn OpenXRInterface.get_session_state(this: godot.OpenXRInterface) -> godot.OpenXRInterface.SessionState needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(8525, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(8636, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(8525, "OpenXRInterface", "get_session_state", 896364779, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(8636, "OpenXRInterface", "get_session_state", 896364779, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.OpenXRInterface.SessionState { value: engine_ret[0].to_i64() }
 }
 
 pub fn OpenXRInterface.is_user_presence_supported(this: godot.OpenXRInterface) -> bool needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(8526, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(8637, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(8526, "OpenXRInterface", "is_user_presence_supported", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(8637, "OpenXRInterface", "is_user_presence_supported", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OpenXRInterface.is_user_present(this: godot.OpenXRInterface) -> bool needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(8527, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(8638, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(8527, "OpenXRInterface", "is_user_present", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(8638, "OpenXRInterface", "is_user_present", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
 
-pub fn OpenXRInterface.get_display_refresh_rate(this: godot.OpenXRInterface) -> f64 needs { godot.Engine } {
+pub fn OpenXRInterface.get_active_view_configuration(this: godot.OpenXRInterface) -> godot.OpenXRInterface.ViewConfiguration needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(8528, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(8639, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(8528, "OpenXRInterface", "get_display_refresh_rate", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+        godot.Classes.call(8639, "OpenXRInterface", "get_active_view_configuration", 3905272016, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
+    godot.OpenXRInterface.ViewConfiguration { value: engine_ret[0].to_i64() }
+}
+
+pub fn OpenXRInterface.get_display_refresh_rate(this: godot.OpenXRInterface) -> f64 needs { godot.Engine } {
+    let engine_ret: [u64; 1] = [0]
+    if godot.Classes.call_0_ret(8640, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8640, "OpenXRInterface", "get_display_refresh_rate", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
     }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn OpenXRInterface.set_display_refresh_rate(this: godot.OpenXRInterface, refresh_rate: f64) needs { godot.Engine } {
     let engine_a0: u64 = refresh_rate.to_bits()
-    if godot.Classes.call_1_void(8529, this.parent.parent.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(8641, this.parent.parent.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(8529, "OpenXRInterface", "set_display_refresh_rate", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(8641, "OpenXRInterface", "set_display_refresh_rate", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
+}
+
+pub fn OpenXRInterface.get_recommended_target_size(this: godot.OpenXRInterface) -> godot.Vector2 needs { godot.Engine } {
+    let engine_ret: [u64; 1] = [0]
+    if godot.Classes.call_0_ret(8642, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(8642, "OpenXRInterface", "get_recommended_target_size", 3341600327, this.parent.parent.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+    }
+    godot.Vector2.from_raw_words(engine_ret)
 }
 
 pub fn OpenXRInterface.get_render_target_size_multiplier(this: godot.OpenXRInterface) -> f64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(8530, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(8643, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(8530, "OpenXRInterface", "get_render_target_size_multiplier", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+        godot.Classes.call(8643, "OpenXRInterface", "get_render_target_size_multiplier", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
     }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn OpenXRInterface.set_render_target_size_multiplier(this: godot.OpenXRInterface, multiplier: f64) needs { godot.Engine } {
     let engine_a0: u64 = multiplier.to_bits()
-    if godot.Classes.call_1_void(8531, this.parent.parent.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(8644, this.parent.parent.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(8531, "OpenXRInterface", "set_render_target_size_multiplier", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(8644, "OpenXRInterface", "set_render_target_size_multiplier", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn OpenXRInterface.is_foveation_supported(this: godot.OpenXRInterface) -> bool needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(8532, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(8645, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(8532, "OpenXRInterface", "is_foveation_supported", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(8645, "OpenXRInterface", "is_foveation_supported", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OpenXRInterface.get_foveation_level(this: godot.OpenXRInterface) -> i64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(8533, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(8646, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(8533, "OpenXRInterface", "get_foveation_level", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(8646, "OpenXRInterface", "get_foveation_level", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
 
 pub fn OpenXRInterface.set_foveation_level(this: godot.OpenXRInterface, foveation_level: i64) needs { godot.Engine } {
     let engine_a0: u64 = foveation_level.to_u64()
-    if godot.Classes.call_1_void(8534, this.parent.parent.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(8647, this.parent.parent.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(8534, "OpenXRInterface", "set_foveation_level", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(8647, "OpenXRInterface", "set_foveation_level", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn OpenXRInterface.get_foveation_dynamic(this: godot.OpenXRInterface) -> bool needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(8535, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(8648, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(8535, "OpenXRInterface", "get_foveation_dynamic", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(8648, "OpenXRInterface", "get_foveation_dynamic", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OpenXRInterface.set_foveation_dynamic(this: godot.OpenXRInterface, foveation_dynamic: bool) needs { godot.Engine } {
     let engine_a0: u64 = if foveation_dynamic { 1 } else { 0 }
-    if godot.Classes.call_1_void(8536, this.parent.parent.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(8649, this.parent.parent.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(8536, "OpenXRInterface", "set_foveation_dynamic", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(8649, "OpenXRInterface", "set_foveation_dynamic", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn OpenXRInterface.get_foveation_with_subsampled_images(this: godot.OpenXRInterface) -> bool needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(8537, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(8650, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(8537, "OpenXRInterface", "get_foveation_with_subsampled_images", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(8650, "OpenXRInterface", "get_foveation_with_subsampled_images", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OpenXRInterface.set_foveation_with_subsampled_images(this: godot.OpenXRInterface, enabled: bool) needs { godot.Engine } {
     let engine_a0: u64 = if enabled { 1 } else { 0 }
-    if godot.Classes.call_1_void(8538, this.parent.parent.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(8651, this.parent.parent.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(8538, "OpenXRInterface", "set_foveation_with_subsampled_images", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(8651, "OpenXRInterface", "set_foveation_with_subsampled_images", 2586408642, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -287,10 +316,10 @@ pub fn OpenXRInterface.is_action_set_active<A: ?Discard + godot.Text>(this: godo
     defer godot.Passed.drop(move name_held)
     let engine_a0: u64 = name_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(8539, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(8652, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(8539, "OpenXRInterface", "is_action_set_active", 3927539163, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(8652, "OpenXRInterface", "is_action_set_active", 3927539163, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
@@ -300,11 +329,11 @@ pub fn OpenXRInterface.set_action_set_active<A: ?Discard + godot.Text>(this: god
     defer godot.Passed.drop(move name_held)
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = if active { 1 } else { 0 }
-    if godot.Classes.call_2_void(8540, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+    if godot.Classes.call_2_void(8653, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(8540, "OpenXRInterface", "set_action_set_active", 2678287736, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(8653, "OpenXRInterface", "set_action_set_active", 2678287736, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -312,7 +341,7 @@ pub fn OpenXRInterface.get_action_sets(this: godot.OpenXRInterface) -> godot.Arr
     let engine_args: [u64; 1] = [0]
     let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8541, "OpenXRInterface", "get_action_sets", 3995934104, this.parent.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Classes.call(8654, "OpenXRInterface", "get_action_sets", 3995934104, this.parent.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
     godot.Array.from_raw_words(engine_ret)
 }
 
@@ -320,28 +349,28 @@ pub fn OpenXRInterface.get_available_display_refresh_rates(this: godot.OpenXRInt
     let engine_args: [u64; 1] = [0]
     let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(8542, "OpenXRInterface", "get_available_display_refresh_rates", 3995934104, this.parent.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Classes.call(8655, "OpenXRInterface", "get_available_display_refresh_rates", 3995934104, this.parent.parent.pointer, engine_args, engine_offsets, 28, mut engine_ret)
     godot.Array.from_raw_words(engine_ret)
 }
 
 pub fn OpenXRInterface.set_motion_range(this: godot.OpenXRInterface, hand: godot.OpenXRInterface.Hand, motion_range: godot.OpenXRInterface.HandMotionRange) needs { godot.Engine } {
     let engine_a0: u64 = hand.value.to_u64()
     let engine_a1: u64 = motion_range.value.to_u64()
-    if godot.Classes.call_2_void(8543, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+    if godot.Classes.call_2_void(8656, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(8543, "OpenXRInterface", "set_motion_range", 855158159, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(8656, "OpenXRInterface", "set_motion_range", 855158159, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn OpenXRInterface.get_motion_range(this: godot.OpenXRInterface, hand: godot.OpenXRInterface.Hand) -> godot.OpenXRInterface.HandMotionRange needs { godot.Engine } {
     let engine_a0: u64 = hand.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(8544, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(8657, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(8544, "OpenXRInterface", "get_motion_range", 3955838114, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(8657, "OpenXRInterface", "get_motion_range", 3955838114, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.OpenXRInterface.HandMotionRange { value: engine_ret[0].to_i64() }
 }
@@ -349,10 +378,10 @@ pub fn OpenXRInterface.get_motion_range(this: godot.OpenXRInterface, hand: godot
 pub fn OpenXRInterface.get_hand_tracking_source(this: godot.OpenXRInterface, hand: godot.OpenXRInterface.Hand) -> godot.OpenXRInterface.HandTrackedSource needs { godot.Engine } {
     let engine_a0: u64 = hand.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(8545, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(8658, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(8545, "OpenXRInterface", "get_hand_tracking_source", 4092421202, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(8658, "OpenXRInterface", "get_hand_tracking_source", 4092421202, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.OpenXRInterface.HandTrackedSource { value: engine_ret[0].to_i64() }
 }
@@ -361,10 +390,10 @@ pub fn OpenXRInterface.get_hand_joint_flags(this: godot.OpenXRInterface, hand: g
     let engine_a0: u64 = hand.value.to_u64()
     let engine_a1: u64 = joint.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(8546, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(8659, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(8546, "OpenXRInterface", "get_hand_joint_flags", 720567706, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(8659, "OpenXRInterface", "get_hand_joint_flags", 720567706, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.OpenXRInterface.HandJointFlags { value: engine_ret[0].to_i64() }
 }
@@ -373,10 +402,10 @@ pub fn OpenXRInterface.get_hand_joint_rotation(this: godot.OpenXRInterface, hand
     let engine_a0: u64 = hand.value.to_u64()
     let engine_a1: u64 = joint.value.to_u64()
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_2_ret(8547, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(8660, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(8547, "OpenXRInterface", "get_hand_joint_rotation", 1974618321, this.parent.parent.pointer, engine_args, engine_offsets, 15, mut engine_ret)
+        godot.Classes.call(8660, "OpenXRInterface", "get_hand_joint_rotation", 1974618321, this.parent.parent.pointer, engine_args, engine_offsets, 15, mut engine_ret)
     }
     godot.Quaternion.from_raw_words(engine_ret)
 }
@@ -385,10 +414,10 @@ pub fn OpenXRInterface.get_hand_joint_position(this: godot.OpenXRInterface, hand
     let engine_a0: u64 = hand.value.to_u64()
     let engine_a1: u64 = joint.value.to_u64()
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_2_ret(8548, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(8661, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(8548, "OpenXRInterface", "get_hand_joint_position", 3529194242, this.parent.parent.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+        godot.Classes.call(8661, "OpenXRInterface", "get_hand_joint_position", 3529194242, this.parent.parent.pointer, engine_args, engine_offsets, 9, mut engine_ret)
     }
     godot.Vector3.from_raw_words(engine_ret)
 }
@@ -397,10 +426,10 @@ pub fn OpenXRInterface.get_hand_joint_radius(this: godot.OpenXRInterface, hand: 
     let engine_a0: u64 = hand.value.to_u64()
     let engine_a1: u64 = joint.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(8549, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(8662, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(8549, "OpenXRInterface", "get_hand_joint_radius", 901522724, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+        godot.Classes.call(8662, "OpenXRInterface", "get_hand_joint_radius", 901522724, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
     }
     std.f64.from_bits(engine_ret[0])
 }
@@ -409,10 +438,10 @@ pub fn OpenXRInterface.get_hand_joint_linear_velocity(this: godot.OpenXRInterfac
     let engine_a0: u64 = hand.value.to_u64()
     let engine_a1: u64 = joint.value.to_u64()
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_2_ret(8550, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(8663, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(8550, "OpenXRInterface", "get_hand_joint_linear_velocity", 3529194242, this.parent.parent.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+        godot.Classes.call(8663, "OpenXRInterface", "get_hand_joint_linear_velocity", 3529194242, this.parent.parent.pointer, engine_args, engine_offsets, 9, mut engine_ret)
     }
     godot.Vector3.from_raw_words(engine_ret)
 }
@@ -421,100 +450,100 @@ pub fn OpenXRInterface.get_hand_joint_angular_velocity(this: godot.OpenXRInterfa
     let engine_a0: u64 = hand.value.to_u64()
     let engine_a1: u64 = joint.value.to_u64()
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_2_ret(8551, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(8664, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(8551, "OpenXRInterface", "get_hand_joint_angular_velocity", 3529194242, this.parent.parent.pointer, engine_args, engine_offsets, 9, mut engine_ret)
+        godot.Classes.call(8664, "OpenXRInterface", "get_hand_joint_angular_velocity", 3529194242, this.parent.parent.pointer, engine_args, engine_offsets, 9, mut engine_ret)
     }
     godot.Vector3.from_raw_words(engine_ret)
 }
 
 pub fn OpenXRInterface.is_hand_tracking_supported(this: godot.OpenXRInterface) -> bool needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(8552, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(8665, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(8552, "OpenXRInterface", "is_hand_tracking_supported", 2240911060, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(8665, "OpenXRInterface", "is_hand_tracking_supported", 2240911060, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OpenXRInterface.is_hand_interaction_supported(this: godot.OpenXRInterface) -> bool needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(8553, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(8666, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(8553, "OpenXRInterface", "is_hand_interaction_supported", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(8666, "OpenXRInterface", "is_hand_interaction_supported", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OpenXRInterface.is_eye_gaze_interaction_supported(this: godot.OpenXRInterface) -> bool needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(8554, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(8667, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(8554, "OpenXRInterface", "is_eye_gaze_interaction_supported", 2240911060, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(8667, "OpenXRInterface", "is_eye_gaze_interaction_supported", 2240911060, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
 
 pub fn OpenXRInterface.get_vrs_min_radius(this: godot.OpenXRInterface) -> f64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(8555, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(8668, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(8555, "OpenXRInterface", "get_vrs_min_radius", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+        godot.Classes.call(8668, "OpenXRInterface", "get_vrs_min_radius", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
     }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn OpenXRInterface.set_vrs_min_radius(this: godot.OpenXRInterface, radius: f64) needs { godot.Engine } {
     let engine_a0: u64 = radius.to_bits()
-    if godot.Classes.call_1_void(8556, this.parent.parent.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(8669, this.parent.parent.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(8556, "OpenXRInterface", "set_vrs_min_radius", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(8669, "OpenXRInterface", "set_vrs_min_radius", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn OpenXRInterface.get_vrs_strength(this: godot.OpenXRInterface) -> f64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(8557, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(8670, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(8557, "OpenXRInterface", "get_vrs_strength", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+        godot.Classes.call(8670, "OpenXRInterface", "get_vrs_strength", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
     }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn OpenXRInterface.set_vrs_strength(this: godot.OpenXRInterface, strength: f64) needs { godot.Engine } {
     let engine_a0: u64 = strength.to_bits()
-    if godot.Classes.call_1_void(8558, this.parent.parent.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(8671, this.parent.parent.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(8558, "OpenXRInterface", "set_vrs_strength", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(8671, "OpenXRInterface", "set_vrs_strength", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn OpenXRInterface.set_cpu_level(this: godot.OpenXRInterface, level: godot.OpenXRInterface.PerfSettingsLevel) needs { godot.Engine } {
     let engine_a0: u64 = level.value.to_u64()
-    if godot.Classes.call_1_void(8559, this.parent.parent.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(8672, this.parent.parent.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(8559, "OpenXRInterface", "set_cpu_level", 2940842095, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(8672, "OpenXRInterface", "set_cpu_level", 2940842095, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn OpenXRInterface.set_gpu_level(this: godot.OpenXRInterface, level: godot.OpenXRInterface.PerfSettingsLevel) needs { godot.Engine } {
     let engine_a0: u64 = level.value.to_u64()
-    if godot.Classes.call_1_void(8560, this.parent.parent.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(8673, this.parent.parent.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(8560, "OpenXRInterface", "set_gpu_level", 2940842095, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(8673, "OpenXRInterface", "set_gpu_level", 2940842095, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }

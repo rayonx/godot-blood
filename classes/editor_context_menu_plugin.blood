@@ -3,7 +3,7 @@ namespace godot
 pub linear struct EditorContextMenuPlugin { priv parent: godot.RefCounted }
 
 impl godot.EngineObject for EditorContextMenuPlugin {
-    fn class_slot() -> u32 { 214 }
+    fn class_slot() -> u32 { 219 }
     fn class_name() -> str { "EditorContextMenuPlugin" }
     fn is_counted() -> bool { true }
     fn from_address(address: u64) -> EditorContextMenuPlugin { godot.EditorContextMenuPlugin { parent: godot.RefCounted { pointer: address } } }
@@ -28,7 +28,7 @@ pub fn EditorContextMenuPlugin.is_null(this: godot.EditorContextMenuPlugin) -> b
 pub fn EditorContextMenuPlugin.cast<T: ?Discard + godot.EngineObject>(this: godot.EditorContextMenuPlugin) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn EditorContextMenuPlugin.new() -> godot.EditorContextMenuPlugin needs { godot.Engine } {
-    godot.EditorContextMenuPlugin.from_address(godot.Classes.create_slot(214, "EditorContextMenuPlugin"))
+    godot.EditorContextMenuPlugin.from_address(godot.Classes.create_slot(219, "EditorContextMenuPlugin"))
 }
 
 pub fn EditorContextMenuPlugin.retain(this: godot.EditorContextMenuPlugin) -> godot.EditorContextMenuPlugin needs { godot.Engine } {
@@ -58,11 +58,11 @@ pub fn EditorContextMenuPlugin.add_menu_shortcut<A: ?Discard + godot.Handle + go
     let engine_a0: u64 = shortcut.object_address()
     let engine_a1: u64 = callback_words[0]
     let engine_a2: u64 = callback_words[1]
-    if godot.Classes.call_1_2w_void(3534, this.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_1_2w_void(3566, this.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(3534, "EditorContextMenuPlugin", "add_menu_shortcut", 851596305, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(3566, "EditorContextMenuPlugin", "add_menu_shortcut", 851596305, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -74,7 +74,7 @@ pub fn EditorContextMenuPlugin.add_context_menu_item<A: ?Discard + godot.Text>(t
     let engine_args: [u64; 4] = [name_held.word(0), callback_words[0], callback_words[1], icon_address]
     let engine_offsets: [u32; 3] = [0, 1, 3]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(3535, "EditorContextMenuPlugin", "add_context_menu_item", 2748336951, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    godot.Classes.call(3567, "EditorContextMenuPlugin", "add_context_menu_item", 2748336951, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
 }
 
 pub fn EditorContextMenuPlugin.add_context_menu_item_from_shortcut<A: ?Discard + godot.Text, B: ?Discard + godot.Handle + godot.IsShortcut>(this: godot.EditorContextMenuPlugin, name: A, shortcut: B, icon: Option<view godot.Texture2D> = .None) needs { godot.Engine } {
@@ -84,11 +84,11 @@ pub fn EditorContextMenuPlugin.add_context_menu_item_from_shortcut<A: ?Discard +
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = shortcut.object_address()
     let engine_a2: u64 = icon_address
-    if godot.Classes.call_3_void(3536, this.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_3_void(3568, this.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(3536, "EditorContextMenuPlugin", "add_context_menu_item_from_shortcut", 3799546916, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(3568, "EditorContextMenuPlugin", "add_context_menu_item_from_shortcut", 3799546916, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -99,11 +99,19 @@ pub fn EditorContextMenuPlugin.add_context_submenu_item<A: ?Discard + godot.Text
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = menu.object_address()
     let engine_a2: u64 = icon_address
-    if godot.Classes.call_3_void(3537, this.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_3_void(3569, this.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(3537, "EditorContextMenuPlugin", "add_context_submenu_item", 1994674995, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(3569, "EditorContextMenuPlugin", "add_context_submenu_item", 1994674995, this.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
+}
+
+pub fn EditorContextMenuPlugin.on_get_menu_options<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.Dictionary) -> ()) needs { godot.Engine } {
+    class.bind_virtual("_get_menu_options", 4155329257, 40, 0) { instance, call =>
+        let arg0 = call.read<godot.Dictionary>(0)
+        defer godot.VirtualCall.drop(move arg0)
+        body(mut instance, arg0)
     }
 }
 

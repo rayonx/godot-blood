@@ -30,7 +30,7 @@ IMG_RE = re.compile(r'\[img[^\]]*\].*?\[/img\]', re.DOTALL)
 REF_RE = re.compile(r'\[(method|member|signal|constant|enum|operator|constructor|param|annotation|theme_item)\s+([^\]]+)\]')
 SIMPLE_CLASS_RE = re.compile(r'\[(@?[A-Za-z_][A-Za-z0-9_.]*)\]')
 
-GODOT_DOCS_BASE = "https://docs.godotengine.org/en/4.7/classes"
+GODOT_DOCS_BASE = "https://docs.godotengine.org/en/4.8/classes"
 
 
 def slug(text):
@@ -225,7 +225,7 @@ def render_bbcode(text, resolver, current_owner=None, prefix=""):
     def safe_url(raw_url):
         u = raw_url.strip()
         if u.startswith("$DOCS_URL"):
-            u = "https://docs.godotengine.org/en/4.7" + u[len("$DOCS_URL"):]
+            u = "https://docs.godotengine.org/en/4.8" + u[len("$DOCS_URL"):]
         if u.startswith(("http://", "https://")):
             return u
         return None

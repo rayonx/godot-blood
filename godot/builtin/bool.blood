@@ -93,11 +93,29 @@ pub fn Bool.less(value: bool, right: bool) -> bool needs { Engine } {
     ret[0] != 0
 }
 
+pub fn Bool.less_equal(value: bool, right: bool) -> bool needs { Engine } {
+    let base: [u64; 1] = [if value { 1 } else { 0 }]
+    let args: [u64; 1] = [if right { 1 } else { 0 }]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(101, 3, TYPE_BOOL, TYPE_BOOL)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
 pub fn Bool.greater(value: bool, right: bool) -> bool needs { Engine } {
     let base: [u64; 1] = [if value { 1 } else { 0 }]
     let args: [u64; 1] = [if right { 1 } else { 0 }]
     let ret: [u64; 1] = [0]
-    let function = Builtin.operator(101, 4, TYPE_BOOL, TYPE_BOOL)
+    let function = Builtin.operator(102, 4, TYPE_BOOL, TYPE_BOOL)
+    Builtin.operator_call(function, base, args, mut ret)
+    ret[0] != 0
+}
+
+pub fn Bool.greater_equal(value: bool, right: bool) -> bool needs { Engine } {
+    let base: [u64; 1] = [if value { 1 } else { 0 }]
+    let args: [u64; 1] = [if right { 1 } else { 0 }]
+    let ret: [u64; 1] = [0]
+    let function = Builtin.operator(103, 5, TYPE_BOOL, TYPE_BOOL)
     Builtin.operator_call(function, base, args, mut ret)
     ret[0] != 0
 }
@@ -106,7 +124,7 @@ pub fn Bool.and(value: bool, right: bool) -> bool needs { Engine } {
     let base: [u64; 1] = [if value { 1 } else { 0 }]
     let args: [u64; 1] = [if right { 1 } else { 0 }]
     let ret: [u64; 1] = [0]
-    let function = Builtin.operator(102, 20, TYPE_BOOL, TYPE_BOOL)
+    let function = Builtin.operator(104, 20, TYPE_BOOL, TYPE_BOOL)
     Builtin.operator_call(function, base, args, mut ret)
     ret[0] != 0
 }
@@ -115,7 +133,7 @@ pub fn Bool.or(value: bool, right: bool) -> bool needs { Engine } {
     let base: [u64; 1] = [if value { 1 } else { 0 }]
     let args: [u64; 1] = [if right { 1 } else { 0 }]
     let ret: [u64; 1] = [0]
-    let function = Builtin.operator(103, 21, TYPE_BOOL, TYPE_BOOL)
+    let function = Builtin.operator(105, 21, TYPE_BOOL, TYPE_BOOL)
     Builtin.operator_call(function, base, args, mut ret)
     ret[0] != 0
 }
@@ -124,7 +142,7 @@ pub fn Bool.xor(value: bool, right: bool) -> bool needs { Engine } {
     let base: [u64; 1] = [if value { 1 } else { 0 }]
     let args: [u64; 1] = [if right { 1 } else { 0 }]
     let ret: [u64; 1] = [0]
-    let function = Builtin.operator(104, 22, TYPE_BOOL, TYPE_BOOL)
+    let function = Builtin.operator(106, 22, TYPE_BOOL, TYPE_BOOL)
     Builtin.operator_call(function, base, args, mut ret)
     ret[0] != 0
 }
@@ -133,7 +151,7 @@ pub fn Bool.and_int(value: bool, right: i64) -> bool needs { Engine } {
     let base: [u64; 1] = [if value { 1 } else { 0 }]
     let args: [u64; 1] = [right.to_u64()]
     let ret: [u64; 1] = [0]
-    let function = Builtin.operator(105, 20, TYPE_BOOL, TYPE_INT)
+    let function = Builtin.operator(107, 20, TYPE_BOOL, TYPE_INT)
     Builtin.operator_call(function, base, args, mut ret)
     ret[0] != 0
 }
@@ -142,7 +160,7 @@ pub fn Bool.or_int(value: bool, right: i64) -> bool needs { Engine } {
     let base: [u64; 1] = [if value { 1 } else { 0 }]
     let args: [u64; 1] = [right.to_u64()]
     let ret: [u64; 1] = [0]
-    let function = Builtin.operator(106, 21, TYPE_BOOL, TYPE_INT)
+    let function = Builtin.operator(108, 21, TYPE_BOOL, TYPE_INT)
     Builtin.operator_call(function, base, args, mut ret)
     ret[0] != 0
 }
@@ -151,7 +169,7 @@ pub fn Bool.xor_int(value: bool, right: i64) -> bool needs { Engine } {
     let base: [u64; 1] = [if value { 1 } else { 0 }]
     let args: [u64; 1] = [right.to_u64()]
     let ret: [u64; 1] = [0]
-    let function = Builtin.operator(107, 22, TYPE_BOOL, TYPE_INT)
+    let function = Builtin.operator(109, 22, TYPE_BOOL, TYPE_INT)
     Builtin.operator_call(function, base, args, mut ret)
     ret[0] != 0
 }
@@ -160,7 +178,7 @@ pub fn Bool.and_float(value: bool, right: f64) -> bool needs { Engine } {
     let base: [u64; 1] = [if value { 1 } else { 0 }]
     let args: [u64; 1] = [right.to_bits()]
     let ret: [u64; 1] = [0]
-    let function = Builtin.operator(108, 20, TYPE_BOOL, TYPE_FLOAT)
+    let function = Builtin.operator(110, 20, TYPE_BOOL, TYPE_FLOAT)
     Builtin.operator_call(function, base, args, mut ret)
     ret[0] != 0
 }
@@ -169,7 +187,7 @@ pub fn Bool.or_float(value: bool, right: f64) -> bool needs { Engine } {
     let base: [u64; 1] = [if value { 1 } else { 0 }]
     let args: [u64; 1] = [right.to_bits()]
     let ret: [u64; 1] = [0]
-    let function = Builtin.operator(109, 21, TYPE_BOOL, TYPE_FLOAT)
+    let function = Builtin.operator(111, 21, TYPE_BOOL, TYPE_FLOAT)
     Builtin.operator_call(function, base, args, mut ret)
     ret[0] != 0
 }
@@ -178,7 +196,7 @@ pub fn Bool.xor_float(value: bool, right: f64) -> bool needs { Engine } {
     let base: [u64; 1] = [if value { 1 } else { 0 }]
     let args: [u64; 1] = [right.to_bits()]
     let ret: [u64; 1] = [0]
-    let function = Builtin.operator(110, 22, TYPE_BOOL, TYPE_FLOAT)
+    let function = Builtin.operator(112, 22, TYPE_BOOL, TYPE_FLOAT)
     Builtin.operator_call(function, base, args, mut ret)
     ret[0] != 0
 }
@@ -187,7 +205,7 @@ pub fn Bool.and_object(value: bool, right: Object) -> bool needs { Engine } {
     let base: [u64; 1] = [if value { 1 } else { 0 }]
     let args: [u64; 1] = [right.pointer()]
     let ret: [u64; 1] = [0]
-    let function = Builtin.operator(111, 20, TYPE_BOOL, TYPE_OBJECT)
+    let function = Builtin.operator(113, 20, TYPE_BOOL, TYPE_OBJECT)
     Builtin.operator_call(function, base, args, mut ret)
     ret[0] != 0
 }
@@ -196,7 +214,7 @@ pub fn Bool.or_object(value: bool, right: Object) -> bool needs { Engine } {
     let base: [u64; 1] = [if value { 1 } else { 0 }]
     let args: [u64; 1] = [right.pointer()]
     let ret: [u64; 1] = [0]
-    let function = Builtin.operator(112, 21, TYPE_BOOL, TYPE_OBJECT)
+    let function = Builtin.operator(114, 21, TYPE_BOOL, TYPE_OBJECT)
     Builtin.operator_call(function, base, args, mut ret)
     ret[0] != 0
 }
@@ -205,7 +223,7 @@ pub fn Bool.xor_object(value: bool, right: Object) -> bool needs { Engine } {
     let base: [u64; 1] = [if value { 1 } else { 0 }]
     let args: [u64; 1] = [right.pointer()]
     let ret: [u64; 1] = [0]
-    let function = Builtin.operator(113, 22, TYPE_BOOL, TYPE_OBJECT)
+    let function = Builtin.operator(115, 22, TYPE_BOOL, TYPE_OBJECT)
     Builtin.operator_call(function, base, args, mut ret)
     ret[0] != 0
 }
@@ -215,7 +233,7 @@ pub fn Bool.in_dictionary(value: bool, right: Dictionary) -> bool needs { Engine
     let base: [u64; 1] = [if value { 1 } else { 0 }]
     let args: [u64; 1] = [right_packed[0]]
     let ret: [u64; 1] = [0]
-    let function = Builtin.operator(114, 24, TYPE_BOOL, TYPE_DICTIONARY)
+    let function = Builtin.operator(116, 24, TYPE_BOOL, TYPE_DICTIONARY)
     Builtin.operator_call(function, base, args, mut ret)
     ret[0] != 0
 }
@@ -225,7 +243,7 @@ pub fn Bool.in_array(value: bool, right: Array) -> bool needs { Engine } {
     let base: [u64; 1] = [if value { 1 } else { 0 }]
     let args: [u64; 1] = [right_packed[0]]
     let ret: [u64; 1] = [0]
-    let function = Builtin.operator(115, 24, TYPE_BOOL, TYPE_ARRAY)
+    let function = Builtin.operator(117, 24, TYPE_BOOL, TYPE_ARRAY)
     Builtin.operator_call(function, base, args, mut ret)
     ret[0] != 0
 }

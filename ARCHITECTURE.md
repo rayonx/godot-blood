@@ -14,7 +14,7 @@ flowchart TD
     F --> G["GDScript and scenes use the Blood classes"]
 ```
 
-The entry symbol receives three things: a lookup function, a handle for this library, and a struct to fill with startup and shutdown callbacks. The exact signature is `GDExtensionInitializationFunction` in `api/4.7.2/gdextension_interface.h`.
+The entry symbol receives three things: a lookup function, a handle for this library, and a struct to fill with startup and shutdown callbacks. The exact signature is `GDExtensionInitializationFunction` in `api/4.8/gdextension_interface.h`.
 
 ## Layers
 
@@ -53,12 +53,12 @@ Call shapes the glue forwards:
 | Shape | Used for |
 |---|---|
 | utility call | the 114 utility functions |
-| builtin method call | the 999 builtin type methods |
+| builtin method call | the 1,000 builtin type methods |
 | constructor call | the 156 builtin constructors |
 | destructor call | the 17 builtin types that own memory |
-| operator call | the 749 builtin operators |
+| operator call | the 751 builtin operators |
 | member get and set, indexed get and set, keyed get and set | builtin members and indexing |
-| method bind call | the 16,822 engine class methods |
+| method bind call | the 17,205 engine class methods |
 
 Each generated Blood wrapper fetches its function once by name and hash, caches the handle, and calls the matching glue function with pointers to its arguments and to its return slot.
 
@@ -105,7 +105,7 @@ What a class can register:
 | `method0` to `method10` | A method with that many arguments, with or without a result |
 | `static0` to `static10` | A static method |
 | `defaults` | Trailing default argument values for the immediately following `method*` or `static*` |
-| `godot.<Class>.on_<virtual>` | A typed, hash-validated engine callback (1,380 generated across 105 classes), using `gb_ref_get_object` / `gb_ref_set_object` for `RefCounted` parameters and returns |
+| `godot.<Class>.on_<virtual>` | A typed, hash-validated engine callback (1,390 generated across 105 classes), using `gb_ref_get_object` / `gb_ref_set_object` for `RefCounted` parameters and returns |
 | `virtual0` to `virtual10` | A raw untyped engine callback by name |
 | `notification`, `to_string` | `GDExtensionClassCreationInfo6` hooks for `_notification` (respecting normal/reversed inheritance order) and `_to_string` |
 | `property`, `read_only_property`, `property_hinted`, `read_only_property_hinted` | A property with optional `PropertyHint`, hint string, `PropertyUsageFlags`, and class name |
@@ -113,7 +113,7 @@ What a class can register:
 | `signal` | A signal with named, typed arguments |
 | `constant`, `enum_value` | An integer constant or enum value |
 
-Of the 1,437 engine callbacks, 1,380 have arguments Blood can type. The other 57 pass raw C pointers, which Blood sees as an address.
+Of the 1,449 engine callbacks, 1,390 have arguments Blood can type. The other 59 pass raw C pointers, which Blood sees as an address.
 
 Inside a method:
 
@@ -209,7 +209,7 @@ The seven enums on builtin types are generated like class enums. `godot.Vector3.
 
 ## Typed functions for engine classes
 
-`gen/classes.py` writes one file per engine class into the `classes/` package: 1,035 classes, 15,385 methods, about 10.7 MB of Blood. `Object` and its methods live in `godot/` so that registration can use them without the big package.
+`gen/classes.py` writes one file per engine class into the `classes/` package: 1,068 classes, 15,756 methods, about 13.4 MB of Blood. `Object` and its methods live in `godot/` so that registration can use them without the big package.
 
 Ownership follows what the engine does:
 
@@ -242,7 +242,7 @@ Build cost of a small game library against the chosen setup, measured on a busy 
 
 Three names differ from GDScript because Blood reserves them or they clash: the `Engine` class is `EngineSingleton`, `GDScript.new` is `new_instance`, and a method named `copy` is `copy_`.
 
-Properties use their getter and setter methods. The 433 indexed properties get `get_<name>` and `set_<name>`.
+Properties use their getter and setter methods. The 439 indexed properties get `get_<name>` and `set_<name>`.
 
 ## Generator
 
@@ -267,7 +267,7 @@ The proof has an oracle and a runner.
 
 Cases that cannot be compared exactly, such as console output and clocks, are listed with a reason in `conformance/exclusions.tsv`. Some of them get a case that only has to run.
 
-Engine class methods get the Resolve level for the 15,385 that can be looked up. The 1,437 virtual methods are called by the engine, never looked up, and are proven at the Use level. The Call level for engine classes covers 11,782 of the 15,385 resolvable methods (and 3,857 of 4,083 settable properties via set-then-read-back); the rest are accounted for with reasons in `conformance/class_exclusions.tsv`.
+Engine class methods get the Resolve level for the 15,756 that can be looked up. The 1,449 virtual methods are called by the engine, never looked up, and are proven at the Use level. The Call level for engine classes covers 12,066 of the 15,756 resolvable methods (and 3,928 of 4,162 settable properties via set-then-read-back); the rest are accounted for with reasons in `conformance/class_exclusions.tsv`.
 
 Files, all tab-separated with a header row:
 
@@ -298,7 +298,7 @@ Engine classes have their own three files, `class_cases.tsv`, `class_expected.ts
 - An object result is recorded as its class name, and an RID as whether it is valid, because ids change between runs.
 - Each case uses a fresh target, seeds the RNG with 12345 before both target creation and the call, and frees what it made.
 
-Safety and repeatability sit on two layers: `gen/class_safety.py` holds the deny list of 1,426 process, OS, file, network, device, native-loader and editor calls that neither the oracle nor Blood ever invokes, and both `conformance/run_class_oracle.sh` and `conformance/class_runner/run.sh` run Godot inside a `bwrap` sandbox with a read-only filesystem, no network and a temporary home folder. `conformance/oracle/class_probe.gd` probes candidate arguments, setters and fixtures before the oracle locks in `class_cases.tsv`. The oracle runs batches in separate Godot processes, narrows a crash or hang down to one call and excludes it, then repeats shuffled runs with a different locale, timezone, home folder and memory fill until a round excludes nothing; consecutive runs write byte-identical TSV files.
+Safety and repeatability sit on two layers: `gen/class_safety.py` holds the deny list of 1,450 process, OS, file, network, device, native-loader and editor calls that neither the oracle nor Blood ever invokes, and both `conformance/run_class_oracle.sh` and `conformance/class_runner/run.sh` run Godot inside a `bwrap` sandbox with a read-only filesystem, no network and a temporary home folder. `conformance/oracle/class_probe.gd` probes candidate arguments, setters and fixtures before the oracle locks in `class_cases.tsv`. The oracle runs batches in separate Godot processes, narrows a crash or hang down to one call and excludes it, then repeats shuffled runs with a different locale, timezone, home folder and memory fill until a round excludes nothing; consecutive runs write byte-identical TSV files.
 
 `gen/class_runner.py` inlines case calls and constructors into grouped `match` arms rather than emitting one top-level Blood function per case. That shrinks `conformance/class_runner/calls.blood` from ~13,850 functions to ~135 functions and brings peak build memory down from 3.40 GB to 1.43 GB (and the builtin runner from 3.23 GB to 1.34 GB).
 
@@ -338,7 +338,7 @@ Blood also runs `nearest` and the computing half of `bulk` as a standalone binar
 | Why did the first editor import abort? | A Godot 4.7.2 bug in its docs step. The glue unregisters its classes early in the editor to avoid it |
 | Can several Blood builds run at once in this workspace? | Yes, tested |
 | How does call cost grow with many classes? | About 30 ns between 1 and 200 classes, after the event was packed into one argument |
-| Are the 1,035 engine classes split into packages? | No. One package, `classes/`, with inherited methods only for listed classes |
+| Are the 1,068 engine classes split into packages? | No. One package, `classes/`, with inherited methods only for listed classes |
 | How long do 21,000 generated lines for builtin types take to build? | They build as part of the `godot` package. Splitting was not needed |
 | What about results that differ between runs of Godot itself? | Excluded from exact comparison with a reason, and still called. Example: ordering of `StringName` |
 

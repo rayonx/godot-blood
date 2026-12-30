@@ -3,22 +3,22 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-DUMP = Path(__file__).resolve().parent.parent / "api" / "4.7.2" / "extension_api.json"
+DUMP = Path(__file__).resolve().parent.parent / "api" / "4.8" / "extension_api.json"
 BUILD = "float_64"
 
 EXPECTED_COUNTS = {
     "utility functions": 114,
     "builtin types": 38,
-    "builtin methods": 999,
+    "builtin methods": 1000,
     "builtin constructors": 156,
-    "builtin operators": 749,
+    "builtin operators": 751,
     "builtin members": 62,
     "builtin constants": 210,
-    "engine classes": 1036,
-    "engine methods": 16822,
-    "engine properties": 4162,
-    "engine signals": 503,
-    "singletons": 41,
+    "engine classes": 1069,
+    "engine methods": 17205,
+    "engine properties": 4270,
+    "engine signals": 518,
+    "singletons": 42,
     "global enums": 22,
 }
 

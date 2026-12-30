@@ -2,8 +2,8 @@
 
 ## Godot Engine
 
-Applies to `api/4.7.2/gdextension_interface.h`, `godot/glue/gdextension_interface.h`,
-`api/4.7.2/extension_api.json`, and the API documentation descriptions generated into `docs/`.
+Applies to `api/4.8/gdextension_interface.h`, `godot/glue/gdextension_interface.h`,
+`api/4.8/extension_api.json`, and the API documentation descriptions generated into `docs/`.
 
 ```text
 Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md).
