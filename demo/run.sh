@@ -7,6 +7,7 @@ godot="${GODOT:-$HOME/.local/opt/godot/Godot_v4.7.2-stable_linux.x86_64}"
 project="$here/project"
 
 cd "$here"
+blood check --all-errors
 mkdir -p "$project/bin" "$project/.godot"
 blood build demo --emit cdylib -o "$project/bin/libdemo.so"
 

@@ -1,21 +1,21 @@
 namespace godot
 
-pub fn Class.method0<T: std.Storable, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], body: (mut T) -> R) needs { Engine } {
+pub fn Class.method0<T: std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], body: (mut T) -> R) needs { Engine } {
     if is_next(mut class) { bind0(class, MEMBER_METHOD, name, body) }
 }
 
-pub fn Class.virtual0<T: std.Storable, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], body: (mut T) -> R) needs { Engine } {
+pub fn Class.virtual0<T: std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], body: (mut T) -> R) needs { Engine } {
     if is_next(mut class) { bind0(class, MEMBER_VIRTUAL, name, body) }
 }
 
-pub fn Class.static0<T, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], body: () -> R) needs { Engine } {
+pub fn Class.static0<T, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], body: () -> R) needs { Engine } {
     if is_next(mut class) { bind_static0(class, name, body) }
 }
 
 @inline(never)
-priv fn bind0<T: std.Storable, R: ?Discard + Convert>(class: Class<T>, member: u32, name: [u8], body: (mut T) -> R) needs { Engine } {
+priv fn bind0<T: std.Storable, R: ?Discard + Convert + std.Storable>(class: Class<T>, member: u32, name: [u8], body: (mut T) -> R) needs { Engine } {
     if class.is_registering {
-        Core.method_register(member, class.member, name, R.kind())
+        Core.method_register(member, class.member, name, Convert.kind<R>())
         return
     }
     let event = read_event(class.handle)
@@ -27,9 +27,9 @@ priv fn bind0<T: std.Storable, R: ?Discard + Convert>(class: Class<T>, member: u
 }
 
 @inline(never)
-priv fn bind_static0<T, R: ?Discard + Convert>(class: Class<T>, name: [u8], body: () -> R) needs { Engine } {
+priv fn bind_static0<T, R: ?Discard + Convert + std.Storable>(class: Class<T>, name: [u8], body: () -> R) needs { Engine } {
     if class.is_registering {
-        Core.method_register(MEMBER_STATIC, class.member, name, R.kind())
+        Core.method_register(MEMBER_STATIC, class.member, name, Convert.kind<R>())
         return
     }
     let event = read_event(class.handle)
@@ -37,23 +37,23 @@ priv fn bind_static0<T, R: ?Discard + Convert>(class: Class<T>, name: [u8], body
     write_return(event, move result)
 }
 
-pub fn Class.method1<T: std.Storable, A: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], a: [u8], body: (mut T, A) -> R) needs { Engine } {
+pub fn Class.method1<T: std.Storable, A: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], a: [u8], body: (mut T, A) -> R) needs { Engine } {
     if is_next(mut class) { bind1(class, MEMBER_METHOD, name, a, body) }
 }
 
-pub fn Class.virtual1<T: std.Storable, A: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], body: (mut T, A) -> R) needs { Engine } {
+pub fn Class.virtual1<T: std.Storable, A: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], body: (mut T, A) -> R) needs { Engine } {
     if is_next(mut class) { bind1(class, MEMBER_VIRTUAL, name, "", body) }
 }
 
-pub fn Class.static1<T, A: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], a: [u8], body: (A) -> R) needs { Engine } {
+pub fn Class.static1<T, A: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], a: [u8], body: (A) -> R) needs { Engine } {
     if is_next(mut class) { bind_static1(class, name, a, body) }
 }
 
 @inline(never)
-priv fn bind1<T: std.Storable, A: ?Discard + Convert, R: ?Discard + Convert>(class: Class<T>, member: u32, name: [u8], a: [u8], body: (mut T, A) -> R) needs { Engine } {
+priv fn bind1<T: std.Storable, A: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(class: Class<T>, member: u32, name: [u8], a: [u8], body: (mut T, A) -> R) needs { Engine } {
     if class.is_registering {
-        Core.argument_register(a, A.kind())
-        Core.method_register(member, class.member, name, R.kind())
+        Core.argument_register(a, Convert.kind<A>())
+        Core.method_register(member, class.member, name, Convert.kind<R>())
         return
     }
     let event = read_event(class.handle)
@@ -67,10 +67,10 @@ priv fn bind1<T: std.Storable, A: ?Discard + Convert, R: ?Discard + Convert>(cla
 }
 
 @inline(never)
-priv fn bind_static1<T, A: ?Discard + Convert, R: ?Discard + Convert>(class: Class<T>, name: [u8], a: [u8], body: (A) -> R) needs { Engine } {
+priv fn bind_static1<T, A: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(class: Class<T>, name: [u8], a: [u8], body: (A) -> R) needs { Engine } {
     if class.is_registering {
-        Core.argument_register(a, A.kind())
-        Core.method_register(MEMBER_STATIC, class.member, name, R.kind())
+        Core.argument_register(a, Convert.kind<A>())
+        Core.method_register(MEMBER_STATIC, class.member, name, Convert.kind<R>())
         return
     }
     let event = read_event(class.handle)
@@ -80,24 +80,24 @@ priv fn bind_static1<T, A: ?Discard + Convert, R: ?Discard + Convert>(class: Cla
     write_return(event, move result)
 }
 
-pub fn Class.method2<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], body: (mut T, A, B) -> R) needs { Engine } {
+pub fn Class.method2<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], body: (mut T, A, B) -> R) needs { Engine } {
     if is_next(mut class) { bind2(class, MEMBER_METHOD, name, a, b, body) }
 }
 
-pub fn Class.virtual2<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], body: (mut T, A, B) -> R) needs { Engine } {
+pub fn Class.virtual2<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], body: (mut T, A, B) -> R) needs { Engine } {
     if is_next(mut class) { bind2(class, MEMBER_VIRTUAL, name, "", "", body) }
 }
 
-pub fn Class.static2<T, A: ?Discard + Convert, B: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], body: (A, B) -> R) needs { Engine } {
+pub fn Class.static2<T, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], body: (A, B) -> R) needs { Engine } {
     if is_next(mut class) { bind_static2(class, name, a, b, body) }
 }
 
 @inline(never)
-priv fn bind2<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, R: ?Discard + Convert>(class: Class<T>, member: u32, name: [u8], a: [u8], b: [u8], body: (mut T, A, B) -> R) needs { Engine } {
+priv fn bind2<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(class: Class<T>, member: u32, name: [u8], a: [u8], b: [u8], body: (mut T, A, B) -> R) needs { Engine } {
     if class.is_registering {
-        Core.argument_register(a, A.kind())
-        Core.argument_register(b, B.kind())
-        Core.method_register(member, class.member, name, R.kind())
+        Core.argument_register(a, Convert.kind<A>())
+        Core.argument_register(b, Convert.kind<B>())
+        Core.method_register(member, class.member, name, Convert.kind<R>())
         return
     }
     let event = read_event(class.handle)
@@ -113,11 +113,11 @@ priv fn bind2<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, R: 
 }
 
 @inline(never)
-priv fn bind_static2<T, A: ?Discard + Convert, B: ?Discard + Convert, R: ?Discard + Convert>(class: Class<T>, name: [u8], a: [u8], b: [u8], body: (A, B) -> R) needs { Engine } {
+priv fn bind_static2<T, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(class: Class<T>, name: [u8], a: [u8], b: [u8], body: (A, B) -> R) needs { Engine } {
     if class.is_registering {
-        Core.argument_register(a, A.kind())
-        Core.argument_register(b, B.kind())
-        Core.method_register(MEMBER_STATIC, class.member, name, R.kind())
+        Core.argument_register(a, Convert.kind<A>())
+        Core.argument_register(b, Convert.kind<B>())
+        Core.method_register(MEMBER_STATIC, class.member, name, Convert.kind<R>())
         return
     }
     let event = read_event(class.handle)
@@ -129,25 +129,25 @@ priv fn bind_static2<T, A: ?Discard + Convert, B: ?Discard + Convert, R: ?Discar
     write_return(event, move result)
 }
 
-pub fn Class.method3<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], body: (mut T, A, B, C) -> R) needs { Engine } {
+pub fn Class.method3<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], body: (mut T, A, B, C) -> R) needs { Engine } {
     if is_next(mut class) { bind3(class, MEMBER_METHOD, name, a, b, c, body) }
 }
 
-pub fn Class.virtual3<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], body: (mut T, A, B, C) -> R) needs { Engine } {
+pub fn Class.virtual3<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], body: (mut T, A, B, C) -> R) needs { Engine } {
     if is_next(mut class) { bind3(class, MEMBER_VIRTUAL, name, "", "", "", body) }
 }
 
-pub fn Class.static3<T, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], body: (A, B, C) -> R) needs { Engine } {
+pub fn Class.static3<T, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], body: (A, B, C) -> R) needs { Engine } {
     if is_next(mut class) { bind_static3(class, name, a, b, c, body) }
 }
 
 @inline(never)
-priv fn bind3<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, R: ?Discard + Convert>(class: Class<T>, member: u32, name: [u8], a: [u8], b: [u8], c: [u8], body: (mut T, A, B, C) -> R) needs { Engine } {
+priv fn bind3<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(class: Class<T>, member: u32, name: [u8], a: [u8], b: [u8], c: [u8], body: (mut T, A, B, C) -> R) needs { Engine } {
     if class.is_registering {
-        Core.argument_register(a, A.kind())
-        Core.argument_register(b, B.kind())
-        Core.argument_register(c, C.kind())
-        Core.method_register(member, class.member, name, R.kind())
+        Core.argument_register(a, Convert.kind<A>())
+        Core.argument_register(b, Convert.kind<B>())
+        Core.argument_register(c, Convert.kind<C>())
+        Core.method_register(member, class.member, name, Convert.kind<R>())
         return
     }
     let event = read_event(class.handle)
@@ -165,12 +165,12 @@ priv fn bind3<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: 
 }
 
 @inline(never)
-priv fn bind_static3<T, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, R: ?Discard + Convert>(class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], body: (A, B, C) -> R) needs { Engine } {
+priv fn bind_static3<T, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], body: (A, B, C) -> R) needs { Engine } {
     if class.is_registering {
-        Core.argument_register(a, A.kind())
-        Core.argument_register(b, B.kind())
-        Core.argument_register(c, C.kind())
-        Core.method_register(MEMBER_STATIC, class.member, name, R.kind())
+        Core.argument_register(a, Convert.kind<A>())
+        Core.argument_register(b, Convert.kind<B>())
+        Core.argument_register(c, Convert.kind<C>())
+        Core.method_register(MEMBER_STATIC, class.member, name, Convert.kind<R>())
         return
     }
     let event = read_event(class.handle)
@@ -184,26 +184,26 @@ priv fn bind_static3<T, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discar
     write_return(event, move result)
 }
 
-pub fn Class.method4<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], body: (mut T, A, B, C, D) -> R) needs { Engine } {
+pub fn Class.method4<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], body: (mut T, A, B, C, D) -> R) needs { Engine } {
     if is_next(mut class) { bind4(class, MEMBER_METHOD, name, a, b, c, d, body) }
 }
 
-pub fn Class.virtual4<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], body: (mut T, A, B, C, D) -> R) needs { Engine } {
+pub fn Class.virtual4<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], body: (mut T, A, B, C, D) -> R) needs { Engine } {
     if is_next(mut class) { bind4(class, MEMBER_VIRTUAL, name, "", "", "", "", body) }
 }
 
-pub fn Class.static4<T, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], body: (A, B, C, D) -> R) needs { Engine } {
+pub fn Class.static4<T, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], body: (A, B, C, D) -> R) needs { Engine } {
     if is_next(mut class) { bind_static4(class, name, a, b, c, d, body) }
 }
 
 @inline(never)
-priv fn bind4<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, R: ?Discard + Convert>(class: Class<T>, member: u32, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], body: (mut T, A, B, C, D) -> R) needs { Engine } {
+priv fn bind4<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(class: Class<T>, member: u32, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], body: (mut T, A, B, C, D) -> R) needs { Engine } {
     if class.is_registering {
-        Core.argument_register(a, A.kind())
-        Core.argument_register(b, B.kind())
-        Core.argument_register(c, C.kind())
-        Core.argument_register(d, D.kind())
-        Core.method_register(member, class.member, name, R.kind())
+        Core.argument_register(a, Convert.kind<A>())
+        Core.argument_register(b, Convert.kind<B>())
+        Core.argument_register(c, Convert.kind<C>())
+        Core.argument_register(d, Convert.kind<D>())
+        Core.method_register(member, class.member, name, Convert.kind<R>())
         return
     }
     let event = read_event(class.handle)
@@ -223,13 +223,13 @@ priv fn bind4<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: 
 }
 
 @inline(never)
-priv fn bind_static4<T, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, R: ?Discard + Convert>(class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], body: (A, B, C, D) -> R) needs { Engine } {
+priv fn bind_static4<T, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], body: (A, B, C, D) -> R) needs { Engine } {
     if class.is_registering {
-        Core.argument_register(a, A.kind())
-        Core.argument_register(b, B.kind())
-        Core.argument_register(c, C.kind())
-        Core.argument_register(d, D.kind())
-        Core.method_register(MEMBER_STATIC, class.member, name, R.kind())
+        Core.argument_register(a, Convert.kind<A>())
+        Core.argument_register(b, Convert.kind<B>())
+        Core.argument_register(c, Convert.kind<C>())
+        Core.argument_register(d, Convert.kind<D>())
+        Core.method_register(MEMBER_STATIC, class.member, name, Convert.kind<R>())
         return
     }
     let event = read_event(class.handle)
@@ -245,27 +245,27 @@ priv fn bind_static4<T, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discar
     write_return(event, move result)
 }
 
-pub fn Class.method5<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], body: (mut T, A, B, C, D, E) -> R) needs { Engine } {
+pub fn Class.method5<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], body: (mut T, A, B, C, D, E) -> R) needs { Engine } {
     if is_next(mut class) { bind5(class, MEMBER_METHOD, name, a, b, c, d, e, body) }
 }
 
-pub fn Class.virtual5<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], body: (mut T, A, B, C, D, E) -> R) needs { Engine } {
+pub fn Class.virtual5<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], body: (mut T, A, B, C, D, E) -> R) needs { Engine } {
     if is_next(mut class) { bind5(class, MEMBER_VIRTUAL, name, "", "", "", "", "", body) }
 }
 
-pub fn Class.static5<T, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], body: (A, B, C, D, E) -> R) needs { Engine } {
+pub fn Class.static5<T, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], body: (A, B, C, D, E) -> R) needs { Engine } {
     if is_next(mut class) { bind_static5(class, name, a, b, c, d, e, body) }
 }
 
 @inline(never)
-priv fn bind5<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, R: ?Discard + Convert>(class: Class<T>, member: u32, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], body: (mut T, A, B, C, D, E) -> R) needs { Engine } {
+priv fn bind5<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(class: Class<T>, member: u32, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], body: (mut T, A, B, C, D, E) -> R) needs { Engine } {
     if class.is_registering {
-        Core.argument_register(a, A.kind())
-        Core.argument_register(b, B.kind())
-        Core.argument_register(c, C.kind())
-        Core.argument_register(d, D.kind())
-        Core.argument_register(e, E.kind())
-        Core.method_register(member, class.member, name, R.kind())
+        Core.argument_register(a, Convert.kind<A>())
+        Core.argument_register(b, Convert.kind<B>())
+        Core.argument_register(c, Convert.kind<C>())
+        Core.argument_register(d, Convert.kind<D>())
+        Core.argument_register(e, Convert.kind<E>())
+        Core.method_register(member, class.member, name, Convert.kind<R>())
         return
     }
     let event = read_event(class.handle)
@@ -287,14 +287,14 @@ priv fn bind5<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: 
 }
 
 @inline(never)
-priv fn bind_static5<T, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, R: ?Discard + Convert>(class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], body: (A, B, C, D, E) -> R) needs { Engine } {
+priv fn bind_static5<T, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], body: (A, B, C, D, E) -> R) needs { Engine } {
     if class.is_registering {
-        Core.argument_register(a, A.kind())
-        Core.argument_register(b, B.kind())
-        Core.argument_register(c, C.kind())
-        Core.argument_register(d, D.kind())
-        Core.argument_register(e, E.kind())
-        Core.method_register(MEMBER_STATIC, class.member, name, R.kind())
+        Core.argument_register(a, Convert.kind<A>())
+        Core.argument_register(b, Convert.kind<B>())
+        Core.argument_register(c, Convert.kind<C>())
+        Core.argument_register(d, Convert.kind<D>())
+        Core.argument_register(e, Convert.kind<E>())
+        Core.method_register(MEMBER_STATIC, class.member, name, Convert.kind<R>())
         return
     }
     let event = read_event(class.handle)
@@ -312,28 +312,28 @@ priv fn bind_static5<T, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discar
     write_return(event, move result)
 }
 
-pub fn Class.method6<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], body: (mut T, A, B, C, D, E, F) -> R) needs { Engine } {
+pub fn Class.method6<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], body: (mut T, A, B, C, D, E, F) -> R) needs { Engine } {
     if is_next(mut class) { bind6(class, MEMBER_METHOD, name, a, b, c, d, e, f, body) }
 }
 
-pub fn Class.virtual6<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], body: (mut T, A, B, C, D, E, F) -> R) needs { Engine } {
+pub fn Class.virtual6<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], body: (mut T, A, B, C, D, E, F) -> R) needs { Engine } {
     if is_next(mut class) { bind6(class, MEMBER_VIRTUAL, name, "", "", "", "", "", "", body) }
 }
 
-pub fn Class.static6<T, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], body: (A, B, C, D, E, F) -> R) needs { Engine } {
+pub fn Class.static6<T, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], body: (A, B, C, D, E, F) -> R) needs { Engine } {
     if is_next(mut class) { bind_static6(class, name, a, b, c, d, e, f, body) }
 }
 
 @inline(never)
-priv fn bind6<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, R: ?Discard + Convert>(class: Class<T>, member: u32, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], body: (mut T, A, B, C, D, E, F) -> R) needs { Engine } {
+priv fn bind6<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(class: Class<T>, member: u32, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], body: (mut T, A, B, C, D, E, F) -> R) needs { Engine } {
     if class.is_registering {
-        Core.argument_register(a, A.kind())
-        Core.argument_register(b, B.kind())
-        Core.argument_register(c, C.kind())
-        Core.argument_register(d, D.kind())
-        Core.argument_register(e, E.kind())
-        Core.argument_register(f, F.kind())
-        Core.method_register(member, class.member, name, R.kind())
+        Core.argument_register(a, Convert.kind<A>())
+        Core.argument_register(b, Convert.kind<B>())
+        Core.argument_register(c, Convert.kind<C>())
+        Core.argument_register(d, Convert.kind<D>())
+        Core.argument_register(e, Convert.kind<E>())
+        Core.argument_register(f, Convert.kind<F>())
+        Core.method_register(member, class.member, name, Convert.kind<R>())
         return
     }
     let event = read_event(class.handle)
@@ -357,15 +357,15 @@ priv fn bind6<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: 
 }
 
 @inline(never)
-priv fn bind_static6<T, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, R: ?Discard + Convert>(class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], body: (A, B, C, D, E, F) -> R) needs { Engine } {
+priv fn bind_static6<T, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], body: (A, B, C, D, E, F) -> R) needs { Engine } {
     if class.is_registering {
-        Core.argument_register(a, A.kind())
-        Core.argument_register(b, B.kind())
-        Core.argument_register(c, C.kind())
-        Core.argument_register(d, D.kind())
-        Core.argument_register(e, E.kind())
-        Core.argument_register(f, F.kind())
-        Core.method_register(MEMBER_STATIC, class.member, name, R.kind())
+        Core.argument_register(a, Convert.kind<A>())
+        Core.argument_register(b, Convert.kind<B>())
+        Core.argument_register(c, Convert.kind<C>())
+        Core.argument_register(d, Convert.kind<D>())
+        Core.argument_register(e, Convert.kind<E>())
+        Core.argument_register(f, Convert.kind<F>())
+        Core.method_register(MEMBER_STATIC, class.member, name, Convert.kind<R>())
         return
     }
     let event = read_event(class.handle)
@@ -385,29 +385,29 @@ priv fn bind_static6<T, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discar
     write_return(event, move result)
 }
 
-pub fn Class.method7<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, G: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], body: (mut T, A, B, C, D, E, F, G) -> R) needs { Engine } {
+pub fn Class.method7<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, G: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], body: (mut T, A, B, C, D, E, F, G) -> R) needs { Engine } {
     if is_next(mut class) { bind7(class, MEMBER_METHOD, name, a, b, c, d, e, f, g, body) }
 }
 
-pub fn Class.virtual7<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, G: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], body: (mut T, A, B, C, D, E, F, G) -> R) needs { Engine } {
+pub fn Class.virtual7<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, G: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], body: (mut T, A, B, C, D, E, F, G) -> R) needs { Engine } {
     if is_next(mut class) { bind7(class, MEMBER_VIRTUAL, name, "", "", "", "", "", "", "", body) }
 }
 
-pub fn Class.static7<T, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, G: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], body: (A, B, C, D, E, F, G) -> R) needs { Engine } {
+pub fn Class.static7<T, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, G: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], body: (A, B, C, D, E, F, G) -> R) needs { Engine } {
     if is_next(mut class) { bind_static7(class, name, a, b, c, d, e, f, g, body) }
 }
 
 @inline(never)
-priv fn bind7<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, G: ?Discard + Convert, R: ?Discard + Convert>(class: Class<T>, member: u32, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], body: (mut T, A, B, C, D, E, F, G) -> R) needs { Engine } {
+priv fn bind7<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, G: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(class: Class<T>, member: u32, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], body: (mut T, A, B, C, D, E, F, G) -> R) needs { Engine } {
     if class.is_registering {
-        Core.argument_register(a, A.kind())
-        Core.argument_register(b, B.kind())
-        Core.argument_register(c, C.kind())
-        Core.argument_register(d, D.kind())
-        Core.argument_register(e, E.kind())
-        Core.argument_register(f, F.kind())
-        Core.argument_register(g, G.kind())
-        Core.method_register(member, class.member, name, R.kind())
+        Core.argument_register(a, Convert.kind<A>())
+        Core.argument_register(b, Convert.kind<B>())
+        Core.argument_register(c, Convert.kind<C>())
+        Core.argument_register(d, Convert.kind<D>())
+        Core.argument_register(e, Convert.kind<E>())
+        Core.argument_register(f, Convert.kind<F>())
+        Core.argument_register(g, Convert.kind<G>())
+        Core.method_register(member, class.member, name, Convert.kind<R>())
         return
     }
     let event = read_event(class.handle)
@@ -433,16 +433,16 @@ priv fn bind7<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: 
 }
 
 @inline(never)
-priv fn bind_static7<T, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, G: ?Discard + Convert, R: ?Discard + Convert>(class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], body: (A, B, C, D, E, F, G) -> R) needs { Engine } {
+priv fn bind_static7<T, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, G: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], body: (A, B, C, D, E, F, G) -> R) needs { Engine } {
     if class.is_registering {
-        Core.argument_register(a, A.kind())
-        Core.argument_register(b, B.kind())
-        Core.argument_register(c, C.kind())
-        Core.argument_register(d, D.kind())
-        Core.argument_register(e, E.kind())
-        Core.argument_register(f, F.kind())
-        Core.argument_register(g, G.kind())
-        Core.method_register(MEMBER_STATIC, class.member, name, R.kind())
+        Core.argument_register(a, Convert.kind<A>())
+        Core.argument_register(b, Convert.kind<B>())
+        Core.argument_register(c, Convert.kind<C>())
+        Core.argument_register(d, Convert.kind<D>())
+        Core.argument_register(e, Convert.kind<E>())
+        Core.argument_register(f, Convert.kind<F>())
+        Core.argument_register(g, Convert.kind<G>())
+        Core.method_register(MEMBER_STATIC, class.member, name, Convert.kind<R>())
         return
     }
     let event = read_event(class.handle)
@@ -464,30 +464,30 @@ priv fn bind_static7<T, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discar
     write_return(event, move result)
 }
 
-pub fn Class.method8<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, G: ?Discard + Convert, H: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], body: (mut T, A, B, C, D, E, F, G, H) -> R) needs { Engine } {
+pub fn Class.method8<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, G: ?Discard + Convert + std.Storable, H: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], body: (mut T, A, B, C, D, E, F, G, H) -> R) needs { Engine } {
     if is_next(mut class) { bind8(class, MEMBER_METHOD, name, a, b, c, d, e, f, g, h, body) }
 }
 
-pub fn Class.virtual8<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, G: ?Discard + Convert, H: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], body: (mut T, A, B, C, D, E, F, G, H) -> R) needs { Engine } {
+pub fn Class.virtual8<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, G: ?Discard + Convert + std.Storable, H: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], body: (mut T, A, B, C, D, E, F, G, H) -> R) needs { Engine } {
     if is_next(mut class) { bind8(class, MEMBER_VIRTUAL, name, "", "", "", "", "", "", "", "", body) }
 }
 
-pub fn Class.static8<T, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, G: ?Discard + Convert, H: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], body: (A, B, C, D, E, F, G, H) -> R) needs { Engine } {
+pub fn Class.static8<T, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, G: ?Discard + Convert + std.Storable, H: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], body: (A, B, C, D, E, F, G, H) -> R) needs { Engine } {
     if is_next(mut class) { bind_static8(class, name, a, b, c, d, e, f, g, h, body) }
 }
 
 @inline(never)
-priv fn bind8<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, G: ?Discard + Convert, H: ?Discard + Convert, R: ?Discard + Convert>(class: Class<T>, member: u32, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], body: (mut T, A, B, C, D, E, F, G, H) -> R) needs { Engine } {
+priv fn bind8<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, G: ?Discard + Convert + std.Storable, H: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(class: Class<T>, member: u32, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], body: (mut T, A, B, C, D, E, F, G, H) -> R) needs { Engine } {
     if class.is_registering {
-        Core.argument_register(a, A.kind())
-        Core.argument_register(b, B.kind())
-        Core.argument_register(c, C.kind())
-        Core.argument_register(d, D.kind())
-        Core.argument_register(e, E.kind())
-        Core.argument_register(f, F.kind())
-        Core.argument_register(g, G.kind())
-        Core.argument_register(h, H.kind())
-        Core.method_register(member, class.member, name, R.kind())
+        Core.argument_register(a, Convert.kind<A>())
+        Core.argument_register(b, Convert.kind<B>())
+        Core.argument_register(c, Convert.kind<C>())
+        Core.argument_register(d, Convert.kind<D>())
+        Core.argument_register(e, Convert.kind<E>())
+        Core.argument_register(f, Convert.kind<F>())
+        Core.argument_register(g, Convert.kind<G>())
+        Core.argument_register(h, Convert.kind<H>())
+        Core.method_register(member, class.member, name, Convert.kind<R>())
         return
     }
     let event = read_event(class.handle)
@@ -515,17 +515,17 @@ priv fn bind8<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: 
 }
 
 @inline(never)
-priv fn bind_static8<T, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, G: ?Discard + Convert, H: ?Discard + Convert, R: ?Discard + Convert>(class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], body: (A, B, C, D, E, F, G, H) -> R) needs { Engine } {
+priv fn bind_static8<T, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, G: ?Discard + Convert + std.Storable, H: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], body: (A, B, C, D, E, F, G, H) -> R) needs { Engine } {
     if class.is_registering {
-        Core.argument_register(a, A.kind())
-        Core.argument_register(b, B.kind())
-        Core.argument_register(c, C.kind())
-        Core.argument_register(d, D.kind())
-        Core.argument_register(e, E.kind())
-        Core.argument_register(f, F.kind())
-        Core.argument_register(g, G.kind())
-        Core.argument_register(h, H.kind())
-        Core.method_register(MEMBER_STATIC, class.member, name, R.kind())
+        Core.argument_register(a, Convert.kind<A>())
+        Core.argument_register(b, Convert.kind<B>())
+        Core.argument_register(c, Convert.kind<C>())
+        Core.argument_register(d, Convert.kind<D>())
+        Core.argument_register(e, Convert.kind<E>())
+        Core.argument_register(f, Convert.kind<F>())
+        Core.argument_register(g, Convert.kind<G>())
+        Core.argument_register(h, Convert.kind<H>())
+        Core.method_register(MEMBER_STATIC, class.member, name, Convert.kind<R>())
         return
     }
     let event = read_event(class.handle)
@@ -549,31 +549,31 @@ priv fn bind_static8<T, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discar
     write_return(event, move result)
 }
 
-pub fn Class.method9<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, G: ?Discard + Convert, H: ?Discard + Convert, I: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], i: [u8], body: (mut T, A, B, C, D, E, F, G, H, I) -> R) needs { Engine } {
+pub fn Class.method9<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, G: ?Discard + Convert + std.Storable, H: ?Discard + Convert + std.Storable, I: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], i: [u8], body: (mut T, A, B, C, D, E, F, G, H, I) -> R) needs { Engine } {
     if is_next(mut class) { bind9(class, MEMBER_METHOD, name, a, b, c, d, e, f, g, h, i, body) }
 }
 
-pub fn Class.virtual9<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, G: ?Discard + Convert, H: ?Discard + Convert, I: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], body: (mut T, A, B, C, D, E, F, G, H, I) -> R) needs { Engine } {
+pub fn Class.virtual9<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, G: ?Discard + Convert + std.Storable, H: ?Discard + Convert + std.Storable, I: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], body: (mut T, A, B, C, D, E, F, G, H, I) -> R) needs { Engine } {
     if is_next(mut class) { bind9(class, MEMBER_VIRTUAL, name, "", "", "", "", "", "", "", "", "", body) }
 }
 
-pub fn Class.static9<T, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, G: ?Discard + Convert, H: ?Discard + Convert, I: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], i: [u8], body: (A, B, C, D, E, F, G, H, I) -> R) needs { Engine } {
+pub fn Class.static9<T, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, G: ?Discard + Convert + std.Storable, H: ?Discard + Convert + std.Storable, I: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], i: [u8], body: (A, B, C, D, E, F, G, H, I) -> R) needs { Engine } {
     if is_next(mut class) { bind_static9(class, name, a, b, c, d, e, f, g, h, i, body) }
 }
 
 @inline(never)
-priv fn bind9<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, G: ?Discard + Convert, H: ?Discard + Convert, I: ?Discard + Convert, R: ?Discard + Convert>(class: Class<T>, member: u32, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], i: [u8], body: (mut T, A, B, C, D, E, F, G, H, I) -> R) needs { Engine } {
+priv fn bind9<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, G: ?Discard + Convert + std.Storable, H: ?Discard + Convert + std.Storable, I: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(class: Class<T>, member: u32, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], i: [u8], body: (mut T, A, B, C, D, E, F, G, H, I) -> R) needs { Engine } {
     if class.is_registering {
-        Core.argument_register(a, A.kind())
-        Core.argument_register(b, B.kind())
-        Core.argument_register(c, C.kind())
-        Core.argument_register(d, D.kind())
-        Core.argument_register(e, E.kind())
-        Core.argument_register(f, F.kind())
-        Core.argument_register(g, G.kind())
-        Core.argument_register(h, H.kind())
-        Core.argument_register(i, I.kind())
-        Core.method_register(member, class.member, name, R.kind())
+        Core.argument_register(a, Convert.kind<A>())
+        Core.argument_register(b, Convert.kind<B>())
+        Core.argument_register(c, Convert.kind<C>())
+        Core.argument_register(d, Convert.kind<D>())
+        Core.argument_register(e, Convert.kind<E>())
+        Core.argument_register(f, Convert.kind<F>())
+        Core.argument_register(g, Convert.kind<G>())
+        Core.argument_register(h, Convert.kind<H>())
+        Core.argument_register(i, Convert.kind<I>())
+        Core.method_register(member, class.member, name, Convert.kind<R>())
         return
     }
     let event = read_event(class.handle)
@@ -603,18 +603,18 @@ priv fn bind9<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: 
 }
 
 @inline(never)
-priv fn bind_static9<T, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, G: ?Discard + Convert, H: ?Discard + Convert, I: ?Discard + Convert, R: ?Discard + Convert>(class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], i: [u8], body: (A, B, C, D, E, F, G, H, I) -> R) needs { Engine } {
+priv fn bind_static9<T, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, G: ?Discard + Convert + std.Storable, H: ?Discard + Convert + std.Storable, I: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], i: [u8], body: (A, B, C, D, E, F, G, H, I) -> R) needs { Engine } {
     if class.is_registering {
-        Core.argument_register(a, A.kind())
-        Core.argument_register(b, B.kind())
-        Core.argument_register(c, C.kind())
-        Core.argument_register(d, D.kind())
-        Core.argument_register(e, E.kind())
-        Core.argument_register(f, F.kind())
-        Core.argument_register(g, G.kind())
-        Core.argument_register(h, H.kind())
-        Core.argument_register(i, I.kind())
-        Core.method_register(MEMBER_STATIC, class.member, name, R.kind())
+        Core.argument_register(a, Convert.kind<A>())
+        Core.argument_register(b, Convert.kind<B>())
+        Core.argument_register(c, Convert.kind<C>())
+        Core.argument_register(d, Convert.kind<D>())
+        Core.argument_register(e, Convert.kind<E>())
+        Core.argument_register(f, Convert.kind<F>())
+        Core.argument_register(g, Convert.kind<G>())
+        Core.argument_register(h, Convert.kind<H>())
+        Core.argument_register(i, Convert.kind<I>())
+        Core.method_register(MEMBER_STATIC, class.member, name, Convert.kind<R>())
         return
     }
     let event = read_event(class.handle)
@@ -640,32 +640,32 @@ priv fn bind_static9<T, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discar
     write_return(event, move result)
 }
 
-pub fn Class.method10<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, G: ?Discard + Convert, H: ?Discard + Convert, I: ?Discard + Convert, J: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], i: [u8], j: [u8], body: (mut T, A, B, C, D, E, F, G, H, I, J) -> R) needs { Engine } {
+pub fn Class.method10<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, G: ?Discard + Convert + std.Storable, H: ?Discard + Convert + std.Storable, I: ?Discard + Convert + std.Storable, J: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], i: [u8], j: [u8], body: (mut T, A, B, C, D, E, F, G, H, I, J) -> R) needs { Engine } {
     if is_next(mut class) { bind10(class, MEMBER_METHOD, name, a, b, c, d, e, f, g, h, i, j, body) }
 }
 
-pub fn Class.virtual10<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, G: ?Discard + Convert, H: ?Discard + Convert, I: ?Discard + Convert, J: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], body: (mut T, A, B, C, D, E, F, G, H, I, J) -> R) needs { Engine } {
+pub fn Class.virtual10<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, G: ?Discard + Convert + std.Storable, H: ?Discard + Convert + std.Storable, I: ?Discard + Convert + std.Storable, J: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], body: (mut T, A, B, C, D, E, F, G, H, I, J) -> R) needs { Engine } {
     if is_next(mut class) { bind10(class, MEMBER_VIRTUAL, name, "", "", "", "", "", "", "", "", "", "", body) }
 }
 
-pub fn Class.static10<T, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, G: ?Discard + Convert, H: ?Discard + Convert, I: ?Discard + Convert, J: ?Discard + Convert, R: ?Discard + Convert>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], i: [u8], j: [u8], body: (A, B, C, D, E, F, G, H, I, J) -> R) needs { Engine } {
+pub fn Class.static10<T, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, G: ?Discard + Convert + std.Storable, H: ?Discard + Convert + std.Storable, I: ?Discard + Convert + std.Storable, J: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(mut class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], i: [u8], j: [u8], body: (A, B, C, D, E, F, G, H, I, J) -> R) needs { Engine } {
     if is_next(mut class) { bind_static10(class, name, a, b, c, d, e, f, g, h, i, j, body) }
 }
 
 @inline(never)
-priv fn bind10<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, G: ?Discard + Convert, H: ?Discard + Convert, I: ?Discard + Convert, J: ?Discard + Convert, R: ?Discard + Convert>(class: Class<T>, member: u32, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], i: [u8], j: [u8], body: (mut T, A, B, C, D, E, F, G, H, I, J) -> R) needs { Engine } {
+priv fn bind10<T: std.Storable, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, G: ?Discard + Convert + std.Storable, H: ?Discard + Convert + std.Storable, I: ?Discard + Convert + std.Storable, J: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(class: Class<T>, member: u32, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], i: [u8], j: [u8], body: (mut T, A, B, C, D, E, F, G, H, I, J) -> R) needs { Engine } {
     if class.is_registering {
-        Core.argument_register(a, A.kind())
-        Core.argument_register(b, B.kind())
-        Core.argument_register(c, C.kind())
-        Core.argument_register(d, D.kind())
-        Core.argument_register(e, E.kind())
-        Core.argument_register(f, F.kind())
-        Core.argument_register(g, G.kind())
-        Core.argument_register(h, H.kind())
-        Core.argument_register(i, I.kind())
-        Core.argument_register(j, J.kind())
-        Core.method_register(member, class.member, name, R.kind())
+        Core.argument_register(a, Convert.kind<A>())
+        Core.argument_register(b, Convert.kind<B>())
+        Core.argument_register(c, Convert.kind<C>())
+        Core.argument_register(d, Convert.kind<D>())
+        Core.argument_register(e, Convert.kind<E>())
+        Core.argument_register(f, Convert.kind<F>())
+        Core.argument_register(g, Convert.kind<G>())
+        Core.argument_register(h, Convert.kind<H>())
+        Core.argument_register(i, Convert.kind<I>())
+        Core.argument_register(j, Convert.kind<J>())
+        Core.method_register(member, class.member, name, Convert.kind<R>())
         return
     }
     let event = read_event(class.handle)
@@ -697,19 +697,19 @@ priv fn bind10<T: std.Storable, A: ?Discard + Convert, B: ?Discard + Convert, C:
 }
 
 @inline(never)
-priv fn bind_static10<T, A: ?Discard + Convert, B: ?Discard + Convert, C: ?Discard + Convert, D: ?Discard + Convert, E: ?Discard + Convert, F: ?Discard + Convert, G: ?Discard + Convert, H: ?Discard + Convert, I: ?Discard + Convert, J: ?Discard + Convert, R: ?Discard + Convert>(class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], i: [u8], j: [u8], body: (A, B, C, D, E, F, G, H, I, J) -> R) needs { Engine } {
+priv fn bind_static10<T, A: ?Discard + Convert + std.Storable, B: ?Discard + Convert + std.Storable, C: ?Discard + Convert + std.Storable, D: ?Discard + Convert + std.Storable, E: ?Discard + Convert + std.Storable, F: ?Discard + Convert + std.Storable, G: ?Discard + Convert + std.Storable, H: ?Discard + Convert + std.Storable, I: ?Discard + Convert + std.Storable, J: ?Discard + Convert + std.Storable, R: ?Discard + Convert + std.Storable>(class: Class<T>, name: [u8], a: [u8], b: [u8], c: [u8], d: [u8], e: [u8], f: [u8], g: [u8], h: [u8], i: [u8], j: [u8], body: (A, B, C, D, E, F, G, H, I, J) -> R) needs { Engine } {
     if class.is_registering {
-        Core.argument_register(a, A.kind())
-        Core.argument_register(b, B.kind())
-        Core.argument_register(c, C.kind())
-        Core.argument_register(d, D.kind())
-        Core.argument_register(e, E.kind())
-        Core.argument_register(f, F.kind())
-        Core.argument_register(g, G.kind())
-        Core.argument_register(h, H.kind())
-        Core.argument_register(i, I.kind())
-        Core.argument_register(j, J.kind())
-        Core.method_register(MEMBER_STATIC, class.member, name, R.kind())
+        Core.argument_register(a, Convert.kind<A>())
+        Core.argument_register(b, Convert.kind<B>())
+        Core.argument_register(c, Convert.kind<C>())
+        Core.argument_register(d, Convert.kind<D>())
+        Core.argument_register(e, Convert.kind<E>())
+        Core.argument_register(f, Convert.kind<F>())
+        Core.argument_register(g, Convert.kind<G>())
+        Core.argument_register(h, Convert.kind<H>())
+        Core.argument_register(i, Convert.kind<I>())
+        Core.argument_register(j, Convert.kind<J>())
+        Core.method_register(MEMBER_STATIC, class.member, name, Convert.kind<R>())
         return
     }
     let event = read_event(class.handle)
