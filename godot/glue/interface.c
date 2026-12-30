@@ -955,7 +955,7 @@ GDExtensionScriptInstanceDataPtr gb_object_get_script_instance(GDExtensionConstO
 	return gb_p_object_get_script_instance(p_object, p_language);
 }
 
-void gb_object_set_script_instance(GDExtensionObjectPtr p_object, GDExtensionScriptInstanceDataPtr p_script_instance) {
+void gb_object_set_script_instance(GDExtensionObjectPtr p_object, GDExtensionScriptInstancePtr p_script_instance) {
 	gb_p_object_set_script_instance(p_object, p_script_instance);
 }
 

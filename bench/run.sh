@@ -3,7 +3,7 @@ set -euo pipefail
 
 export PATH="$HOME/.blood/bin:$PATH"
 bench="$(cd "$(dirname "$0")" && pwd)"
-godot="${GODOT:-$HOME/.local/opt/godot/Godot_v4.7.2-stable_linux.x86_64}"
+godot="${GODOT:-$HOME/.local/opt/godot/Godot_v4.8-stable_linux.x86_64}"
 raw="$bench/build/raw.txt"
 
 mkdir -p "$bench/build"

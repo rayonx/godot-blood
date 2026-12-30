@@ -1,0 +1,42 @@
+namespace godot
+
+pub linear struct AnimationNodeObserverTransition { priv parent: godot.AnimationNodeObserver }
+
+impl godot.EngineObject for AnimationNodeObserverTransition {
+    fn class_slot() -> u32 { 28 }
+    fn class_name() -> str { "AnimationNodeObserverTransition" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AnimationNodeObserverTransition { godot.AnimationNodeObserverTransition { parent: godot.AnimationNodeObserver { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for AnimationNodeObserverTransition {
+    fn object_address(this: AnimationNodeObserverTransition) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsResource for AnimationNodeObserverTransition {}
+
+pub fn AnimationNodeObserverTransition.as_animation_node_observer(this: godot.AnimationNodeObserverTransition) -> view godot.AnimationNodeObserver { this.parent }
+
+pub fn AnimationNodeObserverTransition.as_resource(this: godot.AnimationNodeObserverTransition) -> view godot.Resource { this.parent.parent }
+
+pub fn AnimationNodeObserverTransition.as_ref_counted(this: godot.AnimationNodeObserverTransition) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn AnimationNodeObserverTransition.as_object(this: godot.AnimationNodeObserverTransition) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn AnimationNodeObserverTransition.is_null(this: godot.AnimationNodeObserverTransition) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn AnimationNodeObserverTransition.cast<T: ?Discard + godot.EngineObject>(this: godot.AnimationNodeObserverTransition) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AnimationNodeObserverTransition.new() -> godot.AnimationNodeObserverTransition needs { godot.Engine } {
+    godot.AnimationNodeObserverTransition.from_address(godot.Classes.create_slot(28, "AnimationNodeObserverTransition"))
+}
+
+pub fn AnimationNodeObserverTransition.retain(this: godot.AnimationNodeObserverTransition) -> godot.AnimationNodeObserverTransition needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.AnimationNodeObserverTransition.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn AnimationNodeObserverTransition.release(move this: godot.AnimationNodeObserverTransition) needs { godot.Engine } {
+    let AnimationNodeObserverTransition { parent } = move this
+    parent.release()
+}

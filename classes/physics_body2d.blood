@@ -4,7 +4,7 @@ namespace godot
 pub struct PhysicsBody2D { priv pointer: u64 }
 
 impl godot.EngineObject for PhysicsBody2D {
-    fn class_slot() -> u32 { 582 }
+    fn class_slot() -> u32 { 594 }
     fn class_name() -> str { "PhysicsBody2D" }
     fn is_counted() -> bool { false }
     fn from_address(address: u64) -> PhysicsBody2D { godot.PhysicsBody2D { pointer: address } }
@@ -15,6 +15,7 @@ impl godot.Handle for PhysicsBody2D {
 }
 
 impl IsCollisionObject2D for PhysicsBody2D {}
+impl IsNode2D for PhysicsBody2D {}
 impl IsNode for PhysicsBody2D {}
 
 pub fn PhysicsBody2D.as_collision_object2d(this: godot.PhysicsBody2D) -> godot.CollisionObject2D { godot.CollisionObject2D.from_address(this.pointer) }
@@ -40,7 +41,7 @@ pub fn PhysicsBody2D.move_and_collide(this: godot.PhysicsBody2D, motion: godot.V
     let engine_args: [u64; 4] = [motion_words[0], if test_only { 1 } else { 0 }, safe_margin.to_bits(), if recovery_as_collision { 1 } else { 0 }]
     let engine_offsets: [u32; 4] = [0, 1, 2, 3]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(9073, "PhysicsBody2D", "move_and_collide", 3681923724, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Classes.call(9207, "PhysicsBody2D", "move_and_collide", 3681923724, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
     godot.KinematicCollision2D.from_address(engine_ret[0])
 }
 
@@ -51,16 +52,16 @@ pub fn PhysicsBody2D.test_move(this: godot.PhysicsBody2D, r#from: godot.Transfor
     let engine_args: [u64; 7] = [from_words[0], from_words[1], from_words[2], motion_words[0], collision_address, safe_margin.to_bits(), if recovery_as_collision { 1 } else { 0 }]
     let engine_offsets: [u32; 5] = [0, 3, 4, 5, 6]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(9074, "PhysicsBody2D", "test_move", 3324464701, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    godot.Classes.call(9208, "PhysicsBody2D", "test_move", 3324464701, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     engine_ret[0] & 255 != 0
 }
 
 pub fn PhysicsBody2D.get_gravity(this: godot.PhysicsBody2D) -> godot.Vector2 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(9075, this.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(9209, this.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(9075, "PhysicsBody2D", "get_gravity", 3341600327, this.pointer, engine_args, engine_offsets, 5, mut engine_ret)
+        godot.Classes.call(9209, "PhysicsBody2D", "get_gravity", 3341600327, this.pointer, engine_args, engine_offsets, 5, mut engine_ret)
     }
     godot.Vector2.from_raw_words(engine_ret)
 }
@@ -69,26 +70,26 @@ pub fn PhysicsBody2D.get_collision_exceptions(this: godot.PhysicsBody2D) -> godo
     let engine_args: [u64; 1] = [0]
     let engine_offsets: [u32; 0] = []
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(9076, "PhysicsBody2D", "get_collision_exceptions", 2915620761, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
+    godot.Classes.call(9210, "PhysicsBody2D", "get_collision_exceptions", 2915620761, this.pointer, engine_args, engine_offsets, 28, mut engine_ret)
     godot.Array.from_raw_words(engine_ret)
 }
 
 pub fn PhysicsBody2D.add_collision_exception_with<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.PhysicsBody2D, body: A) needs { godot.Engine } {
     let engine_a0: u64 = body.object_address()
-    if godot.Classes.call_1_void(9077, this.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(9211, this.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(9077, "PhysicsBody2D", "add_collision_exception_with", 1078189570, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(9211, "PhysicsBody2D", "add_collision_exception_with", 1078189570, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn PhysicsBody2D.remove_collision_exception_with<A: ?Discard + godot.Handle + godot.IsNode>(this: godot.PhysicsBody2D, body: A) needs { godot.Engine } {
     let engine_a0: u64 = body.object_address()
-    if godot.Classes.call_1_void(9078, this.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(9212, this.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(9078, "PhysicsBody2D", "remove_collision_exception_with", 1078189570, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(9212, "PhysicsBody2D", "remove_collision_exception_with", 1078189570, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }

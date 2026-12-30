@@ -4,7 +4,7 @@ pub fn Dictionary.new() -> Dictionary needs { Engine } {
     let args: [u64; 1] = [0]
     let offsets: [u32; 0] = []
     let ret: [u64; 1] = [0]
-    let function = Builtin.constructor(1462, TYPE_DICTIONARY, 0)
+    let function = Builtin.constructor(1465, TYPE_DICTIONARY, 0)
     Builtin.constructor_call(function, mut ret, args, offsets)
     dictionary_from_words(ret)
 }
@@ -14,7 +14,7 @@ pub fn Dictionary.from_dictionary(from: Dictionary) -> Dictionary needs { Engine
     let args: [u64; 1] = [from_packed[0]]
     let offsets: [u32; 1] = [0]
     let ret: [u64; 1] = [0]
-    let function = Builtin.constructor(1463, TYPE_DICTIONARY, 1)
+    let function = Builtin.constructor(1466, TYPE_DICTIONARY, 1)
     Builtin.constructor_call(function, mut ret, args, offsets)
     dictionary_from_words(ret)
 }
@@ -32,7 +32,7 @@ pub fn Dictionary.new_typed<C: ?Discard + Text, D: ?Discard + Argument, F: ?Disc
     let args: [u64; 11] = [base_packed[0], key_type.to_u64(), key_class_name_held.words[0], key_script_held.words[0], key_script_held.words[1], key_script_held.words[2], value_type.to_u64(), value_class_name_held.words[0], value_script_held.words[0], value_script_held.words[1], value_script_held.words[2]]
     let offsets: [u32; 7] = [0, 1, 2, 3, 6, 7, 8]
     let ret: [u64; 1] = [0]
-    let function = Builtin.constructor(1464, TYPE_DICTIONARY, 2)
+    let function = Builtin.constructor(1467, TYPE_DICTIONARY, 2)
     Builtin.constructor_call(function, mut ret, args, offsets)
     dictionary_from_words(ret)
 }
@@ -42,7 +42,7 @@ pub fn Dictionary.get_key<A: ?Discard + Argument>(value: Dictionary, key: A) -> 
     defer drop_held(move key_held)
     let base: [u64; 1] = dictionary_words(value)
     let ret: [u64; 3] = [0, 0, 0]
-    let function = Builtin.key_getter(1465, TYPE_DICTIONARY)
+    let function = Builtin.key_getter(1468, TYPE_DICTIONARY)
     Builtin.get_key(function, base, key_held.words, mut ret)
     variant_from_words(ret)
 }
@@ -53,7 +53,7 @@ pub fn Dictionary.set_key<A: ?Discard + Argument, B: ?Discard + Argument>(mut va
     let to_held = hold_variant(to)
     defer drop_held(move to_held)
     let args: [u64; 3] = [to_held.words[0], to_held.words[1], to_held.words[2]]
-    let function = Builtin.key_setter(1466, TYPE_DICTIONARY)
+    let function = Builtin.key_setter(1469, TYPE_DICTIONARY)
     Builtin.set_key(function, mut value.words, key_held.words, args)
 }
 
@@ -62,7 +62,7 @@ pub fn Dictionary.size(value: Dictionary) -> i64 needs { Engine } {
     let args: [u64; 1] = [0]
     let offsets: [u32; 0] = []
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1467, TYPE_DICTIONARY, "size", 3173160232)
+    let function = Builtin.method(1470, TYPE_DICTIONARY, "size", 3173160232)
     Builtin.method_call(function, base, mut ret, args, offsets)
     ret[0].to_i64()
 }
@@ -72,7 +72,7 @@ pub fn Dictionary.is_empty(value: Dictionary) -> bool needs { Engine } {
     let args: [u64; 1] = [0]
     let offsets: [u32; 0] = []
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1468, TYPE_DICTIONARY, "is_empty", 3918633141)
+    let function = Builtin.method(1471, TYPE_DICTIONARY, "is_empty", 3918633141)
     Builtin.method_call(function, base, mut ret, args, offsets)
     ret[0] != 0
 }
@@ -81,7 +81,7 @@ pub fn Dictionary.clear(mut value: Dictionary) needs { Engine } {
     let args: [u64; 1] = [0]
     let offsets: [u32; 0] = []
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1469, TYPE_DICTIONARY, "clear", 3218959716)
+    let function = Builtin.method(1472, TYPE_DICTIONARY, "clear", 3218959716)
     Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
 }
 
@@ -90,7 +90,7 @@ pub fn Dictionary.assign(mut value: Dictionary, dictionary: Dictionary) needs { 
     let args: [u64; 1] = [dictionary_packed[0]]
     let offsets: [u32; 1] = [0]
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1470, TYPE_DICTIONARY, "assign", 3642266950)
+    let function = Builtin.method(1473, TYPE_DICTIONARY, "assign", 3642266950)
     Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
 }
 
@@ -98,7 +98,7 @@ pub fn Dictionary.sort(mut value: Dictionary) needs { Engine } {
     let args: [u64; 1] = [0]
     let offsets: [u32; 0] = []
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1471, TYPE_DICTIONARY, "sort", 3218959716)
+    let function = Builtin.method(1474, TYPE_DICTIONARY, "sort", 3218959716)
     Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
 }
 
@@ -107,7 +107,7 @@ pub fn Dictionary.merge(mut value: Dictionary, dictionary: Dictionary, overwrite
     let args: [u64; 2] = [dictionary_packed[0], if overwrite { 1 } else { 0 }]
     let offsets: [u32; 2] = [0, 1]
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1472, TYPE_DICTIONARY, "merge", 2079548978)
+    let function = Builtin.method(1475, TYPE_DICTIONARY, "merge", 2079548978)
     Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
 }
 
@@ -118,7 +118,7 @@ pub fn Dictionary.merged(value: Dictionary, dictionary: Dictionary, overwrite: b
     let offsets: [u32; 2] = [0, 1]
     let ret: [u64; 1] = [0]
     Builtin.default_value(TYPE_DICTIONARY, mut ret)
-    let function = Builtin.method(1473, TYPE_DICTIONARY, "merged", 2271165639)
+    let function = Builtin.method(1476, TYPE_DICTIONARY, "merged", 2271165639)
     Builtin.method_call(function, base, mut ret, args, offsets)
     dictionary_from_words(ret)
 }
@@ -130,7 +130,7 @@ pub fn Dictionary.has<A: ?Discard + Argument>(value: Dictionary, key: A) -> bool
     let args: [u64; 3] = [key_held.words[0], key_held.words[1], key_held.words[2]]
     let offsets: [u32; 1] = [0]
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1474, TYPE_DICTIONARY, "has", 3680194679)
+    let function = Builtin.method(1477, TYPE_DICTIONARY, "has", 3680194679)
     Builtin.method_call(function, base, mut ret, args, offsets)
     ret[0] != 0
 }
@@ -141,7 +141,7 @@ pub fn Dictionary.has_all(value: Dictionary, keys: Array) -> bool needs { Engine
     let args: [u64; 1] = [keys_packed[0]]
     let offsets: [u32; 1] = [0]
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1475, TYPE_DICTIONARY, "has_all", 2988181878)
+    let function = Builtin.method(1478, TYPE_DICTIONARY, "has_all", 2988181878)
     Builtin.method_call(function, base, mut ret, args, offsets)
     ret[0] != 0
 }
@@ -153,7 +153,7 @@ pub fn Dictionary.find_key<A: ?Discard + Argument>(target: Dictionary, value: A)
     let args: [u64; 3] = [value_held.words[0], value_held.words[1], value_held.words[2]]
     let offsets: [u32; 1] = [0]
     let ret: [u64; 3] = [0, 0, 0]
-    let function = Builtin.method(1476, TYPE_DICTIONARY, "find_key", 1988825835)
+    let function = Builtin.method(1479, TYPE_DICTIONARY, "find_key", 1988825835)
     Builtin.method_call(function, base, mut ret, args, offsets)
     variant_from_words(ret)
 }
@@ -164,7 +164,7 @@ pub fn Dictionary.erase<A: ?Discard + Argument>(mut value: Dictionary, key: A) -
     let args: [u64; 3] = [key_held.words[0], key_held.words[1], key_held.words[2]]
     let offsets: [u32; 1] = [0]
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1477, TYPE_DICTIONARY, "erase", 1776646889)
+    let function = Builtin.method(1480, TYPE_DICTIONARY, "erase", 1776646889)
     Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
     ret[0] != 0
 }
@@ -174,7 +174,7 @@ pub fn Dictionary.hash(value: Dictionary) -> i64 needs { Engine } {
     let args: [u64; 1] = [0]
     let offsets: [u32; 0] = []
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1478, TYPE_DICTIONARY, "hash", 3173160232)
+    let function = Builtin.method(1481, TYPE_DICTIONARY, "hash", 3173160232)
     Builtin.method_call(function, base, mut ret, args, offsets)
     ret[0].to_i64()
 }
@@ -185,7 +185,7 @@ pub fn Dictionary.keys(value: Dictionary) -> Array needs { Engine } {
     let offsets: [u32; 0] = []
     let ret: [u64; 1] = [0]
     Builtin.default_value(TYPE_ARRAY, mut ret)
-    let function = Builtin.method(1479, TYPE_DICTIONARY, "keys", 4144163970)
+    let function = Builtin.method(1482, TYPE_DICTIONARY, "keys", 4144163970)
     Builtin.method_call(function, base, mut ret, args, offsets)
     array_from_words(ret)
 }
@@ -196,7 +196,7 @@ pub fn Dictionary.values(value: Dictionary) -> Array needs { Engine } {
     let offsets: [u32; 0] = []
     let ret: [u64; 1] = [0]
     Builtin.default_value(TYPE_ARRAY, mut ret)
-    let function = Builtin.method(1480, TYPE_DICTIONARY, "values", 4144163970)
+    let function = Builtin.method(1483, TYPE_DICTIONARY, "values", 4144163970)
     Builtin.method_call(function, base, mut ret, args, offsets)
     array_from_words(ret)
 }
@@ -207,7 +207,7 @@ pub fn Dictionary.duplicate(value: Dictionary, deep: bool = false) -> Dictionary
     let offsets: [u32; 1] = [0]
     let ret: [u64; 1] = [0]
     Builtin.default_value(TYPE_DICTIONARY, mut ret)
-    let function = Builtin.method(1481, TYPE_DICTIONARY, "duplicate", 830099069)
+    let function = Builtin.method(1484, TYPE_DICTIONARY, "duplicate", 830099069)
     Builtin.method_call(function, base, mut ret, args, offsets)
     dictionary_from_words(ret)
 }
@@ -218,7 +218,7 @@ pub fn Dictionary.duplicate_deep(value: Dictionary, deep_subresources_mode: i64 
     let offsets: [u32; 1] = [0]
     let ret: [u64; 1] = [0]
     Builtin.default_value(TYPE_DICTIONARY, mut ret)
-    let function = Builtin.method(1482, TYPE_DICTIONARY, "duplicate_deep", 2160600714)
+    let function = Builtin.method(1485, TYPE_DICTIONARY, "duplicate_deep", 2160600714)
     Builtin.method_call(function, base, mut ret, args, offsets)
     dictionary_from_words(ret)
 }
@@ -232,7 +232,7 @@ pub fn Dictionary.get<A: ?Discard + Argument, B: ?Discard + Argument>(value: Dic
     let args: [u64; 6] = [key_held.words[0], key_held.words[1], key_held.words[2], default_held.words[0], default_held.words[1], default_held.words[2]]
     let offsets: [u32; 2] = [0, 3]
     let ret: [u64; 3] = [0, 0, 0]
-    let function = Builtin.method(1483, TYPE_DICTIONARY, "get", 2205440559)
+    let function = Builtin.method(1486, TYPE_DICTIONARY, "get", 2205440559)
     Builtin.method_call(function, base, mut ret, args, offsets)
     variant_from_words(ret)
 }
@@ -249,7 +249,7 @@ pub fn Dictionary.get_or_add<A: ?Discard + Argument, B: ?Discard + Argument>(mut
     let args: [u64; 6] = [key_held.words[0], key_held.words[1], key_held.words[2], default_held.words[0], default_held.words[1], default_held.words[2]]
     let offsets: [u32; 2] = [0, 3]
     let ret: [u64; 3] = [0, 0, 0]
-    let function = Builtin.method(1484, TYPE_DICTIONARY, "get_or_add", 1052551076)
+    let function = Builtin.method(1487, TYPE_DICTIONARY, "get_or_add", 1052551076)
     Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
     variant_from_words(ret)
 }
@@ -266,7 +266,7 @@ pub fn Dictionary.set<A: ?Discard + Argument, B: ?Discard + Argument>(mut target
     let args: [u64; 6] = [key_held.words[0], key_held.words[1], key_held.words[2], value_held.words[0], value_held.words[1], value_held.words[2]]
     let offsets: [u32; 2] = [0, 3]
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1485, TYPE_DICTIONARY, "set", 2175348267)
+    let function = Builtin.method(1488, TYPE_DICTIONARY, "set", 2175348267)
     Builtin.method_call_mut(function, mut target.words, mut ret, args, offsets)
     ret[0] != 0
 }
@@ -276,7 +276,7 @@ pub fn Dictionary.is_typed(value: Dictionary) -> bool needs { Engine } {
     let args: [u64; 1] = [0]
     let offsets: [u32; 0] = []
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1486, TYPE_DICTIONARY, "is_typed", 3918633141)
+    let function = Builtin.method(1489, TYPE_DICTIONARY, "is_typed", 3918633141)
     Builtin.method_call(function, base, mut ret, args, offsets)
     ret[0] != 0
 }
@@ -286,7 +286,7 @@ pub fn Dictionary.is_typed_key(value: Dictionary) -> bool needs { Engine } {
     let args: [u64; 1] = [0]
     let offsets: [u32; 0] = []
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1487, TYPE_DICTIONARY, "is_typed_key", 3918633141)
+    let function = Builtin.method(1490, TYPE_DICTIONARY, "is_typed_key", 3918633141)
     Builtin.method_call(function, base, mut ret, args, offsets)
     ret[0] != 0
 }
@@ -296,7 +296,7 @@ pub fn Dictionary.is_typed_value(value: Dictionary) -> bool needs { Engine } {
     let args: [u64; 1] = [0]
     let offsets: [u32; 0] = []
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1488, TYPE_DICTIONARY, "is_typed_value", 3918633141)
+    let function = Builtin.method(1491, TYPE_DICTIONARY, "is_typed_value", 3918633141)
     Builtin.method_call(function, base, mut ret, args, offsets)
     ret[0] != 0
 }
@@ -307,7 +307,7 @@ pub fn Dictionary.is_same_typed(value: Dictionary, dictionary: Dictionary) -> bo
     let args: [u64; 1] = [dictionary_packed[0]]
     let offsets: [u32; 1] = [0]
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1489, TYPE_DICTIONARY, "is_same_typed", 3471775634)
+    let function = Builtin.method(1492, TYPE_DICTIONARY, "is_same_typed", 3471775634)
     Builtin.method_call(function, base, mut ret, args, offsets)
     ret[0] != 0
 }
@@ -318,7 +318,7 @@ pub fn Dictionary.is_same_typed_key(value: Dictionary, dictionary: Dictionary) -
     let args: [u64; 1] = [dictionary_packed[0]]
     let offsets: [u32; 1] = [0]
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1490, TYPE_DICTIONARY, "is_same_typed_key", 3471775634)
+    let function = Builtin.method(1493, TYPE_DICTIONARY, "is_same_typed_key", 3471775634)
     Builtin.method_call(function, base, mut ret, args, offsets)
     ret[0] != 0
 }
@@ -329,7 +329,7 @@ pub fn Dictionary.is_same_typed_value(value: Dictionary, dictionary: Dictionary)
     let args: [u64; 1] = [dictionary_packed[0]]
     let offsets: [u32; 1] = [0]
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1491, TYPE_DICTIONARY, "is_same_typed_value", 3471775634)
+    let function = Builtin.method(1494, TYPE_DICTIONARY, "is_same_typed_value", 3471775634)
     Builtin.method_call(function, base, mut ret, args, offsets)
     ret[0] != 0
 }
@@ -339,7 +339,7 @@ pub fn Dictionary.get_typed_key_builtin(value: Dictionary) -> i64 needs { Engine
     let args: [u64; 1] = [0]
     let offsets: [u32; 0] = []
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1492, TYPE_DICTIONARY, "get_typed_key_builtin", 3173160232)
+    let function = Builtin.method(1495, TYPE_DICTIONARY, "get_typed_key_builtin", 3173160232)
     Builtin.method_call(function, base, mut ret, args, offsets)
     ret[0].to_i64()
 }
@@ -349,7 +349,7 @@ pub fn Dictionary.get_typed_value_builtin(value: Dictionary) -> i64 needs { Engi
     let args: [u64; 1] = [0]
     let offsets: [u32; 0] = []
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1493, TYPE_DICTIONARY, "get_typed_value_builtin", 3173160232)
+    let function = Builtin.method(1496, TYPE_DICTIONARY, "get_typed_value_builtin", 3173160232)
     Builtin.method_call(function, base, mut ret, args, offsets)
     ret[0].to_i64()
 }
@@ -359,7 +359,7 @@ pub fn Dictionary.get_typed_key_class_name(value: Dictionary) -> StringName need
     let args: [u64; 1] = [0]
     let offsets: [u32; 0] = []
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1494, TYPE_DICTIONARY, "get_typed_key_class_name", 1825232092)
+    let function = Builtin.method(1497, TYPE_DICTIONARY, "get_typed_key_class_name", 1825232092)
     Builtin.method_call(function, base, mut ret, args, offsets)
     stringname_from_words(ret)
 }
@@ -369,7 +369,7 @@ pub fn Dictionary.get_typed_value_class_name(value: Dictionary) -> StringName ne
     let args: [u64; 1] = [0]
     let offsets: [u32; 0] = []
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1495, TYPE_DICTIONARY, "get_typed_value_class_name", 1825232092)
+    let function = Builtin.method(1498, TYPE_DICTIONARY, "get_typed_value_class_name", 1825232092)
     Builtin.method_call(function, base, mut ret, args, offsets)
     stringname_from_words(ret)
 }
@@ -379,7 +379,7 @@ pub fn Dictionary.get_typed_key_script(value: Dictionary) -> Variant needs { Eng
     let args: [u64; 1] = [0]
     let offsets: [u32; 0] = []
     let ret: [u64; 3] = [0, 0, 0]
-    let function = Builtin.method(1496, TYPE_DICTIONARY, "get_typed_key_script", 1460142086)
+    let function = Builtin.method(1499, TYPE_DICTIONARY, "get_typed_key_script", 1460142086)
     Builtin.method_call(function, base, mut ret, args, offsets)
     variant_from_words(ret)
 }
@@ -389,7 +389,7 @@ pub fn Dictionary.get_typed_value_script(value: Dictionary) -> Variant needs { E
     let args: [u64; 1] = [0]
     let offsets: [u32; 0] = []
     let ret: [u64; 3] = [0, 0, 0]
-    let function = Builtin.method(1497, TYPE_DICTIONARY, "get_typed_value_script", 1460142086)
+    let function = Builtin.method(1500, TYPE_DICTIONARY, "get_typed_value_script", 1460142086)
     Builtin.method_call(function, base, mut ret, args, offsets)
     variant_from_words(ret)
 }
@@ -398,7 +398,7 @@ pub fn Dictionary.make_read_only(mut value: Dictionary) needs { Engine } {
     let args: [u64; 1] = [0]
     let offsets: [u32; 0] = []
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1498, TYPE_DICTIONARY, "make_read_only", 3218959716)
+    let function = Builtin.method(1501, TYPE_DICTIONARY, "make_read_only", 3218959716)
     Builtin.method_call_mut(function, mut value.words, mut ret, args, offsets)
 }
 
@@ -407,7 +407,7 @@ pub fn Dictionary.is_read_only(value: Dictionary) -> bool needs { Engine } {
     let args: [u64; 1] = [0]
     let offsets: [u32; 0] = []
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1499, TYPE_DICTIONARY, "is_read_only", 3918633141)
+    let function = Builtin.method(1502, TYPE_DICTIONARY, "is_read_only", 3918633141)
     Builtin.method_call(function, base, mut ret, args, offsets)
     ret[0] != 0
 }
@@ -418,7 +418,7 @@ pub fn Dictionary.recursive_equal(value: Dictionary, dictionary: Dictionary, rec
     let args: [u64; 2] = [dictionary_packed[0], recursion_count.to_u64()]
     let offsets: [u32; 2] = [0, 1]
     let ret: [u64; 1] = [0]
-    let function = Builtin.method(1500, TYPE_DICTIONARY, "recursive_equal", 1404404751)
+    let function = Builtin.method(1503, TYPE_DICTIONARY, "recursive_equal", 1404404751)
     Builtin.method_call(function, base, mut ret, args, offsets)
     ret[0] != 0
 }
@@ -434,7 +434,7 @@ pub fn Dictionary.not_equal_variant<A: ?Discard + Argument>(value: Dictionary, r
 pub fn Dictionary.not(value: Dictionary) -> bool needs { Engine } {
     let base: [u64; 1] = dictionary_words(value)
     let ret: [u64; 1] = [0]
-    let function = Builtin.operator(1501, 23, TYPE_DICTIONARY, TYPE_NIL)
+    let function = Builtin.operator(1504, 23, TYPE_DICTIONARY, TYPE_NIL)
     Builtin.operator_call(function, base, [0], mut ret)
     ret[0] != 0
 }
@@ -444,7 +444,7 @@ pub fn Dictionary.equal(value: Dictionary, right: Dictionary) -> bool needs { En
     let base: [u64; 1] = dictionary_words(value)
     let args: [u64; 1] = [right_packed[0]]
     let ret: [u64; 1] = [0]
-    let function = Builtin.operator(1502, 0, TYPE_DICTIONARY, TYPE_DICTIONARY)
+    let function = Builtin.operator(1505, 0, TYPE_DICTIONARY, TYPE_DICTIONARY)
     Builtin.operator_call(function, base, args, mut ret)
     ret[0] != 0
 }
@@ -454,7 +454,7 @@ pub fn Dictionary.not_equal(value: Dictionary, right: Dictionary) -> bool needs 
     let base: [u64; 1] = dictionary_words(value)
     let args: [u64; 1] = [right_packed[0]]
     let ret: [u64; 1] = [0]
-    let function = Builtin.operator(1503, 1, TYPE_DICTIONARY, TYPE_DICTIONARY)
+    let function = Builtin.operator(1506, 1, TYPE_DICTIONARY, TYPE_DICTIONARY)
     Builtin.operator_call(function, base, args, mut ret)
     ret[0] != 0
 }
@@ -464,7 +464,7 @@ pub fn Dictionary.in_dictionary(value: Dictionary, right: Dictionary) -> bool ne
     let base: [u64; 1] = dictionary_words(value)
     let args: [u64; 1] = [right_packed[0]]
     let ret: [u64; 1] = [0]
-    let function = Builtin.operator(1504, 24, TYPE_DICTIONARY, TYPE_DICTIONARY)
+    let function = Builtin.operator(1507, 24, TYPE_DICTIONARY, TYPE_DICTIONARY)
     Builtin.operator_call(function, base, args, mut ret)
     ret[0] != 0
 }
@@ -474,7 +474,7 @@ pub fn Dictionary.in_array(value: Dictionary, right: Array) -> bool needs { Engi
     let base: [u64; 1] = dictionary_words(value)
     let args: [u64; 1] = [right_packed[0]]
     let ret: [u64; 1] = [0]
-    let function = Builtin.operator(1505, 24, TYPE_DICTIONARY, TYPE_ARRAY)
+    let function = Builtin.operator(1508, 24, TYPE_DICTIONARY, TYPE_ARRAY)
     Builtin.operator_call(function, base, args, mut ret)
     ret[0] != 0
 }

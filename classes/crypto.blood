@@ -3,7 +3,7 @@ namespace godot
 pub linear struct Crypto { priv parent: godot.RefCounted }
 
 impl godot.EngineObject for Crypto {
-    fn class_slot() -> u32 { 190 }
+    fn class_slot() -> u32 { 195 }
     fn class_name() -> str { "Crypto" }
     fn is_counted() -> bool { true }
     fn from_address(address: u64) -> Crypto { godot.Crypto { parent: godot.RefCounted { pointer: address } } }
@@ -22,7 +22,7 @@ pub fn Crypto.is_null(this: godot.Crypto) -> bool { this.parent.pointer == 0 }
 pub fn Crypto.cast<T: ?Discard + godot.EngineObject>(this: godot.Crypto) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn Crypto.new() -> godot.Crypto needs { godot.Engine } {
-    godot.Crypto.from_address(godot.Classes.create_slot(190, "Crypto"))
+    godot.Crypto.from_address(godot.Classes.create_slot(195, "Crypto"))
 }
 
 pub fn Crypto.retain(this: godot.Crypto) -> godot.Crypto needs { godot.Engine } {
@@ -38,10 +38,10 @@ pub fn Crypto.release(move this: godot.Crypto) needs { godot.Engine } {
 pub fn Crypto.generate_random_bytes(this: godot.Crypto, size: i64) -> godot.PackedByteArray needs { godot.Engine } {
     let engine_a0: u64 = size.to_u64()
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_1_ret(2965, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(2994, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(2965, "Crypto", "generate_random_bytes", 47165747, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+        godot.Classes.call(2994, "Crypto", "generate_random_bytes", 47165747, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
     }
     godot.PackedByteArray.from_raw_words(engine_ret)
 }
@@ -49,10 +49,10 @@ pub fn Crypto.generate_random_bytes(this: godot.Crypto, size: i64) -> godot.Pack
 pub fn Crypto.generate_rsa(this: godot.Crypto, size: i64) -> godot.CryptoKey needs { godot.Engine } {
     let engine_a0: u64 = size.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(2966, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(2995, this.parent.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(2966, "Crypto", "generate_rsa", 1237515462, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+        godot.Classes.call(2995, "Crypto", "generate_rsa", 1237515462, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
     }
     godot.CryptoKey.from_address(engine_ret[0])
 }
@@ -67,7 +67,7 @@ pub fn Crypto.generate_self_signed_certificate<A: ?Discard + godot.Handle + godo
     let engine_args: [u64; 4] = [key.object_address(), issuer_name_held.word(0), not_before_held.word(0), not_after_held.word(0)]
     let engine_offsets: [u32; 4] = [0, 1, 2, 3]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2967, "Crypto", "generate_self_signed_certificate", 492266173, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    godot.Classes.call(2996, "Crypto", "generate_self_signed_certificate", 492266173, this.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
     godot.X509Certificate.from_address(engine_ret[0])
 }
 
@@ -76,7 +76,7 @@ pub fn Crypto.sign<C: ?Discard + godot.Handle + godot.IsCryptoKey>(this: godot.C
     let engine_args: [u64; 4] = [hash_type.value.to_u64(), hash_words[0], hash_words[1], key.object_address()]
     let engine_offsets: [u32; 3] = [0, 1, 3]
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(2968, "Crypto", "sign", 1673662703, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    godot.Classes.call(2997, "Crypto", "sign", 1673662703, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
     godot.PackedByteArray.from_raw_words(engine_ret)
 }
 
@@ -86,7 +86,7 @@ pub fn Crypto.verify<D: ?Discard + godot.Handle + godot.IsCryptoKey>(this: godot
     let engine_args: [u64; 6] = [hash_type.value.to_u64(), hash_words[0], hash_words[1], signature_words[0], signature_words[1], key.object_address()]
     let engine_offsets: [u32; 4] = [0, 1, 3, 5]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2969, "Crypto", "verify", 2805902225, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    godot.Classes.call(2998, "Crypto", "verify", 2805902225, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     engine_ret[0] & 255 != 0
 }
 
@@ -95,7 +95,7 @@ pub fn Crypto.encrypt<A: ?Discard + godot.Handle + godot.IsCryptoKey>(this: godo
     let engine_args: [u64; 3] = [key.object_address(), plaintext_words[0], plaintext_words[1]]
     let engine_offsets: [u32; 2] = [0, 1]
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(2970, "Crypto", "encrypt", 2361793670, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    godot.Classes.call(2999, "Crypto", "encrypt", 2361793670, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
     godot.PackedByteArray.from_raw_words(engine_ret)
 }
 
@@ -104,7 +104,7 @@ pub fn Crypto.decrypt<A: ?Discard + godot.Handle + godot.IsCryptoKey>(this: godo
     let engine_args: [u64; 3] = [key.object_address(), ciphertext_words[0], ciphertext_words[1]]
     let engine_offsets: [u32; 2] = [0, 1]
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(2971, "Crypto", "decrypt", 2361793670, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    godot.Classes.call(3000, "Crypto", "decrypt", 2361793670, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
     godot.PackedByteArray.from_raw_words(engine_ret)
 }
 
@@ -114,7 +114,7 @@ pub fn Crypto.hmac_digest(this: godot.Crypto, hash_type: godot.HashingContext.Ha
     let engine_args: [u64; 5] = [hash_type.value.to_u64(), key_words[0], key_words[1], msg_words[0], msg_words[1]]
     let engine_offsets: [u32; 3] = [0, 1, 3]
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(2972, "Crypto", "hmac_digest", 2368951203, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+    godot.Classes.call(3001, "Crypto", "hmac_digest", 2368951203, this.parent.pointer, engine_args, engine_offsets, 29, mut engine_ret)
     godot.PackedByteArray.from_raw_words(engine_ret)
 }
 
@@ -124,6 +124,6 @@ pub fn Crypto.constant_time_compare(this: godot.Crypto, trusted: godot.PackedByt
     let engine_args: [u64; 4] = [trusted_words[0], trusted_words[1], received_words[0], received_words[1]]
     let engine_offsets: [u32; 2] = [0, 2]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(2973, "Crypto", "constant_time_compare", 1024142237, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    godot.Classes.call(3002, "Crypto", "constant_time_compare", 1024142237, this.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     engine_ret[0] & 255 != 0
 }

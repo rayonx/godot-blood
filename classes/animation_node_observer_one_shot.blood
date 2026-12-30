@@ -1,0 +1,42 @@
+namespace godot
+
+pub linear struct AnimationNodeObserverOneShot { priv parent: godot.AnimationNodeObserver }
+
+impl godot.EngineObject for AnimationNodeObserverOneShot {
+    fn class_slot() -> u32 { 27 }
+    fn class_name() -> str { "AnimationNodeObserverOneShot" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AnimationNodeObserverOneShot { godot.AnimationNodeObserverOneShot { parent: godot.AnimationNodeObserver { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for AnimationNodeObserverOneShot {
+    fn object_address(this: AnimationNodeObserverOneShot) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsResource for AnimationNodeObserverOneShot {}
+
+pub fn AnimationNodeObserverOneShot.as_animation_node_observer(this: godot.AnimationNodeObserverOneShot) -> view godot.AnimationNodeObserver { this.parent }
+
+pub fn AnimationNodeObserverOneShot.as_resource(this: godot.AnimationNodeObserverOneShot) -> view godot.Resource { this.parent.parent }
+
+pub fn AnimationNodeObserverOneShot.as_ref_counted(this: godot.AnimationNodeObserverOneShot) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn AnimationNodeObserverOneShot.as_object(this: godot.AnimationNodeObserverOneShot) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn AnimationNodeObserverOneShot.is_null(this: godot.AnimationNodeObserverOneShot) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn AnimationNodeObserverOneShot.cast<T: ?Discard + godot.EngineObject>(this: godot.AnimationNodeObserverOneShot) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AnimationNodeObserverOneShot.new() -> godot.AnimationNodeObserverOneShot needs { godot.Engine } {
+    godot.AnimationNodeObserverOneShot.from_address(godot.Classes.create_slot(27, "AnimationNodeObserverOneShot"))
+}
+
+pub fn AnimationNodeObserverOneShot.retain(this: godot.AnimationNodeObserverOneShot) -> godot.AnimationNodeObserverOneShot needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.AnimationNodeObserverOneShot.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn AnimationNodeObserverOneShot.release(move this: godot.AnimationNodeObserverOneShot) needs { godot.Engine } {
+    let AnimationNodeObserverOneShot { parent } = move this
+    parent.release()
+}

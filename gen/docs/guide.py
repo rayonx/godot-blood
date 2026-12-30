@@ -103,11 +103,11 @@ pub fn init(get_proc_address: u64, handle: u64, initialization: u64) -> u8 needs
   <div class="stat-box"><div class="stat-val">{stats["methods"]:,}</div><div class="stat-label">Engine methods</div></div>
   <div class="stat-box"><div class="stat-val">{stats["virtuals"]:,}</div><div class="stat-label">Typed on_&lt;virtual&gt; helpers</div></div>
   <div class="stat-box"><div class="stat-val">{stats["utilities"]}</div><div class="stat-label">Utility functions</div></div>
-  <div class="stat-box"><div class="stat-val">29,256 / 29,256</div><div class="stat-label">Oracle conformance pass</div></div>
+  <div class="stat-box"><div class="stat-val">29,710 / 29,710</div><div class="stat-label">Oracle conformance pass</div></div>
 </div>
 
 {heading(2, "overview", "Overview")}
-<p><code>godot-blood</code> is a full GDExtension binding for <strong>Godot 4.7.2</strong> written in <strong>Blood 0.0.23</strong>.
+<p><code>godot-blood</code> is a full GDExtension binding for <strong>Godot 4.8</strong> written in <strong>Blood 0.0.23</strong>.
 It exposes every Godot utility function, builtin type, global enum, and engine class directly to Blood through two packages in the shared <code>godot</code> namespace: <code>godot</code> (hand-written runtime + builtins + globals) and <code>godot_classes</code> (generated engine classes).</p>
 <p>New to the binding or coming from Rust's <code>gdext</code>? Read the <a href="concepts.html">Concepts &amp; Design Guide</a> first, including the <a href="concepts.html#coming-from-gdext">Coming from gdext</a> reference table.</p>
 
@@ -148,16 +148,16 @@ It exposes every Godot utility function, builtin type, global enum, and engine c
 </table></div>
 
 {heading(2, "conformance", "Conformance & performance")}
-<p>Every generated entry is validated against Godot 4.7.2 itself:</p>
+<p>The conformance suite compares Blood calls with Godot 4.8 on the same host.</p>
 <ul>
-  <li><strong>29,256 / 29,256</strong> oracle conformance calls match Godot (6,955 builtin &amp; utility calls with zero leaks + 22,301 engine class calls covering 808 instantiated classes, 4,033 read properties, 3,857 set-and-read-back properties, and 11,782 compared methods).</li>
+  <li><strong>29,710 / 29,710</strong> oracle conformance calls match Godot (6,964 builtin &amp; utility calls with zero leaks + 22,746 engine class calls covering 836 instantiated classes, 4,139 read properties, 3,928 set-and-read-back properties, and 12,066 compared methods).</li>
   <li><strong>57 / 57</strong> live scene integration checks pass in <code>demo/run.sh</code> (lifecycle callbacks, properties, hints, defaults, signals, <code>_notification</code>, <code>_to_string</code>, <code>RefCounted</code> virtuals, Blood-extends-Blood inheritance, and deferred self-free during <code>lend</code>).</li>
-  <li><strong>Benchmarks</strong> (best of 3 runs, ms, lower is better): <code>nearest</code> 25.1 ms vs 1,804 ms GDScript (~72&times; faster); <code>nodes</code> 83.9 ms vs 533 ms GDScript (~6.4&times; faster); <code>bulk</code> 4.7 ms vs 298 ms GDScript (~64&times; faster).</li>
+  <li><strong>Godot 4.7.2 benchmarks</strong> (best of 3 runs, ms, lower is better): <code>nearest</code> 25.1 ms vs 1,804 ms GDScript (~72&times; faster); <code>nodes</code> 83.9 ms vs 533 ms GDScript (~6.4&times; faster); <code>bulk</code> 4.7 ms vs 298 ms GDScript (~64&times; faster).</li>
 </ul>
 
 {heading(2, "limits", "Versions & limits")}
 <ul>
-  <li><strong>Target engine:</strong> Godot 4.7.2 (<code>float_64</code> build configuration, Linux x86_64).</li>
+  <li><strong>Target engine:</strong> Godot 4.8 (<code>float_64</code> build configuration, Linux x86_64).</li>
   <li><strong>Compiler:</strong> Blood 0.0.23.</li>
   <li><strong>Known limits:</strong> Blood objects are bound to the thread that created them; <code>tool</code> / editor-mode script execution and <code>#[rpc]</code> declaration attributes are not built yet; after a Blood trap inside a callback, that object remains unusable and live Godot values in the trapped frame leak.</li>
 </ul>
@@ -167,7 +167,7 @@ It exposes every Godot utility function, builtin type, global enum, and engine c
         "title": "godot-blood — API Documentation",
         "heading": "godot-blood",
         "kind_prefix": "Crate",
-        "lead": "GDExtension bindings for Godot 4.7.2 in Blood 0.0.23.",
+        "lead": "GDExtension bindings for Godot 4.8 in Blood 0.0.23.",
         "toc": toc,
         "body": body,
         "search": [("M", "index", "overview")],
@@ -285,7 +285,7 @@ def build_concepts(type_links):
     <tr><td><code>on_stage_init</code></td><td><a href="init.html#fn-startup"><code>library.startup</code></a></td><td>Runs once at Scene level after all classes register</td></tr>
     <tr><td><code>#[derive(GodotClass)]</code> + <code>#[class(base=Node2D)]</code></td><td><a href="init.html#fn-class"><code>library.class("MyNode", "Node2D", ...)</code></a></td><td>No proc-macros; Blood class extending Blood class is supported via <a href="instance.html#fn-with-parent"><code>with_parent</code></a></td></tr>
     <tr><td><code>#[func]</code> / <code>#[opt(default=...)]</code></td><td><a href="register.html#fn-method"><code>class.method0..10</code></a> + <a href="register.html#fn-defaults"><code>class.defaults</code></a></td><td>Place <code>defaults([...])</code> immediately before the method</td></tr>
-    <tr><td><code>INode::ready</code>, <code>INode::process</code></td><td><a href="classes/Node.html#virtual-on_ready"><code>godot.Node.on_ready</code></a>, <a href="classes/Node.html#virtual-on_process"><code>godot.Node.on_process</code></a></td><td>1,380 generated typed helpers across 105 classes, hash-checked</td></tr>
+    <tr><td><code>INode::ready</code>, <code>INode::process</code></td><td><a href="classes/Node.html#virtual-on_ready"><code>godot.Node.on_ready</code></a>, <a href="classes/Node.html#virtual-on_process"><code>godot.Node.on_process</code></a></td><td>1,390 generated typed helpers across 105 classes, hash-checked</td></tr>
     <tr><td><code>#[var]</code> / <code>#[export]</code> / <code>#[export_group]</code></td><td><a href="register.html#fn-property"><code>class.property</code></a>, <a href="register.html#fn-property-hinted"><code>property_hinted</code></a>, <a href="register.html#fn-property-group"><code>property_group</code></a></td><td>Always closure-based (no backing field required)</td></tr>
     <tr><td><code>#[signal]</code> + <code>TypedSignal::emit</code></td><td><a href="register.html#fn-signal"><code>class.signal</code></a> + <a href="instance.html#fn-emit"><code>godot.emit</code></a></td><td>Emission is untyped by name + <code>[godot.Arg]</code> slice</td></tr>
     <tr><td><code>Gd&lt;Node&gt;</code> (manual)</td><td><code>godot.Node</code> (<code>Copy</code> handle)</td><td>May be null or dangling; no per-call liveness check</td></tr>
@@ -496,7 +496,7 @@ def build_register(type_links):
 )}
 
 {heading(2, "virtuals", "Virtual callbacks, notification & to_string")}
-{callout("note", "Prefer generated Class.on_<virtual> helpers", "<p>105 engine classes provide 1,380 generated, typed, hash-checked virtual helpers such as <a href=\"classes/Node.html#virtual-on_ready\"><code>godot.Node.on_ready</code></a>, <a href=\"classes/Node.html#virtual-on_process\"><code>godot.Node.on_process</code></a>, and <a href=\"classes/Node.html#virtual-on_input\"><code>godot.Node.on_input</code></a>. They automatically retain/release <code>RefCounted</code> and owning builtin arguments and verify Godot's virtual method hash.</p>")}
+{callout("note", "Prefer generated Class.on_<virtual> helpers", "<p>105 engine classes provide 1,390 generated, typed, hash-checked virtual helpers such as <a href=\"classes/Node.html#virtual-on_ready\"><code>godot.Node.on_ready</code></a>, <a href=\"classes/Node.html#virtual-on_process\"><code>godot.Node.on_process</code></a>, and <a href=\"classes/Node.html#virtual-on_input\"><code>godot.Node.on_input</code></a>. They automatically retain/release <code>RefCounted</code> and owning builtin arguments and verify Godot's virtual method hash.</p>")}
 {api_item(
     "fn-virtual",
     "pub fn Class.virtual0..10<T, A1..AN, R>(mut class: Class<T>, name: [u8], body: (mut T, A1..AN) -> R) needs { Engine }",
@@ -730,7 +730,7 @@ if godot.is_instance_id_valid(id) {
 {api_item(
     "trait-handle",
     "pub trait Handle {\n    fn object_address(value: Self) -> u64\n}",
-    "<p>Implemented by <code>Object</code>, <code>Null</code>, and all 1,035 generated engine class structs.</p>",
+    "<p>Implemented by <code>Object</code>, <code>Null</code>, and all 1,068 generated engine class structs.</p>",
     type_links=type_links,
 )}
 {api_item(
@@ -933,7 +933,7 @@ def build_internals(type_links):
 {api_item(
     "internal-virtual-call",
     "pub struct VirtualCall\npub fn Class.bind_virtual<T: std.Storable>(mut class: Class<T>, name: [u8], hash: u32, return_kind: u32, return_is_ref: u8, body: (mut T, VirtualCall) -> ()) needs { Engine }\npub fn VirtualCall.read<A>(call: VirtualCall, index: u64) -> A\npub fn VirtualCall.read_ref<T>(call: VirtualCall, index: u64) -> T\npub fn VirtualCall.read_object<T>(call: VirtualCall, index: u64) -> T\npub fn VirtualCall.write<R>(call: VirtualCall, move value: R)\npub fn VirtualCall.write_ref<T>(call: VirtualCall, value: T)\npub fn VirtualCall.write_object<T>(call: VirtualCall, value: T)\npub fn VirtualCall.drop<A>(move value: A)",
-    "<p>Low-level marshalling frame used by the 1,380 generated <code>Class.on_&lt;virtual&gt;</code> helpers. <code>read_ref</code> returns an owned linear <code>RefCounted</code> handle that must be released.</p>",
+    "<p>Low-level marshalling frame used by the 1,390 generated <code>Class.on_&lt;virtual&gt;</code> helpers. <code>read_ref</code> returns an owned linear <code>RefCounted</code> handle that must be released.</p>",
     type_links=type_links,
 )}
 

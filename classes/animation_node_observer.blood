@@ -1,0 +1,36 @@
+namespace godot
+
+pub linear struct AnimationNodeObserver { priv parent: godot.Resource }
+
+impl godot.EngineObject for AnimationNodeObserver {
+    fn class_slot() -> u32 { 25 }
+    fn class_name() -> str { "AnimationNodeObserver" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> AnimationNodeObserver { godot.AnimationNodeObserver { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
+}
+
+impl godot.Handle for AnimationNodeObserver {
+    fn object_address(this: AnimationNodeObserver) -> u64 { this.parent.parent.pointer }
+}
+
+impl IsResource for AnimationNodeObserver {}
+
+pub fn AnimationNodeObserver.as_resource(this: godot.AnimationNodeObserver) -> view godot.Resource { this.parent }
+
+pub fn AnimationNodeObserver.as_ref_counted(this: godot.AnimationNodeObserver) -> view godot.RefCounted { this.parent.parent }
+
+pub fn AnimationNodeObserver.as_object(this: godot.AnimationNodeObserver) -> godot.Object { godot.Object.from_pointer(this.parent.parent.pointer) }
+
+pub fn AnimationNodeObserver.is_null(this: godot.AnimationNodeObserver) -> bool { this.parent.parent.pointer == 0 }
+
+pub fn AnimationNodeObserver.cast<T: ?Discard + godot.EngineObject>(this: godot.AnimationNodeObserver) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn AnimationNodeObserver.retain(this: godot.AnimationNodeObserver) -> godot.AnimationNodeObserver needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.pointer)
+    godot.AnimationNodeObserver.from_address(this.parent.parent.pointer)
+}
+
+pub fn AnimationNodeObserver.release(move this: godot.AnimationNodeObserver) needs { godot.Engine } {
+    let AnimationNodeObserver { parent } = move this
+    parent.release()
+}

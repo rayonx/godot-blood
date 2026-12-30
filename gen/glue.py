@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HEADER = ROOT / "api" / "4.7.2" / "gdextension_interface.h"
+HEADER = ROOT / "api" / "4.8" / "gdextension_interface.h"
 PACKAGE = ROOT / "godot"
 EXPECTED_FUNCTIONS = 179
 

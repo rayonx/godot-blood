@@ -4,7 +4,7 @@ namespace godot
 pub struct XRCamera3D { priv pointer: u64 }
 
 impl godot.EngineObject for XRCamera3D {
-    fn class_slot() -> u32 { 1018 }
+    fn class_slot() -> u32 { 1051 }
     fn class_name() -> str { "XRCamera3D" }
     fn is_counted() -> bool { false }
     fn from_address(address: u64) -> XRCamera3D { godot.XRCamera3D { pointer: address } }
@@ -30,9 +30,31 @@ pub fn XRCamera3D.is_null(this: godot.XRCamera3D) -> bool { this.pointer == 0 }
 pub fn XRCamera3D.cast<T: ?Discard + godot.EngineObject>(this: godot.XRCamera3D) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn XRCamera3D.new() -> godot.XRCamera3D needs { godot.Engine } {
-    godot.XRCamera3D.from_address(godot.Classes.create_slot(1018, "XRCamera3D"))
+    godot.XRCamera3D.from_address(godot.Classes.create_slot(1051, "XRCamera3D"))
 }
 
 pub fn XRCamera3D.free(this: godot.XRCamera3D) needs { godot.Engine } {
     this.as_object().free()
+}
+
+pub fn XRCamera3D.set_tracker<A: ?Discard + godot.Text>(this: godot.XRCamera3D, tracker_name: A) needs { godot.Engine } {
+    let tracker_name_held = godot.Passed.text(21, tracker_name)
+    defer godot.Passed.drop(move tracker_name_held)
+    let engine_a0: u64 = tracker_name_held.word(0)
+    if godot.Classes.call_1_void(15600, this.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15600, "XRCamera3D", "set_tracker", 3304788590, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
+}
+
+pub fn XRCamera3D.get_tracker(this: godot.XRCamera3D) -> godot.StringName needs { godot.Engine } {
+    let engine_ret: [u64; 1] = [0]
+    if godot.Classes.call_0_ret(15601, this.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15601, "XRCamera3D", "get_tracker", 2002593661, this.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+    }
+    godot.StringName.from_raw_words(engine_ret)
 }

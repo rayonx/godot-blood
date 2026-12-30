@@ -4,9 +4,9 @@
 
 _**[API Docs]** | **[Concepts & Guide]** | **[Coming from gdext]** | **[Architecture]** | [Godot] | [Blood]_
 
-[![Godot 4.7.2](https://img.shields.io/badge/Godot-4.7.2-478cbf?style=flat-square&labelColor=1c1e22)](https://godotengine.org)
+[![Godot 4.8](https://img.shields.io/badge/Godot-4.8-478cbf?style=flat-square&labelColor=1c1e22)](https://godotengine.org)
 [![Blood 0.0.23](https://img.shields.io/badge/Blood-0.0.23-c83737?style=flat-square&labelColor=1c1e22)](https://github.com/anomalyco/blood)
-[![Conformance 29,256 / 29,256](https://img.shields.io/badge/Conformance-29%2C256%20%2F%2029%2C256-2ea043?style=flat-square&labelColor=1c1e22)](#development-status)
+[![Conformance 29,710 / 29,710](https://img.shields.io/badge/Conformance-29%2C710%20%2F%2029%2C710-2ea043?style=flat-square&labelColor=1c1e22)](#development-status)
 [![License MIT](https://img.shields.io/badge/License-MIT-444b54?style=flat-square&labelColor=1c1e22)](LICENSE)
 
 **godot-blood** is a full GDExtension binding integrating the [Blood] programming language with [Godot] 4.
@@ -20,7 +20,7 @@ The binding is an alternative to GDScript focused on **compile-time safety, expl
 - **Compile-time ownership:** `RefCounted` classes and owning builtins (`GString`, `Array`, `Dictionary`, `Variant`, packed arrays) are Blood `linear` structs. Forgetting `.release()` is a compile-time error, not a runtime leak.
 - **Explicit engine boundary:** Every function that crosses into Godot declares `needs { godot.Engine }`, keeping pure simulation code cleanly separated from engine calls.
 - **Plain-Blood registration:** Classes, methods, default arguments, hinted Inspector properties, signals, constants, enums, and typed hash-checked `on_<virtual>` callbacks are registered with ordinary Blood functions — no macros or build-time reflection hacks.
-- **Oracle-proven parity:** Every generated builtin, utility, operator, property, and engine class binding is verified directly against Godot 4.7.2 (`29,256 / 29,256` calls match Godot with zero leaks).
+- **Oracle-proven parity:** The conformance suite compares Blood calls against Godot 4.8 (`29,710 / 29,710` calls passed, including checks for excess leaks relative to GDScript).
 
 ## Motivating example
 
@@ -140,10 +140,10 @@ Three identical workloads implemented in GDScript, Rust (`gdext`), and Blood (`g
 
 ## Development status
 
-`godot-blood` is pre-1.0 and actively developed against **Godot 4.7.2** and **Blood 0.0.23**. The full Godot 4.7.2 GDExtension surface — 1,036 classes, 37 builtins, 114 utility functions, and 1,380 typed virtual callbacks — is generated and verified at three progressively stricter levels:
+`godot-blood` is pre-1.0 and actively developed against **Godot 4.8** and **Blood 0.0.23**. The Godot 4.8 GDExtension API — 1,069 classes, 37 builtins, 114 utility functions, and 1,390 typed virtual callbacks — is generated and verified at three progressively stricter levels:
 
-1. **Resolve (`17,420 / 17,420`):** The running Godot engine returns a valid function pointer for every name and hash the binding requests.
-2. **Call (`29,256 / 29,256`):** Blood invokes each generated function with sample arguments and matches Godot's own GDScript oracle with zero memory leaks.
+1. **Resolve (`17,794 / 17,794`):** The running Godot engine returns a valid function pointer for every name and hash the binding requests.
+2. **Call (`29,710 / 29,710`):** The suite checks sample calls against GDScript on the same host and compares leak reports.
 3. **Use (`57 / 57`):** Registered Blood classes pass live scene integration tests covering lifecycle virtuals, signals, hinted properties and groups, default arguments, `_notification`, `_to_string`, `RefCounted` virtual returns, Blood-extends-Blood inheritance, deferred self-destruction during `lend`, traps, and cross-thread guards.
 
 ### Platform support
@@ -160,23 +160,23 @@ Three identical workloads implemented in GDScript, Rust (`gdext`), and Blood (`g
 | Group | Total | Resolve | Call |
 |---|---:|---:|---:|
 | Utility functions | 114 | 114 | 103 |
-| Builtin methods | 999 | 999 | 996 |
+| Builtin methods | 1,000 | 1,000 | 997 |
 | Builtin constructors | 156 | 156 | 154 |
 | Builtin destructors | 17 | 17 | n/a |
-| Builtin operators | 749 | 749 | 724 |
+| Builtin operators | 751 | 751 | 726 |
 | Builtin members | 62 | n/a | 62 |
 | Builtin constants | 210 | n/a | 210 |
 | Index and key reads | 24 | n/a | 24 |
 | Builtin enum values | 24 | n/a | 24 |
 | Calls with every optional argument omitted | 126 | n/a | 126 |
-| Engine class methods (1,036 classes) | 16,822 | 15,385 | 11,782 |
-| Engine class properties | 4,162 | n/a | 4,033 |
-| Instantiable classes created | 912 | n/a | 808 |
-| Singletons read | 41 | n/a | 19 |
+| Engine class methods (1,069 classes) | 17,205 | 15,756 | 12,066 |
+| Engine class properties | 4,270 | n/a | 4,139 |
+| Instantiable classes created | 942 | n/a | 836 |
+| Singletons read | 42 | n/a | 19 |
 
-- Of the 16,822 engine class methods, 15,385 are resolvable; the remaining 1,437 are virtual callbacks (1,380 exposed as typed, hash-checked `godot.<Class>.on_<virtual>` helpers across 105 classes).
-- **Builtin & utility suite:** `6,955` calls recorded with no errors (`6,914` compared exact + `41` smoke-tested), zero memory leaks on repeated execution. Non-exact cases are documented in [`conformance/exclusions.tsv`](conformance/exclusions.tsv).
-- **Engine class suite:** `22,301` repeatable, `bwrap`-sandboxed calls match Godot (`19,977` value-compared + `2,324` error-free), including `3,857 / 4,083` settable properties set to a non-default sample value and read back changed, plus `39 / 41` singletons verified (the other 2 exist only inside the editor). Skipped cases are itemized in [`conformance/class_exclusions.tsv`](conformance/class_exclusions.tsv).
+- Of the 17,205 engine class methods, 15,756 are resolvable. The remaining 1,449 are virtual callbacks (1,390 exposed as typed, hash-checked `godot.<Class>.on_<virtual>` helpers across 105 classes).
+- **Builtin & utility suite:** `6,964` calls recorded with no errors (`6,923` compared exact + `41` smoke-tested), zero memory leaks on repeated execution. Non-exact cases are documented in [`conformance/exclusions.tsv`](conformance/exclusions.tsv).
+- **Engine class suite:** `22,746` calls checked against native Godot on the same host (`20,443` value-compared + `2,303` error-free), including `3,928 / 4,162` settable properties set to a non-default sample value and read back changed, plus `40 / 42` singletons verified (the other 2 exist only inside the editor). Skipped cases are itemized in [`conformance/class_exclusions.tsv`](conformance/class_exclusions.tsv).
 - **Out of scope:** GDScript language built-ins (`preload`, `range`, `len`, `assert`, etc. in `@GDScript`) are not exposed by GDExtension.
 
 </details>
@@ -184,7 +184,6 @@ Three identical workloads implemented in GDScript, Rust (`gdext`), and Blood (`g
 <details>
 <summary>Known limitations</summary>
 
-- **Godot 4.7.2 editor import bug:** Godot 4.7.2 aborts on first editor import when an extension registers classes (`godot#111645`, fixed upstream in PR #126531). The C glue works around this by unregistering classes just before the faulty step in editor mode; one edge case remains when an editor plugin holds a Blood object on editor exit.
 - **Freed manual handles:** Manually managed handles (`Node`, `Object`, etc.) do not check liveness on every call. Using a freed handle — including passing it to `godot.is_instance_valid` — can crash the game. Store `get_instance_id()` and check `godot.is_instance_id_valid(id)` or re-acquire with `Object.from_instance_id(id)`.
 - **Traps:** After a Blood trap inside a callback, that object becomes unusable and live Godot values in the trapped frame leak; other objects continue working.
 - **Threads:** A Blood instance may only be used on the thread that created it.
@@ -199,7 +198,7 @@ Three identical workloads implemented in GDScript, Rust (`gdext`), and Blood (`g
 
 Start with the **[API Docs]** and **[Concepts & Guide]** (or **[Coming from gdext]** if you already know Rust's `gdext`), then inspect the working scene in [`demo/`](demo/).
 
-**Requirements:** Blood 0.0.23, Clang 16+, Godot 4.7.2, Python 3.11+ (stdlib only), and Bubblewrap (`bwrap`) for the sandboxed conformance suite. Cargo is optional (only needed to run the Rust reference in `bench/`).
+**Requirements:** Blood 0.0.23, Clang 16+, Godot 4.8, Python 3.11+ (stdlib only), and Bubblewrap (`bwrap`) for the sandboxed conformance suite. Cargo is optional (only needed to run the Rust reference in `bench/`).
 
 ```sh
 GODOT=/path/to/godot demo/run.sh
@@ -208,17 +207,17 @@ GODOT=/path/to/godot demo/run.sh
 <details>
 <summary>All build, benchmark, and conformance commands</summary>
 
-Run from the repository root. Pass `GODOT=/path/to/godot` if your Godot 4.7.2 binary is not at `$HOME/.local/opt/godot/Godot_v4.7.2-stable_linux.x86_64`.
+Run from the repository root. Pass `GODOT=/path/to/godot` if your Godot 4.8 binary is not at `$HOME/.local/opt/godot/Godot_v4.8-stable_linux.x86_64`.
 
 | Command | Does |
 |---|---|
 | `demo/run.sh` | Builds the demo library and runs 4 checks in Godot: GDScript calls, a Blood class in a 30-frame scene (`57 / 57` checks), a trap inside a method, and cross-thread safety |
 | `python3 -B gen/docs.py` | Generates the offline API documentation site in `docs/` (open `docs/index.html`) and verifies all internal links and anchors |
-| `python3 -B gen/api.py` | Loads `api/4.7.2/extension_api.json` and verifies all API counts |
+| `python3 -B gen/api.py` | Loads `api/4.8/extension_api.json` and verifies all API counts |
 | `demo/call_cost/run.sh 200 keys` | Measures GDScript &rarr; Blood call overhead with 200 registered classes |
 | `bench/run.sh` | Builds and runs GDScript, Rust (`gdext`), and Blood benchmarks, verifies checksums, writes `bench/results.json` |
-| `conformance/runner/run.sh` | Rebuilds and runs the 6,955-call builtin/utility conformance suite and leak check |
-| `conformance/class_runner/run.sh` | Builds (~1.43 GB peak RAM) and runs the 22,301-call sandboxed engine class conformance suite |
+| `conformance/runner/run.sh` | Rebuilds and runs the 6,964-call builtin/utility conformance suite and leak check |
+| `conformance/class_runner/run.sh` | Builds (~1.43 GB peak RAM) and runs the 22,746-call sandboxed engine class conformance suite |
 | `conformance/run_oracle.sh` | Regenerates builtin/utility oracle cases and records `conformance/expected.tsv` |
 | `conformance/run_class_oracle.sh` | Regenerates engine class oracle baseline in `conformance/class_expected.tsv` (~4 min, `bwrap` sandboxed) |
 | `python3 -B conformance/compare.py conformance/actual.tsv --resolved conformance/resolved.tsv --class-actual conformance/class_actual.tsv` | Prints the combined coverage table |
@@ -230,10 +229,10 @@ Run from the repository root. Pass `GODOT=/path/to/godot` if your Godot 4.7.2 bi
 
 | Folder | Holds |
 |---|---|
-| `api/4.7.2/` | Godot 4.7.2 dumps: `extension_api.json` (with docs) and `gdextension_interface.h` |
+| `api/4.8/` | Godot 4.8 dumps: `extension_api.json` (with docs) and `gdextension_interface.h` |
 | `gen/` | Stdlib-only Python generators for Blood bindings, C glue, conformance runners, and HTML docs (`gen/docs.py`) |
 | `godot/` | The `godot` Blood package: runtime library, builtins, globals, `Object`, and C glue |
-| `classes/` | The `godot_classes` Blood package: all 1,035 generated engine classes |
+| `classes/` | The `godot_classes` Blood package: all 1,068 generated engine classes |
 | `demo/` | Working Blood extension library and Godot scene test suite |
 | `conformance/` | GDScript oracle, test cases, Blood runners, exclusions, and coverage report |
 | `bench/` | GDScript, Rust (`gdext`), and Blood benchmark workloads and harness |
@@ -247,7 +246,7 @@ Run from the repository root. Pass `GODOT=/path/to/godot` if your Godot 4.7.2 bi
 
 `godot-blood` is licensed under the **[MIT License](LICENSE)** — permissive for both open-source and commercial games, with no copyleft restrictions.
 
-`api/4.7.2/gdextension_interface.h`, `godot/glue/gdextension_interface.h`, `api/4.7.2/extension_api.json`, and the generated API descriptions in `docs/` derive from Godot Engine (MIT License); see [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) for full notices. `godot-blood` is not affiliated with or endorsed by the Godot Foundation.
+`api/4.8/gdextension_interface.h`, `godot/glue/gdextension_interface.h`, `api/4.8/extension_api.json`, and the generated API descriptions in `docs/` derive from Godot Engine (MIT License); see [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) for full notices. `godot-blood` is not affiliated with or endorsed by the Godot Foundation.
 
 ## Contributing
 
@@ -256,7 +255,7 @@ Contributions and bug reports are welcome. Keep these repository rules in mind:
 - **No comments in code:** Applies to Blood, C, Python, GDScript, shell, YAML, CSS, JS, and generated files.
 - **Documentation:** Hand-written project docs live in `README.md` and [`ARCHITECTURE.md`](ARCHITECTURE.md); API docs in `docs/` are generated by `gen/docs.py`.
 - **Never hand-edit generated files:** Update the generator in `gen/` and re-run it.
-- **Pinned toolchain:** Keep Blood 0.0.23 and the Godot 4.7.2 dump pinned until an explicit upgrade.
+- **Pinned toolchain:** Keep Blood 0.0.23 and the Godot 4.8 dump pinned until an explicit upgrade.
 
 [API Docs]: https://ray.computer/godot-blood/
 [Concepts & Guide]: https://ray.computer/godot-blood/concepts.html

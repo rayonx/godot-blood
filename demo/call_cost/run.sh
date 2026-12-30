@@ -3,7 +3,7 @@ set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export PATH="$HOME/.blood/bin:$PATH"
-godot="${GODOT:-$HOME/.local/opt/godot/Godot_v4.7.2-stable_linux.x86_64}"
+godot="${GODOT:-$HOME/.local/opt/godot/Godot_v4.8-stable_linux.x86_64}"
 package="${GODOT_PACKAGE:-$here/../../godot}"
 classes="${1:-1}"
 keys="${2:-keys}"

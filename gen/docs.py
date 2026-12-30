@@ -142,7 +142,7 @@ def render_shell(
     breadcrumbs=None,
     badges=None,
     ext_url=None,
-    ext_label="Godot 4.7 docs",
+    ext_label="Godot 4.8 docs",
     extra_sidebar=None,
     show_godot_badge=False,
 ):
@@ -229,7 +229,7 @@ def render_shell(
     <a class="brand" href="{prefix}index.html">
       <span class="brand-mark">GB</span>
       <span>godot-blood</span>
-      <span class="brand-ver">Godot 4.7.2</span>
+      <span class="brand-ver">Godot 4.8</span>
     </a>
     <nav class="top-nav" aria-label="Primary">{top_nav_html}</nav>
     <div class="header-actions">
@@ -278,7 +278,7 @@ def render_shell(
     {body}
     <footer class="footer">
       <div class="footer-row">
-        <span>godot-blood &middot; Made for Godot Engine 4.7.2 &middot; Blood 0.0.23</span>
+        <span>godot-blood &middot; Made for Godot Engine 4.8 &middot; Blood 0.0.23</span>
         <a class="footer-godot" href="https://godotengine.org/" target="_blank" rel="noopener" title="Godot Engine">
           <span>Made for</span>
           <img class="godot-logo godot-logo-dark" src="{prefix}godot-logo-dark.svg" alt="Godot Engine">
@@ -1245,7 +1245,7 @@ def build_all():
             title="classes — godot-blood",
             heading="classes",
             kind_prefix="Module",
-            lead=f"All {len(api.classes):,} Godot 4.7.2 engine classes generated into the godot namespace.",
+            lead=f"All {len(api.classes):,} Godot 4.8 engine classes generated into the godot namespace.",
             body=classes_index_body,
             toc=[],
             active_nav="classes/index.html",

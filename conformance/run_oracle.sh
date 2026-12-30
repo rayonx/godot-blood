@@ -2,7 +2,7 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-godot="${GODOT:-$HOME/.local/opt/godot/Godot_v4.7.2-stable_linux.x86_64}"
+godot="${GODOT:-$HOME/.local/opt/godot/Godot_v4.8-stable_linux.x86_64}"
 out="$root/conformance"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT

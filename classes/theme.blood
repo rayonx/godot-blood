@@ -3,7 +3,7 @@ namespace godot
 pub linear struct Theme { priv parent: godot.Resource }
 
 impl godot.EngineObject for Theme {
-    fn class_slot() -> u32 { 832 }
+    fn class_slot() -> u32 { 860 }
     fn class_name() -> str { "Theme" }
     fn is_counted() -> bool { true }
     fn from_address(address: u64) -> Theme { godot.Theme { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } }
@@ -31,7 +31,7 @@ pub fn Theme.is_null(this: godot.Theme) -> bool { this.parent.parent.pointer == 
 pub fn Theme.cast<T: ?Discard + godot.EngineObject>(this: godot.Theme) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn Theme.new() -> godot.Theme needs { godot.Engine } {
-    godot.Theme.from_address(godot.Classes.create_slot(832, "Theme"))
+    godot.Theme.from_address(godot.Classes.create_slot(860, "Theme"))
 }
 
 pub fn Theme.retain(this: godot.Theme) -> godot.Theme needs { godot.Engine } {
@@ -53,7 +53,8 @@ pub const Theme.DATA_TYPE_FONT: godot.Theme.DataType = godot.Theme.DataType { va
 pub const Theme.DATA_TYPE_FONT_SIZE: godot.Theme.DataType = godot.Theme.DataType { value: 3 }
 pub const Theme.DATA_TYPE_ICON: godot.Theme.DataType = godot.Theme.DataType { value: 4 }
 pub const Theme.DATA_TYPE_STYLEBOX: godot.Theme.DataType = godot.Theme.DataType { value: 5 }
-pub const Theme.DATA_TYPE_MAX: godot.Theme.DataType = godot.Theme.DataType { value: 6 }
+pub const Theme.DATA_TYPE_SOUND: godot.Theme.DataType = godot.Theme.DataType { value: 6 }
+pub const Theme.DATA_TYPE_MAX: godot.Theme.DataType = godot.Theme.DataType { value: 7 }
 
 pub fn Theme.set_icon<A: ?Discard + godot.Text, B: ?Discard + godot.Text, C: ?Discard + godot.Handle + godot.IsTexture2D>(this: godot.Theme, name: A, theme_type: B, texture: C) needs { godot.Engine } {
     let name_held = godot.Passed.text(21, name)
@@ -63,11 +64,11 @@ pub fn Theme.set_icon<A: ?Discard + godot.Text, B: ?Discard + godot.Text, C: ?Di
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
     let engine_a2: u64 = texture.object_address()
-    if godot.Classes.call_3_void(13476, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_3_void(13752, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13476, "Theme", "set_icon", 2188371082, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13752, "Theme", "set_icon", 2188371082, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -79,10 +80,10 @@ pub fn Theme.get_icon<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: 
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(13477, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(13753, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(13477, "Theme", "get_icon", 934555193, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+        godot.Classes.call(13753, "Theme", "get_icon", 934555193, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
     }
     godot.Texture2D.from_address(engine_ret[0])
 }
@@ -95,10 +96,10 @@ pub fn Theme.has_icon<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: 
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(13478, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(13754, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(13478, "Theme", "has_icon", 471820014, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(13754, "Theme", "has_icon", 471820014, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
@@ -113,11 +114,11 @@ pub fn Theme.rename_icon<A: ?Discard + godot.Text, B: ?Discard + godot.Text, C: 
     let engine_a0: u64 = old_name_held.word(0)
     let engine_a1: u64 = name_held.word(0)
     let engine_a2: u64 = theme_type_held.word(0)
-    if godot.Classes.call_3_void(13479, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_3_void(13755, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13479, "Theme", "rename_icon", 642128662, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13755, "Theme", "rename_icon", 642128662, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -128,11 +129,11 @@ pub fn Theme.clear_icon<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this
     defer godot.Passed.drop(move theme_type_held)
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
-    if godot.Classes.call_2_void(13480, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+    if godot.Classes.call_2_void(13756, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13480, "Theme", "clear_icon", 3740211285, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13756, "Theme", "clear_icon", 3740211285, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -141,20 +142,20 @@ pub fn Theme.get_icon_list<A: ?Discard + godot.Text>(this: godot.Theme, theme_ty
     defer godot.Passed.drop(move theme_type_held)
     let engine_a0: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_1_ret(13481, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(13757, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(13481, "Theme", "get_icon_list", 4291131558, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+        godot.Classes.call(13757, "Theme", "get_icon_list", 4291131558, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
     }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn Theme.get_icon_type_list(this: godot.Theme) -> godot.PackedStringArray needs { godot.Engine } {
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_0_ret(13482, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(13758, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(13482, "Theme", "get_icon_type_list", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+        godot.Classes.call(13758, "Theme", "get_icon_type_list", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
     }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
@@ -167,11 +168,11 @@ pub fn Theme.set_stylebox<A: ?Discard + godot.Text, B: ?Discard + godot.Text, C:
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
     let engine_a2: u64 = texture.object_address()
-    if godot.Classes.call_3_void(13483, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_3_void(13759, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13483, "Theme", "set_stylebox", 2075907568, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13759, "Theme", "set_stylebox", 2075907568, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -183,10 +184,10 @@ pub fn Theme.get_stylebox<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(th
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(13484, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(13760, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(13484, "Theme", "get_stylebox", 3405608165, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+        godot.Classes.call(13760, "Theme", "get_stylebox", 3405608165, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
     }
     godot.StyleBox.from_address(engine_ret[0])
 }
@@ -199,10 +200,10 @@ pub fn Theme.has_stylebox<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(th
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(13485, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(13761, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(13485, "Theme", "has_stylebox", 471820014, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(13761, "Theme", "has_stylebox", 471820014, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
@@ -217,11 +218,11 @@ pub fn Theme.rename_stylebox<A: ?Discard + godot.Text, B: ?Discard + godot.Text,
     let engine_a0: u64 = old_name_held.word(0)
     let engine_a1: u64 = name_held.word(0)
     let engine_a2: u64 = theme_type_held.word(0)
-    if godot.Classes.call_3_void(13486, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_3_void(13762, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13486, "Theme", "rename_stylebox", 642128662, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13762, "Theme", "rename_stylebox", 642128662, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -232,11 +233,11 @@ pub fn Theme.clear_stylebox<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(
     defer godot.Passed.drop(move theme_type_held)
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
-    if godot.Classes.call_2_void(13487, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+    if godot.Classes.call_2_void(13763, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13487, "Theme", "clear_stylebox", 3740211285, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13763, "Theme", "clear_stylebox", 3740211285, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -245,20 +246,20 @@ pub fn Theme.get_stylebox_list<A: ?Discard + godot.Text>(this: godot.Theme, them
     defer godot.Passed.drop(move theme_type_held)
     let engine_a0: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_1_ret(13488, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(13764, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(13488, "Theme", "get_stylebox_list", 4291131558, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+        godot.Classes.call(13764, "Theme", "get_stylebox_list", 4291131558, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
     }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn Theme.get_stylebox_type_list(this: godot.Theme) -> godot.PackedStringArray needs { godot.Engine } {
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_0_ret(13489, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(13765, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(13489, "Theme", "get_stylebox_type_list", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+        godot.Classes.call(13765, "Theme", "get_stylebox_type_list", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
     }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
@@ -271,11 +272,11 @@ pub fn Theme.set_font<A: ?Discard + godot.Text, B: ?Discard + godot.Text, C: ?Di
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
     let engine_a2: u64 = font.object_address()
-    if godot.Classes.call_3_void(13490, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_3_void(13766, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13490, "Theme", "set_font", 177292320, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13766, "Theme", "set_font", 177292320, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -287,10 +288,10 @@ pub fn Theme.get_font<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: 
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(13491, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(13767, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(13491, "Theme", "get_font", 3445063586, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+        godot.Classes.call(13767, "Theme", "get_font", 3445063586, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
     }
     godot.Font.from_address(engine_ret[0])
 }
@@ -303,10 +304,10 @@ pub fn Theme.has_font<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: 
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(13492, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(13768, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(13492, "Theme", "has_font", 471820014, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(13768, "Theme", "has_font", 471820014, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
@@ -321,11 +322,11 @@ pub fn Theme.rename_font<A: ?Discard + godot.Text, B: ?Discard + godot.Text, C: 
     let engine_a0: u64 = old_name_held.word(0)
     let engine_a1: u64 = name_held.word(0)
     let engine_a2: u64 = theme_type_held.word(0)
-    if godot.Classes.call_3_void(13493, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_3_void(13769, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13493, "Theme", "rename_font", 642128662, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13769, "Theme", "rename_font", 642128662, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -336,11 +337,11 @@ pub fn Theme.clear_font<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this
     defer godot.Passed.drop(move theme_type_held)
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
-    if godot.Classes.call_2_void(13494, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+    if godot.Classes.call_2_void(13770, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13494, "Theme", "clear_font", 3740211285, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13770, "Theme", "clear_font", 3740211285, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -349,20 +350,20 @@ pub fn Theme.get_font_list<A: ?Discard + godot.Text>(this: godot.Theme, theme_ty
     defer godot.Passed.drop(move theme_type_held)
     let engine_a0: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_1_ret(13495, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(13771, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(13495, "Theme", "get_font_list", 4291131558, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+        godot.Classes.call(13771, "Theme", "get_font_list", 4291131558, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
     }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn Theme.get_font_type_list(this: godot.Theme) -> godot.PackedStringArray needs { godot.Engine } {
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_0_ret(13496, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(13772, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(13496, "Theme", "get_font_type_list", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+        godot.Classes.call(13772, "Theme", "get_font_type_list", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
     }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
@@ -375,11 +376,11 @@ pub fn Theme.set_font_size<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(t
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
     let engine_a2: u64 = font_size.to_u64()
-    if godot.Classes.call_3_void(13497, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_3_void(13773, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13497, "Theme", "set_font_size", 281601298, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13773, "Theme", "set_font_size", 281601298, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -391,10 +392,10 @@ pub fn Theme.get_font_size<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(t
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(13498, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(13774, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(13498, "Theme", "get_font_size", 2419549490, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(13774, "Theme", "get_font_size", 2419549490, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -407,10 +408,10 @@ pub fn Theme.has_font_size<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(t
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(13499, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(13775, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(13499, "Theme", "has_font_size", 471820014, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(13775, "Theme", "has_font_size", 471820014, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
@@ -425,11 +426,11 @@ pub fn Theme.rename_font_size<A: ?Discard + godot.Text, B: ?Discard + godot.Text
     let engine_a0: u64 = old_name_held.word(0)
     let engine_a1: u64 = name_held.word(0)
     let engine_a2: u64 = theme_type_held.word(0)
-    if godot.Classes.call_3_void(13500, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_3_void(13776, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13500, "Theme", "rename_font_size", 642128662, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13776, "Theme", "rename_font_size", 642128662, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -440,11 +441,11 @@ pub fn Theme.clear_font_size<A: ?Discard + godot.Text, B: ?Discard + godot.Text>
     defer godot.Passed.drop(move theme_type_held)
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
-    if godot.Classes.call_2_void(13501, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+    if godot.Classes.call_2_void(13777, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13501, "Theme", "clear_font_size", 3740211285, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13777, "Theme", "clear_font_size", 3740211285, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -453,20 +454,20 @@ pub fn Theme.get_font_size_list<A: ?Discard + godot.Text>(this: godot.Theme, the
     defer godot.Passed.drop(move theme_type_held)
     let engine_a0: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_1_ret(13502, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(13778, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(13502, "Theme", "get_font_size_list", 4291131558, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+        godot.Classes.call(13778, "Theme", "get_font_size_list", 4291131558, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
     }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn Theme.get_font_size_type_list(this: godot.Theme) -> godot.PackedStringArray needs { godot.Engine } {
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_0_ret(13503, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(13779, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(13503, "Theme", "get_font_size_type_list", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+        godot.Classes.call(13779, "Theme", "get_font_size_type_list", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
     }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
@@ -480,7 +481,7 @@ pub fn Theme.set_color<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this:
     let engine_args: [u64; 4] = [name_held.word(0), theme_type_held.word(0), color_words[0], color_words[1]]
     let engine_offsets: [u32; 3] = [0, 1, 2]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13504, "Theme", "set_color", 4111215154, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    godot.Classes.call(13780, "Theme", "set_color", 4111215154, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
 }
 
 pub fn Theme.get_color<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.Theme, name: A, theme_type: B) -> godot.Color needs { godot.Engine } {
@@ -491,10 +492,10 @@ pub fn Theme.get_color<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this:
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_2_ret(13505, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(13781, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(13505, "Theme", "get_color", 2015923404, this.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
+        godot.Classes.call(13781, "Theme", "get_color", 2015923404, this.parent.parent.pointer, engine_args, engine_offsets, 20, mut engine_ret)
     }
     godot.Color.from_raw_words(engine_ret)
 }
@@ -507,10 +508,10 @@ pub fn Theme.has_color<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this:
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(13506, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(13782, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(13506, "Theme", "has_color", 471820014, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(13782, "Theme", "has_color", 471820014, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
@@ -525,11 +526,11 @@ pub fn Theme.rename_color<A: ?Discard + godot.Text, B: ?Discard + godot.Text, C:
     let engine_a0: u64 = old_name_held.word(0)
     let engine_a1: u64 = name_held.word(0)
     let engine_a2: u64 = theme_type_held.word(0)
-    if godot.Classes.call_3_void(13507, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_3_void(13783, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13507, "Theme", "rename_color", 642128662, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13783, "Theme", "rename_color", 642128662, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -540,11 +541,11 @@ pub fn Theme.clear_color<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(thi
     defer godot.Passed.drop(move theme_type_held)
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
-    if godot.Classes.call_2_void(13508, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+    if godot.Classes.call_2_void(13784, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13508, "Theme", "clear_color", 3740211285, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13784, "Theme", "clear_color", 3740211285, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -553,20 +554,20 @@ pub fn Theme.get_color_list<A: ?Discard + godot.Text>(this: godot.Theme, theme_t
     defer godot.Passed.drop(move theme_type_held)
     let engine_a0: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_1_ret(13509, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(13785, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(13509, "Theme", "get_color_list", 4291131558, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+        godot.Classes.call(13785, "Theme", "get_color_list", 4291131558, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
     }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn Theme.get_color_type_list(this: godot.Theme) -> godot.PackedStringArray needs { godot.Engine } {
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_0_ret(13510, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(13786, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(13510, "Theme", "get_color_type_list", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+        godot.Classes.call(13786, "Theme", "get_color_type_list", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
     }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
@@ -579,11 +580,11 @@ pub fn Theme.set_constant<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(th
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
     let engine_a2: u64 = constant.to_u64()
-    if godot.Classes.call_3_void(13511, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_3_void(13787, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13511, "Theme", "set_constant", 281601298, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13787, "Theme", "set_constant", 281601298, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -595,10 +596,10 @@ pub fn Theme.get_constant<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(th
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(13512, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(13788, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(13512, "Theme", "get_constant", 2419549490, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(13788, "Theme", "get_constant", 2419549490, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -611,10 +612,10 @@ pub fn Theme.has_constant<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(th
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(13513, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(13789, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(13513, "Theme", "has_constant", 471820014, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(13789, "Theme", "has_constant", 471820014, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
@@ -629,11 +630,11 @@ pub fn Theme.rename_constant<A: ?Discard + godot.Text, B: ?Discard + godot.Text,
     let engine_a0: u64 = old_name_held.word(0)
     let engine_a1: u64 = name_held.word(0)
     let engine_a2: u64 = theme_type_held.word(0)
-    if godot.Classes.call_3_void(13514, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_3_void(13790, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13514, "Theme", "rename_constant", 642128662, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13790, "Theme", "rename_constant", 642128662, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -644,11 +645,11 @@ pub fn Theme.clear_constant<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(
     defer godot.Passed.drop(move theme_type_held)
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
-    if godot.Classes.call_2_void(13515, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+    if godot.Classes.call_2_void(13791, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13515, "Theme", "clear_constant", 3740211285, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13791, "Theme", "clear_constant", 3740211285, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -657,110 +658,214 @@ pub fn Theme.get_constant_list<A: ?Discard + godot.Text>(this: godot.Theme, them
     defer godot.Passed.drop(move theme_type_held)
     let engine_a0: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_1_ret(13516, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(13792, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(13516, "Theme", "get_constant_list", 4291131558, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+        godot.Classes.call(13792, "Theme", "get_constant_list", 4291131558, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
     }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn Theme.get_constant_type_list(this: godot.Theme) -> godot.PackedStringArray needs { godot.Engine } {
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_0_ret(13517, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(13793, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(13517, "Theme", "get_constant_type_list", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+        godot.Classes.call(13793, "Theme", "get_constant_type_list", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    }
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn Theme.set_sound<A: ?Discard + godot.Text, B: ?Discard + godot.Text, C: ?Discard + godot.Handle + godot.IsAudioStream>(this: godot.Theme, name: A, theme_type: B, sound: C) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let theme_type_held = godot.Passed.text(21, theme_type)
+    defer godot.Passed.drop(move theme_type_held)
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = theme_type_held.word(0)
+    let engine_a2: u64 = sound.object_address()
+    if godot.Classes.call_3_void(13794, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13794, "Theme", "set_sound", 2577918927, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
+}
+
+pub fn Theme.get_sound<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.Theme, name: A, theme_type: B) -> godot.AudioStream needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let theme_type_held = godot.Passed.text(21, theme_type)
+    defer godot.Passed.drop(move theme_type_held)
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = theme_type_held.word(0)
+    let engine_ret: [u64; 1] = [0]
+    if godot.Classes.call_2_ret(13795, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(13795, "Theme", "get_sound", 1175136407, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
+    godot.AudioStream.from_address(engine_ret[0])
+}
+
+pub fn Theme.has_sound<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.Theme, name: A, theme_type: B) -> bool needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let theme_type_held = godot.Passed.text(21, theme_type)
+    defer godot.Passed.drop(move theme_type_held)
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = theme_type_held.word(0)
+    let engine_ret: [u64; 1] = [0]
+    if godot.Classes.call_2_ret(13796, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        godot.Classes.call(13796, "Theme", "has_sound", 471820014, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+    }
+    engine_ret[0] & 255 != 0
+}
+
+pub fn Theme.rename_sound<A: ?Discard + godot.Text, B: ?Discard + godot.Text, C: ?Discard + godot.Text>(this: godot.Theme, old_name: A, name: B, theme_type: C) needs { godot.Engine } {
+    let old_name_held = godot.Passed.text(21, old_name)
+    defer godot.Passed.drop(move old_name_held)
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let theme_type_held = godot.Passed.text(21, theme_type)
+    defer godot.Passed.drop(move theme_type_held)
+    let engine_a0: u64 = old_name_held.word(0)
+    let engine_a1: u64 = name_held.word(0)
+    let engine_a2: u64 = theme_type_held.word(0)
+    if godot.Classes.call_3_void(13797, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+        let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
+        let engine_offsets: [u32; 3] = [0, 1, 2]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13797, "Theme", "rename_sound", 642128662, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
+}
+
+pub fn Theme.clear_sound<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(this: godot.Theme, name: A, theme_type: B) needs { godot.Engine } {
+    let name_held = godot.Passed.text(21, name)
+    defer godot.Passed.drop(move name_held)
+    let theme_type_held = godot.Passed.text(21, theme_type)
+    defer godot.Passed.drop(move theme_type_held)
+    let engine_a0: u64 = name_held.word(0)
+    let engine_a1: u64 = theme_type_held.word(0)
+    if godot.Classes.call_2_void(13798, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+        let engine_args: [u64; 2] = [engine_a0, engine_a1]
+        let engine_offsets: [u32; 2] = [0, 1]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(13798, "Theme", "clear_sound", 3740211285, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
+}
+
+pub fn Theme.get_sound_list<A: ?Discard + godot.Text>(this: godot.Theme, theme_type: A) -> godot.PackedStringArray needs { godot.Engine } {
+    let theme_type_held = godot.Passed.text(4, theme_type)
+    defer godot.Passed.drop(move theme_type_held)
+    let engine_a0: u64 = theme_type_held.word(0)
+    let engine_ret: [u64; 2] = [0, 0]
+    if godot.Classes.call_1_ret(13799, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(13799, "Theme", "get_sound_list", 4291131558, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+    }
+    godot.PackedStringArray.from_raw_words(engine_ret)
+}
+
+pub fn Theme.get_sound_type_list(this: godot.Theme) -> godot.PackedStringArray needs { godot.Engine } {
+    let engine_ret: [u64; 2] = [0, 0]
+    if godot.Classes.call_0_ret(13800, this.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(13800, "Theme", "get_sound_type_list", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
     }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn Theme.set_default_base_scale(this: godot.Theme, base_scale: f64) needs { godot.Engine } {
     let engine_a0: u64 = base_scale.to_bits()
-    if godot.Classes.call_1_void(13518, this.parent.parent.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(13801, this.parent.parent.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13518, "Theme", "set_default_base_scale", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13801, "Theme", "set_default_base_scale", 373806689, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn Theme.get_default_base_scale(this: godot.Theme) -> f64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(13519, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(13802, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(13519, "Theme", "get_default_base_scale", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
+        godot.Classes.call(13802, "Theme", "get_default_base_scale", 1740695150, this.parent.parent.pointer, engine_args, engine_offsets, 3, mut engine_ret)
     }
     std.f64.from_bits(engine_ret[0])
 }
 
 pub fn Theme.has_default_base_scale(this: godot.Theme) -> bool needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(13520, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(13803, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(13520, "Theme", "has_default_base_scale", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(13803, "Theme", "has_default_base_scale", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Theme.set_default_font<A: ?Discard + godot.Handle + godot.IsFont>(this: godot.Theme, font: A) needs { godot.Engine } {
     let engine_a0: u64 = font.object_address()
-    if godot.Classes.call_1_void(13521, this.parent.parent.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(13804, this.parent.parent.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13521, "Theme", "set_default_font", 1262170328, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13804, "Theme", "set_default_font", 1262170328, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn Theme.get_default_font(this: godot.Theme) -> godot.Font needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(13522, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(13805, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(13522, "Theme", "get_default_font", 3229501585, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+        godot.Classes.call(13805, "Theme", "get_default_font", 3229501585, this.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
     }
     godot.Font.from_address(engine_ret[0])
 }
 
 pub fn Theme.has_default_font(this: godot.Theme) -> bool needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(13523, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(13806, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(13523, "Theme", "has_default_font", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(13806, "Theme", "has_default_font", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
 
 pub fn Theme.set_default_font_size(this: godot.Theme, font_size: i64) needs { godot.Engine } {
     let engine_a0: u64 = font_size.to_u64()
-    if godot.Classes.call_1_void(13524, this.parent.parent.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(13807, this.parent.parent.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13524, "Theme", "set_default_font_size", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13807, "Theme", "set_default_font_size", 1286410249, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn Theme.get_default_font_size(this: godot.Theme) -> i64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(13525, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(13808, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(13525, "Theme", "get_default_font_size", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(13808, "Theme", "get_default_font_size", 3905245786, this.parent.parent.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
 
 pub fn Theme.has_default_font_size(this: godot.Theme) -> bool needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(13526, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(13809, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(13526, "Theme", "has_default_font_size", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(13809, "Theme", "has_default_font_size", 36873697, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
@@ -775,7 +880,7 @@ pub fn Theme.set_theme_item<B: ?Discard + godot.Text, C: ?Discard + godot.Text, 
     let engine_args: [u64; 6] = [data_type.value.to_u64(), name_held.word(0), theme_type_held.word(0), value_held.word(0), value_held.word(1), value_held.word(2)]
     let engine_offsets: [u32; 4] = [0, 1, 2, 3]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(13527, "Theme", "set_theme_item", 2492983623, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    godot.Classes.call(13810, "Theme", "set_theme_item", 2492983623, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
 }
 
 pub fn Theme.get_theme_item<B: ?Discard + godot.Text, C: ?Discard + godot.Text>(this: godot.Theme, data_type: godot.Theme.DataType, name: B, theme_type: C) -> godot.Variant needs { godot.Engine } {
@@ -787,10 +892,10 @@ pub fn Theme.get_theme_item<B: ?Discard + godot.Text, C: ?Discard + godot.Text>(
     let engine_a1: u64 = name_held.word(0)
     let engine_a2: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 3] = [0, 0, 0]
-    if godot.Classes.call_3_ret(13528, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+    if godot.Classes.call_3_ret(13811, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
-        godot.Classes.call(13528, "Theme", "get_theme_item", 2191024021, this.parent.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
+        godot.Classes.call(13811, "Theme", "get_theme_item", 2191024021, this.parent.parent.pointer, engine_args, engine_offsets, 39, mut engine_ret)
     }
     godot.Variant.from_raw_words(engine_ret)
 }
@@ -804,10 +909,10 @@ pub fn Theme.has_theme_item<B: ?Discard + godot.Text, C: ?Discard + godot.Text>(
     let engine_a1: u64 = name_held.word(0)
     let engine_a2: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_3_ret(13529, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+    if godot.Classes.call_3_ret(13812, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
-        godot.Classes.call(13529, "Theme", "has_theme_item", 1739311056, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(13812, "Theme", "has_theme_item", 1739311056, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
@@ -823,11 +928,11 @@ pub fn Theme.rename_theme_item<B: ?Discard + godot.Text, C: ?Discard + godot.Tex
     let engine_a1: u64 = old_name_held.word(0)
     let engine_a2: u64 = name_held.word(0)
     let engine_a3: u64 = theme_type_held.word(0)
-    if godot.Classes.call_4_void(13530, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, engine_a3) == 0 {
+    if godot.Classes.call_4_void(13813, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2, engine_a3) == 0 {
         let engine_args: [u64; 4] = [engine_a0, engine_a1, engine_a2, engine_a3]
         let engine_offsets: [u32; 4] = [0, 1, 2, 3]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13530, "Theme", "rename_theme_item", 3900867553, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13813, "Theme", "rename_theme_item", 3900867553, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -839,11 +944,11 @@ pub fn Theme.clear_theme_item<B: ?Discard + godot.Text, C: ?Discard + godot.Text
     let engine_a0: u64 = data_type.value.to_u64()
     let engine_a1: u64 = name_held.word(0)
     let engine_a2: u64 = theme_type_held.word(0)
-    if godot.Classes.call_3_void(13531, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_3_void(13814, this.parent.parent.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13531, "Theme", "clear_theme_item", 2965505587, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13814, "Theme", "clear_theme_item", 2965505587, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -853,10 +958,10 @@ pub fn Theme.get_theme_item_list<B: ?Discard + godot.Text>(this: godot.Theme, da
     let engine_a0: u64 = data_type.value.to_u64()
     let engine_a1: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_2_ret(13532, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(13815, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(13532, "Theme", "get_theme_item_list", 3726716710, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+        godot.Classes.call(13815, "Theme", "get_theme_item_list", 3726716710, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
     }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
@@ -864,10 +969,10 @@ pub fn Theme.get_theme_item_list<B: ?Discard + godot.Text>(this: godot.Theme, da
 pub fn Theme.get_theme_item_type_list(this: godot.Theme, data_type: godot.Theme.DataType) -> godot.PackedStringArray needs { godot.Engine } {
     let engine_a0: u64 = data_type.value.to_u64()
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_1_ret(13533, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(13816, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(13533, "Theme", "get_theme_item_type_list", 1316004935, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+        godot.Classes.call(13816, "Theme", "get_theme_item_type_list", 1316004935, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
     }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
@@ -879,11 +984,11 @@ pub fn Theme.set_type_variation<A: ?Discard + godot.Text, B: ?Discard + godot.Te
     defer godot.Passed.drop(move base_type_held)
     let engine_a0: u64 = theme_type_held.word(0)
     let engine_a1: u64 = base_type_held.word(0)
-    if godot.Classes.call_2_void(13534, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+    if godot.Classes.call_2_void(13817, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13534, "Theme", "set_type_variation", 3740211285, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13817, "Theme", "set_type_variation", 3740211285, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -895,10 +1000,10 @@ pub fn Theme.is_type_variation<A: ?Discard + godot.Text, B: ?Discard + godot.Tex
     let engine_a0: u64 = theme_type_held.word(0)
     let engine_a1: u64 = base_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(13535, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(13818, this.parent.parent.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(13535, "Theme", "is_type_variation", 471820014, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(13818, "Theme", "is_type_variation", 471820014, this.parent.parent.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
@@ -907,11 +1012,11 @@ pub fn Theme.clear_type_variation<A: ?Discard + godot.Text>(this: godot.Theme, t
     let theme_type_held = godot.Passed.text(21, theme_type)
     defer godot.Passed.drop(move theme_type_held)
     let engine_a0: u64 = theme_type_held.word(0)
-    if godot.Classes.call_1_void(13536, this.parent.parent.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(13819, this.parent.parent.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13536, "Theme", "clear_type_variation", 3304788590, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13819, "Theme", "clear_type_variation", 3304788590, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -920,10 +1025,10 @@ pub fn Theme.get_type_variation_base<A: ?Discard + godot.Text>(this: godot.Theme
     defer godot.Passed.drop(move theme_type_held)
     let engine_a0: u64 = theme_type_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(13537, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(13820, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(13537, "Theme", "get_type_variation_base", 1965194235, this.parent.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
+        godot.Classes.call(13820, "Theme", "get_type_variation_base", 1965194235, this.parent.parent.pointer, engine_args, engine_offsets, 21, mut engine_ret)
     }
     godot.StringName.from_raw_words(engine_ret)
 }
@@ -933,10 +1038,10 @@ pub fn Theme.get_type_variation_list<A: ?Discard + godot.Text>(this: godot.Theme
     defer godot.Passed.drop(move base_type_held)
     let engine_a0: u64 = base_type_held.word(0)
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_1_ret(13538, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(13821, this.parent.parent.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(13538, "Theme", "get_type_variation_list", 1761182771, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+        godot.Classes.call(13821, "Theme", "get_type_variation_list", 1761182771, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
     }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
@@ -945,11 +1050,11 @@ pub fn Theme.add_type<A: ?Discard + godot.Text>(this: godot.Theme, theme_type: A
     let theme_type_held = godot.Passed.text(21, theme_type)
     defer godot.Passed.drop(move theme_type_held)
     let engine_a0: u64 = theme_type_held.word(0)
-    if godot.Classes.call_1_void(13539, this.parent.parent.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(13822, this.parent.parent.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13539, "Theme", "add_type", 3304788590, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13822, "Theme", "add_type", 3304788590, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -957,11 +1062,11 @@ pub fn Theme.remove_type<A: ?Discard + godot.Text>(this: godot.Theme, theme_type
     let theme_type_held = godot.Passed.text(21, theme_type)
     defer godot.Passed.drop(move theme_type_held)
     let engine_a0: u64 = theme_type_held.word(0)
-    if godot.Classes.call_1_void(13540, this.parent.parent.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(13823, this.parent.parent.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13540, "Theme", "remove_type", 3304788590, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13823, "Theme", "remove_type", 3304788590, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -972,39 +1077,39 @@ pub fn Theme.rename_type<A: ?Discard + godot.Text, B: ?Discard + godot.Text>(thi
     defer godot.Passed.drop(move theme_type_held)
     let engine_a0: u64 = old_theme_type_held.word(0)
     let engine_a1: u64 = theme_type_held.word(0)
-    if godot.Classes.call_2_void(13541, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
+    if godot.Classes.call_2_void(13824, this.parent.parent.pointer, engine_a0, engine_a1) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13541, "Theme", "rename_type", 3740211285, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13824, "Theme", "rename_type", 3740211285, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn Theme.get_type_list(this: godot.Theme) -> godot.PackedStringArray needs { godot.Engine } {
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_0_ret(13542, this.parent.parent.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(13825, this.parent.parent.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(13542, "Theme", "get_type_list", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
+        godot.Classes.call(13825, "Theme", "get_type_list", 1139954409, this.parent.parent.pointer, engine_args, engine_offsets, 34, mut engine_ret)
     }
     godot.PackedStringArray.from_raw_words(engine_ret)
 }
 
 pub fn Theme.merge_with<A: ?Discard + godot.Handle + godot.IsTheme>(this: godot.Theme, other: A) needs { godot.Engine } {
     let engine_a0: u64 = other.object_address()
-    if godot.Classes.call_1_void(13543, this.parent.parent.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(13826, this.parent.parent.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13543, "Theme", "merge_with", 2326690814, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13826, "Theme", "merge_with", 2326690814, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn Theme.clear(this: godot.Theme) needs { godot.Engine } {
-    if godot.Classes.call_0_void(13544, this.parent.parent.pointer) == 0 {
+    if godot.Classes.call_0_void(13827, this.parent.parent.pointer) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(13544, "Theme", "clear", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(13827, "Theme", "clear", 3218959716, this.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }

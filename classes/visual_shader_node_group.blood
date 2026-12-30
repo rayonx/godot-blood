@@ -1,0 +1,63 @@
+namespace godot
+
+pub linear struct VisualShaderNodeGroup { priv parent: godot.VisualShaderNode }
+
+impl godot.EngineObject for VisualShaderNodeGroup {
+    fn class_slot() -> u32 { 944 }
+    fn class_name() -> str { "VisualShaderNodeGroup" }
+    fn is_counted() -> bool { true }
+    fn from_address(address: u64) -> VisualShaderNodeGroup { godot.VisualShaderNodeGroup { parent: godot.VisualShaderNode { parent: godot.Resource { parent: godot.RefCounted { pointer: address } } } } }
+}
+
+impl godot.Handle for VisualShaderNodeGroup {
+    fn object_address(this: VisualShaderNodeGroup) -> u64 { this.parent.parent.parent.pointer }
+}
+
+impl IsVisualShaderNode for VisualShaderNodeGroup {}
+impl IsResource for VisualShaderNodeGroup {}
+
+pub fn VisualShaderNodeGroup.as_visual_shader_node(this: godot.VisualShaderNodeGroup) -> view godot.VisualShaderNode { this.parent }
+
+pub fn VisualShaderNodeGroup.as_resource(this: godot.VisualShaderNodeGroup) -> view godot.Resource { this.parent.parent }
+
+pub fn VisualShaderNodeGroup.as_ref_counted(this: godot.VisualShaderNodeGroup) -> view godot.RefCounted { this.parent.parent.parent }
+
+pub fn VisualShaderNodeGroup.as_object(this: godot.VisualShaderNodeGroup) -> godot.Object { godot.Object.from_pointer(this.parent.parent.parent.pointer) }
+
+pub fn VisualShaderNodeGroup.is_null(this: godot.VisualShaderNodeGroup) -> bool { this.parent.parent.parent.pointer == 0 }
+
+pub fn VisualShaderNodeGroup.cast<T: ?Discard + godot.EngineObject>(this: godot.VisualShaderNodeGroup) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
+
+pub fn VisualShaderNodeGroup.new() -> godot.VisualShaderNodeGroup needs { godot.Engine } {
+    godot.VisualShaderNodeGroup.from_address(godot.Classes.create_slot(944, "VisualShaderNodeGroup"))
+}
+
+pub fn VisualShaderNodeGroup.retain(this: godot.VisualShaderNodeGroup) -> godot.VisualShaderNodeGroup needs { godot.Engine } {
+    godot.Classes.retain(this.parent.parent.parent.pointer)
+    godot.VisualShaderNodeGroup.from_address(this.parent.parent.parent.pointer)
+}
+
+pub fn VisualShaderNodeGroup.release(move this: godot.VisualShaderNodeGroup) needs { godot.Engine } {
+    let VisualShaderNodeGroup { parent } = move this
+    parent.release()
+}
+
+pub fn VisualShaderNodeGroup.set_group<A: ?Discard + godot.Handle + godot.IsVisualShaderGroup>(this: godot.VisualShaderNodeGroup, group: A) needs { godot.Engine } {
+    let engine_a0: u64 = group.object_address()
+    if godot.Classes.call_1_void(15095, this.parent.parent.parent.pointer, engine_a0) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        let engine_ret: [u64; 1] = [0]
+        godot.Classes.call(15095, "VisualShaderNodeGroup", "set_group", 3093265740, this.parent.parent.parent.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    }
+}
+
+pub fn VisualShaderNodeGroup.get_group(this: godot.VisualShaderNodeGroup) -> godot.VisualShaderGroup needs { godot.Engine } {
+    let engine_ret: [u64; 1] = [0]
+    if godot.Classes.call_0_ret(15096, this.parent.parent.parent.pointer, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [0]
+        let engine_offsets: [u32; 0] = []
+        godot.Classes.call(15096, "VisualShaderNodeGroup", "get_group", 1230504110, this.parent.parent.parent.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+    }
+    godot.VisualShaderGroup.from_address(engine_ret[0])
+}

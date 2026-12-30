@@ -4,7 +4,7 @@ set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 root="$(cd "$here/../.." && pwd)"
 export PATH="$HOME/.blood/bin:$PATH"
-godot="${GODOT:-$HOME/.local/opt/godot/Godot_v4.7.2-stable_linux.x86_64}"
+godot="${GODOT:-$HOME/.local/opt/godot/Godot_v4.8-stable_linux.x86_64}"
 project="$here/project"
 actual="$root/conformance/class_actual.tsv"
 for generator in classes class_runner; do

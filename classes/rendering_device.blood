@@ -4,7 +4,7 @@ namespace godot
 pub struct RenderingDevice { priv pointer: u64 }
 
 impl godot.EngineObject for RenderingDevice {
-    fn class_slot() -> u32 { 680 }
+    fn class_slot() -> u32 { 704 }
     fn class_name() -> str { "RenderingDevice" }
     fn is_counted() -> bool { false }
     fn from_address(address: u64) -> RenderingDevice { godot.RenderingDevice { pointer: address } }
@@ -377,6 +377,7 @@ pub struct RenderingDevice.TextureSliceType { pub value: i64 }
 pub const RenderingDevice.TEXTURE_SLICE_2D: godot.RenderingDevice.TextureSliceType = godot.RenderingDevice.TextureSliceType { value: 0 }
 pub const RenderingDevice.TEXTURE_SLICE_CUBEMAP: godot.RenderingDevice.TextureSliceType = godot.RenderingDevice.TextureSliceType { value: 1 }
 pub const RenderingDevice.TEXTURE_SLICE_3D: godot.RenderingDevice.TextureSliceType = godot.RenderingDevice.TextureSliceType { value: 2 }
+pub const RenderingDevice.TEXTURE_SLICE_2D_ARRAY: godot.RenderingDevice.TextureSliceType = godot.RenderingDevice.TextureSliceType { value: 3 }
 
 @derive(Copy, Eq)
 pub struct RenderingDevice.SamplerFilter { pub value: i64 }
@@ -685,6 +686,7 @@ pub const RenderingDevice.SUPPORTS_IMAGE_ATOMIC_32_BIT: godot.RenderingDevice.Fe
 pub const RenderingDevice.SUPPORTS_RAY_QUERY: godot.RenderingDevice.Features = godot.RenderingDevice.Features { value: 11 }
 pub const RenderingDevice.SUPPORTS_RAYTRACING_PIPELINE: godot.RenderingDevice.Features = godot.RenderingDevice.Features { value: 12 }
 pub const RenderingDevice.SUPPORTS_HDR_OUTPUT: godot.RenderingDevice.Features = godot.RenderingDevice.Features { value: 13 }
+pub const RenderingDevice.SUPPORTS_RASTERIZATION_RATE_MAP: godot.RenderingDevice.Features = godot.RenderingDevice.Features { value: 14 }
 
 @derive(Copy, Eq)
 pub struct RenderingDevice.Limit { pub value: i64 }
@@ -799,10 +801,10 @@ pub fn RenderingDevice.texture_create<A: ?Discard + godot.Handle + godot.IsRDTex
     let engine_a1: u64 = r#view.object_address()
     let engine_a2: u64 = data_words[0]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_3_ret(10442, this.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+    if godot.Classes.call_3_ret(10659, this.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
-        godot.Classes.call(10442, "RenderingDevice", "texture_create", 3709173589, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+        godot.Classes.call(10659, "RenderingDevice", "texture_create", 3709173589, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     }
     godot.RID.from_raw_words(engine_ret)
 }
@@ -812,20 +814,20 @@ pub fn RenderingDevice.texture_create_shared<A: ?Discard + godot.Handle + godot.
     let engine_a0: u64 = r#view.object_address()
     let engine_a1: u64 = with_texture_words[0]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(10443, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(10660, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(10443, "RenderingDevice", "texture_create_shared", 3178156134, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+        godot.Classes.call(10660, "RenderingDevice", "texture_create_shared", 3178156134, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     }
     godot.RID.from_raw_words(engine_ret)
 }
 
-pub fn RenderingDevice.texture_create_shared_from_slice<A: ?Discard + godot.Handle + godot.IsRDTextureView>(this: godot.RenderingDevice, r#view: A, with_texture: godot.RID, r#layer: i64, mipmap: i64, mipmaps: i64 = 1, slice_type: godot.RenderingDevice.TextureSliceType = godot.RenderingDevice.TEXTURE_SLICE_2D) -> godot.RID needs { godot.Engine } {
+pub fn RenderingDevice.texture_create_shared_from_slice<A: ?Discard + godot.Handle + godot.IsRDTextureView>(this: godot.RenderingDevice, r#view: A, with_texture: godot.RID, r#layer: i64, mipmap: i64, mipmaps: i64 = 1, slice_type: godot.RenderingDevice.TextureSliceType = godot.RenderingDevice.TEXTURE_SLICE_2D, layers: i64 = 0) -> godot.RID needs { godot.Engine } {
     let with_texture_words = with_texture.raw_words()
-    let engine_args: [u64; 6] = [r#view.object_address(), with_texture_words[0], r#layer.to_u64(), mipmap.to_u64(), mipmaps.to_u64(), slice_type.value.to_u64()]
-    let engine_offsets: [u32; 6] = [0, 1, 2, 3, 4, 5]
+    let engine_args: [u64; 7] = [r#view.object_address(), with_texture_words[0], r#layer.to_u64(), mipmap.to_u64(), mipmaps.to_u64(), slice_type.value.to_u64(), layers.to_u64()]
+    let engine_offsets: [u32; 7] = [0, 1, 2, 3, 4, 5, 6]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10444, "RenderingDevice", "texture_create_shared_from_slice", 1808971279, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.Classes.call(10661, "RenderingDevice", "texture_create_shared_from_slice", 1274035419, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     godot.RID.from_raw_words(engine_ret)
 }
 
@@ -833,7 +835,7 @@ pub fn RenderingDevice.texture_create_from_extension(this: godot.RenderingDevice
     let engine_args: [u64; 10] = [r#type.value.to_u64(), format.value.to_u64(), samples.value.to_u64(), usage_flags.value.to_u64(), image.to_u64(), width.to_u64(), height.to_u64(), depth.to_u64(), layers.to_u64(), mipmaps.to_u64()]
     let engine_offsets: [u32; 10] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10445, "RenderingDevice", "texture_create_from_extension", 3732868568, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.Classes.call(10662, "RenderingDevice", "texture_create_from_extension", 3732868568, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     godot.RID.from_raw_words(engine_ret)
 }
 
@@ -843,7 +845,7 @@ pub fn RenderingDevice.texture_update(this: godot.RenderingDevice, texture: godo
     let engine_args: [u64; 4] = [texture_words[0], r#layer.to_u64(), data_words[0], data_words[1]]
     let engine_offsets: [u32; 3] = [0, 1, 2]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10446, "RenderingDevice", "texture_update", 1349464008, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Classes.call(10663, "RenderingDevice", "texture_update", 1349464008, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
@@ -852,10 +854,10 @@ pub fn RenderingDevice.texture_get_data(this: godot.RenderingDevice, texture: go
     let engine_a0: u64 = texture_words[0]
     let engine_a1: u64 = r#layer.to_u64()
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_2_ret(10447, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(10664, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(10447, "RenderingDevice", "texture_get_data", 1859412099, this.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+        godot.Classes.call(10664, "RenderingDevice", "texture_get_data", 1859412099, this.pointer, engine_args, engine_offsets, 29, mut engine_ret)
     }
     godot.PackedByteArray.from_raw_words(engine_ret)
 }
@@ -866,7 +868,7 @@ pub fn RenderingDevice.texture_get_data_async(this: godot.RenderingDevice, textu
     let engine_args: [u64; 4] = [texture_words[0], r#layer.to_u64(), callback_words[0], callback_words[1]]
     let engine_offsets: [u32; 3] = [0, 1, 2]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10448, "RenderingDevice", "texture_get_data_async", 498832090, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Classes.call(10665, "RenderingDevice", "texture_get_data_async", 498832090, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
@@ -874,10 +876,10 @@ pub fn RenderingDevice.texture_is_format_supported_for_usage(this: godot.Renderi
     let engine_a0: u64 = format.value.to_u64()
     let engine_a1: u64 = usage_flags.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(10449, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(10666, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(10449, "RenderingDevice", "texture_is_format_supported_for_usage", 2592520478, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(10666, "RenderingDevice", "texture_is_format_supported_for_usage", 2592520478, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
@@ -886,10 +888,10 @@ pub fn RenderingDevice.texture_is_shared(this: godot.RenderingDevice, texture: g
     let texture_words = texture.raw_words()
     let engine_a0: u64 = texture_words[0]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10450, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10667, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10450, "RenderingDevice", "texture_is_shared", 3521089500, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(10667, "RenderingDevice", "texture_is_shared", 3521089500, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
@@ -898,10 +900,10 @@ pub fn RenderingDevice.texture_is_valid(this: godot.RenderingDevice, texture: go
     let texture_words = texture.raw_words()
     let engine_a0: u64 = texture_words[0]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10451, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10668, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10451, "RenderingDevice", "texture_is_valid", 3521089500, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(10668, "RenderingDevice", "texture_is_valid", 3521089500, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
@@ -910,11 +912,11 @@ pub fn RenderingDevice.texture_set_discardable(this: godot.RenderingDevice, text
     let texture_words = texture.raw_words()
     let engine_a0: u64 = texture_words[0]
     let engine_a1: u64 = if discardable { 1 } else { 0 }
-    if godot.Classes.call_2_void(10452, this.pointer, engine_a0, engine_a1) == 0 {
+    if godot.Classes.call_2_void(10669, this.pointer, engine_a0, engine_a1) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10452, "RenderingDevice", "texture_set_discardable", 1265174801, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10669, "RenderingDevice", "texture_set_discardable", 1265174801, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -922,10 +924,10 @@ pub fn RenderingDevice.texture_is_discardable(this: godot.RenderingDevice, textu
     let texture_words = texture.raw_words()
     let engine_a0: u64 = texture_words[0]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10453, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10670, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10453, "RenderingDevice", "texture_is_discardable", 3521089500, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(10670, "RenderingDevice", "texture_is_discardable", 3521089500, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
@@ -939,7 +941,7 @@ pub fn RenderingDevice.texture_copy(this: godot.RenderingDevice, from_texture: g
     let engine_args: [u64; 12] = [from_texture_words[0], to_texture_words[0], from_pos_words[0], from_pos_words[1], to_pos_words[0], to_pos_words[1], size_words[0], size_words[1], src_mipmap.to_u64(), dst_mipmap.to_u64(), src_layer.to_u64(), dst_layer.to_u64()]
     let engine_offsets: [u32; 9] = [0, 1, 2, 4, 6, 8, 9, 10, 11]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10454, "RenderingDevice", "texture_copy", 2859522160, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Classes.call(10671, "RenderingDevice", "texture_copy", 2859522160, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
@@ -949,7 +951,7 @@ pub fn RenderingDevice.texture_clear(this: godot.RenderingDevice, texture: godot
     let engine_args: [u64; 7] = [texture_words[0], color_words[0], color_words[1], base_mipmap.to_u64(), mipmap_count.to_u64(), base_layer.to_u64(), layer_count.to_u64()]
     let engine_offsets: [u32; 6] = [0, 1, 3, 4, 5, 6]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10455, "RenderingDevice", "texture_clear", 3477703247, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Classes.call(10672, "RenderingDevice", "texture_clear", 3477703247, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
@@ -959,10 +961,10 @@ pub fn RenderingDevice.texture_resolve_multisample(this: godot.RenderingDevice, 
     let engine_a0: u64 = from_texture_words[0]
     let engine_a1: u64 = to_texture_words[0]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(10456, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(10673, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(10456, "RenderingDevice", "texture_resolve_multisample", 3181288260, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10673, "RenderingDevice", "texture_resolve_multisample", 3181288260, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
@@ -971,22 +973,33 @@ pub fn RenderingDevice.texture_get_format(this: godot.RenderingDevice, texture: 
     let texture_words = texture.raw_words()
     let engine_a0: u64 = texture_words[0]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10457, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10674, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10457, "RenderingDevice", "texture_get_format", 1374471690, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+        godot.Classes.call(10674, "RenderingDevice", "texture_get_format", 1374471690, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
     }
     godot.RDTextureFormat.from_address(engine_ret[0])
+}
+
+pub fn RenderingDevice.texture_get_nearest_supported_samples<A: ?Discard + godot.Handle + godot.IsRDTextureFormat>(this: godot.RenderingDevice, format: A) -> godot.RenderingDevice.TextureSamples needs { godot.Engine } {
+    let engine_a0: u64 = format.object_address()
+    let engine_ret: [u64; 1] = [0]
+    if godot.Classes.call_1_ret(10675, this.pointer, engine_a0, mut engine_ret) == 0 {
+        let engine_args: [u64; 1] = [engine_a0]
+        let engine_offsets: [u32; 1] = [0]
+        godot.Classes.call(10675, "RenderingDevice", "texture_get_nearest_supported_samples", 1603719724, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    }
+    godot.RenderingDevice.TextureSamples { value: engine_ret[0].to_i64() }
 }
 
 pub fn RenderingDevice.texture_get_native_handle(this: godot.RenderingDevice, texture: godot.RID) -> i64 needs { godot.Engine } {
     let texture_words = texture.raw_words()
     let engine_a0: u64 = texture_words[0]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10458, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10676, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10458, "RenderingDevice", "texture_get_native_handle", 3917799429, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10676, "RenderingDevice", "texture_get_native_handle", 3917799429, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -996,10 +1009,10 @@ pub fn RenderingDevice.framebuffer_format_create(this: godot.RenderingDevice, at
     let engine_a0: u64 = attachments_words[0]
     let engine_a1: u64 = view_count.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(10459, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(10677, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(10459, "RenderingDevice", "framebuffer_format_create", 697032759, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10677, "RenderingDevice", "framebuffer_format_create", 697032759, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -1011,10 +1024,10 @@ pub fn RenderingDevice.framebuffer_format_create_multipass(this: godot.Rendering
     let engine_a1: u64 = passes_words[0]
     let engine_a2: u64 = view_count.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_3_ret(10460, this.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+    if godot.Classes.call_3_ret(10678, this.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
-        godot.Classes.call(10460, "RenderingDevice", "framebuffer_format_create_multipass", 2647479094, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10678, "RenderingDevice", "framebuffer_format_create_multipass", 2647479094, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -1022,10 +1035,10 @@ pub fn RenderingDevice.framebuffer_format_create_multipass(this: godot.Rendering
 pub fn RenderingDevice.framebuffer_format_create_empty(this: godot.RenderingDevice, samples: godot.RenderingDevice.TextureSamples = godot.RenderingDevice.TEXTURE_SAMPLES_1) -> i64 needs { godot.Engine } {
     let engine_a0: u64 = samples.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10461, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10679, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10461, "RenderingDevice", "framebuffer_format_create_empty", 555930169, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10679, "RenderingDevice", "framebuffer_format_create_empty", 555930169, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -1034,10 +1047,10 @@ pub fn RenderingDevice.framebuffer_format_get_texture_samples(this: godot.Render
     let engine_a0: u64 = format.to_u64()
     let engine_a1: u64 = render_pass.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(10462, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(10680, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(10462, "RenderingDevice", "framebuffer_format_get_texture_samples", 4223391010, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10680, "RenderingDevice", "framebuffer_format_get_texture_samples", 4223391010, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.RenderingDevice.TextureSamples { value: engine_ret[0].to_i64() }
 }
@@ -1048,10 +1061,10 @@ pub fn RenderingDevice.framebuffer_create(this: godot.RenderingDevice, textures:
     let engine_a1: u64 = validate_with_format.to_u64()
     let engine_a2: u64 = view_count.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_3_ret(10463, this.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+    if godot.Classes.call_3_ret(10681, this.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
-        godot.Classes.call(10463, "RenderingDevice", "framebuffer_create", 3284231055, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+        godot.Classes.call(10681, "RenderingDevice", "framebuffer_create", 3284231055, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     }
     godot.RID.from_raw_words(engine_ret)
 }
@@ -1062,7 +1075,7 @@ pub fn RenderingDevice.framebuffer_create_multipass(this: godot.RenderingDevice,
     let engine_args: [u64; 4] = [textures_words[0], passes_words[0], validate_with_format.to_u64(), view_count.to_u64()]
     let engine_offsets: [u32; 4] = [0, 1, 2, 3]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10464, "RenderingDevice", "framebuffer_create_multipass", 1750306695, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.Classes.call(10682, "RenderingDevice", "framebuffer_create_multipass", 1750306695, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     godot.RID.from_raw_words(engine_ret)
 }
 
@@ -1072,10 +1085,10 @@ pub fn RenderingDevice.framebuffer_create_empty(this: godot.RenderingDevice, siz
     let engine_a1: u64 = samples.value.to_u64()
     let engine_a2: u64 = validate_with_format.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_3_ret(10465, this.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+    if godot.Classes.call_3_ret(10683, this.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
-        godot.Classes.call(10465, "RenderingDevice", "framebuffer_create_empty", 3058360618, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+        godot.Classes.call(10683, "RenderingDevice", "framebuffer_create_empty", 3058360618, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     }
     godot.RID.from_raw_words(engine_ret)
 }
@@ -1084,10 +1097,10 @@ pub fn RenderingDevice.framebuffer_get_format(this: godot.RenderingDevice, frame
     let framebuffer_words = framebuffer.raw_words()
     let engine_a0: u64 = framebuffer_words[0]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10466, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10684, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10466, "RenderingDevice", "framebuffer_get_format", 3917799429, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10684, "RenderingDevice", "framebuffer_get_format", 3917799429, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -1096,10 +1109,10 @@ pub fn RenderingDevice.framebuffer_is_valid(this: godot.RenderingDevice, framebu
     let framebuffer_words = framebuffer.raw_words()
     let engine_a0: u64 = framebuffer_words[0]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10467, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10685, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10467, "RenderingDevice", "framebuffer_is_valid", 4155700596, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(10685, "RenderingDevice", "framebuffer_is_valid", 4155700596, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
@@ -1107,10 +1120,10 @@ pub fn RenderingDevice.framebuffer_is_valid(this: godot.RenderingDevice, framebu
 pub fn RenderingDevice.sampler_create<A: ?Discard + godot.Handle + godot.IsRDSamplerState>(this: godot.RenderingDevice, state: A) -> godot.RID needs { godot.Engine } {
     let engine_a0: u64 = state.object_address()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10468, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10686, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10468, "RenderingDevice", "sampler_create", 2327892535, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+        godot.Classes.call(10686, "RenderingDevice", "sampler_create", 2327892535, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     }
     godot.RID.from_raw_words(engine_ret)
 }
@@ -1119,10 +1132,10 @@ pub fn RenderingDevice.sampler_is_format_supported_for_filter(this: godot.Render
     let engine_a0: u64 = format.value.to_u64()
     let engine_a1: u64 = sampler_filter.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(10469, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(10687, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(10469, "RenderingDevice", "sampler_is_format_supported_for_filter", 2247922238, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(10687, "RenderingDevice", "sampler_is_format_supported_for_filter", 2247922238, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
@@ -1132,7 +1145,7 @@ pub fn RenderingDevice.vertex_buffer_create(this: godot.RenderingDevice, size_by
     let engine_args: [u64; 4] = [size_bytes.to_u64(), data_words[0], data_words[1], creation_bits.value.to_u64()]
     let engine_offsets: [u32; 3] = [0, 1, 3]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10470, "RenderingDevice", "vertex_buffer_create", 2089548973, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.Classes.call(10688, "RenderingDevice", "vertex_buffer_create", 2089548973, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     godot.RID.from_raw_words(engine_ret)
 }
 
@@ -1140,10 +1153,10 @@ pub fn RenderingDevice.vertex_format_create(this: godot.RenderingDevice, vertex_
     let vertex_descriptions_words = vertex_descriptions.raw_words()
     let engine_a0: u64 = vertex_descriptions_words[0]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10471, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10689, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10471, "RenderingDevice", "vertex_format_create", 1242678479, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10689, "RenderingDevice", "vertex_format_create", 1242678479, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -1154,7 +1167,7 @@ pub fn RenderingDevice.vertex_array_create(this: godot.RenderingDevice, vertex_c
     let engine_args: [u64; 5] = [vertex_count.to_u64(), vertex_format.to_u64(), src_buffers_words[0], offsets_words[0], offsets_words[1]]
     let engine_offsets: [u32; 4] = [0, 1, 2, 3]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10472, "RenderingDevice", "vertex_array_create", 3799816279, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.Classes.call(10690, "RenderingDevice", "vertex_array_create", 3799816279, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     godot.RID.from_raw_words(engine_ret)
 }
 
@@ -1163,7 +1176,7 @@ pub fn RenderingDevice.index_buffer_create(this: godot.RenderingDevice, size_ind
     let engine_args: [u64; 6] = [size_indices.to_u64(), format.value.to_u64(), data_words[0], data_words[1], if use_restart_indices { 1 } else { 0 }, creation_bits.value.to_u64()]
     let engine_offsets: [u32; 5] = [0, 1, 2, 4, 5]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10473, "RenderingDevice", "index_buffer_create", 2368684885, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.Classes.call(10691, "RenderingDevice", "index_buffer_create", 2368684885, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     godot.RID.from_raw_words(engine_ret)
 }
 
@@ -1173,10 +1186,10 @@ pub fn RenderingDevice.index_array_create(this: godot.RenderingDevice, index_buf
     let engine_a1: u64 = index_offset.to_u64()
     let engine_a2: u64 = index_count.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_3_ret(10474, this.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+    if godot.Classes.call_3_ret(10692, this.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
-        godot.Classes.call(10474, "RenderingDevice", "index_array_create", 2256026069, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+        godot.Classes.call(10692, "RenderingDevice", "index_array_create", 2256026069, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     }
     godot.RID.from_raw_words(engine_ret)
 }
@@ -1185,10 +1198,10 @@ pub fn RenderingDevice.shader_compile_spirv_from_source<A: ?Discard + godot.Hand
     let engine_a0: u64 = shader_source.object_address()
     let engine_a1: u64 = if allow_cache { 1 } else { 0 }
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(10475, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(10693, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(10475, "RenderingDevice", "shader_compile_spirv_from_source", 1178973306, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+        godot.Classes.call(10693, "RenderingDevice", "shader_compile_spirv_from_source", 1178973306, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
     }
     godot.RDShaderSPIRV.from_address(engine_ret[0])
 }
@@ -1199,10 +1212,10 @@ pub fn RenderingDevice.shader_compile_binary_from_spirv<A: ?Discard + godot.Hand
     let engine_a0: u64 = spirv_data.object_address()
     let engine_a1: u64 = name_held.word(0)
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_2_ret(10476, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(10694, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(10476, "RenderingDevice", "shader_compile_binary_from_spirv", 134910450, this.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+        godot.Classes.call(10694, "RenderingDevice", "shader_compile_binary_from_spirv", 134910450, this.pointer, engine_args, engine_offsets, 29, mut engine_ret)
     }
     godot.PackedByteArray.from_raw_words(engine_ret)
 }
@@ -1213,10 +1226,10 @@ pub fn RenderingDevice.shader_create_from_spirv<A: ?Discard + godot.Handle + god
     let engine_a0: u64 = spirv_data.object_address()
     let engine_a1: u64 = name_held.word(0)
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(10477, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(10695, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(10477, "RenderingDevice", "shader_create_from_spirv", 342949005, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+        godot.Classes.call(10695, "RenderingDevice", "shader_create_from_spirv", 342949005, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     }
     godot.RID.from_raw_words(engine_ret)
 }
@@ -1227,16 +1240,16 @@ pub fn RenderingDevice.shader_create_from_bytecode(this: godot.RenderingDevice, 
     let engine_args: [u64; 3] = [binary_data_words[0], binary_data_words[1], placeholder_rid_words[0]]
     let engine_offsets: [u32; 2] = [0, 2]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10478, "RenderingDevice", "shader_create_from_bytecode", 1687031350, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.Classes.call(10696, "RenderingDevice", "shader_create_from_bytecode", 1687031350, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     godot.RID.from_raw_words(engine_ret)
 }
 
 pub fn RenderingDevice.shader_create_placeholder(this: godot.RenderingDevice) -> godot.RID needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(10479, this.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(10697, this.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(10479, "RenderingDevice", "shader_create_placeholder", 529393457, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+        godot.Classes.call(10697, "RenderingDevice", "shader_create_placeholder", 529393457, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     }
     godot.RID.from_raw_words(engine_ret)
 }
@@ -1245,10 +1258,10 @@ pub fn RenderingDevice.shader_get_vertex_input_attribute_mask(this: godot.Render
     let shader_words = shader.raw_words()
     let engine_a0: u64 = shader_words[0]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10480, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10698, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10480, "RenderingDevice", "shader_get_vertex_input_attribute_mask", 3917799429, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10698, "RenderingDevice", "shader_get_vertex_input_attribute_mask", 3917799429, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -1258,7 +1271,7 @@ pub fn RenderingDevice.uniform_buffer_create(this: godot.RenderingDevice, size_b
     let engine_args: [u64; 4] = [size_bytes.to_u64(), data_words[0], data_words[1], creation_bits.value.to_u64()]
     let engine_offsets: [u32; 3] = [0, 1, 3]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10481, "RenderingDevice", "uniform_buffer_create", 2089548973, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.Classes.call(10699, "RenderingDevice", "uniform_buffer_create", 2089548973, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     godot.RID.from_raw_words(engine_ret)
 }
 
@@ -1267,7 +1280,7 @@ pub fn RenderingDevice.storage_buffer_create(this: godot.RenderingDevice, size_b
     let engine_args: [u64; 5] = [size_bytes.to_u64(), data_words[0], data_words[1], usage.value.to_u64(), creation_bits.value.to_u64()]
     let engine_offsets: [u32; 4] = [0, 1, 3, 4]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10482, "RenderingDevice", "storage_buffer_create", 1609052553, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.Classes.call(10700, "RenderingDevice", "storage_buffer_create", 1609052553, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     godot.RID.from_raw_words(engine_ret)
 }
 
@@ -1276,7 +1289,7 @@ pub fn RenderingDevice.texture_buffer_create(this: godot.RenderingDevice, size_b
     let engine_args: [u64; 4] = [size_bytes.to_u64(), format.value.to_u64(), data_words[0], data_words[1]]
     let engine_offsets: [u32; 3] = [0, 1, 2]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10483, "RenderingDevice", "texture_buffer_create", 1470338698, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.Classes.call(10701, "RenderingDevice", "texture_buffer_create", 1470338698, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     godot.RID.from_raw_words(engine_ret)
 }
 
@@ -1287,10 +1300,10 @@ pub fn RenderingDevice.uniform_set_create(this: godot.RenderingDevice, uniforms:
     let engine_a1: u64 = shader_words[0]
     let engine_a2: u64 = shader_set.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_3_ret(10484, this.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+    if godot.Classes.call_3_ret(10702, this.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
-        godot.Classes.call(10484, "RenderingDevice", "uniform_set_create", 2280795797, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+        godot.Classes.call(10702, "RenderingDevice", "uniform_set_create", 2280795797, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     }
     godot.RID.from_raw_words(engine_ret)
 }
@@ -1299,10 +1312,10 @@ pub fn RenderingDevice.uniform_set_is_valid(this: godot.RenderingDevice, uniform
     let uniform_set_words = uniform_set.raw_words()
     let engine_a0: u64 = uniform_set_words[0]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10485, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10703, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10485, "RenderingDevice", "uniform_set_is_valid", 3521089500, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(10703, "RenderingDevice", "uniform_set_is_valid", 3521089500, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
@@ -1313,7 +1326,7 @@ pub fn RenderingDevice.buffer_copy(this: godot.RenderingDevice, src_buffer: godo
     let engine_args: [u64; 5] = [src_buffer_words[0], dst_buffer_words[0], src_offset.to_u64(), dst_offset.to_u64(), size.to_u64()]
     let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10486, "RenderingDevice", "buffer_copy", 864257779, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Classes.call(10704, "RenderingDevice", "buffer_copy", 864257779, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
@@ -1323,7 +1336,7 @@ pub fn RenderingDevice.buffer_update(this: godot.RenderingDevice, buffer: godot.
     let engine_args: [u64; 5] = [buffer_words[0], offset.to_u64(), size_bytes.to_u64(), data_words[0], data_words[1]]
     let engine_offsets: [u32; 4] = [0, 1, 2, 3]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10487, "RenderingDevice", "buffer_update", 3454956949, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Classes.call(10705, "RenderingDevice", "buffer_update", 3454956949, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
@@ -1333,10 +1346,10 @@ pub fn RenderingDevice.buffer_clear(this: godot.RenderingDevice, buffer: godot.R
     let engine_a1: u64 = offset.to_u64()
     let engine_a2: u64 = size_bytes.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_3_ret(10488, this.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+    if godot.Classes.call_3_ret(10706, this.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
-        godot.Classes.call(10488, "RenderingDevice", "buffer_clear", 2452320800, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10706, "RenderingDevice", "buffer_clear", 2452320800, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
@@ -1347,10 +1360,10 @@ pub fn RenderingDevice.buffer_get_data(this: godot.RenderingDevice, buffer: godo
     let engine_a1: u64 = offset_bytes.to_u64()
     let engine_a2: u64 = size_bytes.to_u64()
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_3_ret(10489, this.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+    if godot.Classes.call_3_ret(10707, this.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
-        godot.Classes.call(10489, "RenderingDevice", "buffer_get_data", 3101830688, this.pointer, engine_args, engine_offsets, 29, mut engine_ret)
+        godot.Classes.call(10707, "RenderingDevice", "buffer_get_data", 3101830688, this.pointer, engine_args, engine_offsets, 29, mut engine_ret)
     }
     godot.PackedByteArray.from_raw_words(engine_ret)
 }
@@ -1361,7 +1374,7 @@ pub fn RenderingDevice.buffer_get_data_async(this: godot.RenderingDevice, buffer
     let engine_args: [u64; 5] = [buffer_words[0], callback_words[0], callback_words[1], offset_bytes.to_u64(), size_bytes.to_u64()]
     let engine_offsets: [u32; 4] = [0, 1, 3, 4]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10490, "RenderingDevice", "buffer_get_data_async", 2370287848, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Classes.call(10708, "RenderingDevice", "buffer_get_data_async", 2370287848, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
@@ -1369,10 +1382,10 @@ pub fn RenderingDevice.buffer_get_device_address(this: godot.RenderingDevice, bu
     let buffer_words = buffer.raw_words()
     let engine_a0: u64 = buffer_words[0]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10491, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10709, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10491, "RenderingDevice", "buffer_get_device_address", 3917799429, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10709, "RenderingDevice", "buffer_get_device_address", 3917799429, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -1385,7 +1398,7 @@ pub fn RenderingDevice.render_pipeline_create<E: ?Discard + godot.Handle + godot
     let engine_args: [u64; 11] = [shader_words[0], framebuffer_format.to_u64(), vertex_format.to_u64(), primitive.value.to_u64(), rasterization_state.object_address(), multisample_state.object_address(), stencil_state.object_address(), color_blend_state.object_address(), dynamic_state_flags.value.to_u64(), for_render_pass.to_u64(), specialization_constants_words[0]]
     let engine_offsets: [u32; 11] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10492, "RenderingDevice", "render_pipeline_create", 2385451958, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.Classes.call(10710, "RenderingDevice", "render_pipeline_create", 2385451958, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     godot.RID.from_raw_words(engine_ret)
 }
 
@@ -1393,10 +1406,10 @@ pub fn RenderingDevice.render_pipeline_is_valid(this: godot.RenderingDevice, ren
     let render_pipeline_words = render_pipeline.raw_words()
     let engine_a0: u64 = render_pipeline_words[0]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10493, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10711, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10493, "RenderingDevice", "render_pipeline_is_valid", 3521089500, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(10711, "RenderingDevice", "render_pipeline_is_valid", 3521089500, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
@@ -1409,10 +1422,10 @@ pub fn RenderingDevice.compute_pipeline_create(this: godot.RenderingDevice, shad
     let engine_a0: u64 = shader_words[0]
     let engine_a1: u64 = specialization_constants_words[0]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(10494, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(10712, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(10494, "RenderingDevice", "compute_pipeline_create", 1448838280, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+        godot.Classes.call(10712, "RenderingDevice", "compute_pipeline_create", 1448838280, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     }
     godot.RID.from_raw_words(engine_ret)
 }
@@ -1421,10 +1434,10 @@ pub fn RenderingDevice.compute_pipeline_is_valid(this: godot.RenderingDevice, co
     let compute_pipeline_words = compute_pipeline.raw_words()
     let engine_a0: u64 = compute_pipeline_words[0]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10495, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10713, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10495, "RenderingDevice", "compute_pipeline_is_valid", 3521089500, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(10713, "RenderingDevice", "compute_pipeline_is_valid", 3521089500, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
@@ -1436,7 +1449,7 @@ pub fn RenderingDevice.raytracing_pipeline_create(this: godot.RenderingDevice, r
     let engine_args: [u64; 4] = [raygen_shaders_words[0], miss_shaders_words[0], hit_groups_words[0], max_trace_recursion_depth.to_u64()]
     let engine_offsets: [u32; 4] = [0, 1, 2, 3]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10496, "RenderingDevice", "raytracing_pipeline_create", 1489129684, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+    godot.Classes.call(10714, "RenderingDevice", "raytracing_pipeline_create", 1489129684, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     godot.RID.from_raw_words(engine_ret)
 }
 
@@ -1444,10 +1457,10 @@ pub fn RenderingDevice.raytracing_pipeline_is_valid(this: godot.RenderingDevice,
     let raytracing_pipeline_words = raytracing_pipeline.raw_words()
     let engine_a0: u64 = raytracing_pipeline_words[0]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10497, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10715, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10497, "RenderingDevice", "raytracing_pipeline_is_valid", 3521089500, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(10715, "RenderingDevice", "raytracing_pipeline_is_valid", 3521089500, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
@@ -1457,10 +1470,10 @@ pub fn RenderingDevice.blas_create(this: godot.RenderingDevice, geometries: godo
     let engine_a0: u64 = geometries_words[0]
     let engine_a1: u64 = flags.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(10498, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(10716, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(10498, "RenderingDevice", "blas_create", 1010940044, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+        godot.Classes.call(10716, "RenderingDevice", "blas_create", 1010940044, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     }
     godot.RID.from_raw_words(engine_ret)
 }
@@ -1469,10 +1482,10 @@ pub fn RenderingDevice.tlas_create(this: godot.RenderingDevice, max_instance_cou
     let engine_a0: u64 = max_instance_count.to_u64()
     let engine_a1: u64 = flags.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(10499, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(10717, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(10499, "RenderingDevice", "tlas_create", 592780330, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+        godot.Classes.call(10717, "RenderingDevice", "tlas_create", 592780330, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     }
     godot.RID.from_raw_words(engine_ret)
 }
@@ -1481,10 +1494,10 @@ pub fn RenderingDevice.blas_build(this: godot.RenderingDevice, blas: godot.RID) 
     let blas_words = blas.raw_words()
     let engine_a0: u64 = blas_words[0]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10500, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10718, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10500, "RenderingDevice", "blas_build", 813180755, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10718, "RenderingDevice", "blas_build", 813180755, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
@@ -1495,10 +1508,10 @@ pub fn RenderingDevice.tlas_build(this: godot.RenderingDevice, tlas: godot.RID, 
     let engine_a0: u64 = tlas_words[0]
     let engine_a1: u64 = instances_words[0]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(10501, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(10719, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(10501, "RenderingDevice", "tlas_build", 261981775, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10719, "RenderingDevice", "tlas_build", 261981775, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
@@ -1508,10 +1521,10 @@ pub fn RenderingDevice.hit_sbt_create(this: godot.RenderingDevice, raytracing_pi
     let engine_a0: u64 = raytracing_pipeline_words[0]
     let engine_a1: u64 = initial_hit_group_capacity.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(10502, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(10720, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(10502, "RenderingDevice", "hit_sbt_create", 2233757277, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
+        godot.Classes.call(10720, "RenderingDevice", "hit_sbt_create", 2233757277, this.pointer, engine_args, engine_offsets, 23, mut engine_ret)
     }
     godot.RID.from_raw_words(engine_ret)
 }
@@ -1522,10 +1535,10 @@ pub fn RenderingDevice.hit_sbt_set_pipeline(this: godot.RenderingDevice, hit_sbt
     let engine_a0: u64 = hit_sbt_words[0]
     let engine_a1: u64 = raytracing_pipeline_words[0]
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(10503, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(10721, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(10503, "RenderingDevice", "hit_sbt_set_pipeline", 3181288260, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10721, "RenderingDevice", "hit_sbt_set_pipeline", 3181288260, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
@@ -1535,10 +1548,10 @@ pub fn RenderingDevice.hit_sbt_range_alloc(this: godot.RenderingDevice, hit_sbt:
     let engine_a0: u64 = hit_sbt_words[0]
     let engine_a1: u64 = hit_group_count.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(10504, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(10722, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(10504, "RenderingDevice", "hit_sbt_range_alloc", 2722015314, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10722, "RenderingDevice", "hit_sbt_range_alloc", 2722015314, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -1548,10 +1561,10 @@ pub fn RenderingDevice.hit_sbt_range_free(this: godot.RenderingDevice, hit_sbt: 
     let engine_a0: u64 = hit_sbt_words[0]
     let engine_a1: u64 = range.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_2_ret(10505, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
+    if godot.Classes.call_2_ret(10723, this.pointer, engine_a0, engine_a1, mut engine_ret) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
-        godot.Classes.call(10505, "RenderingDevice", "hit_sbt_range_free", 3804025326, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10723, "RenderingDevice", "hit_sbt_range_free", 3804025326, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     godot.Error { value: engine_ret[0].to_i64() }
 }
@@ -1562,17 +1575,17 @@ pub fn RenderingDevice.hit_sbt_range_update(this: godot.RenderingDevice, hit_sbt
     let engine_args: [u64; 5] = [hit_sbt_words[0], range.to_u64(), offset.to_u64(), hit_group_indices_words[0], hit_group_indices_words[1]]
     let engine_offsets: [u32; 4] = [0, 1, 2, 3]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10506, "RenderingDevice", "hit_sbt_range_update", 1332346675, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Classes.call(10724, "RenderingDevice", "hit_sbt_range_update", 1332346675, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     godot.Error { value: engine_ret[0].to_i64() }
 }
 
 pub fn RenderingDevice.screen_get_width(this: godot.RenderingDevice, screen: i64 = 0) -> i64 needs { godot.Engine } {
     let engine_a0: u64 = screen.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10507, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10725, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10507, "RenderingDevice", "screen_get_width", 1591665591, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10725, "RenderingDevice", "screen_get_width", 1591665591, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -1580,10 +1593,10 @@ pub fn RenderingDevice.screen_get_width(this: godot.RenderingDevice, screen: i64
 pub fn RenderingDevice.screen_get_height(this: godot.RenderingDevice, screen: i64 = 0) -> i64 needs { godot.Engine } {
     let engine_a0: u64 = screen.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10508, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10726, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10508, "RenderingDevice", "screen_get_height", 1591665591, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10726, "RenderingDevice", "screen_get_height", 1591665591, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -1591,10 +1604,10 @@ pub fn RenderingDevice.screen_get_height(this: godot.RenderingDevice, screen: i6
 pub fn RenderingDevice.screen_get_framebuffer_format(this: godot.RenderingDevice, screen: i64 = 0) -> i64 needs { godot.Engine } {
     let engine_a0: u64 = screen.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10509, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10727, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10509, "RenderingDevice", "screen_get_framebuffer_format", 1591665591, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10727, "RenderingDevice", "screen_get_framebuffer_format", 1591665591, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -1604,7 +1617,7 @@ pub fn RenderingDevice.draw_list_begin_for_screen(this: godot.RenderingDevice, s
     let engine_args: [u64; 3] = [screen.to_u64(), clear_color_words[0], clear_color_words[1]]
     let engine_offsets: [u32; 2] = [0, 1]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10510, "RenderingDevice", "draw_list_begin_for_screen", 3988079995, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Classes.call(10728, "RenderingDevice", "draw_list_begin_for_screen", 3988079995, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     engine_ret[0].to_i64()
 }
 
@@ -1615,7 +1628,7 @@ pub fn RenderingDevice.draw_list_begin(this: godot.RenderingDevice, framebuffer:
     let engine_args: [u64; 9] = [framebuffer_words[0], draw_flags.value.to_u64(), clear_color_values_words[0], clear_color_values_words[1], clear_depth_value.to_bits(), clear_stencil_value.to_u64(), region_words[0], region_words[1], breadcrumb.to_u64()]
     let engine_offsets: [u32; 7] = [0, 1, 2, 4, 5, 6, 8]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10511, "RenderingDevice", "draw_list_begin", 1317926357, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+    godot.Classes.call(10729, "RenderingDevice", "draw_list_begin", 1317926357, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     engine_ret[0].to_i64()
 }
 
@@ -1629,7 +1642,7 @@ pub fn RenderingDevice.draw_list_begin_split(this: godot.RenderingDevice, frameb
     let engine_args: [u64; 13] = [framebuffer_words[0], splits.to_u64(), initial_color_action.value.to_u64(), final_color_action.value.to_u64(), initial_depth_action.value.to_u64(), final_depth_action.value.to_u64(), clear_color_values_words[0], clear_color_values_words[1], clear_depth.to_bits(), clear_stencil.to_u64(), region_words[0], region_words[1], storage_textures_words[0]]
     let engine_offsets: [u32; 11] = [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 12]
     let engine_ret: [u64; 2] = [0, 0]
-    godot.Classes.call(10512, "RenderingDevice", "draw_list_begin_split", 2406300660, this.pointer, engine_args, engine_offsets, 31, mut engine_ret)
+    godot.Classes.call(10730, "RenderingDevice", "draw_list_begin_split", 2406300660, this.pointer, engine_args, engine_offsets, 31, mut engine_ret)
     godot.PackedInt64Array.from_raw_words(engine_ret)
 }
 
@@ -1638,11 +1651,11 @@ pub fn RenderingDevice.draw_list_set_blend_constants(this: godot.RenderingDevice
     let engine_a0: u64 = draw_list.to_u64()
     let engine_a1: u64 = color_words[0]
     let engine_a2: u64 = color_words[1]
-    if godot.Classes.call_1_2w_void(10513, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_1_2w_void(10731, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10513, "RenderingDevice", "draw_list_set_blend_constants", 2878471219, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10731, "RenderingDevice", "draw_list_set_blend_constants", 2878471219, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -1650,11 +1663,11 @@ pub fn RenderingDevice.draw_list_bind_render_pipeline(this: godot.RenderingDevic
     let render_pipeline_words = render_pipeline.raw_words()
     let engine_a0: u64 = draw_list.to_u64()
     let engine_a1: u64 = render_pipeline_words[0]
-    if godot.Classes.call_2_void(10514, this.pointer, engine_a0, engine_a1) == 0 {
+    if godot.Classes.call_2_void(10732, this.pointer, engine_a0, engine_a1) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10514, "RenderingDevice", "draw_list_bind_render_pipeline", 4040184819, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10732, "RenderingDevice", "draw_list_bind_render_pipeline", 4040184819, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -1663,11 +1676,11 @@ pub fn RenderingDevice.draw_list_bind_uniform_set(this: godot.RenderingDevice, d
     let engine_a0: u64 = draw_list.to_u64()
     let engine_a1: u64 = uniform_set_words[0]
     let engine_a2: u64 = set_index.to_u64()
-    if godot.Classes.call_3_void(10515, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_3_void(10733, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10515, "RenderingDevice", "draw_list_bind_uniform_set", 749655778, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10733, "RenderingDevice", "draw_list_bind_uniform_set", 749655778, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -1675,11 +1688,11 @@ pub fn RenderingDevice.draw_list_bind_vertex_array(this: godot.RenderingDevice, 
     let vertex_array_words = vertex_array.raw_words()
     let engine_a0: u64 = draw_list.to_u64()
     let engine_a1: u64 = vertex_array_words[0]
-    if godot.Classes.call_2_void(10516, this.pointer, engine_a0, engine_a1) == 0 {
+    if godot.Classes.call_2_void(10734, this.pointer, engine_a0, engine_a1) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10516, "RenderingDevice", "draw_list_bind_vertex_array", 4040184819, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10734, "RenderingDevice", "draw_list_bind_vertex_array", 4040184819, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -1689,18 +1702,18 @@ pub fn RenderingDevice.draw_list_bind_vertex_buffers_format(this: godot.Renderin
     let engine_args: [u64; 6] = [draw_list.to_u64(), vertex_format.to_u64(), vertex_count.to_u64(), vertex_buffers_words[0], offsets_words[0], offsets_words[1]]
     let engine_offsets: [u32; 5] = [0, 1, 2, 3, 4]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10517, "RenderingDevice", "draw_list_bind_vertex_buffers_format", 2008628980, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    godot.Classes.call(10735, "RenderingDevice", "draw_list_bind_vertex_buffers_format", 2008628980, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
 }
 
 pub fn RenderingDevice.draw_list_bind_index_array(this: godot.RenderingDevice, draw_list: i64, index_array: godot.RID) needs { godot.Engine } {
     let index_array_words = index_array.raw_words()
     let engine_a0: u64 = draw_list.to_u64()
     let engine_a1: u64 = index_array_words[0]
-    if godot.Classes.call_2_void(10518, this.pointer, engine_a0, engine_a1) == 0 {
+    if godot.Classes.call_2_void(10736, this.pointer, engine_a0, engine_a1) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10518, "RenderingDevice", "draw_list_bind_index_array", 4040184819, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10736, "RenderingDevice", "draw_list_bind_index_array", 4040184819, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -1709,7 +1722,7 @@ pub fn RenderingDevice.draw_list_set_push_constant(this: godot.RenderingDevice, 
     let engine_args: [u64; 4] = [draw_list.to_u64(), buffer_words[0], buffer_words[1], size_bytes.to_u64()]
     let engine_offsets: [u32; 3] = [0, 1, 3]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10519, "RenderingDevice", "draw_list_set_push_constant", 2772371345, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    godot.Classes.call(10737, "RenderingDevice", "draw_list_set_push_constant", 2772371345, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
 }
 
 pub fn RenderingDevice.draw_list_draw(this: godot.RenderingDevice, draw_list: i64, use_indices: bool, instances: i64, procedural_vertex_count: i64 = 0) needs { godot.Engine } {
@@ -1717,11 +1730,11 @@ pub fn RenderingDevice.draw_list_draw(this: godot.RenderingDevice, draw_list: i6
     let engine_a1: u64 = if use_indices { 1 } else { 0 }
     let engine_a2: u64 = instances.to_u64()
     let engine_a3: u64 = procedural_vertex_count.to_u64()
-    if godot.Classes.call_4_void(10520, this.pointer, engine_a0, engine_a1, engine_a2, engine_a3) == 0 {
+    if godot.Classes.call_4_void(10738, this.pointer, engine_a0, engine_a1, engine_a2, engine_a3) == 0 {
         let engine_args: [u64; 4] = [engine_a0, engine_a1, engine_a2, engine_a3]
         let engine_offsets: [u32; 4] = [0, 1, 2, 3]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10520, "RenderingDevice", "draw_list_draw", 4230067973, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10738, "RenderingDevice", "draw_list_draw", 4230067973, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -1730,7 +1743,7 @@ pub fn RenderingDevice.draw_list_draw_indirect(this: godot.RenderingDevice, draw
     let engine_args: [u64; 6] = [draw_list.to_u64(), if use_indices { 1 } else { 0 }, buffer_words[0], offset.to_u64(), draw_count.to_u64(), stride.to_u64()]
     let engine_offsets: [u32; 6] = [0, 1, 2, 3, 4, 5]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10521, "RenderingDevice", "draw_list_draw_indirect", 1092133571, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    godot.Classes.call(10739, "RenderingDevice", "draw_list_draw_indirect", 1092133571, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
 }
 
 pub fn RenderingDevice.draw_list_enable_scissor(this: godot.RenderingDevice, draw_list: i64, rect: godot.Rect2 = godot.Rect2 { position: godot.Vector2 { x: 0.0, y: 0.0 }, size: godot.Vector2 { x: 0.0, y: 0.0 } }) needs { godot.Engine } {
@@ -1738,30 +1751,30 @@ pub fn RenderingDevice.draw_list_enable_scissor(this: godot.RenderingDevice, dra
     let engine_a0: u64 = draw_list.to_u64()
     let engine_a1: u64 = rect_words[0]
     let engine_a2: u64 = rect_words[1]
-    if godot.Classes.call_1_2w_void(10522, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_1_2w_void(10740, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10522, "RenderingDevice", "draw_list_enable_scissor", 244650101, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10740, "RenderingDevice", "draw_list_enable_scissor", 244650101, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn RenderingDevice.draw_list_disable_scissor(this: godot.RenderingDevice, draw_list: i64) needs { godot.Engine } {
     let engine_a0: u64 = draw_list.to_u64()
-    if godot.Classes.call_1_void(10523, this.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(10741, this.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10523, "RenderingDevice", "draw_list_disable_scissor", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10741, "RenderingDevice", "draw_list_disable_scissor", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn RenderingDevice.draw_list_switch_to_next_pass(this: godot.RenderingDevice) -> i64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(10524, this.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(10742, this.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(10524, "RenderingDevice", "draw_list_switch_to_next_pass", 2455072627, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10742, "RenderingDevice", "draw_list_switch_to_next_pass", 2455072627, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -1769,29 +1782,29 @@ pub fn RenderingDevice.draw_list_switch_to_next_pass(this: godot.RenderingDevice
 pub fn RenderingDevice.draw_list_switch_to_next_pass_split(this: godot.RenderingDevice, splits: i64) -> godot.PackedInt64Array needs { godot.Engine } {
     let engine_a0: u64 = splits.to_u64()
     let engine_ret: [u64; 2] = [0, 0]
-    if godot.Classes.call_1_ret(10525, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10743, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10525, "RenderingDevice", "draw_list_switch_to_next_pass_split", 2865087369, this.pointer, engine_args, engine_offsets, 31, mut engine_ret)
+        godot.Classes.call(10743, "RenderingDevice", "draw_list_switch_to_next_pass_split", 2865087369, this.pointer, engine_args, engine_offsets, 31, mut engine_ret)
     }
     godot.PackedInt64Array.from_raw_words(engine_ret)
 }
 
 pub fn RenderingDevice.draw_list_end(this: godot.RenderingDevice) needs { godot.Engine } {
-    if godot.Classes.call_0_void(10526, this.pointer) == 0 {
+    if godot.Classes.call_0_void(10744, this.pointer) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10526, "RenderingDevice", "draw_list_end", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10744, "RenderingDevice", "draw_list_end", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn RenderingDevice.compute_list_begin(this: godot.RenderingDevice) -> i64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(10527, this.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(10745, this.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(10527, "RenderingDevice", "compute_list_begin", 2455072627, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10745, "RenderingDevice", "compute_list_begin", 2455072627, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -1800,11 +1813,11 @@ pub fn RenderingDevice.compute_list_bind_compute_pipeline(this: godot.RenderingD
     let compute_pipeline_words = compute_pipeline.raw_words()
     let engine_a0: u64 = compute_list.to_u64()
     let engine_a1: u64 = compute_pipeline_words[0]
-    if godot.Classes.call_2_void(10528, this.pointer, engine_a0, engine_a1) == 0 {
+    if godot.Classes.call_2_void(10746, this.pointer, engine_a0, engine_a1) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10528, "RenderingDevice", "compute_list_bind_compute_pipeline", 4040184819, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10746, "RenderingDevice", "compute_list_bind_compute_pipeline", 4040184819, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -1813,7 +1826,7 @@ pub fn RenderingDevice.compute_list_set_push_constant(this: godot.RenderingDevic
     let engine_args: [u64; 4] = [compute_list.to_u64(), buffer_words[0], buffer_words[1], size_bytes.to_u64()]
     let engine_offsets: [u32; 3] = [0, 1, 3]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10529, "RenderingDevice", "compute_list_set_push_constant", 2772371345, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    godot.Classes.call(10747, "RenderingDevice", "compute_list_set_push_constant", 2772371345, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
 }
 
 pub fn RenderingDevice.compute_list_bind_uniform_set(this: godot.RenderingDevice, compute_list: i64, uniform_set: godot.RID, set_index: i64) needs { godot.Engine } {
@@ -1821,11 +1834,11 @@ pub fn RenderingDevice.compute_list_bind_uniform_set(this: godot.RenderingDevice
     let engine_a0: u64 = compute_list.to_u64()
     let engine_a1: u64 = uniform_set_words[0]
     let engine_a2: u64 = set_index.to_u64()
-    if godot.Classes.call_3_void(10530, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_3_void(10748, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10530, "RenderingDevice", "compute_list_bind_uniform_set", 749655778, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10748, "RenderingDevice", "compute_list_bind_uniform_set", 749655778, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -1834,11 +1847,11 @@ pub fn RenderingDevice.compute_list_dispatch(this: godot.RenderingDevice, comput
     let engine_a1: u64 = x_groups.to_u64()
     let engine_a2: u64 = y_groups.to_u64()
     let engine_a3: u64 = z_groups.to_u64()
-    if godot.Classes.call_4_void(10531, this.pointer, engine_a0, engine_a1, engine_a2, engine_a3) == 0 {
+    if godot.Classes.call_4_void(10749, this.pointer, engine_a0, engine_a1, engine_a2, engine_a3) == 0 {
         let engine_args: [u64; 4] = [engine_a0, engine_a1, engine_a2, engine_a3]
         let engine_offsets: [u32; 4] = [0, 1, 2, 3]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10531, "RenderingDevice", "compute_list_dispatch", 4275841770, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10749, "RenderingDevice", "compute_list_dispatch", 4275841770, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -1847,39 +1860,39 @@ pub fn RenderingDevice.compute_list_dispatch_indirect(this: godot.RenderingDevic
     let engine_a0: u64 = compute_list.to_u64()
     let engine_a1: u64 = buffer_words[0]
     let engine_a2: u64 = offset.to_u64()
-    if godot.Classes.call_3_void(10532, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_3_void(10750, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10532, "RenderingDevice", "compute_list_dispatch_indirect", 749655778, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10750, "RenderingDevice", "compute_list_dispatch_indirect", 749655778, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn RenderingDevice.compute_list_add_barrier(this: godot.RenderingDevice, compute_list: i64) needs { godot.Engine } {
     let engine_a0: u64 = compute_list.to_u64()
-    if godot.Classes.call_1_void(10533, this.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(10751, this.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10533, "RenderingDevice", "compute_list_add_barrier", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10751, "RenderingDevice", "compute_list_add_barrier", 1286410249, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn RenderingDevice.compute_list_end(this: godot.RenderingDevice) needs { godot.Engine } {
-    if godot.Classes.call_0_void(10534, this.pointer) == 0 {
+    if godot.Classes.call_0_void(10752, this.pointer) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10534, "RenderingDevice", "compute_list_end", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10752, "RenderingDevice", "compute_list_end", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn RenderingDevice.raytracing_list_begin(this: godot.RenderingDevice) -> i64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(10535, this.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(10753, this.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(10535, "RenderingDevice", "raytracing_list_begin", 2455072627, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10753, "RenderingDevice", "raytracing_list_begin", 2455072627, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -1888,11 +1901,11 @@ pub fn RenderingDevice.raytracing_list_bind_raytracing_pipeline(this: godot.Rend
     let raytracing_pipeline_words = raytracing_pipeline.raw_words()
     let engine_a0: u64 = raytracing_list.to_u64()
     let engine_a1: u64 = raytracing_pipeline_words[0]
-    if godot.Classes.call_2_void(10536, this.pointer, engine_a0, engine_a1) == 0 {
+    if godot.Classes.call_2_void(10754, this.pointer, engine_a0, engine_a1) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10536, "RenderingDevice", "raytracing_list_bind_raytracing_pipeline", 4040184819, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10754, "RenderingDevice", "raytracing_list_bind_raytracing_pipeline", 4040184819, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -1901,7 +1914,7 @@ pub fn RenderingDevice.raytracing_list_set_push_constant(this: godot.RenderingDe
     let engine_args: [u64; 4] = [raytracing_list.to_u64(), buffer_words[0], buffer_words[1], size_bytes.to_u64()]
     let engine_offsets: [u32; 3] = [0, 1, 3]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10537, "RenderingDevice", "raytracing_list_set_push_constant", 2772371345, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    godot.Classes.call(10755, "RenderingDevice", "raytracing_list_set_push_constant", 2772371345, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
 }
 
 pub fn RenderingDevice.raytracing_list_bind_uniform_set(this: godot.RenderingDevice, raytracing_list: i64, uniform_set: godot.RID, set_index: i64) needs { godot.Engine } {
@@ -1909,11 +1922,11 @@ pub fn RenderingDevice.raytracing_list_bind_uniform_set(this: godot.RenderingDev
     let engine_a0: u64 = raytracing_list.to_u64()
     let engine_a1: u64 = uniform_set_words[0]
     let engine_a2: u64 = set_index.to_u64()
-    if godot.Classes.call_3_void(10538, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_3_void(10756, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10538, "RenderingDevice", "raytracing_list_bind_uniform_set", 749655778, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10756, "RenderingDevice", "raytracing_list_bind_uniform_set", 749655778, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -1922,26 +1935,26 @@ pub fn RenderingDevice.raytracing_list_trace_rays(this: godot.RenderingDevice, r
     let engine_args: [u64; 6] = [raytracing_list.to_u64(), raygen_shader_index.to_u64(), hit_sbt_words[0], width.to_u64(), height.to_u64(), depth.to_u64()]
     let engine_offsets: [u32; 6] = [0, 1, 2, 3, 4, 5]
     let engine_ret: [u64; 1] = [0]
-    godot.Classes.call(10539, "RenderingDevice", "raytracing_list_trace_rays", 2559472681, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+    godot.Classes.call(10757, "RenderingDevice", "raytracing_list_trace_rays", 2559472681, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
 }
 
 pub fn RenderingDevice.raytracing_list_end(this: godot.RenderingDevice) needs { godot.Engine } {
-    if godot.Classes.call_0_void(10540, this.pointer) == 0 {
+    if godot.Classes.call_0_void(10758, this.pointer) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10540, "RenderingDevice", "raytracing_list_end", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10758, "RenderingDevice", "raytracing_list_end", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn RenderingDevice.free_rid(this: godot.RenderingDevice, rid: godot.RID) needs { godot.Engine } {
     let rid_words = rid.raw_words()
     let engine_a0: u64 = rid_words[0]
-    if godot.Classes.call_1_void(10541, this.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(10759, this.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10541, "RenderingDevice", "free_rid", 2722037293, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10759, "RenderingDevice", "free_rid", 2722037293, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -1949,30 +1962,30 @@ pub fn RenderingDevice.capture_timestamp<A: ?Discard + godot.Text>(this: godot.R
     let name_held = godot.Passed.text(4, name)
     defer godot.Passed.drop(move name_held)
     let engine_a0: u64 = name_held.word(0)
-    if godot.Classes.call_1_void(10542, this.pointer, engine_a0) == 0 {
+    if godot.Classes.call_1_void(10760, this.pointer, engine_a0) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10542, "RenderingDevice", "capture_timestamp", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10760, "RenderingDevice", "capture_timestamp", 83702148, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn RenderingDevice.get_captured_timestamps_count(this: godot.RenderingDevice) -> i64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(10543, this.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(10761, this.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(10543, "RenderingDevice", "get_captured_timestamps_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10761, "RenderingDevice", "get_captured_timestamps_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
 
 pub fn RenderingDevice.get_captured_timestamps_frame(this: godot.RenderingDevice) -> i64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(10544, this.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(10762, this.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(10544, "RenderingDevice", "get_captured_timestamps_frame", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10762, "RenderingDevice", "get_captured_timestamps_frame", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -1980,10 +1993,10 @@ pub fn RenderingDevice.get_captured_timestamps_frame(this: godot.RenderingDevice
 pub fn RenderingDevice.get_captured_timestamp_gpu_time(this: godot.RenderingDevice, index: i64) -> i64 needs { godot.Engine } {
     let engine_a0: u64 = index.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10545, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10763, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10545, "RenderingDevice", "get_captured_timestamp_gpu_time", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10763, "RenderingDevice", "get_captured_timestamp_gpu_time", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -1991,10 +2004,10 @@ pub fn RenderingDevice.get_captured_timestamp_gpu_time(this: godot.RenderingDevi
 pub fn RenderingDevice.get_captured_timestamp_cpu_time(this: godot.RenderingDevice, index: i64) -> i64 needs { godot.Engine } {
     let engine_a0: u64 = index.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10546, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10764, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10546, "RenderingDevice", "get_captured_timestamp_cpu_time", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10764, "RenderingDevice", "get_captured_timestamp_cpu_time", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -2002,10 +2015,10 @@ pub fn RenderingDevice.get_captured_timestamp_cpu_time(this: godot.RenderingDevi
 pub fn RenderingDevice.get_captured_timestamp_name(this: godot.RenderingDevice, index: i64) -> godot.GString needs { godot.Engine } {
     let engine_a0: u64 = index.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10547, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10765, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10547, "RenderingDevice", "get_captured_timestamp_name", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+        godot.Classes.call(10765, "RenderingDevice", "get_captured_timestamp_name", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
     }
     godot.GString.from_raw_words(engine_ret)
 }
@@ -2013,10 +2026,10 @@ pub fn RenderingDevice.get_captured_timestamp_name(this: godot.RenderingDevice, 
 pub fn RenderingDevice.has_feature(this: godot.RenderingDevice, feature: godot.RenderingDevice.Features) -> bool needs { godot.Engine } {
     let engine_a0: u64 = feature.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10548, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10766, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10548, "RenderingDevice", "has_feature", 1772728326, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
+        godot.Classes.call(10766, "RenderingDevice", "has_feature", 1772728326, this.pointer, engine_args, engine_offsets, 1, mut engine_ret)
     }
     engine_ret[0] & 255 != 0
 }
@@ -2024,68 +2037,68 @@ pub fn RenderingDevice.has_feature(this: godot.RenderingDevice, feature: godot.R
 pub fn RenderingDevice.limit_get(this: godot.RenderingDevice, limit: godot.RenderingDevice.Limit) -> i64 needs { godot.Engine } {
     let engine_a0: u64 = limit.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10549, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10767, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10549, "RenderingDevice", "limit_get", 1559202131, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10767, "RenderingDevice", "limit_get", 1559202131, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
 
 pub fn RenderingDevice.get_frame_delay(this: godot.RenderingDevice) -> i64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(10550, this.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(10768, this.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(10550, "RenderingDevice", "get_frame_delay", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10768, "RenderingDevice", "get_frame_delay", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
 
 pub fn RenderingDevice.submit(this: godot.RenderingDevice) needs { godot.Engine } {
-    if godot.Classes.call_0_void(10551, this.pointer) == 0 {
+    if godot.Classes.call_0_void(10769, this.pointer) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10551, "RenderingDevice", "submit", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10769, "RenderingDevice", "submit", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn RenderingDevice.sync(this: godot.RenderingDevice) needs { godot.Engine } {
-    if godot.Classes.call_0_void(10552, this.pointer) == 0 {
+    if godot.Classes.call_0_void(10770, this.pointer) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10552, "RenderingDevice", "sync", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10770, "RenderingDevice", "sync", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn RenderingDevice.barrier(this: godot.RenderingDevice, r#from: godot.RenderingDevice.BarrierMask = godot.RenderingDevice.BARRIER_MASK_ALL_BARRIERS, to: godot.RenderingDevice.BarrierMask = godot.RenderingDevice.BARRIER_MASK_ALL_BARRIERS) needs { godot.Engine } {
     let engine_a0: u64 = r#from.value.to_u64()
     let engine_a1: u64 = to.value.to_u64()
-    if godot.Classes.call_2_void(10553, this.pointer, engine_a0, engine_a1) == 0 {
+    if godot.Classes.call_2_void(10771, this.pointer, engine_a0, engine_a1) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10553, "RenderingDevice", "barrier", 3718155691, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10771, "RenderingDevice", "barrier", 3718155691, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn RenderingDevice.full_barrier(this: godot.RenderingDevice) needs { godot.Engine } {
-    if godot.Classes.call_0_void(10554, this.pointer) == 0 {
+    if godot.Classes.call_0_void(10772, this.pointer) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10554, "RenderingDevice", "full_barrier", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10772, "RenderingDevice", "full_barrier", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn RenderingDevice.create_local_device(this: godot.RenderingDevice) -> godot.RenderingDevice needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(10555, this.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(10773, this.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(10555, "RenderingDevice", "create_local_device", 2846302423, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
+        godot.Classes.call(10773, "RenderingDevice", "create_local_device", 2846302423, this.pointer, engine_args, engine_offsets, 24, mut engine_ret)
     }
     godot.RenderingDevice.from_address(engine_ret[0])
 }
@@ -2096,11 +2109,11 @@ pub fn RenderingDevice.set_resource_name<B: ?Discard + godot.Text>(this: godot.R
     defer godot.Passed.drop(move name_held)
     let engine_a0: u64 = id_words[0]
     let engine_a1: u64 = name_held.word(0)
-    if godot.Classes.call_2_void(10556, this.pointer, engine_a0, engine_a1) == 0 {
+    if godot.Classes.call_2_void(10774, this.pointer, engine_a0, engine_a1) == 0 {
         let engine_args: [u64; 2] = [engine_a0, engine_a1]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10556, "RenderingDevice", "set_resource_name", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10774, "RenderingDevice", "set_resource_name", 2726140452, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -2111,11 +2124,11 @@ pub fn RenderingDevice.draw_command_begin_label<A: ?Discard + godot.Text>(this: 
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = color_words[0]
     let engine_a2: u64 = color_words[1]
-    if godot.Classes.call_1_2w_void(10557, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_1_2w_void(10775, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10557, "RenderingDevice", "draw_command_begin_label", 1636512886, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10775, "RenderingDevice", "draw_command_begin_label", 1636512886, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
@@ -2126,49 +2139,49 @@ pub fn RenderingDevice.draw_command_insert_label<A: ?Discard + godot.Text>(this:
     let engine_a0: u64 = name_held.word(0)
     let engine_a1: u64 = color_words[0]
     let engine_a2: u64 = color_words[1]
-    if godot.Classes.call_1_2w_void(10558, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
+    if godot.Classes.call_1_2w_void(10776, this.pointer, engine_a0, engine_a1, engine_a2) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 2] = [0, 1]
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10558, "RenderingDevice", "draw_command_insert_label", 1636512886, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10776, "RenderingDevice", "draw_command_insert_label", 1636512886, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn RenderingDevice.draw_command_end_label(this: godot.RenderingDevice) needs { godot.Engine } {
-    if godot.Classes.call_0_void(10559, this.pointer) == 0 {
+    if godot.Classes.call_0_void(10777, this.pointer) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
         let engine_ret: [u64; 1] = [0]
-        godot.Classes.call(10559, "RenderingDevice", "draw_command_end_label", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
+        godot.Classes.call(10777, "RenderingDevice", "draw_command_end_label", 3218959716, this.pointer, engine_args, engine_offsets, 0, mut engine_ret)
     }
 }
 
 pub fn RenderingDevice.get_device_vendor_name(this: godot.RenderingDevice) -> godot.GString needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(10560, this.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(10778, this.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(10560, "RenderingDevice", "get_device_vendor_name", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+        godot.Classes.call(10778, "RenderingDevice", "get_device_vendor_name", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
     }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn RenderingDevice.get_device_name(this: godot.RenderingDevice) -> godot.GString needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(10561, this.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(10779, this.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(10561, "RenderingDevice", "get_device_name", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+        godot.Classes.call(10779, "RenderingDevice", "get_device_name", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
     }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn RenderingDevice.get_device_pipeline_cache_uuid(this: godot.RenderingDevice) -> godot.GString needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(10562, this.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(10780, this.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(10562, "RenderingDevice", "get_device_pipeline_cache_uuid", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+        godot.Classes.call(10780, "RenderingDevice", "get_device_pipeline_cache_uuid", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
     }
     godot.GString.from_raw_words(engine_ret)
 }
@@ -2176,10 +2189,10 @@ pub fn RenderingDevice.get_device_pipeline_cache_uuid(this: godot.RenderingDevic
 pub fn RenderingDevice.get_memory_usage(this: godot.RenderingDevice, r#type: godot.RenderingDevice.MemoryType) -> i64 needs { godot.Engine } {
     let engine_a0: u64 = r#type.value.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10563, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10781, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10563, "RenderingDevice", "get_memory_usage", 251690689, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10781, "RenderingDevice", "get_memory_usage", 251690689, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -2190,30 +2203,30 @@ pub fn RenderingDevice.get_driver_resource(this: godot.RenderingDevice, resource
     let engine_a1: u64 = rid_words[0]
     let engine_a2: u64 = index.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_3_ret(10564, this.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
+    if godot.Classes.call_3_ret(10782, this.pointer, engine_a0, engine_a1, engine_a2, mut engine_ret) == 0 {
         let engine_args: [u64; 3] = [engine_a0, engine_a1, engine_a2]
         let engine_offsets: [u32; 3] = [0, 1, 2]
-        godot.Classes.call(10564, "RenderingDevice", "get_driver_resource", 501815484, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10782, "RenderingDevice", "get_driver_resource", 501815484, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
 
 pub fn RenderingDevice.get_perf_report(this: godot.RenderingDevice) -> godot.GString needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(10565, this.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(10783, this.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(10565, "RenderingDevice", "get_perf_report", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+        godot.Classes.call(10783, "RenderingDevice", "get_perf_report", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
     }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn RenderingDevice.get_driver_and_device_memory_report(this: godot.RenderingDevice) -> godot.GString needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(10566, this.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(10784, this.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(10566, "RenderingDevice", "get_driver_and_device_memory_report", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+        godot.Classes.call(10784, "RenderingDevice", "get_driver_and_device_memory_report", 201670096, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
     }
     godot.GString.from_raw_words(engine_ret)
 }
@@ -2221,40 +2234,40 @@ pub fn RenderingDevice.get_driver_and_device_memory_report(this: godot.Rendering
 pub fn RenderingDevice.get_tracked_object_name(this: godot.RenderingDevice, type_index: i64) -> godot.GString needs { godot.Engine } {
     let engine_a0: u64 = type_index.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10567, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10785, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10567, "RenderingDevice", "get_tracked_object_name", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
+        godot.Classes.call(10785, "RenderingDevice", "get_tracked_object_name", 844755477, this.pointer, engine_args, engine_offsets, 4, mut engine_ret)
     }
     godot.GString.from_raw_words(engine_ret)
 }
 
 pub fn RenderingDevice.get_tracked_object_type_count(this: godot.RenderingDevice) -> i64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(10568, this.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(10786, this.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(10568, "RenderingDevice", "get_tracked_object_type_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10786, "RenderingDevice", "get_tracked_object_type_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
 
 pub fn RenderingDevice.get_driver_total_memory(this: godot.RenderingDevice) -> i64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(10569, this.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(10787, this.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(10569, "RenderingDevice", "get_driver_total_memory", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10787, "RenderingDevice", "get_driver_total_memory", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
 
 pub fn RenderingDevice.get_driver_allocation_count(this: godot.RenderingDevice) -> i64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(10570, this.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(10788, this.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(10570, "RenderingDevice", "get_driver_allocation_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10788, "RenderingDevice", "get_driver_allocation_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -2262,10 +2275,10 @@ pub fn RenderingDevice.get_driver_allocation_count(this: godot.RenderingDevice) 
 pub fn RenderingDevice.get_driver_memory_by_object_type(this: godot.RenderingDevice, r#type: i64) -> i64 needs { godot.Engine } {
     let engine_a0: u64 = r#type.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10571, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10789, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10571, "RenderingDevice", "get_driver_memory_by_object_type", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10789, "RenderingDevice", "get_driver_memory_by_object_type", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -2273,30 +2286,30 @@ pub fn RenderingDevice.get_driver_memory_by_object_type(this: godot.RenderingDev
 pub fn RenderingDevice.get_driver_allocs_by_object_type(this: godot.RenderingDevice, r#type: i64) -> i64 needs { godot.Engine } {
     let engine_a0: u64 = r#type.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10572, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10790, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10572, "RenderingDevice", "get_driver_allocs_by_object_type", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10790, "RenderingDevice", "get_driver_allocs_by_object_type", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
 
 pub fn RenderingDevice.get_device_total_memory(this: godot.RenderingDevice) -> i64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(10573, this.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(10791, this.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(10573, "RenderingDevice", "get_device_total_memory", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10791, "RenderingDevice", "get_device_total_memory", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
 
 pub fn RenderingDevice.get_device_allocation_count(this: godot.RenderingDevice) -> i64 needs { godot.Engine } {
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_0_ret(10574, this.pointer, mut engine_ret) == 0 {
+    if godot.Classes.call_0_ret(10792, this.pointer, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [0]
         let engine_offsets: [u32; 0] = []
-        godot.Classes.call(10574, "RenderingDevice", "get_device_allocation_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10792, "RenderingDevice", "get_device_allocation_count", 3905245786, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -2304,10 +2317,10 @@ pub fn RenderingDevice.get_device_allocation_count(this: godot.RenderingDevice) 
 pub fn RenderingDevice.get_device_memory_by_object_type(this: godot.RenderingDevice, r#type: i64) -> i64 needs { godot.Engine } {
     let engine_a0: u64 = r#type.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10575, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10793, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10575, "RenderingDevice", "get_device_memory_by_object_type", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10793, "RenderingDevice", "get_device_memory_by_object_type", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }
@@ -2315,10 +2328,10 @@ pub fn RenderingDevice.get_device_memory_by_object_type(this: godot.RenderingDev
 pub fn RenderingDevice.get_device_allocs_by_object_type(this: godot.RenderingDevice, r#type: i64) -> i64 needs { godot.Engine } {
     let engine_a0: u64 = r#type.to_u64()
     let engine_ret: [u64; 1] = [0]
-    if godot.Classes.call_1_ret(10576, this.pointer, engine_a0, mut engine_ret) == 0 {
+    if godot.Classes.call_1_ret(10794, this.pointer, engine_a0, mut engine_ret) == 0 {
         let engine_args: [u64; 1] = [engine_a0]
         let engine_offsets: [u32; 1] = [0]
-        godot.Classes.call(10576, "RenderingDevice", "get_device_allocs_by_object_type", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
+        godot.Classes.call(10794, "RenderingDevice", "get_device_allocs_by_object_type", 923996154, this.pointer, engine_args, engine_offsets, 2, mut engine_ret)
     }
     engine_ret[0].to_i64()
 }

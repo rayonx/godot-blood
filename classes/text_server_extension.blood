@@ -3,7 +3,7 @@ namespace godot
 pub linear struct TextServerExtension { priv parent: godot.TextServer }
 
 impl godot.EngineObject for TextServerExtension {
-    fn class_slot() -> u32 { 816 }
+    fn class_slot() -> u32 { 843 }
     fn class_name() -> str { "TextServerExtension" }
     fn is_counted() -> bool { true }
     fn from_address(address: u64) -> TextServerExtension { godot.TextServerExtension { parent: godot.TextServer { parent: godot.RefCounted { pointer: address } } } }
@@ -26,7 +26,7 @@ pub fn TextServerExtension.is_null(this: godot.TextServerExtension) -> bool { th
 pub fn TextServerExtension.cast<T: ?Discard + godot.EngineObject>(this: godot.TextServerExtension) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn TextServerExtension.new() -> godot.TextServerExtension needs { godot.Engine } {
-    godot.TextServerExtension.from_address(godot.Classes.create_slot(816, "TextServerExtension"))
+    godot.TextServerExtension.from_address(godot.Classes.create_slot(843, "TextServerExtension"))
 }
 
 pub fn TextServerExtension.retain(this: godot.TextServerExtension) -> godot.TextServerExtension needs { godot.Engine } {
@@ -45,6 +45,10 @@ pub fn TextServerExtension.on_has_feature<T: std.Storable>(mut class: godot.Clas
 
 pub fn TextServerExtension.on_get_name<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.GString) needs { godot.Engine } {
     class.bind_virtual("_get_name", 201670096, 4, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn TextServerExtension.on_get_short_name<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.GString) needs { godot.Engine } {
+    class.bind_virtual("_get_short_name", 201670096, 4, 0) { instance, call => call.write(body(mut instance)) }
 }
 
 pub fn TextServerExtension.on_get_features<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> i64) needs { godot.Engine } {
@@ -129,6 +133,10 @@ pub fn TextServerExtension.on_font_set_data<T: std.Storable>(mut class: godot.Cl
         defer godot.VirtualCall.drop(move arg1)
         body(mut instance, call.read<godot.RID>(0), arg1)
     }
+}
+
+pub fn TextServerExtension.on_font_validate<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.RID) -> bool) needs { godot.Engine } {
+    class.bind_virtual("_font_validate", 4155700596, 1, 0) { instance, call => call.write(body(mut instance, call.read<godot.RID>(0))) }
 }
 
 pub fn TextServerExtension.on_font_set_face_index<T: std.Storable>(mut class: godot.Class<T>, body: (mut T, godot.RID, i64) -> ()) needs { godot.Engine } {

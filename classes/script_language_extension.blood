@@ -4,7 +4,7 @@ namespace godot
 pub struct ScriptLanguageExtension { priv pointer: u64 }
 
 impl godot.EngineObject for ScriptLanguageExtension {
-    fn class_slot() -> u32 { 725 }
+    fn class_slot() -> u32 { 751 }
     fn class_name() -> str { "ScriptLanguageExtension" }
     fn is_counted() -> bool { false }
     fn from_address(address: u64) -> ScriptLanguageExtension { godot.ScriptLanguageExtension { pointer: address } }
@@ -25,7 +25,7 @@ pub fn ScriptLanguageExtension.is_null(this: godot.ScriptLanguageExtension) -> b
 pub fn ScriptLanguageExtension.cast<T: ?Discard + godot.EngineObject>(this: godot.ScriptLanguageExtension) -> Option<T> needs { godot.Engine } { this.as_object().cast<T>() }
 
 pub fn ScriptLanguageExtension.new() -> godot.ScriptLanguageExtension needs { godot.Engine } {
-    godot.ScriptLanguageExtension.from_address(godot.Classes.create_slot(725, "ScriptLanguageExtension"))
+    godot.ScriptLanguageExtension.from_address(godot.Classes.create_slot(751, "ScriptLanguageExtension"))
 }
 
 pub fn ScriptLanguageExtension.free(this: godot.ScriptLanguageExtension) needs { godot.Engine } {
@@ -166,6 +166,10 @@ pub fn ScriptLanguageExtension.on_create_script<T: std.Storable>(mut class: godo
 
 pub fn ScriptLanguageExtension.on_has_named_classes<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
     class.bind_virtual("_has_named_classes", 36873697, 1, 0) { instance, call => call.write(body(mut instance)) }
+}
+
+pub fn ScriptLanguageExtension.on_get_recognized_extensions<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.PackedStringArray) needs { godot.Engine } {
+    class.bind_virtual("_get_recognized_extensions", 1139954409, 34, 0) { instance, call => call.write(body(mut instance)) }
 }
 
 pub fn ScriptLanguageExtension.on_supports_builtin_mode<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> bool) needs { godot.Engine } {
@@ -350,10 +354,6 @@ pub fn ScriptLanguageExtension.on_reload_tool_script<T: std.Storable>(mut class:
         defer arg0.release()
         body(mut instance, arg0, call.read<bool>(1))
     }
-}
-
-pub fn ScriptLanguageExtension.on_get_recognized_extensions<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.PackedStringArray) needs { godot.Engine } {
-    class.bind_virtual("_get_recognized_extensions", 1139954409, 34, 0) { instance, call => call.write(body(mut instance)) }
 }
 
 pub fn ScriptLanguageExtension.on_get_public_functions<T: std.Storable>(mut class: godot.Class<T>, body: (mut T) -> godot.Array) needs { godot.Engine } {
